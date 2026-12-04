@@ -1,0 +1,146 @@
+# stickstories — Animation Playbook (Stand: „Der letzte Meter“ v2)
+
+> **Pflichtlektüre vor jedem neuen stickstories-Video.**
+> Der User hat v2 von „Der letzte Meter“ als „wirklich sehr gut“ bewertet. Das ist die **Mindest-Messlatte**.
+> Jedes neue Video muss **mindestens dieses Niveau haben und sich weiter steigern** („wir müssen uns immer steigern“).
+> Referenz-Code: `docs/stickstories/reference_last_meter/One.tsx` ab Zeile 725 (Rig, Swing, Mine, FX, Szenen M1–M7).
+> Zum Arbeiten nach `remotion-composer/projects/<name>/` kopieren. Dieser Ordner ist gitignored, deshalb liegt die Kopie hier.
+
+## 1. Was der User will (feste Regeln)
+
+### Stil und Text
+- 2D-Strichmännchen (2D läuft besser als 3D). Keine KI-Bilder.
+- Text in Kleinbuchstaben, Fredoka-Font. Gold (#F5C451) für Schlüsselzeilen.
+- Erstes Bild = Hook-Text sofort sichtbar (`at: -20`). **Kein Spoiler-Intro**, direkt in die Geschichte.
+
+### Format
+- Shorts ≤ 60 s (ideal 35–45 s), 9:16 (1080×1920, 30 fps).
+- Lange Videos > 5 min.
+
+### Ton
+- Motivations-Shorts: **ohne Stimme und ohne Musik** und mit stummer AAC-Spur (der User legt selbst Musik drunter).
+- In der Textdatei Musik-Hinweise mit Zeitmarken angeben.
+
+### Schluss
+- CTA-Pill „follow if …“
+- Zeile „send this to someone … ↗“
+- Outro „follow for more / STORIES / stickstories“
+
+### Lieferung (Antwort auf Deutsch)
+- Dateien: MP4 (Handy ≤ 45 MB), Cover-JPG und eine `_texte.txt`.
+- Inhalt der Textdatei:
+  - TikTok-Caption mit max. 5 Hashtags
+  - angepinnter Kommentar
+  - YT-Titel, Beschreibung, **Tags**
+  - Hinweis „Nein, nicht speziell für Kinder“
+  - kein Standort
+  - KI-Hinweis
+- Alle Texte zusätzlich im Chat als Codeblöcke ausgeben, Tags immer mit dabei.
+
+## 2. Die Technik, die den Sprung gebracht hat
+
+### 2.1 Eigenes IK-Rig statt starrer Figuren (`Rig`, `solve`, `ik2`)
+- **Pose-Objekt**:
+  - `hip` (lokal), `t` (Oberkörper-Neigung), `tilt` (Kopf)
+  - Hand-Ziele `hF`/`hB` und Fuß-Ziele `fF`/`fB`
+  - `elb` = Ellbogen-Präferenz
+- **Two-Bone-IK** für Arme (84/78) und Beine (106/102). Die Knie zeigen nach vorne, die Ellbogen über einen Präferenz-Vektor.
+- **Damit gehen alle Posen:** zweihändiger Griff, Hocken, Knien, Bücken/Aufheben, Klettern, Sitzen, Jubeln.
+- **Zeichen-Reihenfolge:**
+  1. hinteres Bein, hinterer Arm (gedimmt #C9BEAA)
+  2. Werkzeug und Ghosts
+  3. Torso, vorderes Bein, Schal, Kopf
+  4. vorderer Arm
+- **Outline:** `drop-shadow(0 0 2.5px rgba(12,8,14,0.95))`
+- **Mimik (`Expr`):**
+  - Brauen (−1 traurig … +1 entschlossen)
+  - Blinzeln, Blick
+  - offener Mund bei Anstrengung, Grinsen
+  - Augenringe, animierte Schweißtropfen
+  - Bandagen mit Blutpunkt
+- **Requisiten:** Helm mit Stirnlampe. `solve()` liefert die Lampenposition und -richtung für den Lichtkegel.
+
+### 2.2 Bewegungsprinzipien (Disney-Regeln konkret umgesetzt)
+- **Keyframe-Zyklus mit Timing-Kontrast** (`SWK`):
+  - Aufprall-Halt → Anheben → Ausholen → **Antizipation** (kurzes Halten) → Schlag
+  - Der Schlag läuft mit **ease-in cubic in nur ~12 % des Zyklus** (3–4 Frames).
+- **Smear und Ghosts:** 2 halbtransparente Kopien des Werkzeugs bei Phase-Offset −0.04/−0.08 während des Schlags.
+- **Impact-Feedback, alles an `since` gekoppelt** (Frames seit dem Aufprall):
+  - Kamera-Shake 7 Frames
+  - Brocken mit Schwerkraft und Landung
+  - Staubwolken (dezent, Opazität ≤ 0.2)
+  - Funken bei jedem n-ten Schlag
+- **Sekundärbewegung:**
+  - Schal schwingt, Hüfte sinkt beim Schlag ein
+  - Kopf neigt sich zum Ziel
+  - Müdigkeit über `tired`: tiefer und langsamer
+- **Klettern an echten Sprossen** (`climbPose`):
+  - Gliedmaßen springen jeweils 2 Sprossen weiter (smoothstep im 2. Teil der Phase)
+  - diagonale Paare (Hand vorne + Fuß hinten) sind phasenversetzt
+  - der Körper bewegt sich kontinuierlich
+  - Rückwärts-Klettern = `c` abnehmend
+- **Übergänge zwischen Posen:** `mixP`/`lv`-Interpolation mit `sm()` (smoothstep), nie harte Schnitte.
+
+### 2.3 Licht und Atmosphäre (`Mine`)
+- **Dunkelheit:**
+  - Vollbild-Rect mit SVG-**Mask**
+  - Lichtlöcher als radiale Gradienten-Kreise mit `mixBlendMode: multiply`
+  - Stärke nach Tiefe bzw. Stimmung (`dark`)
+- **Additive Lichtschicht** (`mixBlendMode: screen`) über der Dunkelheit:
+  - Lampen-Glow mit Flackern
+  - Stirnlampen-Kegel (Gradient + Blur)
+  - schwebende Staubpartikel im Lichtradius
+  - Gold-Glow und Glints (4-Zack-Sterne mit `sin^6`-Twinkle)
+- **Zeitraffer-Himmel:**
+  - Tag/Nacht-Mix über `tl`, Sonne und Mond auf einer Bahn
+  - Sterne bei Nacht
+  - dazu ein Tageszähler-Pill, das erzählt Zeit ohne Worte
+- **Weltdetails:** Erdschichten mit welligen Kanten, Steine, Wurzeln, ein Knochen, Stützbalken, Leiter, Erdhaufen, Bäume.
+- **Reveal-Effekt:** Röntgen-Kreis (clipPath wächst) mit leuchtendem Ring. Die Maß-Klammer zeichnet sich per `strokeDashoffset` selbst.
+- **Payoff:**
+  - Risse mit Goldlicht wachsen pro Schlag
+  - der Boden zerbricht in fallende Brocken
+  - Lichtsäule, Bildschirm-Flash, Sparkles
+  - Figur fällt mit Schwerkraft, landet mit Squash und springt jubelnd
+
+### 2.4 Kamera
+- Welt-Koordinaten und eine Kamera (`camY`, Zoom `k`). Helper `scr()` rechnet Welt → Bildschirm für HTML-Overlays (Sprechblasen, Labels).
+- **Kamerafahrten erzählen:**
+  - Start oben bei den Zweiflern, dann Fahrt hinunter zum Helden
+  - Schwenk nach unten zum Reveal
+  - Zoom-out ins Totalbild mit Kontrast-Bild: Aufgeber oben, Gewinner unten
+- Text steht immer oben (top 220–260). Figuren-Köpfe müssen unterhalb des Textblocks bleiben, deshalb jede Szene darauf prüfen.
+
+## 3. Workflow (bewährt)
+
+1. Projekt anlegen: Kit kopieren (`Characters/Kit/World`, Kit-Teil von `One.tsx` bis Zeile 724), Fonts nach `projects/<name>/public`.
+2. **Symbol-Kollisionen prüfen.** Das alte Kit hat z. B. schon `ik`, deshalb heißt die neue Funktion `ik2`.
+3. QA-Stills prüfen:
+   - Aufruf: `node qa_stills3d.mjs <entry> <comp> empty.json <public> <out> 0.4 <ZEITEN IN SEKUNDEN!>`
+   - danach `sheet.py` ausführen
+   - zusätzlich Detail-Crops über Bewegungssequenzen anschauen (jede 0.1 s eines Schlags, Klettern, Payoff)
+4. Rendern mit `one_render.sh`:
+   - Stücke à 600 Frames, `--concurrency=1 --gl=swangle`
+   - Teile aneinanderhängen und `anullsrc` als stumme Tonspur dazu
+   - **N muss = TOTAL sein**
+5. Aufräumen: Der Platz ist knapp (~1 GB). `/tmp/remotion-webpack-bundle-*` und `renders/parts` löschen.
+6. Cover:
+   - Composition `*Cover` (Payoff-Frame + großer Titel)
+   - `npx remotion still` ausführen, dann mit ffmpeg nach JPG
+
+## 4. Nächste Stufe (beim nächsten Video ausprobieren)
+- **Mehr Ausdruck:**
+  - echte Hände/Fäuste statt Punkte
+  - Augen mit Glanzpunkt
+  - Augenbrauen-Animationen zum Text-Timing
+- **Squash & Stretch am ganzen Körper:** Sprung, Landung, Aufprall.
+- **Tiefe:**
+  - Vordergrund-Parallax-Ebene (unscharf)
+  - Tiefenschärfe-Blur auf dem Hintergrund
+- **Licht und Farbe:**
+  - Rim-Light an der Figur
+  - Farbgrading pro Akt: kalt beim Tiefpunkt, warm beim Payoff
+- **Bewegung und Schnitt:**
+  - Motion-Blur über Sub-Frame-Ghosts auch für Kamera-Moves
+  - Match-Cuts zwischen Szenen statt nur Fade-to-black
+- **Text:** Text-Animationen mit Gewicht, z. B. Wort für Wort mit Bounce oder Shake beim Schlüsselwort.

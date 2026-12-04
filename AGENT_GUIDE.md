@@ -4,6 +4,8 @@ Start here. This is the complete operating guide and agent contract for OpenMont
 
 For architecture, key files, and conventions see [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
 
+**stickstories videos (2D stick-figure shorts/long videos):** read [`docs/stickstories/ANIMATION_PLAYBOOK.md`](docs/stickstories/ANIMATION_PLAYBOOK.md) first. It is the user-approved quality bar ("Der letzte Meter" v2) — every new video must match it and push further.
+
 ## First Interaction — Onboarding
 
 When the user's first message is vague, exploratory, or asks what you can do ("make me a video", "what can you do?", "help me create something", "I want to make content"), read the onboarding skill **before** doing anything else:
