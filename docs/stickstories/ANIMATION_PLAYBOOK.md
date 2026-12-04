@@ -179,3 +179,19 @@
   - Bei jedem Fußaufsatz Staub- bzw. Schneewölkchen (`stepsOf` + `Puffs`) und Fußspuren, die verblassen.
 - **„Schatten unter dem Mann beim Klettern ist unlogisch“**: Schatten nur, wenn die Figur auf Boden steht (`shadow={0}` beim Klettern und in der Luft, nach dem Mantle einblenden).
 - Klettergriffe: unregelmäßige Fels-Polygone mit Schneekappe genau auf dem Griff-Raster, dazu eine unebene Wandkante (`wallX(y)`), Simse, Risse und fallende Kiesel.
+
+### Lektionen aus „Invisible Weight“, „the first step“, „1 cm“ und „past lives“ v3 (Standard ab jetzt)
+- **Echte Proportionen:** 1 m ≈ 160 px bei Rig-Skala 0.62. Türen ca. 2 m, Tische ca. 0.75 m, Lampen ca. 4.5 m, Stockwerke ca. 3 m. Requisiten nie „nach Gefühl“ skalieren.
+- **Hände:** normale Strichmännchen-Händchen (Punkt), keine Fäustlinge.
+- **Kleidung:** In wortlosen Shorts keine Kleidung, nur Haare und Schal. In Erzähl-Videos nur dann Kleidung, wenn sie die Epoche oder Rolle erzählt.
+- **Laufen ohne Rutschen:** Die Gangphase kommt aus der **zurückgelegten Strecke** (`dist` an `AdultPerson`, etwa 330·s px pro Doppelschritt), nicht aus der Zeit. Bei jeder Figur, die sich bewegt, `dist={x}` setzen. Laufgeschwindigkeit ca. 10 px/Frame bei s≈0.95; schneller sieht nach Rennen aus.
+- **Stühle:** Die Lehne steht hinter der sitzenden Figur (`back = -face`).
+- **Gebäude stehen auf dem Boden.** Jede Kulisse auf `G` bzw. die Bodenkante prüfen; nichts darf schweben.
+- **Gegenstände in der Hand:** Brot, Tasse usw. werden an der Hand-Zielposition gezeichnet, und der Arm wird per `armTo` genau dorthin geführt. Ablauf: greifen, tragen, übergeben. Nie frei schwebend neben der Figur.
+- **Sprechblasen:** immer **über** dem Kopf des Sprechers. Der Ausleger zeigt dorthin, wo niemand steht. Liegt die Blase außerhalb des Kamera-Zooms (`Zm`), muss sie die Zoom-Transformation mitmachen (`zk/zox/zoy` bei `Say`). Nie über Gesichtern oder zwischen zwei Köpfen.
+- **Kopfbedeckungen:** Hüte sitzen mit flacher Unterkante auf dem Haar, ohne Haarlücke darunter. Schleifen, Dutt und Bänder gehören an den **Hinterkopf**, nie nach vorn.
+- **Altern bzw. Verwandlung:** kein hartes Austauschen. In ca. 1 s Skala und Kopfgröße interpolieren, die Kleidung überblenden und dazu dezentes Funkeln.
+- **Kein Zittern per x-Jitter:** Zittern wirkt im fertigen Video wie Bildruckler. Gefühl lieber über Gesicht, Haltung oder Kamera zeigen.
+- **Tür-Auftritte:** Figuren kommen von außerhalb des Bilds mit natürlicher Geschwindigkeit herein, bremsen weich ab (ease-out) und bleiben stehen. `walk` blendet aus, statt hart umzuschalten.
+- **Glow und Blitze:** weich und klein (blur, Opazität ≤ 0.4). Große weiße Scheiben waschen das Bild aus.
+- **Speicherplatz:** `node_modules/.cache` (webpack) kann ca. 1 GB groß werden und hat schon Renders mit ENOSPC abgebrochen. Vor langen Renders löschen.
