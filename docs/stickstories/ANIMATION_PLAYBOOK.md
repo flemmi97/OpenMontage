@@ -144,3 +144,28 @@
   - Motion-Blur über Sub-Frame-Ghosts auch für Kamera-Moves
   - Match-Cuts zwischen Szenen statt nur Fade-to-black
 - **Text:** Text-Animationen mit Gewicht, z. B. Wort für Wort mit Bounce oder Shake beim Schlüsselwort.
+
+## 5. Update „Der Berg“ (Rig v3), Code in `reference_mountain/Mountain.tsx`
+
+### Neu dazugekommen
+- **`Rig2`**: Augen mit Glanzpunkt, Fäustlinge (am Unterarm ausgerichtet), Bommelmütze, Rucksack, Wanderstock.
+- **Wind**: Schal und Bommel wehen mit `wind`.
+- **Atem** (`breath`): Wölkchen vor dem Mund.
+- **Rim-Light**: zweiter farbiger drop-shadow (`rim`/`rimDir`).
+- **Squash & Stretch** (`sq`) und Ganzkörper-Rotation (`rotB`).
+- **`walkP`**: Gehzyklus mit Fuß-IK auf beliebigem Terrain (`gy(x)`). Das Terrain-Rauschen `gN` steckt in der Funktion, damit die Füße exakt auf dem gezeichneten Boden stehen.
+- **`climb2`**: Klettern an Felsgriffen, die Griffe liegen auf dem HOLD-Raster.
+- **`Mount`**:
+  - Parallax-Bergketten (unscharf)
+  - Haze, Sonne mit Strahlen, Mond, Sterne
+  - Wolkenmeer, Schnee- und Sturm-Partikel, Windböen
+  - unscharfe Vordergrund-Felsen, Blitz
+- **`PAL`**-Paletten pro Akt (morning/high/storm/night/dawn/sunrise) plus `mixPal` für Übergänge. Dazu `Grade`-Overlay (soft-light) für die Farbstimmung.
+- **`TxtW`**: Wörter erscheinen einzeln mit Pop, Rotation und Shake.
+  - **Wichtig:** jede Zeile kurz halten (max. ~18 Zeichen bei 80–90 px). Sonst bricht sie um und steht schief, weil unsichtbare Wörter Platz belegen.
+
+### Fehler, die passiert sind (nicht wiederholen)
+- Griffe wurden nach oben über den Gipfel gezeichnet. Die Vorzeichen der Welt-y prüfen!
+- Der Kletterer erreichte den Gipfel schon eine Szene zu früh. Die Höhen über Szenen hinweg durchrechnen.
+- CTA-Pill und Hand-Text lagen über dem Helden. Im CTA-Frame immer prüfen.
+- Auf dem Cover schien Szenentext durch. Einen Frame wählen, bevor der Text einsetzt.
