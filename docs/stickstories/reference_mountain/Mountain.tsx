@@ -881,9 +881,9 @@ const ridge = (seed: string, x0: number, x1: number, base: number, amp: number, 
 // ground noise baked into terrain functions so feet match drawing
 const gN = (x: number) => 7 * Math.sin(x / 53) + 4 * Math.sin(x / 21 + 1.3);
 // --- the world: parallax sky + ranges + terrain + weather
-const Mount: React.FC<{ f: number; pal: Pal; camX: number; camY: number; k?: number; terrain?: React.ReactNode; children?: React.ReactNode; top?: React.ReactNode; snowFall?: number; wind?: number; clouds?: number; cloudY?: number; flash?: number; fg?: number; sunUp?: number; rays?: number; peak?: number }> =
-  ({ f, pal, camX, camY, k = 1, terrain, children, top, snowFall = 0, wind = 0, clouds = 0, cloudY = 1250, flash = 0, fg = 1, sunUp = 0, rays = 0, peak = 1 }) => {
-  const px = (pf: number) => -camX * pf * 0.35, py = (pf: number) => -camY * pf * 0.12;
+const Mount: React.FC<{ f: number; pal: Pal; camX: number; camY: number; k?: number; terrain?: React.ReactNode; children?: React.ReactNode; top?: React.ReactNode; snowFall?: number; wind?: number; clouds?: number; cloudY?: number; flash?: number; fg?: number; sunUp?: number; rays?: number; peak?: number; near?: boolean; birds?: number }> =
+  ({ f, pal, camX, camY, k = 1, terrain, children, top, snowFall = 0, wind = 0, clouds = 0, cloudY = 1250, flash = 0, fg = 1, sunUp = 0, rays = 0, peak = 1, near = true, birds = 0 }) => {
+  const px = (pf: number) => -camX * pf, py = (pf: number) => -camY * pf * 0.25;
   const sunY = pal.sun ? lerp(pal.sun[1], pal.sun[1] - 420, sunUp) : 0;
   return (
     <Svg>
@@ -900,10 +900,13 @@ const Mount: React.FC<{ f: number; pal: Pal; camX: number; camY: number; k?: num
       {pal.sun && <g><circle cx={pal.sun[0]} cy={sunY} r={420} fill="url(#sunG)" opacity={0.85} /><circle cx={pal.sun[0]} cy={sunY} r={78} fill="#FFF6DA" /></g>}
       {rays > 0 && pal.sun && <g opacity={rays} style={{ mixBlendMode: "screen" }}>{Array.from({ length: 9 }, (_, i) => { const a = -150 + i * 15 + Math.sin(f / 40 + i) * 3; return <g key={i} transform={`translate(${pal.sun![0]},${sunY}) rotate(${-a})`}><path d={`M0 0 L1700 -70 L1700 70 Z`} fill="url(#rayG)" opacity={0.5 + 0.5 * Math.sin(f / 13 + i * 2)} /></g>; })}</g>}
       <g transform={`translate(${px(0.1)},${py(0.1)})`} filter="url(#blur2)">
-        <path d={ridge("fa", -1600, 2800, 1060, 300, 140)} fill={pal.far} />
+        <path d={ridge("fa", -2400, 4200, 1060, 300, 140)} fill={pal.far} />
         {peak > 0 && <g><path d="M560 1100 L800 560 L870 640 L930 600 L1180 1100 Z" fill={mixX(pal.far, pal.mid, 0.5)} /><path d="M760 650 L800 560 L870 640 L846 668 L820 640 L796 676 Z" fill="#FFFFFF" opacity={0.85} /></g>}
       </g>
-      <path d={ridge("mi", -1600, 2800, 1180, 240, 120)} fill={pal.mid} transform={`translate(${px(0.22)},${py(0.22)})`} />
+      <path d={ridge("mi", -2400, 4200, 1180, 240, 120)} fill={pal.mid} transform={`translate(${px(0.22)},${py(0.22)})`} />
+      {near && <path d={ridge("ne", -3000, 5200, 1330, 170, 90)} fill={mixX(pal.mid, pal.near, 0.6)} transform={`translate(${px(0.45)},${py(0.45)})`} />}
+      {birds > 0 && Array.from({ length: 5 }, (_, i) => { const bx = ((i * 140 + f * (2.2 + i * 0.15)) % 1500) - 200 + px(0.15), by = 560 + i * 26 + Math.sin(f / 9 + i) * 10, w = Math.sin(f / 3 + i * 1.3) * 8;
+        return <path key={"bd" + i} d={`M${bx - 16} ${by - w} Q${bx - 8} ${by - 6} ${bx} ${by} Q${bx + 8} ${by - 6} ${bx + 16} ${by - w}`} stroke="#2A3A4A" strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={birds} />; })}
       <rect width={W} height={H} fill="url(#hazeG)" opacity={0.6} />
       {clouds > 0 && <g opacity={clouds}>{Array.from({ length: 16 }, (_, i) => { const cx = ((random(`cl${i}`) * 1800 + f * (0.3 + random(`cv${i}`) * 0.4) + px(0.3)) % 1800) - 300, cy = cloudY + random(`cy${i}`) * 260 + py(0.3);
         return <g key={i}><ellipse cx={cx} cy={cy} rx={220 + random(`cr${i}`) * 160} ry={70 + random(`cq${i}`) * 40} fill={mixX(pal.haze, "#FFFFFF", 0.55)} /><ellipse cx={cx + 90} cy={cy - 40} rx={130} ry={60} fill={mixX(pal.haze, "#FFFFFF", 0.7)} /></g>; })}
@@ -926,19 +929,47 @@ const Mount: React.FC<{ f: number; pal: Pal; camX: number; camY: number; k?: num
   );
 };
 // terrain: a slope + rocks/snow/grass, using the terrain function
-const Slope: React.FC<{ gy: GY; x0: number; x1: number; pal: Pal; seed?: string; prints?: [number, number][] }> = ({ gy, x0, x1, pal, seed = "s", prints = [] }) => {
-  const pts: string[] = []; for (let x = x0; x <= x1; x += 20) pts.push(`${x} ${gy(x)}`);
+type Step = { x: number; age: number };
+// footfalls in world space: foot plants at x0 + face*(d + s*L) for each stance start
+const stepsOf = (x0: number, dist: number, v: number, s: number, face: number, L = 44): Step[] => {
+  const cyc4 = 4 * L * s, out: Step[] = [];
+  for (const off of [0, 0.5]) { const nMax = Math.floor(dist / cyc4 + off); for (let n = Math.max(0, nMax - 40); n <= nMax; n++) { const d = (n - off) * cyc4; if (d < -cyc4) continue; out.push({ x: x0 + face * (d + s * L), age: (dist - d) / Math.max(0.01, v) }); } }
+  return out;
+};
+const Puffs: React.FC<{ steps: Step[]; gy: GY; color: string; big?: number }> = ({ steps, gy, color, big = 1 }) => (<g>
+  {steps.filter((st) => st.age >= 0 && st.age < 16).map((st, i) => { const t = st.age / 16, y = gy(st.x);
+    return <g key={i} opacity={(1 - t) * 0.55}>{[-1, 0, 1].map((k) => <circle key={k} cx={st.x + k * (10 + 22 * t) * big} cy={y - 6 - 14 * t * (k === 0 ? 1.4 : 1)} r={(5 + 12 * t) * big} fill={color} />)}</g>; })}
+</g>);
+const Slope: React.FC<{ gy: GY; x0: number; x1: number; pal: Pal; seed?: string; prints?: [number, number][]; steps?: Step[] }> = ({ gy, x0: a0, x1: a1, pal, seed = "s", prints = [], steps = [] }) => {
+  const x0 = Math.floor(a0 / 20) * 20, x1 = Math.ceil(a1 / 20) * 20;
+  const pts: string[] = []; for (let x = x0; x <= x1; x += 20) pts.push(`${x} ${gy(x).toFixed(1)}`);
   const top = "M" + pts.join(" L");
+  const grid = (step: number, fn: (i: number) => React.ReactNode) => { const out: React.ReactNode[] = []; for (let i = Math.floor(x0 / step) - 1; i <= Math.ceil(x1 / step) + 1; i++) out.push(fn(i)); return out; };
+  const R = (k: string, i: number) => random(`${seed}${k}${i}`);
+  const dark = mixX(pal.rock, "#000000", 0.35), lite = mixX(pal.rock, "#FFFFFF", 0.25);
   return (<g>
+    {/* trees behind the trail (morning only) */}
+    {pal.grass > 0 && grid(260, (i) => { if (R("tk", i) < 0.45) return null; const x = i * 260 + R("tx", i) * 140, h = 150 + R("th", i) * 130, y = gy(x) + 4;
+      return <g key={"t" + i}><rect x={x - 8} y={y - h * 0.3} width={16} height={h * 0.3} fill="#5A3E26" />{[0, 1, 2].map((j) => <path key={j} d={`M${x - (h * 0.32 - j * 12)} ${y - h * 0.22 - j * h * 0.22} L${x} ${y - h * 0.62 - j * h * 0.2} L${x + (h * 0.32 - j * 12)} ${y - h * 0.22 - j * h * 0.22} Z`} fill={j % 2 ? "#3E6A3A" : "#4A7A42"} stroke="#24402A" strokeWidth={3} />)}</g>; })}
     <path d={`${top} L${x1} ${gy(x1) + 3000} L${x0} ${gy(x0) + 3000} Z`} fill={pal.ground} />
-    <path d={`${top} L${x1} ${gy(x1) + 3000} L${x0} ${gy(x0) + 3000} Z`} fill={pal.rock} opacity={0.35} transform="translate(0,60)" />
-    {Array.from({ length: Math.floor((x1 - x0) / 70) }, (_, i) => { const x = x0 + i * 70 + random(`${seed}rx${i}`) * 50, y = gy(x) + 40 + random(`${seed}ry${i}`) * 500;
-      return <ellipse key={i} cx={x} cy={y} rx={14 + random(`${seed}rr${i}`) * 30} ry={9 + random(`${seed}rq${i}`) * 16} fill={pal.rock} opacity={0.55} />; })}
+    <path d={`${top} L${x1} ${gy(x1) + 3000} L${x0} ${gy(x0) + 3000} Z`} fill={pal.rock} opacity={0.3} transform="translate(0,70)" />
+    {grid(70, (i) => { const x = i * 70 + R("rx", i) * 50, y = gy(x) + 40 + R("ry", i) * 500;
+      return <ellipse key={"r" + i} cx={x} cy={y} rx={14 + R("rr", i) * 30} ry={9 + R("rq", i) * 16} fill={pal.rock} opacity={0.55} />; })}
     {pal.snow > 0 && <path d={top} stroke="#F4F8FF" strokeWidth={26 * pal.snow} fill="none" strokeLinecap="round" opacity={0.95} />}
-    {pal.snow > 0 && Array.from({ length: Math.floor((x1 - x0) / 140) }, (_, i) => { const x = x0 + i * 140 + random(`${seed}sn${i}`) * 80; return <ellipse key={"sn" + i} cx={x} cy={gy(x) + 22} rx={50} ry={12} fill="#F4F8FF" opacity={0.8 * pal.snow} />; })}
-    {pal.grass > 0 && Array.from({ length: Math.floor((x1 - x0) / 45) }, (_, i) => { const x = x0 + i * 45 + random(`${seed}g${i}`) * 30, y = gy(x);
+    {pal.snow > 0 && grid(140, (i) => { const x = i * 140 + R("sn", i) * 80; return <ellipse key={"sn" + i} cx={x} cy={gy(x) + 22} rx={50} ry={12} fill="#F4F8FF" opacity={0.8 * pal.snow} />; })}
+    {pal.grass > 0 && grid(45, (i) => { const x = i * 45 + R("g", i) * 30, y = gy(x);
       return <path key={"g" + i} d={`M${x - 8} ${y + 2} l4 -18 l4 14 l5 -22 l4 24`} stroke="#4E7A34" strokeWidth={4} fill="none" strokeLinejoin="round" />; })}
+    {/* boulders sitting on the trail */}
+    {grid(230, (i) => { if (R("bk", i) < 0.4) return null; const x = i * 230 + R("bx", i) * 120, r = 16 + R("br", i) * 26, y = gy(x) + 4;
+      const pts2 = Array.from({ length: 7 }, (_, j) => { const a = Math.PI + (j / 6) * Math.PI, rr = r * (0.75 + 0.4 * R(`bp${j}`, i)); return `${x + Math.cos(a) * rr * 1.3},${y + Math.sin(a) * rr}`; }).join(" ");
+      return <g key={"b" + i}><polygon points={pts2} fill={pal.rock} stroke={dark} strokeWidth={4} strokeLinejoin="round" /><path d={`M${x - r * 0.7} ${y - r * 0.55} Q${x - r * 0.1} ${y - r * 0.95} ${x + r * 0.4} ${y - r * 0.7}`} stroke={lite} strokeWidth={4} fill="none" strokeLinecap="round" />{pal.snow > 0.5 && <ellipse cx={x} cy={y - r * 0.82} rx={r * 0.9} ry={r * 0.25} fill="#F4F8FF" />}</g>; })}
+    {/* trail markers + cairns */}
+    {grid(640, (i) => { const x = i * 640 + 210, y = gy(x);
+      return <g key={"m" + i}><rect x={x - 6} y={y - 96} width={12} height={100} rx={3} fill={pal.snow > 0.5 ? "#2A2A30" : "#8A5A30"} stroke="#141A2A" strokeWidth={3} /><rect x={x - 6} y={y - 96} width={12} height={16} fill={pal.snow > 0.5 ? "#F08A2A" : "#D43A32"} /><rect x={x - 6} y={y - 80} width={12} height={12} fill="#F6F1E7" /></g>; })}
+    {grid(910, (i) => { const x = i * 910 + 520, y = gy(x);
+      return <g key={"c" + i}>{[[0, 0, 30, 14], [-3, -24, 24, 12], [2, -44, 18, 10], [0, -60, 11, 8]].map(([dx, dy, rx, ry], j) => <ellipse key={j} cx={x + dx} cy={y + dy - 8} rx={rx} ry={ry} fill={j % 2 ? lite : pal.rock} stroke={dark} strokeWidth={3} />)}</g>; })}
     {prints.map(([x, o], i) => <ellipse key={"p" + i} cx={x} cy={gy(x) + 2} rx={11} ry={4} fill="#7A86A8" opacity={o} />)}
+    {pal.snow > 0.5 && steps.filter((st) => st.age > 2).map((st, i) => <ellipse key={"fp" + i} cx={st.x + 4} cy={gy(st.x) + 3} rx={12} ry={4.5} fill="#7A86A8" opacity={0.55 * Math.max(0, 1 - st.age / 600)} />)}
     <path d={top} stroke={mixX(pal.ground, "#000000", 0.35)} strokeWidth={5} fill="none" />
   </g>);
 };
@@ -950,10 +981,11 @@ const HERO: Look = { hat: SCARF, pack: "#3E5E8A", mitt: "#E0A030", scarf: true, 
 // 1 · 100 started (hook on frame 0)
 const T1 = (x: number) => 1300 - x * 0.42 + gN(x);
 const N1: React.FC<SP> = ({ f, dur }) => {
-  const v = 3.4, hx = 300 + f * v, k = 0.78;
+  const v = 3.4, hx = 300 + f * v, k = 0.78, cx = 380 + f * v * 0.8;
   const crowd = [-560, -420, -280, -140, 0, 150].map((dx, i) => ({ dx, i }));
   return (<AbsoluteFill>
-    <Mount f={f} pal={PAL.morning} camX={hx + 80} camY={T1(hx) - 200} k={k} terrain={<Slope gy={T1} x0={hx - 1600} x1={hx + 1600} pal={PAL.morning} />}>
+    <Mount f={f} pal={PAL.morning} camX={cx} camY={T1(cx) - 200 + Math.sin(f / 40) * 6} k={k} birds={1} terrain={<Slope gy={T1} x0={cx - 1700} x1={cx + 1700} pal={PAL.morning} />}
+      top={<g>{crowd.map(({ dx, i }) => <Puffs key={i} steps={stepsOf(300 + dx - i * 37, f * v + i * 37, v, S0, 1)} gy={T1} color="#C8B48A" />)}</g>}>
       {crowd.map(({ dx, i }) => { const x = hx + dx, w = walkP(x, f * v + i * 37, S0, 1, T1, { lean: 0.06 }); const hero = dx === 0;
         return <Rig2 key={i} x={x} y={w.y} f={f + i * 11} p={w.p} lk={hero ? HERO : HIKERS[i % 5]} ex={{ smile: hero ? 0.7 : 0.5, brow: hero ? 0.5 : 0 }} dim={hero ? 0 : 0.1} />; })}
     </Mount>
@@ -966,11 +998,12 @@ const N1: React.FC<SP> = ({ f, dur }) => {
 // 2 · half turn back — they pass him going down
 const T2 = (x: number) => 1300 - x * 0.5 + gN(x);
 const N2: React.FC<SP> = ({ f, dur }) => {
-  const v = 2.8, hx = 400 + f * v;
+  const v = 2.8, hx = 400 + f * v, cx = 470 + f * v * 0.8;
   const downs = [0, 1, 2].map((i) => { const x = hx + 520 + i * 170 - f * (v + 2.4); return { x, i }; });
-  const bx = downs[0].x, b = scr([bx, T2(bx) - 330], T2(hx) - 220, 0.9);
+  const bx = downs[0].x, b = scr([bx, T2(bx) - 330], T2(cx) - 220, 0.9, cx);
   return (<AbsoluteFill>
-    <Mount f={f} pal={PAL.high} camX={hx + 60} camY={T2(hx) - 220} k={0.9} terrain={<Slope gy={T2} x0={hx - 1500} x1={hx + 1700} pal={PAL.high} seed="t2" />}>
+    <Mount f={f} pal={PAL.high} camX={cx} camY={T2(cx) - 220 + Math.sin(f / 40) * 6} k={0.9} birds={0.6} terrain={<Slope gy={T2} x0={cx - 1600} x1={cx + 1700} pal={PAL.high} seed="t2" />}
+      top={<g><Puffs steps={stepsOf(400, f * v, v, S0, 1)} gy={T2} color="#C8B49A" />{[0, 1, 2].map((i) => <Puffs key={i} steps={stepsOf(920 + i * 170 - i * 50, f * (v + 2.4) + i * 50, v + 2.4, S0, -1)} gy={T2} color="#C8B49A" />)}</g>}>
       {downs.map(({ x, i }) => { const w = walkP(x, f * (v + 2.4) + i * 50, S0, -1, T2, { lean: -0.05, tilt: 0.25 }); return <Rig2 key={i} x={x} y={w.y} face={-1} f={f + i * 9} p={w.p} lk={HIKERS[(i + 1) % 5]} ex={{ frown: 0.3, brow: -0.3 }} />; })}
       {(() => { const w = walkP(hx, f * v, S0, 1, T2, { lean: 0.1 }); return <Rig2 x={hx} y={w.y} f={f} p={w.p} lk={HERO} ex={{ brow: 0.8, smile: 0.2, look: bx < hx ? -0.6 : 0.4 }} />; })()}
     </Mount>
@@ -997,7 +1030,8 @@ const N3: React.FC<SP> = ({ f, dur }) => {
   const away = [0, 1].map((i) => { const xx = 230 - i * 150 - f * 1.8; const w = walkP(xx, f * 1.8 + i * 40, S0 * 0.9, -1, T3, { lean: 0.05 }); return <Rig2 key={i} x={xx} y={w.y} s={S0 * 0.9} face={-1} f={f} p={w.p} lk={HIKERS[i + 2]} dim={0.6} />; });
   return (<AbsoluteFill style={{ transform: `translate(${shake * (random(`a${f}`) - 0.5) * 2}px,${shake * (random(`b${f}`) - 0.5) * 2}px)` }}>
     <Mount f={f} pal={PAL.storm} camX={560} camY={T3(560) - 240} k={0.95} snowFall={1} wind={f > GUST - 4 && f < GUST + 20 ? 24 : 14} flash={flash} peak={0}
-      terrain={<Slope gy={T3} x0={-1200} x1={2200} pal={PAL.storm} seed="t3" />}>
+      terrain={<Slope gy={T3} x0={-1200} x1={2200} pal={PAL.storm} seed="t3" steps={stepsOf(500, Math.min(f, GUST) * 1.3, 1.3, S0, 1, 30).map((st) => ({ ...st, age: st.age + Math.max(0, f - GUST) }))} />}
+      top={<Puffs steps={f < GUST ? stepsOf(500, f * 1.3, 1.3, S0, 1, 30) : []} gy={T3} color="#FFFFFF" big={1.2} />}>
       {away}
       <Rig2 x={x} y={y} f={f} p={p} lk={HERO} ex={ex} wind={1} rotB={rotB} breath={0.8} />
     </Mount>
@@ -1022,7 +1056,8 @@ const N4: React.FC<SP> = ({ f, dur }) => {
   const k = interpolate(f, [0, dur], [1.15, 1.0]);
   const prints: [number, number][] = Array.from({ length: 24 }, (_, i) => [x0 - 60 - i * 42, 0.55]);
   return (<AbsoluteFill>
-    <Mount f={f} pal={PAL.night} camX={x0 + 40} camY={T4(x0) - 250} k={k} snowFall={0.35} wind={3} terrain={<Slope gy={T4} x0={-1400} x1={2400} pal={PAL.night} seed="t4" prints={prints} />}>
+    <Mount f={f} pal={PAL.night} camX={x0 + 40} camY={T4(x0) - 250} k={k} snowFall={0.35} wind={3} terrain={<Slope gy={T4} x0={-1400} x1={2400} pal={PAL.night} seed="t4" prints={prints} steps={f > 138 ? stepsOf(x0, (f - 138) * 2.2, 2.2, S0, 1) : []} />}
+      top={<Puffs steps={f > 138 ? stepsOf(x0, (f - 138) * 2.2, 2.2, S0, 1) : []} gy={T4} color="#E8EEFF" />}>
       <Rig2 x={x} y={T4(x)} f={f} p={p} lk={HERO} ex={ex} breath={1} sq={sq} wind={0.25} />
     </Mount>
     <Grade c="#2A4AA0" o={0.4} />
@@ -1035,19 +1070,40 @@ const N4: React.FC<SP> = ({ f, dur }) => {
 };
 // summit block: vertical wall at WX, plateau at y=0
 const WX = 640;
-const Summit: React.FC<{ pal: Pal; f: number }> = ({ pal, f }) => (<g>
-  <path d={`M${WX} 2600 L${WX} 0 L${WX + 30} -14 L${WX + 170} -22 L${WX + 230} 10 L${WX + 900} 900 L${WX + 1400} 2600 Z`} fill={pal.rock} stroke={mixX(pal.rock, "#000000", 0.4)} strokeWidth={6} />
-  {Array.from({ length: 22 }, (_, i) => <path key={i} d={`M${WX + 20 + random(`wc${i}`) * 260} ${120 + i * 110} l${30 + random(`wd${i}`) * 40} ${40 + random(`we${i}`) * 50}`} stroke={mixX(pal.rock, "#000000", 0.35)} strokeWidth={5} fill="none" />)}
-  {Array.from({ length: 60 }, (_, i) => <ellipse key={"h" + i} cx={WX - 4 - random(`hx${i}`) * 8} cy={(i + 1) * HOLD} rx={10 + random(`hr${i}`) * 8} ry={7 + random(`hq${i}`) * 4} fill={mixX(pal.rock, "#FFFFFF", 0.2)} stroke={mixX(pal.rock, "#000000", 0.4)} strokeWidth={3} />)}
-  <path d={`M${WX - 6} 0 L${WX + 30} -16 L${WX + 170} -24 L${WX + 236} 12 L${WX + 330} 130`} stroke="#F6F9FF" strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+// pebbles knocked loose by the climber's hands, falling with gravity
+const Pebbles: React.FC<{ f: number; x: number; y: number }> = ({ f, x, y }) => (<g>
+  {Array.from({ length: 4 }, (_, j) => { const per = 46, t0 = Math.floor((f + j * 11) / per) * per - j * 11, t = f - t0, i = Math.floor((f + j * 11) / per);
+    if (t > 40) return null; const dx = (random(`pb${i}${j}`) - 0.2) * 40, r = 3 + random(`pr${i}${j}`) * 4;
+    return <g key={j} opacity={1 - t / 40}><circle cx={x + dx + t * 0.8} cy={y + 40 + 0.35 * t * t} r={r} fill="#5A4E44" stroke="#1E1A20" strokeWidth={1.5} /></g>; })}
 </g>);
+const wallX = (y: number) => WX + 5 * Math.sin(y / 37) + 3 * Math.sin(y / 13 + 1);
+const Summit: React.FC<{ pal: Pal; f: number }> = ({ pal, f }) => {
+  const dark = mixX(pal.rock, "#000000", 0.42), lite = mixX(pal.rock, "#FFFFFF", 0.22), face = mixX(pal.rock, "#000000", 0.12);
+  const edge: string[] = []; for (let y = 2600; y >= 0; y -= 25) edge.push(`${wallX(y).toFixed(1)} ${y}`);
+  return (<g>
+    <path d={`M${edge.join(" L")} L${WX + 30} -14 L${WX + 90} -30 L${WX + 170} -22 L${WX + 230} 10 L${WX + 520} 380 L${WX + 900} 900 L${WX + 1400} 2600 Z`} fill={pal.rock} stroke={dark} strokeWidth={6} strokeLinejoin="round" />
+    <path d={`M${edge.join(" L")} L${WX + 70} 2600 L${WX + 60} 0 Z`} fill={face} opacity={0.7} />
+    {/* strata + cracks */}
+    {Array.from({ length: 26 }, (_, i) => { const y = 90 + i * 100 + random(`sl${i}`) * 40; return <path key={"s" + i} d={`M${WX + 10} ${y} q${60 + random(`sm${i}`) * 80} ${-14 + random(`sn${i}`) * 28} ${160 + random(`so${i}`) * 140} ${6}`} stroke={dark} strokeWidth={3} fill="none" opacity={0.45} />; })}
+    {Array.from({ length: 18 }, (_, i) => { const x = WX + 40 + random(`wc${i}`) * 300, y = 140 + i * 140; return <path key={"k" + i} d={`M${x} ${y} l${10 + random(`wd${i}`) * 20} ${30 + random(`we${i}`) * 30} l${-14 + random(`wf${i}`) * 10} ${30 + random(`wg${i}`) * 30}`} stroke={dark} strokeWidth={4} fill="none" strokeLinejoin="round" />; })}
+    {/* small ledges with snow on the face */}
+    {Array.from({ length: 14 }, (_, i) => { const x = WX + 60 + random(`lx${i}`) * 260, y = 220 + i * 170 + random(`ly${i}`) * 60, w = 40 + random(`lw${i}`) * 60;
+      return <g key={"l" + i}><path d={`M${x} ${y} l${w} -4 l-8 12 l${-w + 12} 4 Z`} fill={lite} stroke={dark} strokeWidth={3} /><ellipse cx={x + w / 2} cy={y - 3} rx={w / 2} ry={5} fill="#F4F8FF" opacity={0.9} /></g>; })}
+    {/* climbing holds: irregular rocky knobs exactly on the hold grid */}
+    {Array.from({ length: 52 }, (_, i) => { const y = (i + 1) * HOLD, x = wallX(y) - 8, r = 16 + random(`hr${i}`) * 8;
+      const pts = Array.from({ length: 6 }, (_, j) => { const a = Math.PI * 0.5 + (j / 5) * Math.PI, rr = r * (0.7 + 0.5 * random(`hp${i}${j}`)); return `${x + Math.cos(a) * rr * 0.9},${y + Math.sin(a) * rr * 0.75}`; }).join(" ");
+      return <g key={"h" + i}><polygon points={pts} fill={lite} stroke={dark} strokeWidth={3} strokeLinejoin="round" />{random(`hs${i}`) > 0.55 && <ellipse cx={x - r * 0.3} cy={y - r * 0.62} rx={r * 0.7} ry={3.5} fill="#F4F8FF" />}</g>; })}
+    <path d={`M${WX - 6} 0 L${WX + 30} -16 L${WX + 90} -32 L${WX + 170} -24 L${WX + 236} 12 L${WX + 330} 130`} stroke="#F6F9FF" strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </g>);
+};
 // 5 · the final wall before dawn
 const N5: React.FC<SP> = ({ f, dur }) => {
   const base = 1200, c = f * 0.11, cl = climb2(c, base), x = WX - 70 * S0 - 6;
   const camY = cl.y - 170;
   return (<AbsoluteFill>
-    <Mount f={f} pal={PAL.dawn} camX={WX - 60} camY={camY} k={1} clouds={1} cloudY={1450 - (camY - 600) * 0.05} snowFall={0.25} wind={4} peak={0} fg={0.6} terrain={<Summit pal={PAL.dawn} f={f} />}>
-      <Rig2 x={x} y={cl.y} f={f} p={cl.p} lk={{ ...HERO, pole: false }} ex={{ brow: 1, open: 0.3 + 0.3 * Math.abs(Math.sin(f / 9)), tired: 0.7 }} breath={0.8} wind={0.4} rim={0.4} rimDir={1} />
+    <Mount f={f} pal={PAL.dawn} camX={WX - 60} camY={camY} k={1} clouds={1} cloudY={1450 - (camY - 600) * 0.05} snowFall={0.25} wind={4} peak={0} fg={0.6} near={false} terrain={<Summit pal={PAL.dawn} f={f} />}
+      top={<Pebbles f={f} x={WX - 20} y={cl.y - 60} />}>
+      <Rig2 x={x} y={cl.y} f={f} p={cl.p} lk={{ ...HERO, pole: false }} ex={{ brow: 1, open: 0.3 + 0.3 * Math.abs(Math.sin(f / 9)), tired: 0.7 }} breath={0.8} wind={0.4} rim={0.4} rimDir={1} shadow={0} />
     </Mount>
     <Grade c="#C86A9A" o={0.18} />
     <TopShade />
@@ -1071,8 +1127,8 @@ const N6: React.FC<SP> = ({ f, dur }) => {
   const z = sm(86, 190, f), k = lerp(1.05, 0.5, z), camX = lerp(WX - 20, WX + 160, z), camY = lerp(y - 220, 40, z);
   const pal = mixPal(PAL.dawn, PAL.sunrise, sun);
   return (<AbsoluteFill>
-    <Mount f={f} pal={pal} camX={camX} camY={camY} k={k} clouds={1} cloudY={lerp(1500, 1180, z)} sunUp={sun} rays={sun} peak={0} fg={0.5 * (1 - z)} terrain={<Summit pal={pal} f={f} />}>
-      <Rig2 x={x} y={y} f={f} p={p} lk={{ ...HERO, pole: false }} ex={ex} breath={0.6 * (1 - sun)} wind={0.6} rim={sun} rimDir={-1} sq={sq} />
+    <Mount f={f} pal={pal} camX={camX} camY={camY} k={k} clouds={1} cloudY={lerp(1500, 1180, z)} sunUp={sun} rays={sun} peak={0} fg={0.5 * (1 - z)} near={false} terrain={<Summit pal={pal} f={f} />}>
+      <Rig2 x={x} y={y} f={f} p={p} lk={{ ...HERO, pole: false }} ex={ex} breath={0.6 * (1 - sun)} wind={0.6} rim={sun} rimDir={-1} sq={sq} shadow={sm(52, 62, f)} />
     </Mount>
     <Grade c="#FF9A40" o={0.28 * sun} />
     <AbsoluteFill style={{ background: "#FFF0C8", opacity: 0.45 * Math.max(0, Math.sin(Math.PI * sm(SUN - 6, SUN + 24, f))), mixBlendMode: "screen", pointerEvents: "none" }} />
@@ -1086,7 +1142,7 @@ const N6: React.FC<SP> = ({ f, dur }) => {
 const N7: React.FC<SP> = ({ f }) => {
   const arms: Pose = STAND2({ t: -0.04, tilt: -0.35, hF: [56 + 8 * Math.sin(f / 8), -520], hB: [-40, -500 + 8 * Math.sin(f / 9)] });
   return (<AbsoluteFill>
-    <Mount f={f + 200} pal={PAL.sunrise} camX={WX + 160} camY={-330} k={interpolate(f, [0, 150], [0.5, 0.46])} clouds={1} cloudY={1180} sunUp={1} rays={1} peak={0} fg={0} terrain={<Summit pal={PAL.sunrise} f={f} />}>
+    <Mount f={f + 200} pal={PAL.sunrise} camX={WX + 160} camY={-330} k={interpolate(f, [0, 150], [0.5, 0.46])} clouds={1} cloudY={1180} sunUp={1} rays={1} peak={0} fg={0} near={false} terrain={<Summit pal={PAL.sunrise} f={f} />}>
       <Rig2 x={WX + 70} y={-20} f={f} p={arms} lk={{ ...HERO, pole: false }} ex={{ grin: true, look: -0.6 }} wind={0.6} rim={1} rimDir={-1} />
     </Mount>
     <Grade c="#FF9A40" o={0.28} />

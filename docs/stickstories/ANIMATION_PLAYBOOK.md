@@ -169,3 +169,13 @@
 - Der Kletterer erreichte den Gipfel schon eine Szene zu früh. Die Höhen über Szenen hinweg durchrechnen.
 - CTA-Pill und Hand-Text lagen über dem Helden. Im CTA-Frame immer prüfen.
 - Auf dem Cover schien Szenentext durch. Einen Frame wählen, bevor der Text einsetzt.
+
+### Lektionen aus dem User-Feedback zu „Der Berg“ v1 → v2
+- **„Die Wege/Berge bewegen sich nicht, die Figuren wobbeln nur“** (Laufband-Effekt). Ursachen und Fixes:
+  - Deko (Bäume, Steine, Pfosten, Grasbüschel) muss **in Weltkoordinaten verankert** sein: Seed pro Welt-Rasterindex (`grid(step, fn)` ab `Math.floor(x0/step)`), nie relativ zur Heldenposition.
+  - Terrain-Sampling auf ein festes Raster (20 px) snappen, sonst „schwimmt“ die Bodenkante jeden Frame.
+  - Die Kamera folgt mit Verzögerung (`cx = start + f*v*0.8`) und leichtem Schwanken, damit die Figuren sichtbar vorankommen.
+  - Stärkere Parallax (`px = -camX*pf`), plus eine nahe Bergkette (pf 0.45) und Vögel.
+  - Bei jedem Fußaufsatz Staub- bzw. Schneewölkchen (`stepsOf` + `Puffs`) und Fußspuren, die verblassen.
+- **„Schatten unter dem Mann beim Klettern ist unlogisch“**: Schatten nur, wenn die Figur auf Boden steht (`shadow={0}` beim Klettern und in der Luft, nach dem Mantle einblenden).
+- Klettergriffe: unregelmäßige Fels-Polygone mit Schneekappe genau auf dem Griff-Raster, dazu eine unebene Wandkante (`wallX(y)`), Simse, Risse und fallende Kiesel.
