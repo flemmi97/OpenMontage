@@ -82,3 +82,10 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 - Idee: "pov: you try to walk past a stranger" → links/rechts ausweichen → Tango (Rose) → Disco → "6 hours later" → Taube läuft durch ("coo.") → beide ducken sich wie die Taube → BONK → "every. single. time." → Loop zurück zum Anfang.
 - Fast ohne Text, international verständlich. Code: brain_src/walk.part (in Brain.tsx angehängt), Kamera-Zoom WZ=1.75, SFX: scripts/wk_sfx.py (Tango/Disco synthetisiert).
 - Weitere Ideen in Reserve: "leaving a family party" (goodbye-Zähler), "phone at 1%" (Akku-Figur, Serie).
+
+## 12. Neuer Kanal: "the glubs" (Frutiger Aero, 3D-Gelee-Figuren)
+- Figuren: Aqua (Hauptfigur), Lime (mit Sprössling), Pink. Glas-Gelee-Körper (Transmission), klarer Glaskopf mit Augen, KEIN Fisch (User-Wunsch).
+- Welt: Himmel-Gradient, 26k Grashalme, Meer, fluffige Wolken, Seifenblasen. Code: glubs_src/ (Aero.tsx = Figuren/Welt, Poke.tsx = Video 1).
+- Konzept: wortlose, satisfying Gelee-Clips (10–20 s, Loop) zum Wachsen, später 1-min-Folgen "a day in glub world".
+- Video 1: "don't touch the glub" (3x boop -> nope., Finger fliegt weg, Loop), 13 s, Texte: dont_touch_the_glub_texte.txt.
+- Abgelehnt: Mind-Tricks/Zaubereien ("Leute wollen nicht selber denken").
