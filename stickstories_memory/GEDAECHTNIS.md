@@ -1,0 +1,65 @@
+# Stickstories – Gedächtnis (Stand 09.12.2026)
+
+Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session diese Datei ZUERST lesen.
+
+## 1. Feste Regeln (immer einhalten)
+- Antworten auf Deutsch.
+- Nie nach Secrets/API-Keys fragen. `GEMINI_API_KEY` kommt über den Proxy (Dummy `GEMINI_API_KEY=proxy-placeholder`). Secrets nie lesen/greppen.
+- Kostenpflichtige Optionen immer erst besprechen.
+- Kopierbare Texte: im Chat als Codeblock UND als .txt-Datei, immer mit Tags/Hashtags.
+- Shorts unter 1 Minute, lange Videos über 5 Minuten. TikTok-only-Fassungen dürfen > 60 s sein (Creator Rewards brauchen > 1 Minute).
+- TikTok: kein Standort, max. 5 Hashtags.
+- Immer erinnern: „Nein, nicht speziell für Kinder“.
+- KI-Kennzeichnung: „Nein“, solange keine KI-Stimme/KI-Musik drin ist.
+- Handy-Dateien ≤ 45 MB.
+- Bei Platzmangel nur eigene Temp-Dateien löschen.
+- Jedes neue Video muss besser sein als die vorherigen.
+- Vor dem Rendern Änderungen erst als Bild zeigen, wenn der Nutzer das verlangt (z. B. bei Klamotten).
+
+## 2. Stil „stickstories“
+- Kleinschrift, 2D, keine KI-Bilder.
+- Erstes Bild = Hook.
+- CTA: „follow if…“ + „send this to someone… ↗“. Jede Serienfolge endet mit Follow-Outro („part X? follow 🧠“, „+ follow“-Button, Share-Zeile).
+- Strichmännchen-Hände: `mitt "#F6F1E7"`.
+- Sprechblasen nie über Gesichtern und nie am Bildrand abgeschnitten.
+- Keine rutschenden Füße.
+- Sofort verständlich. Nutzer mag KEINE lahmen/kitschigen Storys, sondern relatable POV-Humor.
+- Abgelehnt: own_ladder, the_applause, table_for_one. Gemocht: „pov: your brain at 3am“.
+
+## 3. Kanal-Stand & Ziele
+- TikTok: 7/10.000 Follower, 40.402/100.000 Views (30 Tage).
+- YouTube: 48/500 Abos, 12.439/3 Mio. Shorts-Views ODER 0/3.000 Watch-Stunden, 3 Uploads in 90 Tagen.
+- Strategie: täglich posten (19–22 Uhr), Gehirn-Serie als wiederkehrende Figur, TikTok-Fassungen > 1 Min, 2 lange YouTube-Videos pro Woche, auf Kommentare mit Video antworten, keine Follower kaufen.
+- Bio (neu): „stick figures doing the things your brain does 🧠🤍 / new pov every week ↓“ → `stickstories_bio_v2.txt`.
+
+## 4. Gehirn-Serie „pov: your brain“
+| Folge | Datei | Inhalt | Outro |
+|---|---|---|---|
+| 1 | brain_at_3am.mp4 (36,1 s mit Outro) | 3 Uhr nachts: Winken 2014, „you too“ 2019, Song 2009, 6:00 Wecker | part 2? follow 🧠 |
+| 2 | brain_in_shower.mp4 | Streit 2017 mit Kevin, Duschrede „WELL ACTUALLY“, „who are you talking to??“, „won the argument. 9 years too late.“ | part 3? follow 🧠 |
+| 3 | brain_in_exam.mp4 | Prüfung: Werbejingle 2009, Katzenvideo 2016, „error 404“, „pencils down.“ → „OH!! MITOCHONDRIA!!“, „thanks, brain.“ | part 4? follow 🧠 |
+| TikTok | brain_series_tiktok_long.mp4 (~97 s) | Folge 1–3 mit „part 1/2/3“-Einblendung, Outro am Ende | part 4? |
+
+- Neue Klamotten (vom Nutzer abgenommen): Hemden mit Kragen, Knopfleiste, Brusttasche, Falten, Schatten; „you“ im blauen Flanell-Karohemd; Jeans mit gelben Ziernähten, Gürtel, Kniefalten; echte Schuhe (you: weiße Sneaker); Mädchen mit Faltenrock; Typ mit beiger Chino; Kevin mit Jeans + roten Sneakern; Kellner/Verkäufer mit Krawatte (Knoten + Streifen). In der Dusche bleibt er ohne Klamotten.
+- Nächste Folgen (Ideen): „your brain at the party“, „…when someone says ‚we need to talk‘“, „…before a presentation“, oder Ideen aus Kommentaren („where should the brain go next?“).
+- Texte für alle Plattformen: `brain_*_komplett.txt`, `brain_series_tiktok_long_texte.txt`.
+
+## 5. Posting-Plan
+- `posting_plan_30_tage.txt` (09.12.2026–07.01.2027): täglich 1 TikTok + 1 YT Short, Mi + Sa lange YouTube-Videos (sun, past_lives, moon, lottery, humans, things_nobody, parents).
+- Noch zu bauen: Gehirn-Folgen 4–6, 59-s-Schnitte der langen TikTok-Videos für YT Shorts, Handy-Versionen ≤ 45 MB von sun/moon/humans/things_nobody.
+- `kid_in_you_voice`: prüfen, ob KI-Stimme → dann KI-Kennzeichnung „Ja“.
+
+## 6. Kommentare
+- sun_gone_long: Antwort auf @quetamchuyen („which part was hardest…“) → `antwort_kommentar_sonne.txt`. Alice-Kommentar liken/anpinnen.
+
+## 7. Technik
+- Remotion 1080×1920, 30 fps. Render: `--concurrency=1 --gl=swangle --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
+- Projekt: `remotion-composer/projects/brain/` – `Brain.tsx = cat head.part brain.part ep.part`. Kopie der Quellen in `stickstories_memory/brain_src/`.
+- Compositions: Brain/Shower/Exam (ohne Outro), BrainF/ShowerF/ExamF (mit Outro, +78 Frames), *Cover, ClothesPreview.
+- Rig2-Kleidung über `Look`: shirt, check, collar ("shirt"|"tee"), pocket, tie, pants, denim, belt, skirt, shoes, sole.
+- Sound: synthetisch mit numpy/scipy (`scripts/sfxlib.py`), Outro-Sound wird an `sfx*_full.wav` angehängt; Mux mit loudnorm I=-16, AAC 192k.
+- Fertige Videos: `projects/whatif-ink-brand/youtube_own_music/` (liegt NICHT in Git – nur im Container!).
+- QA: `node qa_stills3d.mjs …` + `sheet.py` für Kontaktbögen; vor Render `rm -rf node_modules/.cache /tmp/remotion-webpack-bundle-*`.
+
+## 8. Offen
+- #21 Organic-House-Musikvideo (> 5 min, surreale Traumwelt) – nicht erneut angefragt.

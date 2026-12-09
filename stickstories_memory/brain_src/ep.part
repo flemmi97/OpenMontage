@@ -1,0 +1,369 @@
+
+// ================================================================ brain series — shared helpers (real-time clocks, no warp)
+const hw2 = (x: number, y: number, s: number, face: number, h: V): V => [x + face * s * h[0], y + s * h[1]];
+const Say2: React.FC<{ f: number; a: number; b: number; text: string; tip: V; size?: number; right?: boolean; tone?: "plain" | "loud" | "sleepy"; rate?: number }> = ({ f, a, b, text, tip, size = 54, right, tone = "plain", rate = 1 }) => {
+  const o = win(f, a, b, 5, 6); if (o <= 0.01) return null;
+  const n = Math.floor((f - a) * rate), k = Easing.out(Easing.back(2))(Math.min(1, Math.max(0, (f - a) / 10)));
+  const shown = text.slice(0, n), rest = text.slice(n), bg = tone === "loud" ? "#FFE27A" : tone === "sleepy" ? "#DCE6F4" : "#FCFAF4";
+  const sh = tone === "loud" ? Math.sin(f * 1.9) * 2 : 0;
+  return (<div style={{ position: "absolute", left: tip[0], top: tip[1], transform: `translate(${right ? -86 : -14}%, -100%) translateY(-26px) translateX(${sh}px) scale(${0.6 + 0.4 * k})`, transformOrigin: right ? "86% 100%" : "14% 100%", opacity: o }}>
+    <div style={{ position: "relative", background: bg, border: "4px solid #141A2A", borderRadius: 34, padding: "14px 30px 16px", fontFamily: tone === "loud" ? DISPLAY : HAND, fontWeight: tone === "loud" ? 700 : 400, fontSize: size, lineHeight: 1.05, color: "#141A2A", whiteSpace: "pre", textAlign: "center", boxShadow: "0 14px 34px rgba(0,0,0,0.45)" }}>
+      {shown}<span style={{ color: "transparent" }}>{rest}</span>
+      <div style={{ position: "absolute", bottom: -26, [right ? "right" : "left"]: 34, width: 0, height: 0, borderLeft: "16px solid transparent", borderRight: "16px solid transparent", borderTop: "26px solid #141A2A", transform: `skewX(${right ? 24 : -24}deg)` }} />
+      <div style={{ position: "absolute", bottom: -18, [right ? "right" : "left"]: 38, width: 0, height: 0, borderLeft: "12px solid transparent", borderRight: "12px solid transparent", borderTop: `20px solid ${bg}`, transform: `skewX(${right ? 24 : -24}deg)` }} />
+    </div>
+  </div>);
+};
+const ClockTop: React.FC<{ f: number; hook: string; label: string; vals: [number, string][]; red?: number }> = ({ f, hook, label, vals, red = 1e9 }) => {
+  let k = 0; for (let i = 0; i < vals.length; i++) if (f >= vals[i][0]) k = i;
+  const at = vals[k][0], p = Easing.out(Easing.back(2))(Math.min(1, Math.max(0, (f - at) / 10))), isRed = f >= red;
+  return (<div style={{ position: "absolute", top: 110, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 52, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>{hook}</div>
+    <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 4 }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 40, color: "#FFFFFF", opacity: 0.8, textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>{label}</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 96, lineHeight: 1.05, color: isRed ? "#FF5A4A" : "#FFFFFF", transform: `scale(${0.7 + 0.3 * p}) translateX(${isRed ? Math.sin(f * 2) * 3 : 0}px)`, textShadow: "0 6px 24px rgba(0,0,0,0.85)" }}>{vals[k][1]}</div>
+    </div>
+  </div>);
+};
+const EndText: React.FC<{ f: number; at: number; text: string; top?: number }> = ({ f, at, text, top = 1690 }) => f < at ? null : (
+  <div style={{ position: "absolute", top, left: 30, right: 30, textAlign: "center", fontFamily: DISPLAY, fontWeight: 700, fontSize: 74, lineHeight: 1.08, whiteSpace: "pre", color: GOLD, opacity: sm(at, at + 12, f), transform: `scale(${0.8 + 0.2 * Easing.out(Easing.back(2))(sm(at, at + 12, f))})`, textShadow: "0 6px 24px rgba(0,0,0,0.95)" }}>{text}</div>
+);
+const ManR: React.FC<{ x: number; y: number; s: number; face: number; f: number; p: Pose; ex?: Expr; lk?: Look }> = (q) => <Rig2 {...q} lk={{ mitt: "#F6F1E7", scarf: false, hair: "#4A4256", ...q.lk }} shadow={0.35} />;
+const popBrain = (f: number, from: V, to: V, t0: number, t1: number) => {
+  // rises out of his head, then hops to its spot
+  const r = Easing.out(Easing.back(2.2))(Math.min(1, f / 10)), k = sm(t0, t1, f);
+  const x = lerp(from[0], to[0], k), y = lerp(from[1] + 50 * (1 - r), to[1], k) - Math.sin(Math.PI * k) * 120;
+  const sy = 1 + (f < 10 ? 0.2 * Math.sin(Math.PI * f / 10) : 0) + (f > t0 && f < t1 ? 0.12 : 0) - 0.16 * hit(f, t1, 4, 0.9);
+  return { x, y, sy, behind: f < 8 };
+};
+
+const KEVIN_LK: Look = { hair: "#6A4A2A", shirt: "#C8423B", collar: "tee", pants: "#4A5A7A", denim: true, shoes: "#F2EEE6", sole: "#B8322C" };
+const SALES_LK: Look = { hair: "#3A3A3A", shirt: "#FFFFFF", tie: "#C8423B", pocket: false, pants: "#5A5E6A", shoes: "#1C1C20", sole: "#0E0E10", belt: "#151518" };
+// ---------------------------------------------------------------- clothes preview (still)
+export const ClothesPreview: React.FC = () => {
+  useFonts(); const f = 20;
+  const items: [string, Look, Pose, number][] = [["you", M_LK, STAND2({ hF: [40, -200], hB: [-20, -196] }), 1], ["girl (2014)", GIRL_LK, STAND2({ hF: [60, -330], elb: [0.4, -1] }), -1], ["waiter", WAITER_LK, STAND2(), 1],
+    ["guy (2014)", GUY_LK, walkP(0, 40, 1, 1, () => 0).p, 1], ["kevin", KEVIN_LK, STAND2({ hF: [70, -250], hB: [-10, -196] }), 1], ["ad salesman", SALES_LK, STAND2({ hF: [60, -470], hB: [-40, -460], elb: [0.5, -1] }), 1]];
+  return (<AbsoluteFill style={{ background: "#F3EBDD" }}>
+    <div style={{ position: "absolute", top: 70, width: "100%", textAlign: "center", fontFamily: DISPLAY, fontWeight: 700, fontSize: 60, color: "#141A2A" }}>new clothes – preview</div>
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      {items.map(([name, lk, p, face], i) => { const x = 190 + (i % 3) * 350, y = i < 3 ? 900 : 1700;
+        return <g key={i}><ManR x={x} y={y} s={1.22} face={face} f={f} p={p} ex={{ smile: 0.6 }} lk={lk} />
+          <text x={x} y={y + 70} textAnchor="middle" fontFamily={HAND} fontSize={40} fill="#141A2A">{name}</text></g>; })}
+    </svg>
+  </AbsoluteFill>);
+};
+
+// ================================================================ episode 2 — pov: your brain in the shower
+export const SHOWER_T = 900;
+const SX = 450, SY = 1500, SS = 1.05, SHELF: V = [760, 1160];
+const sh_head: V = [SX + 14 * SS, SY - 438 * SS];
+const SCRUB = (f: number): Pose => STAND2({ hF: [24 + Math.sin(f / 2.4) * 14, -506], hB: [-14 - Math.sin(f / 2.4) * 14, -500], elb: [0.5, -1] });
+const S_POINT = STAND2({ hF: [176, -410], elb: [0.1, -1], t: 0.08 }), S_FIST = STAND2({ hF: [64, -556], hB: [-10, -200], elb: [0.6, -1], t: -0.02 });
+const S_MIC = STAND2({ hF: [70, -440], elb: [0.6, 1], t: 0.06 }), S_BOW = STAND2({ t: 0.6, hip: [-10, -200], hF: [60, -150], hB: [30, -150] });
+const ShowerRoom: React.FC<{ f: number; door: number }> = ({ f, door }) => (<g>
+  <rect x={-100} y={-100} width={W + 200} height={1480} fill="#7FA6AE" />
+  {Array.from({ length: 13 }, (_, i) => <line key={`v${i}`} x1={i * 90} y1={0} x2={i * 90} y2={1380} stroke="#6A929A" strokeWidth={4} />)}
+  {Array.from({ length: 16 }, (_, i) => <line key={`h${i}`} x1={0} y1={i * 90} x2={W} y2={i * 90} stroke="#6A929A" strokeWidth={4} />)}
+  {/* bathroom door on the left */}
+  <g transform={`translate(${Math.sin(f * 3) * 5 * door},0)`}><rect x={-60} y={640} width={130} height={760} fill="#B88A5A" stroke="#141A2A" strokeWidth={5} /><circle cx={50} cy={1060} r={10} fill="#E8C060" stroke="#141A2A" strokeWidth={3} /></g>
+  {/* curtain rod + curtain */}
+  <rect x={90} y={652} width={900} height={12} rx={6} fill="#C9CED6" stroke="#141A2A" strokeWidth={3} />
+  <path d="M930 664 Q900 1000 940 1380 L1010 1380 Q990 1000 1000 664 Z" fill="#F0A8B8" stroke="#141A2A" strokeWidth={4} />
+  {[948, 968, 986].map((x) => <path key={x} d={`M${x} 670 Q${x - 14} 1000 ${x + 4} 1376`} stroke="#D2849A" strokeWidth={4} fill="none" />)}
+  {/* shower head */}
+  <path d="M120 770 L230 770 L230 800" stroke="#B8BEC8" strokeWidth={16} fill="none" strokeLinecap="round" />
+  <path d="M196 800 L264 800 L280 836 L180 836 Z" fill="#C9CED6" stroke="#141A2A" strokeWidth={4} strokeLinejoin="round" />
+  {/* shelf */}
+  <rect x={660} y={SHELF[1]} width={260} height={18} rx={5} fill="#E8E2D6" stroke="#141A2A" strokeWidth={4} />
+  {/* floor */}
+  <rect x={-100} y={1560} width={W + 200} height={500} fill="#5E7A82" />
+  {Array.from({ length: 8 }, (_, i) => <line key={i} x1={i * 150} y1={1560} x2={i * 150 - 60} y2={1920} stroke="#4E6A72" strokeWidth={4} />)}
+</g>);
+const Water: React.FC<{ f: number; o?: number }> = ({ f, o = 1 }) => (<g opacity={o}>
+  {Array.from({ length: 22 }, (_, i) => { const x0 = 196 + (i % 11) * 8, spread = (random(`ws${i}`) - 0.3) * 420, x1 = x0 + spread, ph = ((f * 40 + i * 97) % 300);
+    return <line key={i} x1={x0} y1={840} x2={x1} y2={1380} stroke="#DDF2FF" strokeWidth={3} strokeDasharray="40 260" strokeDashoffset={-ph} opacity={0.75} />; })}
+</g>);
+const Steam: React.FC<{ f: number }> = ({ f }) => (<g>{Array.from({ length: 7 }, (_, i) => { const t = ((f + i * 40) % 280) / 280; return <circle key={i} cx={200 + i * 110 + Math.sin(t * 6 + i) * 30} cy={1300 - t * 700} r={70 + t * 90} fill="#FFFFFF" opacity={0.13 * Math.sin(Math.PI * t)} />; })}</g>);
+const Tub: React.FC = () => (<g>
+  <rect x={110} y={1370} width={860} height={210} rx={34} fill="#F4F4F0" stroke="#141A2A" strokeWidth={6} />
+  <rect x={100} y={1360} width={880} height={30} rx={15} fill="#FFFFFF" stroke="#141A2A" strokeWidth={5} />
+  <path d="M150 1420 Q540 1440 930 1420" stroke="#D8D8D0" strokeWidth={8} fill="none" />
+</g>);
+const Bottles: React.FC<{ hideMain?: boolean }> = () => (<g style={{ filter: "drop-shadow(0 0 2px rgba(12,8,14,0.9))" }}>
+  <rect x={830} y={SHELF[1] - 150} width={86} height={150} rx={22} fill="#7BC67A" stroke="#141A2A" strokeWidth={4} /><rect x={854} y={SHELF[1] - 176} width={38} height={30} rx={6} fill="#4E8A4E" stroke="#141A2A" strokeWidth={3} />
+  <text x={873} y={SHELF[1] - 66} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={22} fill="#FFFFFF">2in1</text>
+  <rect x={668} y={SHELF[1] - 96} width={44} height={96} rx={14} fill="#F59AB2" stroke="#141A2A" strokeWidth={4} />
+</g>);
+const Foam: React.FC<{ o: number; f: number }> = ({ o, f }) => o <= 0.01 ? null : (<g opacity={o}>
+  {[[-34, -30, 22], [-8, -46, 26], [22, -40, 24], [40, -22, 18], [-46, -8, 16], [6, -62, 16]].map(([dx, dy, r], i) => <circle key={i} cx={sh_head[0] + dx} cy={sh_head[1] + dy + Math.sin(f / 4 + i) * 2} r={r} fill="#FFFFFF" stroke="#BFD8E8" strokeWidth={3} />)}
+</g>);
+const Memory2017: React.FC<{ f: number }> = ({ f }) => {
+  const u = f - 112, KX0 = 260, kk = sm(96, 140, u), kx = lerp(KX0, 640, kk);
+  const kP: Pose = kk > 0 ? walkP(kx, kx - KX0, MS2, 1, () => MG).p : STAND2({ hF: [30, -200], hB: [-30, -190], t: -0.04 });
+  const slump = sm(76, 90, u), youP = mixP(STAND2(), STAND2({ t: 0.2, hip: [-4, -196], hF: [16, -180], hB: [-10, -180] }), slump);
+  return (<g>
+    <rect x={-80} y={MG - 150} width={150} height={150} fill="#D8C8A8" stroke="#141A2A" strokeWidth={3} /><rect x={-60} y={MG - 130} width={110} height={60} fill="#A8C8E0" stroke="#141A2A" strokeWidth={2} />
+    <MP x={-170} y={MG} s={MS2} face={1} f={RF} p={youP} lk={M_LK} ex={u < 60 ? { smile: 0.4 } : { frown: 0.6, look: -1, brow: -0.4 }} />
+    <MP x={kx} y={MG} s={MS2} face={kk > 0 ? 1 : -1} f={RF} p={kP} lk={KEVIN_LK} ex={{ grin: u > 40 }} />
+    <MiniB x={180} y={-150} text="your idea is kinda dumb." o={win(u, 8, 72, 5, 6)} left size={44} />
+    <MiniB x={-150} y={-150} text="…ok." o={win(u, 64, 124, 5, 6)} size={50} />
+    <text x={KX0 + 40} y={-30} fontFamily={HAND} fontSize={40} fill="#C8423B" opacity={win(u, 8, 90, 5, 5)}>kevin</text>
+    <YouTag x={-170} f={RF} o={sm(4, 12, u)} />
+  </g>);
+};
+export const ShowerShort: React.FC<{ still?: number }> = ({ still }) => {
+  useFonts();
+  const fr = useCurrentFrame(), f = still ?? fr; RF = f;
+  const bp = popBrain(f, [sh_head[0], sh_head[1] - 30], [SHELF[0], SHELF[1]], 12, 30);
+  const hide = sm(668, 690, f);
+  // man pose timeline
+  let p: Pose = SCRUB(f), ex: Expr = { closed: true, smile: 0.7 };
+  if (f >= 40) ex = { look: 1, smile: 0.3 };
+  if (f >= 60) p = mixP(SCRUB(f), STAND2(), sm(60, 74, f));
+  if (f >= 130) ex = { look: 1, frown: 0.4 };
+  if (f >= 200) ex = { look: 1, frown: 0.7, brow: 0.6 };
+  if (f >= 290) ex = { look: 1, open: 0.5, brow: -0.4 };
+  if (f >= 330) ex = { look: 1, grin: true, brow: 1 };
+  if (f >= 345) { p = mixP(STAND2(), S_POINT, sm(345, 356, f)); p = { ...p, hF: [(p.hF ?? [0, 0])[0] + Math.sin(f / 3) * 10 * sm(356, 360, f), (p.hF ?? [0, 0])[1]] }; ex = { look: 1, open: 0.6 + 0.3 * Math.abs(Math.sin(f * 0.8)), brow: 1 }; }
+  if (f >= 420) { p = mixP(S_POINT, S_FIST, sm(420, 430, f)); p = { ...p, hF: [(p.hF ?? [0, 0])[0], (p.hF ?? [0, 0])[1] + Math.abs(Math.sin(f / 3)) * 30 * sm(430, 434, f)] }; ex = { look: 1, grin: true, brow: 1 }; }
+  if (f >= 498) { p = mixP(S_FIST, S_MIC, sm(498, 508, f)); ex = { look: 1, open: 0.5 + 0.4 * Math.abs(Math.sin(f * 0.7)), brow: 0.6 }; }
+  if (f >= 590) { p = mixP(S_MIC, S_BOW, sm(596, 610, f) * (1 - sm(640, 652, f))); ex = { closed: true, grin: true }; }
+  if (f >= 652) { p = S_MIC; ex = { look: 1, smile: 0.5 }; }
+  if (f >= 664) { p = mixP(S_MIC, STAND2({ hF: [40, -260] }), sm(704, 736, f)); ex = { open: 0.4, look: -1, brow: -0.6 }; }
+  if (f >= 740) ex = { look: -1, frown: 0.3, brow: -0.6 };
+  const hand = hw2(SX, SY, SS, 1, p.hF ?? [0, 0]);
+  const brainMode: BM = f >= 350 && f < 588 ? { mode: "dance" } : f >= 30 && f < 118 ? { mode: "talk", look: -0.6 } : f >= 262 && f < 345 ? { mode: "talk", look: -0.6 } : f >= 118 && f < 262 ? { mode: "point", look: -0.3 } : f >= 588 && f < 664 ? { mode: "point", look: -0.6 } : { mode: "idle", look: -0.6 };
+  const btalk = (f >= 32 && f < 80) || (f >= 264 && f < 300) || (f >= 592 && f < 610) ? 1 : 0;
+  const bx = bp.x + 110 * hide, by = bp.y + 60 * hide;
+  const brain = <Brain x={bx} y={by} s={0.8} f={f} m={brainMode} talk={btalk} sy={bp.sy * (brainMode.mode === "dance" ? 1 + 0.1 * Math.sin(f / 2) : 1)} rot={brainMode.mode === "dance" ? Math.sin(f / 8) * 10 : 0} />;
+  const m1 = win(f, 108, 268, 14, 8);
+  const zoom = 1.32 * (1 + 0.05 * win(f, 345, 600, 20, 20) + 0.07 * win(f, 664, 760, 4, 20));
+  const T = (q: V): V => [540 + (q[0] - 560) * zoom, 1150 + (q[1] - 1180) * zoom];
+  return (<AbsoluteFill style={{ background: "#5E7A82", overflow: "hidden" }}>
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(540,1150) scale(${zoom}) translate(-560,-1180)`}>
+        <ShowerRoom f={f} door={win(f, 660, 700, 2, 4)} />
+        {bp.behind && brain}
+        <ManR x={SX} y={SY} s={SS} face={1} f={f} p={p} ex={ex} />
+        <Foam o={1 - sm(60, 90, f)} f={f} />
+        {f >= 498 && f < 740 && !(f > 598 && f < 650) && <g transform={`translate(${hand[0]},${hand[1]}) rotate(-10)`}><rect x={-16} y={-70} width={34} height={70} rx={10} fill="#F59AB2" stroke="#141A2A" strokeWidth={4} /><rect x={-8} y={-86} width={18} height={18} rx={4} fill="#C8607A" stroke="#141A2A" strokeWidth={3} /></g>}
+        {!bp.behind && brain}
+        <Bottles />
+        <Tub />
+        <Water f={f} o={0.9} />
+        <Steam f={f} />
+        <Notes x={sh_head[0] + 40} y={sh_head[1] - 60} f={f} o={win(f, 0, 44, 1, 8)} />
+        <Notes x={SHELF[0]} y={SHELF[1] - 200} f={f} o={win(f, 360, 588, 8, 8) * 0.8} />
+        {f >= 588 && f < 664 && <g opacity={win(f, 588, 664, 6, 6)} transform={`translate(${bx + 60},${by - 210}) rotate(${6 + Math.sin(f / 5) * 4})`}><rect x={-62} y={-44} width={124} height={88} rx={10} fill="#FFFFFF" stroke="#141A2A" strokeWidth={4} /><text x={0} y={18} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={48} fill="#141A2A">10/10</text></g>}
+        {f >= 588 && f < 664 && <g opacity={win(f, 588, 664, 6, 10)}><Confetti f={f} n={36} /></g>}
+        {f >= 660 && f < 700 && <text x={250} y={960 + Math.sin(f * 2) * 4} fontFamily={DISPLAY} fontWeight={700} fontSize={54} fill="#FFFFFF" stroke="#141A2A" strokeWidth={3} transform={`rotate(-8,250,960)`} opacity={win(f, 660, 700, 2, 6)}>knock knock</text>}
+        <Blush x={sh_head[0] + 34} y={sh_head[1] + 40} o={sm(700, 712, f)} />
+      </g>
+      <MemCloud o={m1} f={f} tail={T([SHELF[0] - 20, SHELF[1] - 200])} label="2017" at={108} cy={620} id="s2017"><Memory2017 f={f} /></MemCloud>
+    </svg>
+    <ClockTop f={f} hook="pov: you're just taking a shower" label="shower time:" vals={[[0, "0:02"], [112, "4:10"], [345, "12:47"], [430, "31:08"], [590, "47:15"]]} />
+    <Say2 f={f} a={30} b={118} text={"hey. remember that\nargument from 2017?"} tip={T([bx - 10, by - 170])} right />
+    <Say2 f={f} a={262} b={345} text={"you know what you\nSHOULD have said?"} tip={T([bx - 10, by - 170])} right />
+    <Say2 f={f} a={350} b={424} text={"WELL ACTUALLY,\nkevin—"} tip={T([sh_head[0] - 10, sh_head[1] - 60])} tone="loud" size={58} />
+    <Say2 f={f} a={426} b={500} text={"MY idea was\nGREAT!!"} tip={T([sh_head[0] - 10, sh_head[1] - 60])} tone="loud" size={58} />
+    <Say2 f={f} a={502} b={588} text={"and YOUR haircut\nis questionable."} tip={T([sh_head[0] - 10, sh_head[1] - 60])} tone="loud" size={54} />
+    <Say2 f={f} a={592} b={664} text={"flawless.\n10/10."} tip={T([bx - 10, by - 170])} right />
+    <Say2 f={f} a={690} b={790} text={"who are you\ntalking to??"} tip={[50, 900]} size={56} />
+    <Say2 f={f} a={744} b={820} text={"…no one."} tip={T([sh_head[0] + 20, sh_head[1] - 60])} size={44} />
+    <EndText f={f} at={800} text={"won the argument.\n9 years too late."} />
+    <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,0.45) 100%)", pointerEvents: "none" }} />
+    <Grain f={f} />
+  </AbsoluteFill>);
+};
+export const ShowerCover: React.FC = () => <ShowerShort still={470} />;
+
+// ================================================================ episode 3 — pov: your brain during an exam
+export const EXAM_T = 930;
+const EX_X = 330, EX_Y = 1640, ES = 1.12, DESK_T = EX_Y - 175 * ES, EBR: V = [820, DESK_T];
+const ex_head: V = [EX_X + 36 * ES, EX_Y - 332 * ES];
+const SEATE = (o: Partial<Pose> = {}): Pose => ({ hip: [0, -122], t: 0.16, tilt: 0.06, fF: [94, 0], fB: [78, 0], hF: [150, -178], hB: [120, -174], elb: [-0.2, 1], ...o });
+const Classroom: React.FC<{ f: number; tick: number }> = ({ f, tick }) => {
+  const ang = tick * 6;
+  return (<g>
+    <rect x={-100} y={-100} width={W + 200} height={EX_Y + 100} fill="#D9C9A6" />
+    <rect x={-100} y={1380} width={W + 200} height={EX_Y - 1380} fill="#B89A6E" /><rect x={-100} y={1372} width={W + 200} height={12} fill="#8A6A44" />
+    <rect x={250} y={720} width={480} height={330} rx={10} fill="#2E4A3E" stroke="#6A4A2A" strokeWidth={16} />
+    <text x={290} y={810} fontFamily={HAND} fontSize={66} fill="#F0F0E8" opacity={0.92}>final exam</text>
+    <text x={290} y={884} fontFamily={HAND} fontSize={42} fill="#F0F0E8" opacity={0.75}>no phones!!</text>
+    <text x={290} y={958} fontFamily={HAND} fontSize={42} fill="#F0F0E8" opacity={0.75}>good luck :)</text>
+    <g transform="translate(900,860) scale(0.8)">
+      <circle r={110} fill="#FFFFFF" stroke="#141A2A" strokeWidth={10} />
+      {Array.from({ length: 12 }, (_, i) => <line key={i} x1={0} y1={-92} x2={0} y2={-78} stroke="#141A2A" strokeWidth={5} transform={`rotate(${i * 30})`} />)}
+      <line x1={0} y1={0} x2={0} y2={-58} stroke="#141A2A" strokeWidth={9} strokeLinecap="round" transform={`rotate(${ang / 12 + 300})`} />
+      <line x1={0} y1={0} x2={0} y2={-84} stroke="#C8423B" strokeWidth={6} strokeLinecap="round" transform={`rotate(${ang})`} />
+      <circle r={8} fill="#141A2A" />
+    </g>
+    <rect x={-100} y={EX_Y} width={W + 200} height={400} fill="#7A5A3E" />
+    {Array.from({ length: 9 }, (_, i) => <line key={i} x1={-100} y1={EX_Y + 40 + i * 40} x2={W + 100} y2={EX_Y + 40 + i * 40} stroke="#6A4A30" strokeWidth={3} />)}
+  </g>);
+};
+const DeskE: React.FC<{ paper: number }> = ({ paper }) => (<g>
+  <rect x={470} y={DESK_T} width={520} height={26} rx={6} fill="#A8784A" stroke="#141A2A" strokeWidth={5} />
+  <rect x={500} y={DESK_T + 26} width={22} height={EX_Y - DESK_T - 26} fill="#7A5236" stroke="#141A2A" strokeWidth={4} /><rect x={940} y={DESK_T + 26} width={22} height={EX_Y - DESK_T - 26} fill="#7A5236" stroke="#141A2A" strokeWidth={4} />
+  <g transform={`translate(${-paper * 700},0)`}><rect x={520} y={DESK_T - 8} width={210} height={10} rx={2} fill="#FFFFFF" stroke="#141A2A" strokeWidth={3} /></g>
+</g>);
+const ChairE: React.FC = () => (<g>
+  <rect x={EX_X - 70} y={EX_Y - 122 * ES - 4} width={140} height={14} rx={4} fill="#5A7AB0" stroke="#141A2A" strokeWidth={4} />
+  <rect x={EX_X - 76} y={EX_Y - 122 * ES - 230} width={16} height={240} rx={5} fill="#5A7AB0" stroke="#141A2A" strokeWidth={4} />
+  <rect x={EX_X - 60} y={EX_Y - 122 * ES + 10} width={12} height={122 * ES - 10} fill="#3A4A6A" /><rect x={EX_X + 50} y={EX_Y - 122 * ES + 10} width={12} height={122 * ES - 10} fill="#3A4A6A" />
+</g>);
+const QCard: React.FC<{ f: number }> = ({ f }) => {
+  const big = win(f, 20, 124, 10, 1), small = sm(118, 132, f) * (1 - sm(712, 724, f));
+  const k = big > 0.01 && f < 124 ? big : small, isBig = f < 124;
+  if (k <= 0.01) return null;
+  const e = Easing.out(Easing.back(1.6))(Math.min(1, k));
+  return isBig ? (
+    <div style={{ position: "absolute", left: 120, right: 120, top: 640, padding: "40px 46px", background: "#FFFFFF", borderRadius: 18, border: "5px solid #141A2A", boxShadow: "0 24px 60px rgba(0,0,0,0.5)", transform: `rotate(-3deg) scale(${0.6 + 0.4 * e})`, opacity: Math.min(1, k * 1.5) }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 44, color: "#C8423B" }}>question 1:</div>
+      <div style={{ fontFamily: HAND, fontSize: 76, lineHeight: 1.05, color: "#141A2A", marginTop: 10 }}>what is the powerhouse of the cell?</div>
+      {Array.from({ length: 2 }, (_, i) => <div key={i} style={{ height: 4, background: "#C8D2E6", marginTop: 46 }} />)}
+    </div>
+  ) : (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", opacity: k }}>
+      <div style={{ padding: "10px 26px", background: "#FFFFFF", borderRadius: 14, border: "4px solid #141A2A", fontFamily: HAND, fontSize: 46, color: "#141A2A", transform: "rotate(-2deg)" }}><span style={{ color: "#C8423B", fontFamily: DISPLAY, fontWeight: 700 }}>q1:</span> powerhouse of the cell?</div>
+    </div>
+  );
+};
+const Cat: React.FC<{ x: number; y: number; s?: number; paw?: number; look?: number }> = ({ x, y, s = 1, paw = 0, look = 0 }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`} style={{ filter: "drop-shadow(0 0 2px rgba(12,8,14,0.9))" }}>
+    <path d="M-50 -10 Q-90 -40 -80 -90" stroke="#8A8A96" strokeWidth={12} fill="none" strokeLinecap="round" />
+    <ellipse cx={0} cy={-30} rx={56} ry={32} fill="#8A8A96" stroke="#141A2A" strokeWidth={4} />
+    <path d={`M40 -10 L${70 + paw * 30} ${-6 - paw * 20}`} stroke="#8A8A96" strokeWidth={12} strokeLinecap="round" />
+    <g transform="translate(52,-70)"><path d="M-26 -14 L-20 -44 L-4 -22 Z M26 -14 L20 -44 L4 -22 Z" fill="#8A8A96" stroke="#141A2A" strokeWidth={3} strokeLinejoin="round" />
+      <circle r={30} fill="#8A8A96" stroke="#141A2A" strokeWidth={4} />
+      <circle cx={-10 + look * 4} cy={-2} r={5} fill="#141A2A" /><circle cx={12 + look * 4} cy={-2} r={5} fill="#141A2A" /><path d="M-3 10 l3 3 l3 -3" stroke="#141A2A" strokeWidth={2.5} fill="none" /></g>
+  </g>
+);
+const MemAd: React.FC<{ f: number }> = ({ f }) => {
+  const u = f - 196, d = Math.sin(RF / 4);
+  return (<g>
+    <rect x={-330} y={-210} width={660} height={380} rx={26} fill="#2A2A3A" stroke="#141A2A" strokeWidth={6} />
+    <rect x={-300} y={-184} width={600} height={326} rx={12} fill={RF % 20 < 10 ? "#F5D04A" : "#F59AB2"} />
+    <text x={170} y={-100} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={64} fill="#C8423B" transform={`rotate(${10 + d * 4},170,-100)`}>SALE!!</text>
+    <MP x={-120} y={130} s={0.5} face={1} f={RF} p={STAND2({ hF: [60 + d * 30, -470], hB: [-40 - d * 30, -460], hip: [0, -203 + Math.abs(d) * 14], elb: [0.5, -1] })} lk={SALES_LK} ex={{ grin: true }} />
+    <MiniB x={140} y={60} text="♪ call 0800-555-0123 ♪" o={win(u, 10, 200, 5, 5)} size={36} left />
+    {[0, 1, 2].map((i) => { const t = ((RF + i * 12) % 36) / 36; return <text key={i} x={-200 + i * 50} y={-60 - t * 100} fontSize={40} fill="#141A2A" opacity={Math.sin(Math.PI * t)}>♪</text>; })}
+  </g>);
+};
+const MemCat: React.FC<{ f: number }> = ({ f }) => {
+  const u = f - 400, push = sm(30, 50, u), fall = sm(50, 72, u), gx = 130 + push * 60;
+  return (<g>
+    <rect x={-260} y={MG - 140} width={440} height={16} rx={4} fill="#A8784A" stroke="#141A2A" strokeWidth={4} />
+    <rect x={-240} y={MG - 124} width={16} height={124} fill="#7A5236" /><rect x={150} y={MG - 124} width={16} height={124} fill="#7A5236" />
+    <Cat x={-60} y={MG - 140} s={1.1} paw={push * (1 - fall)} look={u > 76 ? -1 : 1} />
+    {fall < 1 ? <g transform={`translate(${gx + fall * 60},${MG - 140 + fall * fall * 140}) rotate(${fall * 160})`}><path d="M-16 0 L-20 -60 L20 -60 L16 0 Z" fill="#CFE8F8" stroke="#141A2A" strokeWidth={4} /></g>
+      : <g>{[-30, -10, 14, 34].map((dx, i) => <path key={i} d={`M${260 + dx} ${MG - 4} l${8 + i * 3} -14 l6 14 Z`} fill="#CFE8F8" stroke="#141A2A" strokeWidth={3} />)}
+        <text x={260} y={MG - 60} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={50} fill="#141A2A" opacity={sm(72, 78, u)}>crash!</text></g>}
+    {u > 76 && <text x={0} y={-60} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={56} fill="#141A2A" opacity={sm(76, 82, u)}>…</text>}
+  </g>);
+};
+const Spinner: React.FC<{ x: number; y: number; f: number; o: number }> = ({ x, y, f, o }) => o <= 0.01 ? null : (
+  <g opacity={o} transform={`translate(${x},${y})`}>
+    <rect x={-120} y={-40} width={240} height={80} rx={40} fill="#141A2A" opacity={0.85} />
+    <g transform={`translate(-70,0) rotate(${f * 14})`}><circle r={20} fill="none" stroke="#3A4A6A" strokeWidth={8} /><path d="M0 -20 A20 20 0 0 1 20 0" stroke="#9EE0FF" strokeWidth={8} fill="none" strokeLinecap="round" /></g>
+    <text x={20} y={13} textAnchor="middle" fontFamily={DISPLAY} fontWeight={600} fontSize={36} fill="#FFFFFF">loading{".".repeat(1 + (Math.floor(f / 8) % 3))}</text>
+  </g>
+);
+const Bulb: React.FC<{ x: number; y: number; o: number; f: number }> = ({ x, y, o, f }) => o <= 0.01 ? null : (
+  <g opacity={o} transform={`translate(${x},${y}) scale(${0.6 + 0.4 * Easing.out(Easing.back(2.5))(Math.min(1, o))})`}>
+    <circle r={90 + 10 * Math.sin(f / 3)} fill="#FFE27A" opacity={0.35} />
+    {Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={-70} x2={0} y2={-96} stroke="#FFE27A" strokeWidth={8} strokeLinecap="round" transform={`rotate(${i * 45})`} />)}
+    <circle r={46} fill="#FFE27A" stroke="#141A2A" strokeWidth={5} /><rect x={-20} y={38} width={40} height={30} rx={6} fill="#B8BEC8" stroke="#141A2A" strokeWidth={4} />
+  </g>
+);
+export const ExamShort: React.FC<{ still?: number }> = ({ still }) => {
+  useFonts();
+  const fr = useCurrentFrame(), f = still ?? fr; RF = f;
+  const bp = popBrain(f, [ex_head[0], ex_head[1] - 30], EBR, 12, 32);
+  const write = (amp: number, sp: number) => ({ hF: [150 + Math.sin(f / sp) * amp, -178 + Math.abs(Math.cos(f / sp)) * 6] as V });
+  let p: Pose = SEATE(), ex: Expr = { grin: true, look: 1 };
+  if (f >= 110) ex = { smile: 0.8, look: 1 };
+  if (f >= 200) ex = { frown: 0.4, look: 1, brow: -0.4 };
+  if (f >= 260) ex = { frown: 0.6, look: 1, tired: 0.3 };
+  if (f >= 400) { ex = { frown: 0.5, look: 1, tired: 0.5 }; }
+  if (f >= 470) { p = mixP(SEATE(), SEATE({ hF: [44, -336], elb: [0.3, -1] }), sm(470, 478, f) * (1 - sm(520, 530, f))); ex = { closed: true, frown: 0.8 }; }
+  if (f >= 530) { p = SEATE(write(16, 1.6)); ex = { open: 0.5, look: 0, brow: -0.8, tired: 0.6 }; }
+  if (f >= 664) { const k = sm(664, 682, f) * (1 - sm(780, 800, f)); p = mixP(SEATE(), SEATE({ t: 0.95, hF: [150, -150], hB: [130, -150], hip: [0, -118] }), k); ex = { closed: true, frown: 0.6 }; }
+  if (f >= 790) { ex = { look: 1, tired: 1, frown: 0.2 }; }
+  if (f < 200 && f >= 40) p = SEATE(write(f < 110 ? 0 : 3, 3));
+  const brainMode: BM = f >= 120 && f < 196 ? { mode: "talk", look: -0.5 } : f >= 196 && f < 330 ? { mode: "point", look: -0.3 } : f >= 330 && f < 398 ? { mode: "talk", look: -0.5 } : f >= 398 && f < 530 ? { mode: "point", look: -0.3 } : f >= 750 ? { mode: "dance" } : { mode: "idle", look: -0.6 };
+  const btalk = (f >= 122 && f < 150) || (f >= 332 && f < 352) || (f >= 600 && f < 630) || (f >= 752 && f < 790) ? 1 : 0;
+  const jump = f >= 746 ? -Math.max(0, Math.sin((f - 746) / 4)) * 30 * (1 - sm(800, 830, f)) : 0;
+  const brain = <Brain x={bp.x} y={bp.y + jump} s={0.78} f={f} m={brainMode} talk={btalk} sy={bp.sy} rot={brainMode.mode === "dance" ? Math.sin(f / 6) * 12 : 0} />;
+  const mA = win(f, 192, 334, 14, 8), mB = win(f, 396, 532, 14, 8), sweat = sm(540, 550, f) * (1 - sm(664, 670, f));
+  const zoom = 1.34 * (1 + 0.06 * win(f, 530, 664, 30, 4) + 0.08 * win(f, 746, 830, 3, 20));
+  const T = (q: V): V => [540 + (q[0] - 600) * zoom, 1260 + (q[1] - 1350) * zoom];
+  const tip: V = T([bp.x - 10, bp.y + jump - 170]);
+  return (<AbsoluteFill style={{ background: "#7A5A3E", overflow: "hidden" }}>
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(540,1260) scale(${zoom}) translate(-600,-1350)`}>
+        <Classroom f={f} tick={f < 650 ? f * 0.9 : 650 * 0.9} />
+        <ChairE />
+        {bp.behind && brain}
+        <ManR x={EX_X} y={EX_Y} s={ES} face={1} f={f} p={p} ex={ex} lk={M_LK} />
+        {(() => { const h = hw2(EX_X, EX_Y, ES, 1, p.hF ?? [0, 0]); return <line x1={h[0] - 4} y1={h[1] + 8} x2={h[0] + 26} y2={h[1] - 34} stroke="#F5C451" strokeWidth={9} strokeLinecap="round" />; })()}
+        <DeskE paper={sm(720, 744, f)} />
+        {!bp.behind && brain}
+        <Sweat x={ex_head[0] + 46} y={ex_head[1] - 40} f={f} o={sweat} /><Sweat x={ex_head[0] - 40} y={ex_head[1] - 30} f={f + 9} o={sweat} />
+        <Spinner x={bp.x} y={bp.y - 230} f={f} o={win(f, 532, 600, 5, 5)} />
+        <Bulb x={bp.x} y={bp.y + jump - 260} o={sm(746, 754, f)} f={f} />
+        {f >= 746 && f < 840 && <g opacity={win(f, 746, 840, 4, 10)}><Confetti f={f} n={30} /></g>}
+      </g>
+      <MemCloud o={mA} f={f} tail={T([EBR[0] - 20, EBR[1] - 190])} label="random ad, 2009" at={192} cy={770} ls={64} id="ad"><MemAd f={f} /></MemCloud>
+      <MemCloud o={mB} f={f} tail={T([EBR[0] - 20, EBR[1] - 190])} label="a cat video, 2016" at={396} cy={770} ls={64} id="cat"><MemCat f={f} /></MemCloud>
+    </svg>
+    <ClockTop f={f} hook="pov: you studied all night" label="time left:" vals={[[0, "60:00"], [124, "58:12"], [196, "41:30"], [400, "22:05"], [540, "0:59"], [650, "0:00"]]} red={540} />
+    <QCard f={f} />
+    <Say2 f={f} a={124} b={196} text={"ooh! i know this!"} tip={tip} right />
+    <Say2 f={f} a={334} b={400} text={"no wait.\nthis one!"} tip={tip} right />
+    <Say2 f={f} a={600} b={664} text={"error 404:\nanswer not found"} tip={tip} right size={50} />
+    <Say2 f={f} a={664} b={740} text={"pencils down."} tip={[40, 1000]} size={56} />
+    <Say2 f={f} a={750} b={850} text={"OH!!\nMITOCHONDRIA!!"} tip={tip} right tone="loud" size={60} />
+    <EndText f={f} at={830} text={"thanks, brain."} />
+    <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,0.45) 100%)", pointerEvents: "none" }} />
+    <Grain f={f} />
+  </AbsoluteFill>);
+};
+export const ExamCover: React.FC = () => <ExamShort still={770} />;
+
+// ================================================================ outro (follow CTA) appended to every episode
+export const OUT = 78;
+const FollowOutro: React.FC<{ f: number; sign: string }> = ({ f, sign }) => {
+  const k = Easing.out(Easing.back(1.8))(Math.min(1, Math.max(0, f / 14))), by = lerp(2150, 1330, k);
+  const land = hit(f, 14, 5, 0.9), sk = Easing.out(Easing.back(2.4))(Math.min(1, Math.max(0, (f - 8) / 12)));
+  const tap = f >= 40 && f < 46, done = f >= 46, bk = Easing.out(Easing.back(2))(Math.min(1, Math.max(0, (f - 24) / 10)));
+  const [l1, l2] = sign.split("\n");
+  return (<AbsoluteFill>
+    <AbsoluteFill style={{ background: "rgba(8,10,20,0.62)", opacity: sm(0, 8, f) }} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <Brain x={540} y={by} s={2.3} f={f + 200} m={{ mode: f < 30 ? "point" : "dance" }} talk={f > 14 && f < 34 ? 1 : 0} sy={1 - 0.15 * land} />
+    </svg>
+    <div style={{ position: "absolute", top: 360, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: sm(8, 12, f) }}>
+      <div style={{ background: "#FCFAF4", border: "7px solid #141A2A", borderRadius: 40, padding: "26px 64px 30px", transform: `rotate(-3deg) scale(${0.4 + 0.6 * sk})`, boxShadow: "0 18px 40px rgba(0,0,0,0.5)", textAlign: "center" }}>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 118, lineHeight: 1, color: "#141A2A" }}>{l1}</div>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 84, lineHeight: 1.1, color: "#E5536B", marginTop: 8 }}>{l2}</div>
+      </div>
+    </div>
+    <div style={{ position: "absolute", top: 1400, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: sm(24, 28, f) }}>
+      <div style={{ position: "relative", background: done ? "#FCFAF4" : "#FE2C55", color: done ? "#141A2A" : "#FFFFFF", border: "5px solid #141A2A", borderRadius: 60, padding: "14px 60px 18px", fontFamily: DISPLAY, fontWeight: 700, fontSize: 62, transform: `scale(${(0.5 + 0.5 * bk) * (tap ? 0.9 : 1) * (done ? 1 + 0.08 * hit(f, 46, 6, 1) : 1)})` }}>
+        {done ? "following ✓" : "+ follow"}
+        {f >= 30 && f < 58 && <div style={{ position: "absolute", right: -40, bottom: -70, fontSize: 80, transform: `translate(${lerp(120, 0, sm(30, 40, f))}px, ${lerp(80, 0, sm(30, 40, f)) + (tap ? 8 : 0)}px)` }}>👆</div>}
+      </div>
+    </div>
+    <div style={{ position: "absolute", top: 1590, left: 40, right: 40, textAlign: "center", fontFamily: HAND, fontSize: 56, lineHeight: 1.15, color: "#FFFFFF", opacity: sm(34, 42, f), textShadow: "0 4px 14px rgba(0,0,0,0.9)" }}>send this to someone{"\n"}whose brain does this ↗</div>
+  </AbsoluteFill>);
+};
+const withOutro = (C: React.FC<{ still?: number }>, T: number, sign: string): React.FC => () => {
+  const F = useCurrentFrame();
+  if (F < T) return <C />;
+  return <AbsoluteFill><AbsoluteFill style={{ filter: `blur(${(7 * sm(0, 10, F - T)).toFixed(2)}px)`, transform: `scale(${1 + 0.04 * sm(0, 20, F - T)})` }}><C still={T - 1} /></AbsoluteFill><FollowOutro f={F - T} sign={sign} /></AbsoluteFill>;
+};
+export const BrainFull = withOutro(BrainShort, TOTAL, "part 2?\nfollow 🧠");
+export const ShowerFull = withOutro(ShowerShort, SHOWER_T, "part 3?\nfollow 🧠");
+export const ExamFull = withOutro(ExamShort, EXAM_T, "part 4?\nfollow 🧠");
