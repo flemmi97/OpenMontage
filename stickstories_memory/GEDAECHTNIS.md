@@ -63,3 +63,10 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 
 ## 8. Offen
 - #21 Organic-House-Musikvideo (> 5 min, surreale Traumwelt) – nicht erneut angefragt.
+
+## 9. Erkenntnisse aus Analytics (09.12.2026)
+- Lange Videos laufen aktuell NICHT: sun_gone_long 20 Aufrufe, Ø 0:39 (12 %); things_nobody_tells_you 30 Aufrufe, Ø 0:42 (14 %).
+- Problem = Einstieg: ~75 % springen in den ersten 30–40 s ab, danach flache Kurve.
+- Konsequenz: Fokus auf Shorts (Gehirn-Serie, 59-s-Schnitte). Lange Videos nur noch als Test mit hartem Hook in den ersten 5 s (stärkster Moment zuerst, keine Ankündigung). Ziel > 35 % Ø-Wiedergabedauer.
+- Past Lives v4 (neue Klamotten + Outro, ~8 h) vorerst zurückgestellt – Entscheidung des Nutzers offen.
+- Gehirn-Folgen 1–3 final neu gerendert (09.12.): neue Klamotten + Follow-Outro, TikTok-Fassung 97,1 s.
