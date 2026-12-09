@@ -70,3 +70,10 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 - Konsequenz: Fokus auf Shorts (Gehirn-Serie, 59-s-Schnitte). Lange Videos nur noch als Test mit hartem Hook in den ersten 5 s (stärkster Moment zuerst, keine Ankündigung). Ziel > 35 % Ø-Wiedergabedauer.
 - Past Lives v4 (neue Klamotten + Outro, ~8 h) vorerst zurückgestellt – Entscheidung des Nutzers offen.
 - Gehirn-Folgen 1–3 final neu gerendert (09.12.): neue Klamotten + Follow-Outro, TikTok-Fassung 97,1 s.
+
+## 10. Serie 2 „pov: your motivation“ (gestartet 09.12.2026)
+- Figur: kleine Flamme mit rotem Schweißband (`Moti` in moti.part). Größe/Funken = Motivations-Level (lvl).
+- Folge 1: motivation_at_11pm.mp4 (32,6 s mit Outro „part 2? follow 🔥“). 23:02 „BRO. tomorrow we change our life.“ → Plan-Zettel → Wecker 5:00 → „UNSTOPPABLE“ → 5:00 nur Zettel „brb 🔥“ → 3× snooze → 23:02 wieder → „it only works at 11pm.“
+- Texte: motivation_at_11pm_komplett.txt. Compositions: Moti, MotiF (mit Outro), MotiCover. Brain.tsx = head+brain+ep+moti.
+- Ideen Folge 2–4: january 1st, 1 hour before the deadline, at the gym.
+- Lehre: Arme beim Jubeln nie vor dem Gesicht – hinteren Arm hinter dem Kopf hochnehmen.
