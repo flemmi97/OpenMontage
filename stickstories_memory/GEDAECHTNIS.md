@@ -77,3 +77,8 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 - Texte: motivation_at_11pm_komplett.txt. Compositions: Moti, MotiF (mit Outro), MotiCover. Brain.tsx = head+brain+ep+moti.
 - Ideen Folge 2–4: january 1st, 1 hour before the deadline, at the gym.
 - Lehre: Arme beim Jubeln nie vor dem Gesicht – hinteren Arm hinter dem Kopf hochnehmen.
+
+## 11. Sidewalk Dance (Einzelvideo, Loop) – sidewalk_dance.mp4 (22,2 s, 6,6 MB)
+- Idee: "pov: you try to walk past a stranger" → links/rechts ausweichen → Tango (Rose) → Disco → "6 hours later" → Taube läuft durch ("coo.") → beide ducken sich wie die Taube → BONK → "every. single. time." → Loop zurück zum Anfang.
+- Fast ohne Text, international verständlich. Code: brain_src/walk.part (in Brain.tsx angehängt), Kamera-Zoom WZ=1.75, SFX: scripts/wk_sfx.py (Tango/Disco synthetisiert).
+- Weitere Ideen in Reserve: "leaving a family party" (goodbye-Zähler), "phone at 1%" (Akku-Figur, Serie).

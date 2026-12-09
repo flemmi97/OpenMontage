@@ -1,0 +1,186 @@
+
+// ================================================================ "pov: you try to walk past a stranger" — the sidewalk dance
+export const WALK_T = 666;
+const STR_LK: Look = { hair: "#2E2A2A", shirt: "#FFFFFF", tie: "#C8423B", pocket: false, pants: "#5A5E6A", shoes: "#1C1C20", sole: "#0E0E10", belt: "#151518", glasses: true };
+const LBACK = 1372, LFRONT = 1478;
+const laneY = (k: number) => lerp(LBACK, LFRONT, k), laneS = (k: number) => lerp(0.9, 1.02, k);
+const W2 = (x: number, y: number, s: number, face: number, l: V): V => [x + face * s * l[0], y + s * l[1]];
+const headL = (p: Pose): V => { const { nk, ht } = solve(p); return add(nk, rot([4, -46], ht)); };
+// lane timeline: [frame, lane]; both always pick the SAME lane
+const DODGE: [number, number][] = [[0, 0.5], [46, 0.5], [54, 0], [66, 0], [73, 1], [84, 1], [90, 0], [99, 0], [104, 1], [370, 1], [382, 0], [398, 0], [410, 1], [426, 1], [438, 0.5]];
+const laneAt = (f: number) => { for (let i = 1; i < DODGE.length; i++) if (f < DODGE[i][0]) { const [a, ka] = DODGE[i - 1], [b, kb] = DODGE[i]; return lerp(ka, kb, sm(a, b, f)); } return DODGE[DODGE.length - 1][1]; };
+const hopAt = (f: number) => { for (let i = 1; i < DODGE.length; i++) { const [a, ka] = DODGE[i - 1], [b, kb] = DODGE[i]; if (f >= a && f < b && ka !== kb) return Math.sin(Math.PI * (f - a) / (b - a)); } return 0; };
+const STAND_W = (o: Partial<Pose> = {}) => STAND2({ hF: [30, -196], hB: [-8, -194], ...o });
+const SIDESTEP = (h: number, o: Partial<Pose> = {}): Pose => STAND2({ fF: [38 + 10 * h, -22 * h], fB: [-30 - 10 * h, -8 * h], hip: [0, -203 + 8 * h], hF: [40 + 30 * h, -230 - 40 * h], hB: [-20 - 20 * h, -210 - 30 * h], ...o });
+const CROUCH: Pose = { hip: [10, -132], t: 0.95, tilt: -0.5, fF: [70, 0], fB: [-50, 0], hF: [170, -70], hB: [120, -60], elb: [0.2, 1] };
+const FLOORSIT: Pose = { hip: [-30, -26], t: -0.25, tilt: 0.1, fF: [150, -6], fB: [120, 0], hF: [-90, -20], hB: [-110, -16], elb: [0.2, 1] };
+const DISCO = (f: number, ph: number): Pose => { const u = Math.sin((f + ph) / 4.8), up = u > 0;
+  return STAND2({ hip: [Math.sin((f + ph) / 4.8) * 16, -198], t: 0.04 + 0.06 * u, fF: [44, 0], fB: [-34, 0], hB: up ? [-150, -540] : [-70, -80], hF: up ? [110, -90] : [40, -215], elb: [0.4, 1] }); };
+const lightPath = (f: number) => sm(132, 146, f) * (1 - sm(336, 350, f));
+
+const City: React.FC<{ f: number; night: number; dim: number }> = ({ f, night, dim }) => {
+  const sky = mixH("#9FD3F0", "#1A1F3E", night), sky2 = mixH("#E8F4FA", "#3A3460", night);
+  return (<g>
+    <defs><linearGradient id="skyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={sky} /><stop offset="1" stopColor={sky2} /></linearGradient>
+      <radialGradient id="lampG"><stop offset="0" stopColor="#FFE3A0" stopOpacity={0.75} /><stop offset="1" stopColor="#FFE3A0" stopOpacity={0} /></radialGradient></defs>
+    <rect x={-100} y={-100} width={1280} height={1300} fill="url(#skyW)" />
+    {night > 0.3 && <g opacity={sm(0.3, 0.8, night)}><circle cx={700} cy={800} r={30} fill="#F6EED2" />{Array.from({ length: 22 }, (_, i) => <circle key={i} cx={220 + random(`sx${i}`) * 640} cy={700 + random(`sy${i}`) * 140} r={2.4} fill="#FFF6E0" opacity={0.5 + 0.5 * Math.abs(Math.sin(f / 11 + i))} />)}</g>}
+    {night < 0.7 && <circle cx={330} cy={790} r={40} fill="#FFE9A8" opacity={1 - night} />}
+    {/* far skyline */}
+    {[[0, 760, 160], [150, 700, 130], [270, 800, 170], [430, 650, 120], [540, 740, 190], [720, 690, 140], [850, 780, 160], [1000, 720, 140]].map(([x, y, w], i) => (
+      <g key={i}><rect x={x} y={y} width={w} height={1300 - y} fill={mixH("#B7CDDC", "#2A2D4E", night)} />
+        {Array.from({ length: 10 }, (_, j) => <rect key={j} x={x + 18 + (j % 3) * (w - 40) / 3} y={y + 30 + Math.floor(j / 3) * 70} width={22} height={34} fill={night > 0.5 && random(`lw${i}${j}`) > 0.45 ? "#FFD98A" : mixH("#D6E4EE", "#3A3D60", night)} />)}</g>))}
+    {/* storefront wall behind the sidewalk */}
+    <rect x={-100} y={1010} width={1280} height={LBACK - 60 - 1010} fill={mixH("#D98A6A", "#5A3A4A", night)} />
+    {Array.from({ length: 9 }, (_, r) => <path key={r} d={`M-100 ${1030 + r * 32} H1180`} stroke={mixH("#B96E52", "#4A2E3C", night)} strokeWidth={3} />)}
+    <rect x={60} y={1080} width={300} height={220} rx={8} fill={mixH("#BFE3F2", "#2E3A5E", night)} stroke="#4A3A34" strokeWidth={10} />
+    <rect x={700} y={1080} width={300} height={220} rx={8} fill={mixH("#BFE3F2", "#FFD98A", night * 0.8)} stroke="#4A3A34" strokeWidth={10} />
+    <path d="M60 1060 h300 l-20 -40 h-260 Z" fill="#E5484D" /><path d="M700 1060 h300 l-20 -40 h-260 Z" fill="#4F8F6A" />
+    <text x={850} y={1052} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={26} fill="#FFFFFF">café</text>
+    <rect x={-100} y={LBACK - 60} width={1280} height={18} fill={mixH("#9A8A80", "#3A3440", night)} />
+    {/* sidewalk */}
+    <rect x={-100} y={LBACK - 42} width={1280} height={LFRONT - LBACK + 82} fill={mixH("#D8D2C8", "#5A566A", night)} />
+    {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${i * 140 - 40} ${LBACK - 42} L${i * 140 - 70} ${LFRONT + 40}`} stroke={mixH("#BDB5A8", "#46425A", night)} strokeWidth={4} />)}
+    <rect x={-100} y={LFRONT + 40} width={1280} height={26} fill={mixH("#A8A098", "#3E3A4E", night)} />
+    <rect x={-100} y={LFRONT + 66} width={1280} height={500} fill={mixH("#4A4A52", "#22222E", night)} />
+    {Array.from({ length: 6 }, (_, i) => <rect key={i} x={i * 220 - 40} y={1760} width={120} height={16} rx={8} fill="#E8DFAE" opacity={0.8} />)}
+    {/* street lamp */}
+    <rect x={986} y={760} width={14} height={LBACK - 40 - 760} fill="#2E3240" /><path d="M993 760 q-10 -40 -70 -40" stroke="#2E3240" strokeWidth={12} fill="none" />
+    <path d="M900 712 h46 l-8 22 h-30 Z" fill="#2E3240" /><rect x={908} y={732} width={30} height={10} rx={5} fill={night > 0.5 ? "#FFE3A0" : "#C8C8C8"} />
+    {night > 0.5 && <g opacity={sm(0.5, 0.9, night) * (1 - dim * 0.5)}><path d={`M908 742 L938 742 L1060 ${LFRONT + 40} L780 ${LFRONT + 40} Z`} fill="#FFE3A0" opacity={0.18} /><circle cx={923} cy={745} r={110} fill="url(#lampG)" /></g>}
+  </g>);
+};
+const DiscoFX: React.FC<{ f: number; o: number }> = ({ f, o }) => o <= 0.01 ? null : (<g>
+  {/* light-up tiles */}
+  <g opacity={o * 0.85} style={{ mixBlendMode: "screen" }}>{Array.from({ length: 16 }, (_, i) => { const c = ["#FF4FA0", "#4FD8FF", "#FFE14F", "#7AFF6A"][(i + Math.floor(f / 7.5)) % 4];
+    return <path key={i} d={`M${i * 70 - 20} ${LBACK - 40} h70 l-12 ${LFRONT - LBACK + 78} h-70 Z`} fill={c} opacity={((i * 7 + Math.floor(f / 7.5)) % 3 === 0) ? 0.55 : 0.12} />; })}</g>
+  {/* beams */}
+  <g opacity={o * 0.5} style={{ mixBlendMode: "screen" }}>{[0, 1, 2, 3, 4].map((i) => { const a = Math.sin(f / 14 + i * 1.3) * 0.7 + (i - 2) * 0.35, bx = 540 + Math.sin(a) * 1300, c = ["#FF4FA0", "#4FD8FF", "#FFE14F", "#7AFF6A", "#B07AFF"][i];
+    return <path key={i} d={`M540 ${lerp(600, 930, o)} L${bx - 90} ${LFRONT + 60} L${bx + 90} ${LFRONT + 60} Z`} fill={c} opacity={0.35} />; })}</g>
+  <g transform={`translate(540,${lerp(600, 930, Easing.out(Easing.back(1.4))(o))})`}>
+    <line x1={0} y1={-700} x2={0} y2={-60} stroke="#C8C8D0" strokeWidth={4} />
+    <clipPath id="dball"><circle r={62} /></clipPath>
+    <circle r={64} fill="#B8C0CC" stroke="#141A2A" strokeWidth={5} />
+    {Array.from({ length: 30 }, (_, i) => { const r = Math.floor(i / 6), c = i % 6, yy = -50 + r * 22, ww = Math.sqrt(Math.max(0, 64 * 64 - yy * yy)), xx = -ww + ((c + (f / 4) % 1) / 6) * 2 * ww;
+      return <rect key={i} clipPath="url(#dball)" x={xx - 8} y={yy - 8} width={16} height={16} fill={(i + Math.floor(f / 3)) % 5 === 0 ? "#FFFFFF" : "#8892A6"} opacity={0.9} />; })}
+  </g>
+</g>);
+const Rose: React.FC<{ at: V; s: number; face: number; o: number }> = ({ at, s, face, o }) => o <= 0.01 ? null : (
+  <g opacity={Math.min(1, o * 1.5)} transform={`translate(${at[0]},${at[1]}) scale(${face * s * (0.4 + 0.6 * Math.min(1, o))},${s})`}>
+    <g transform="rotate(38)"><path d="M-8 0 L44 -4" stroke="#3E8A3A" strokeWidth={6} strokeLinecap="round" /><path d="M20 -3 q10 -16 22 -10 q-8 10 -22 10" fill="#4E9A44" />
+    <circle cx={52} cy={-6} r={15} fill="#D8243A" stroke="#141A2A" strokeWidth={3} /><path d="M45 -10 q7 -7 14 0 M47 -3 q5 4 10 -2" stroke="#8A1020" strokeWidth={3} fill="none" /></g>
+  </g>
+);
+const Pigeon: React.FC<{ x: number; y: number; f: number; s?: number; face?: number; look?: boolean }> = ({ x, y, f, s = 1, face = -1, look }) => {
+  const st = Math.floor(f / 4) % 2, bob = (f % 8) < 4 ? -6 : 0;
+  return (<g transform={`translate(${x},${y}) scale(${face * s},${s})`}>
+    <ellipse cx={0} cy={4} rx={40} ry={8} fill="#000" opacity={0.18} />
+    <path d={`M-6 -16 l${st ? -10 : 6} 18 M10 -16 l${st ? 8 : -6} 18`} stroke="#E07A4A" strokeWidth={5} strokeLinecap="round" />
+    <path d="M-44 -38 Q-20 -66 18 -52 Q34 -34 20 -18 Q-10 -8 -44 -38 Z" fill="#8A90A0" stroke="#141A2A" strokeWidth={4} />
+    <path d="M-30 -42 Q-6 -52 10 -34" stroke="#6A7080" strokeWidth={5} fill="none" />
+    <g transform={`translate(0,${bob})`}><path d={`M14 -52 Q16 -84 34 -84 Q50 -82 46 -62 Q40 -48 20 -46 Z`} fill="#7A8090" stroke="#141A2A" strokeWidth={4} />
+      <path d="M18 -54 Q30 -48 42 -58" stroke="#6ABF9A" strokeWidth={5} fill="none" />
+      <path d="M46 -72 l14 4 l-14 4 Z" fill="#E8C8A0" stroke="#141A2A" strokeWidth={2} />
+      <circle cx={look ? 34 : 38} cy={-72} r={6} fill="#FFF" stroke="#141A2A" strokeWidth={2} /><circle cx={look ? 31 : 40} cy={-72} r={3} fill="#E05A2A" />
+      {look && <path d="M28 -80 L42 -78" stroke="#141A2A" strokeWidth={3} strokeLinecap="round" />}</g>
+  </g>);
+};
+const DizzyStars: React.FC<{ x: number; y: number; f: number; o: number }> = ({ x, y, f, o }) => o <= 0.01 ? null : (
+  <g opacity={o}>{[0, 1, 2, 3].map((i) => { const a = f / 6 + i * Math.PI / 2; return <text key={i} x={x + Math.cos(a) * 44} y={y + Math.sin(a) * 14} textAnchor="middle" fontSize={24}>⭐</text>; })}</g>
+);
+const Card: React.FC<{ f: number; a: number; b: number; text: string }> = ({ f, a, b, text }) => { const o = win(f, a, b, 6, 8); if (o <= 0.01) return null; const k = Easing.out(Easing.back(2))(sm(a, a + 10, f));
+  return <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: o }}>
+    <div style={{ background: "#FCFAF4", border: "7px solid #141A2A", borderRadius: 36, padding: "18px 52px 22px", fontFamily: DISPLAY, fontWeight: 700, fontSize: 80, color: "#141A2A", transform: `rotate(-3deg) scale(${0.5 + 0.5 * k})`, boxShadow: "0 14px 34px rgba(0,0,0,0.45)" }}>{text}</div></div>; };
+
+const WalkScene: React.FC<{ f: number }> = ({ f }) => {
+  const k = laneAt(f), hop = hopAt(f), s = laneS(k), gy = laneY(k) - 16 * hop;
+  const night = sm(346, 362, f), disco = sm(258, 272, f) * (1 - sm(336, 346, f)), dim = lightPath(f);
+  let ax = 440, bx = 640, aP: Pose = STAND_W(), bP: Pose = STAND_W(), aE: Expr = { smile: 0.4 }, bE: Expr = { smile: 0.3 }, aF = 1, bF = -1;
+  let ay = gy, by = gy, sA = s, sB = s;
+  // walk-in
+  if (f < 40) { const u = sm(-24, 40, f); ax = lerp(300, 440, u); bx = lerp(780, 640, u); aP = walkP(ax, ax - 300, s, 1, () => gy).p; bP = walkP(bx, 780 - bx, s, -1, () => gy).p; aE = { look: 0.6 }; bE = { look: 0.6 }; }
+  else if (f < 132) { // the awkward dodging
+    aP = hop > 0 ? SIDESTEP(hop) : STAND_W(); bP = hop > 0 ? SIDESTEP(hop, { hF: [46 + 30 * hop, -236 - 40 * hop] }) : STAND_W();
+    aE = f < 66 ? { open: 0.4, brow: 0.5 } : f < 99 ? { smile: 0.6, brow: 0.6 } : f < 112 ? { grin: true } : { smile: 0.1, brow: -0.3 };
+    bE = f < 66 ? { open: 0.5, brow: 0.6 } : f < 99 ? { smile: 0.5, brow: 0.5 } : f < 112 ? { grin: true } : { smile: 0.1, brow: -0.2 };
+    if (f >= 112) { aP = STAND2({ hF: [24, -200], hB: [-4, -198] }); bP = STAND2({ hF: [24, -200], hB: [-4, -198] }); }
+  } else if (f < 258) { // tango
+    const u = f - 146, tw = u > 0 ? Math.sin(u / 22) * 150 * sm(0, 14, u) : 0;
+    ax = 445 + tw; bx = 655 + tw; const cx = (ax + bx) / 2;
+    const clA: V = [(cx - ax) / s, -300], clB: V = [(bx - cx) / s, -300];
+    const aw = walkP(ax, ax - 445, s, 1, () => gy, { stride: 52 }).p, bw = walkP(bx, -(bx - 655), s, -1, () => gy, { stride: 52 }).p;
+    const dip = sm(222, 236, f) * (1 - sm(250, 258, f));
+    const holdA: Pose = { ...aw, t: 0.08, hF: clA, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] }, holdB: Pose = { ...bw, t: 0.04, hF: clB, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] };
+    const pre = sm(136, 150, f);
+    aP = mixP(STAND_W(), u > 0 && dip < 0.01 ? holdA : { ...STAND_W(), hF: clA, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] }, pre);
+    bP = mixP(STAND_W(), u > 0 && dip < 0.01 ? holdB : { ...STAND_W(), hF: clB, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] }, pre);
+    if (dip > 0.01) { aP = mixP(aP, { hip: [10, -190], t: 0.38, tilt: 0.1, fF: [70, 0], fB: [-46, 0], hF: [140, -300], hB: [150, -200], elb: [0.4, -1] }, dip);
+      bP = mixP(bP, { hip: [-20, -170], t: -0.75, tilt: -0.2, fF: [40, 0], fB: [-60, 0], hF: [-80, -460], hB: [-140, -420], elb: [0.4, -1] }, dip); }
+    aE = f < 146 ? { brow: 1, smile: 0.3 } : { brow: 0.8, grin: dip > 0.5, smile: 0.7, look: 0.4 }; bE = f < 146 ? { open: 0.5, brow: 0.8 } : { brow: 0.8, smile: 0.6, closed: dip > 0.5 };
+  } else if (f < 346) { // disco
+    aP = mixP(STAND_W(), DISCO(f, 0), sm(258, 266, f)); bP = mixP(STAND_W(), DISCO(f, 0), sm(258, 266, f)); aE = { grin: true, brow: 0.6 }; bE = { grin: true, brow: 0.6 };
+  } else if (f < 446) { // hours later, exhausted
+    aP = hop > 0 ? SIDESTEP(hop * 0.6, { t: 0.1 }) : STAND2({ t: 0.1, hip: [0, -196], hF: [30, -150], hB: [0, -150] }); bP = aP;
+    aE = { tired: 1, frown: 0.5, look: 0.3 }; bE = { tired: 1, frown: 0.5, look: 0.3 };
+    if (f >= 438) { aE = { open: 0.3, look: 1, brow: 0.4 }; bE = { open: 0.3, look: -1, brow: 0.4 }; }
+  } else if (f < 524) { // pigeon
+    aP = STAND2({ t: 0.08, hip: [0, -196], hF: [30, -150], hB: [0, -150], tilt: 0.12 }); bP = aP;
+    const pgx = lerp(900, 180, (f - 446) / 100); aE = { look: pgx > ax ? 1 : -1, open: 0.4, brow: 0.6 }; bE = { look: pgx > bx ? -1 : 1, open: 0.4, brow: 0.6 };
+    if (f >= 506) { aE = { look: 1, open: 0.5, brow: 1 }; bE = { look: 1, open: 0.5, brow: 1 }; }
+  } else { // the pigeon plan: back up, crouch, lunge… bonk
+    const back = sm(524, 540, f); ax = lerp(440, 310, back); bx = lerp(640, 770, back);
+    aP = back < 1 ? walkP(ax, -(440 - ax), s, 1, () => gy).p : STAND_W(); bP = back < 1 ? walkP(bx, -(bx - 640), s, -1, () => gy).p : STAND_W();
+    aE = { brow: 1, smile: 0.5 }; bE = { brow: 1, smile: 0.5 };
+    const cr = sm(540, 548, f), lu = Easing.in(Easing.quad)(sm(548, 560, f));
+    if (cr > 0) { const hx = headL(CROUCH)[0] * s, hitX = 540 - 34; const axH = hitX - hx, bxH = 1080 - axH;
+      ax = lerp(310, axH, lu); bx = lerp(770, bxH, lu);
+      aP = mixP(STAND_W(), CROUCH, cr); bP = aP; aE = { brow: 1, grin: true }; bE = aE;
+      if (f >= 560) { const fall = sm(560, 572, f), rb = Easing.out(Easing.quad)(sm(560, 570, f)) * 70;
+        ax = lerp(axH, 380, fall) - rb * 0.3; bx = lerp(bxH, 700, fall) + rb * 0.3; aP = mixP(CROUCH, FLOORSIT, fall); bP = aP; aE = { closed: true, frown: 0.6, open: 0.3 }; bE = aE; } }
+  }
+  const hA = W2(ax, ay, sA, aF, headL(aP)), hB = W2(bx, by, sB, bF, headL(bP));
+  const mouthA = W2(ax, ay, sA, aF, add(headL(aP), rot([30, 22], aP.t + (aP.tilt ?? 0))));
+  const bub = (who: "a" | "b", text: string, a: number, b: number, size = 32) => { const h = who === "a" ? hA : hB, w = text.length * size * 0.45 + 44;
+    const x = who === "a" ? Math.max(250 + w / 2, h[0] - w / 2 + 10) : Math.min(830 - w / 2, h[0] + w / 2 - 10);
+    return <MiniB x={x} y={h[1] - 95 * s} text={text} o={win(f, a, b, 5, 6)} size={size} left={who === "b"} />; };
+  const pgx = lerp(900, 180, (f - 446) / 100), pgOn = f >= 446 && f < 560;
+  return (<g>
+    <City f={f} night={night} dim={dim} />
+    <rect x={-100} y={-100} width={1280} height={2200} fill="#0A0814" opacity={0.6 * dim} />
+    {dim > 0.01 && <ellipse cx={(ax + bx) / 2} cy={gy + 10} rx={260} ry={60} fill="#FFE9A8" opacity={0.25 * dim} />}
+    {dim > 0.01 && <path d={`M${(ax + bx) / 2 - 60} -100 L${(ax + bx) / 2 + 60} -100 L${(ax + bx) / 2 + 260} ${gy + 10} L${(ax + bx) / 2 - 260} ${gy + 10} Z`} fill="#FFF4D0" opacity={0.13 * dim * (1 - disco)} />}
+    <DiscoFX f={f} o={disco} />
+    <Rig2 x={ax} y={ay} s={sA} face={aF} f={f} p={aP} ex={aE} lk={{ ...W_LK, ...M_LK }} shadow={0.45} />
+    <Rig2 x={bx} y={by} s={sB} face={bF} f={f + 21} p={bP} ex={bE} lk={{ ...W_LK, ...STR_LK }} shadow={0.45} />
+    <Rose at={mouthA} s={sA} face={1} o={sm(140, 150, f) * (1 - sm(250, 258, f))} />
+    {f >= 140 && f < 150 && <Sparkles x={mouthA[0] + 50} y={mouthA[1]} t={(f - 140) / 10} n={10} spread={70} />}
+    {f >= 346 && f < 446 && <><Sweat x={hA[0] - 36} y={hA[1] - 30} f={f} o={1} /><Sweat x={hB[0] + 36} y={hB[1] - 30} f={f + 9} o={1} /></>}
+    {pgOn && <Pigeon x={pgx} y={laneY(1) + 30} f={f} s={1.05} face={-1} look={f > 478 && f < 500} />}
+    {f >= 498 && f < 524 && <><text x={hA[0]} y={hA[1] - 120} textAnchor="middle" fontSize={40} opacity={sm(498, 504, f)}>💡</text><text x={hB[0]} y={hB[1] - 120} textAnchor="middle" fontSize={40} opacity={sm(500, 506, f)}>💡</text></>}
+    {f >= 560 && f < 568 && <g transform={`translate(540,${hA[1] - 10}) scale(${0.6 + (f - 560) / 10})`} opacity={1 - (f - 560) / 8}><path d="M0 -60 L14 -18 L58 -24 L22 4 L40 46 L0 20 L-40 46 L-22 4 L-58 -24 L-14 -18 Z" fill="#FFE14F" stroke="#141A2A" strokeWidth={4} /></g>}
+    {f >= 560 && f < 574 && <text x={540} y={hA[1] - 80} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={64} fill="#FFFFFF" stroke="#141A2A" strokeWidth={5} paintOrder="stroke" transform={`rotate(-6 540 ${hA[1] - 80})`} opacity={win(f, 560, 574, 1, 4)}>BONK</text>}
+    <DizzyStars x={hA[0]} y={hA[1] - 60} f={f} o={sm(568, 576, f)} /><DizzyStars x={hB[0]} y={hB[1] - 60} f={f + 20} o={sm(570, 578, f)} />
+    {bub("a", "oh— sorry", 48, 74)}{bub("b", "sorry!", 60, 86)}{bub("a", "haha…", 96, 116)}{bub("b", "hehe…", 99, 118)}
+    {bub("a", "…", 118, 136, 40)}{bub("b", "…", 120, 136, 40)}
+    {bub("a", "please.", 372, 396, 30)}{bub("b", "i beg you.", 384, 410, 30)}
+    {pgOn && f >= 476 && f < 504 && <MiniB x={Math.min(800, pgx + 30)} y={laneY(1) - 150} text="coo." o={win(f, 476, 504, 4, 5)} size={30} left />}
+  </g>);
+};
+const WZ = 1.75;
+const WalkMain: React.FC<{ f: number }> = ({ f }) => (<AbsoluteFill style={{ background: "#9FD3F0" }}>
+  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><g transform={`translate(540,1190) scale(${WZ}) translate(-540,-1265)`}><WalkScene f={f} /></g></svg>
+  <TxtW f={f} top={210} lines={[{ t: "pov: you try to walk", at: -40, out: 40, size: 80 }, { t: "past a stranger", at: -40, out: 40, size: 80, gold: true }]} />
+  <Card f={f} a={346} b={392} text="6 hours later…" />
+  {f >= 584 && <div style={{ position: "absolute", top: 300, left: 30, right: 30, textAlign: "center" }}>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 100, lineHeight: 1.05, color: GOLD, opacity: sm(584, 594, f), transform: `scale(${0.8 + 0.2 * Easing.out(Easing.back(2))(sm(584, 596, f))})`, textShadow: "0 6px 24px rgba(0,0,0,0.9)" }}>every. single. time.</div>
+    <div style={{ fontFamily: HAND, fontSize: 56, color: "#FFFFFF", marginTop: 22, opacity: sm(600, 610, f), textShadow: "0 4px 14px rgba(0,0,0,0.9)" }}>send this to someone who does this ↗</div>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 46, color: "#FFFFFF", marginTop: 14, opacity: sm(612, 620, f), textShadow: "0 4px 14px rgba(0,0,0,0.9)" }}>follow if this happened to you 👣</div>
+  </div>}
+  <Grain f={f} />
+</AbsoluteFill>);
+export const WalkShort: React.FC<{ still?: number }> = ({ still }) => {
+  useFonts();
+  const fr = useCurrentFrame(), f = still ?? fr, loop = sm(WALK_T - 14, WALK_T - 1, f);
+  return (<AbsoluteFill><WalkMain f={f} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><WalkMain f={0} /></AbsoluteFill>}</AbsoluteFill>);
+};
+export const WalkCover: React.FC = () => <WalkShort still={240} />;
