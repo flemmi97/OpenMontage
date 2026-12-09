@@ -13,9 +13,9 @@ const hopAt = (f: number) => { for (let i = 1; i < DODGE.length; i++) { const [a
 const STAND_W = (o: Partial<Pose> = {}) => STAND2({ hF: [30, -196], hB: [-8, -194], ...o });
 const SIDESTEP = (h: number, o: Partial<Pose> = {}): Pose => STAND2({ fF: [38 + 10 * h, -22 * h], fB: [-30 - 10 * h, -8 * h], hip: [0, -203 + 8 * h], hF: [40 + 30 * h, -230 - 40 * h], hB: [-20 - 20 * h, -210 - 30 * h], ...o });
 const CROUCH: Pose = { hip: [10, -132], t: 0.95, tilt: -0.5, fF: [70, 0], fB: [-50, 0], hF: [170, -70], hB: [120, -60], elb: [0.2, 1] };
-const FLOORSIT: Pose = { hip: [-30, -26], t: -0.25, tilt: 0.1, fF: [150, -6], fB: [120, 0], hF: [-90, -20], hB: [-110, -16], elb: [0.2, 1] };
+const FLOORSIT: Pose = { hip: [-30, -26], t: -0.25, tilt: 0.1, fF: [150, -6], fB: [120, 0], hF: [-90, -20], hB: [-110, -16], elb: [-1, 0.2] };
 const DISCO = (f: number, ph: number): Pose => { const u = Math.sin((f + ph) / 4.8), up = u > 0;
-  return STAND2({ hip: [Math.sin((f + ph) / 4.8) * 16, -198], t: 0.04 + 0.06 * u, fF: [44, 0], fB: [-34, 0], hB: up ? [-150, -540] : [-70, -80], hF: up ? [110, -90] : [40, -215], elb: [0.4, 1] }); };
+  return STAND2({ hip: [Math.sin((f + ph) / 4.8) * 16, -198], t: 0.04 + 0.06 * u, fF: [44, 0], fB: [-34, 0], hB: up ? [-150, -540] : [-70, -80], hF: up ? [110, -90] : [40, -215], elb: [-1, 0.3] }); };
 const lightPath = (f: number) => sm(132, 146, f) * (1 - sm(336, 350, f));
 
 const City: React.FC<{ f: number; night: number; dim: number }> = ({ f, night, dim }) => {
@@ -110,12 +110,12 @@ const WalkScene: React.FC<{ f: number }> = ({ f }) => {
     const clA: V = [(cx - ax) / s, -300], clB: V = [(bx - cx) / s, -300];
     const aw = walkP(ax, ax - 445, s, 1, () => gy, { stride: 52 }).p, bw = walkP(bx, -(bx - 655), s, -1, () => gy, { stride: 52 }).p;
     const dip = sm(222, 236, f) * (1 - sm(250, 258, f));
-    const holdA: Pose = { ...aw, t: 0.08, hF: clA, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] }, holdB: Pose = { ...bw, t: 0.04, hF: clB, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] };
+    const holdA: Pose = { ...aw, t: 0.08, hF: clA, hB: [(bx - ax) / s - 40, -190], elb: [0, 1] }, holdB: Pose = { ...bw, t: 0.04, hF: clB, hB: [(bx - ax) / s - 40, -190], elb: [0, 1] };
     const pre = sm(136, 150, f);
-    aP = mixP(STAND_W(), u > 0 && dip < 0.01 ? holdA : { ...STAND_W(), hF: clA, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] }, pre);
-    bP = mixP(STAND_W(), u > 0 && dip < 0.01 ? holdB : { ...STAND_W(), hF: clB, hB: [(bx - ax) / s - 40, -190], elb: [0.4, -1] }, pre);
-    if (dip > 0.01) { aP = mixP(aP, { hip: [10, -190], t: 0.38, tilt: 0.1, fF: [70, 0], fB: [-46, 0], hF: [140, -300], hB: [150, -200], elb: [0.4, -1] }, dip);
-      bP = mixP(bP, { hip: [-20, -170], t: -0.75, tilt: -0.2, fF: [40, 0], fB: [-60, 0], hF: [-80, -460], hB: [-140, -420], elb: [0.4, -1] }, dip); }
+    aP = mixP(STAND_W(), u > 0 && dip < 0.01 ? holdA : { ...STAND_W(), hF: clA, hB: [(bx - ax) / s - 40, -190], elb: [0, 1] }, pre);
+    bP = mixP(STAND_W(), u > 0 && dip < 0.01 ? holdB : { ...STAND_W(), hF: clB, hB: [(bx - ax) / s - 40, -190], elb: [0, 1] }, pre);
+    if (dip > 0.01) { aP = mixP(aP, { hip: [10, -190], t: 0.38, tilt: 0.1, fF: [70, 0], fB: [-46, 0], hF: [(bx - ax) / s + 10, -215], hB: [(bx - ax) / s - 6, -200], elb: [0, 1] }, dip);
+      bP = mixP(bP, { hip: [-20, -170], t: -0.75, tilt: -0.2, fF: [40, 0], fB: [-60, 0], hF: [-80, -460], hB: [-140, -420], elb: [0, 1] }, dip); }
     aE = f < 146 ? { brow: 1, smile: 0.3 } : { brow: 0.8, grin: dip > 0.5, smile: 0.7, look: 0.4 }; bE = f < 146 ? { open: 0.5, brow: 0.8 } : { brow: 0.8, smile: 0.6, closed: dip > 0.5 };
   } else if (f < 346) { // disco
     aP = mixP(STAND_W(), DISCO(f, 0), sm(258, 266, f)); bP = mixP(STAND_W(), DISCO(f, 0), sm(258, 266, f)); aE = { grin: true, brow: 0.6 }; bE = { grin: true, brow: 0.6 };
