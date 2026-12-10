@@ -1,0 +1,205 @@
+
+// ================================================================ episode 5 — your brain at a job interview (part 1 / part 2)
+const JY = 1640, JS = 1.1, JM = 300, JI = 800, JDT = JY - 175 * JS, JZ0 = 1.5;
+const JBR1: V = [503, JDT], JBR2: V = [607, JDT];
+const j_mh: V = [JM + 36 * JS, JY - 332 * JS], j_ih: V = [JI - 36 * JS, JY - 332 * JS];
+const JOB_LK: Look = { hair: "#4A4256", shirt: "#FFFFFF", tie: "#2E4A8A", pocket: false, pants: "#2A3346", shoes: "#1C1C20", sole: "#0E0E10", belt: "#111114" };
+const HR_LK: Look = { hair: "#2A2226", bun: true, glasses: true, shirt: "#7A4A8A", collar: "shirt", skirt: "#2E3346", shoes: "#1C1C20", sole: "#0E0E10" };
+const SEATJ = (o: Partial<Pose> = {}): Pose => ({ hip: [0, -122], t: 0.1, tilt: 0.04, fF: [94, 0], fB: [78, 0], hF: [150, -178], hB: [124, -174], elb: [-0.2, 1], ...o });
+const Office: React.FC<{ f: number; tick: number }> = ({ f, tick }) => (<g>
+  <rect x={-200} y={-200} width={1500} height={JY + 200} fill="#C9D3DA" />
+  <rect x={-200} y={1300} width={1500} height={JY - 1300} fill="#B4C0C9" /><rect x={-200} y={1294} width={1500} height={10} fill="#8E9AA4" />
+  {/* window with city */}
+  <g transform="translate(150,620)">
+    <rect x={0} y={0} width={300} height={420} rx={8} fill="#9FD3F0" stroke="#5A6672" strokeWidth={14} />
+    {[[20, 210, 60], [86, 150, 50], [142, 250, 70], [218, 180, 60]].map(([x, h, w], i) => <rect key={i} x={x} y={420 - h} width={w} height={h} fill="#7FA6C2" />)}
+    {[[30, 230], [100, 300], [160, 200], [230, 260]].map(([x, y], i) => <rect key={i} x={x} y={y} width={14} height={18} fill="#EAF6FF" opacity={0.7} />)}
+    <line x1={150} y1={0} x2={150} y2={420} stroke="#5A6672" strokeWidth={10} /><line x1={0} y1={210} x2={300} y2={210} stroke="#5A6672" strokeWidth={10} />
+  </g>
+  {/* poster */}
+  <g transform="translate(700,640) rotate(1.5)">
+    <rect x={0} y={0} width={230} height={290} fill="#FFFFFF" stroke="#141A2A" strokeWidth={8} />
+    <rect x={18} y={18} width={194} height={180} fill="#F5C451" />
+    <path d="M30 190 L90 90 L120 130 L160 60 L200 190 Z" fill="#5A7AB0" stroke="#141A2A" strokeWidth={4} strokeLinejoin="round" />
+    <text x={115} y={250} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={36} fill="#141A2A">TEAMWORK</text>
+  </g>
+  {/* wall clock */}
+  <g transform="translate(578,760) scale(0.5)">
+    <circle r={110} fill="#FFFFFF" stroke="#141A2A" strokeWidth={12} />
+    {Array.from({ length: 12 }, (_, i) => <line key={i} x1={0} y1={-92} x2={0} y2={-78} stroke="#141A2A" strokeWidth={6} transform={`rotate(${i * 30})`} />)}
+    <line x1={0} y1={0} x2={0} y2={-56} stroke="#141A2A" strokeWidth={10} strokeLinecap="round" transform={`rotate(${tick / 12 + 60})`} />
+    <line x1={0} y1={0} x2={0} y2={-84} stroke="#C8423B" strokeWidth={6} strokeLinecap="round" transform={`rotate(${tick * 6})`} />
+    <circle r={9} fill="#141A2A" />
+  </g>
+  {/* plant */}
+  <g transform="translate(930,1640)">
+    {[-50, -20, 10, 40].map((a, i) => <path key={i} d={`M0 -150 Q${a} ${-260 - i * 20} ${a * 2} ${-330 - (i % 2) * 40}`} stroke="#3E8A4E" strokeWidth={26} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(f / 30 + i) * 2})`} />)}
+    <path d="M-60 -160 L60 -160 L46 0 L-46 0 Z" fill="#E8DCC8" stroke="#141A2A" strokeWidth={6} />
+  </g>
+  <rect x={-200} y={JY} width={1500} height={500} fill="#6E7A86" />
+</g>);
+const ChairJ: React.FC<{ x: number; face: number }> = ({ x, face }) => {
+  const sy = JY - 122 * JS, c = "#3A3F4A";
+  return (<g>
+    <rect x={x - 70} y={sy - 4} width={140} height={16} rx={6} fill={c} stroke="#141A2A" strokeWidth={4} />
+    <rect x={x - face * 78 - 9} y={sy - 250} width={18} height={258} rx={7} fill={c} stroke="#141A2A" strokeWidth={4} />
+    <rect x={x - 6} y={sy + 12} width={12} height={JY - sy - 30} fill="#23262F" />
+    <path d={`M${x - 60} ${JY - 6} L${x + 60} ${JY - 6}`} stroke="#23262F" strokeWidth={10} strokeLinecap="round" />
+  </g>);
+};
+const DeskJ: React.FC = () => (<g>
+  <rect x={418} y={JDT} width={284} height={24} rx={6} fill="#A8784A" stroke="#141A2A" strokeWidth={5} />
+  <rect x={430} y={JDT + 24} width={260} height={JY - JDT - 24} fill="#8E6440" stroke="#141A2A" strokeWidth={4} />
+  <rect x={448} y={JDT + 50} width={224} height={6} rx={3} fill="#6E4A2E" />
+  <g transform={`translate(676,${JDT})`}><path d="M-14 0 L-16 -40 L16 -40 L14 0 Z" fill="#FFFFFF" stroke="#141A2A" strokeWidth={4} /><path d="M16 -32 q14 2 12 14 q-2 10 -14 8" stroke="#141A2A" strokeWidth={4} fill="none" /></g>
+</g>);
+const Clipboard: React.FC<{ h: V }> = ({ h }) => (
+  <g transform={`translate(${h[0] - 26},${h[1] - 40}) rotate(-12)`} style={{ filter: "drop-shadow(0 0 2px rgba(12,8,14,0.9))" }}>
+    <rect x={-34} y={-50} width={68} height={92} rx={6} fill="#B08850" stroke="#141A2A" strokeWidth={4} />
+    <rect x={-26} y={-38} width={52} height={72} fill="#FFFFFF" />
+    {[0, 1, 2, 3].map((i) => <line key={i} x1={-18} y1={-24 + i * 16} x2={16} y2={-24 + i * 16} stroke="#9AA4B8" strokeWidth={3} />)}
+    <rect x={-12} y={-56} width={24} height={12} rx={3} fill="#8A8F9A" stroke="#141A2A" strokeWidth={3} />
+  </g>
+);
+const SeriesTop: React.FC<{ part: string }> = ({ part }) => (
+  <div style={{ position: "absolute", top: 96, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+    <div style={{ background: "#F5C451", border: "5px solid #141A2A", borderRadius: 40, padding: "6px 30px 8px", fontFamily: DISPLAY, fontWeight: 700, fontSize: 40, color: "#141A2A", transform: "rotate(-2deg)", boxShadow: "0 8px 20px rgba(0,0,0,0.35)" }}>🧠 your brain · ep. 5 · {part}</div>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 56, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>pov: your job interview</div>
+  </div>
+);
+const Smack: React.FC<{ x: number; y: number; f: number; at: number }> = ({ x, y, f, at }) => {
+  const k = f - at; if (k < 0 || k > 16) return null; const e = Easing.out(Easing.back(2.5))(Math.min(1, k / 5));
+  return (<g transform={`translate(${x},${y}) scale(${0.4 + 0.8 * e})`} opacity={1 - sm(10, 16, k)}>
+    <path d={Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2, r = i % 2 ? 26 : 62; return `${i ? "L" : "M"}${Math.cos(a) * r} ${Math.sin(a) * r}`; }).join(" ") + " Z"} fill="#FFE27A" stroke="#141A2A" strokeWidth={5} strokeLinejoin="round" />
+  </g>);
+};
+// shared scene renderer: both parts use the same room, only the beats differ
+type JobState = { mp: Pose; mex: Expr; ip: Pose; iex: Expr; b1: { x: number; y: number; m: BM; talk: number; sy: number; rot: number; behind: boolean; show: boolean };
+  b2?: { x: number; y: number; m: BM; talk: number; sy: number; rot: number; behind: boolean }; zoom: number; tick: number; sweatM: number; sweatB: number; dots?: number; smack?: number; confetti?: number; scrib: boolean };
+const JobScene: React.FC<{ f: number; st: JobState; children?: React.ReactNode; part: string }> = ({ f, st, children, part }) => {
+  const zoom = st.zoom;
+  const ihF = hw2(JI, JY, JS, -1, st.ip.hF ?? [0, 0]), ihB = hw2(JI, JY, JS, -1, st.ip.hB ?? [0, 0]);
+  const b1 = st.b1, b2 = st.b2;
+  const brain1 = b1.show ? <Brain x={b1.x} y={b1.y} s={0.7} f={f} m={b1.m} talk={b1.talk} sy={b1.sy} rot={b1.rot} /> : null;
+  const brain2 = b2 ? <g transform={`translate(${b2.x},0) scale(-1,1) translate(${-b2.x},0)`}><Brain x={b2.x} y={b2.y} s={0.7} f={f + 40} m={b2.m} talk={b2.talk} sy={b2.sy} rot={-b2.rot} gl /></g> : null;
+  return (<AbsoluteFill style={{ background: "#6E7A86", overflow: "hidden" }}>
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(540,1300) scale(${zoom}) translate(-560,-1360)`}>
+        <Office f={f} tick={st.tick} />
+        <ChairJ x={JM} face={1} /><ChairJ x={JI} face={-1} />
+        {b1.behind && brain1}{b2 && b2.behind && brain2}
+        <ManR x={JM} y={JY} s={JS} face={1} f={f} p={st.mp} ex={st.mex} lk={JOB_LK} />
+        <Rig2 x={JI} y={JY} s={JS} face={-1} f={f + 61} p={st.ip} ex={st.iex} lk={{ mitt: "#F6F1E7", scarf: false, ...HR_LK }} shadow={0.35} />
+        <Clipboard h={ihF} />
+        <line x1={ihB[0] + 4} y1={ihB[1] + 6} x2={ihB[0] - 22} y2={ihB[1] - 30} stroke="#141A2A" strokeWidth={7} strokeLinecap="round" />
+        <DeskJ />
+        {!b1.behind && brain1}{b2 && !b2.behind && brain2}
+        <Sweat x={j_mh[0] + 50} y={j_mh[1] - 40} f={f} o={st.sweatM} /><Sweat x={j_mh[0] - 44} y={j_mh[1] - 30} f={f + 9} o={st.sweatM} />
+        <Sweat x={b1.x + 40} y={b1.y - 140} f={f + 4} o={st.sweatB} />
+        {(st.dots ?? 0) > 0.01 && <text x={j_ih[0] - 10} y={j_ih[1] - 90} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={64} fill="#141A2A" opacity={st.dots}>{".".repeat(1 + (Math.floor(f / 10) % 3))}</text>}
+        {st.smack !== undefined && <Smack x={555} y={JDT - 150 * 0.7 - 70} f={f} at={st.smack} />}
+        {st.confetti !== undefined && f >= st.confetti && <g opacity={win(f, st.confetti, st.confetti + 120, 4, 20)}><Confetti f={f} n={30} /></g>}
+      </g>
+    </svg>
+    <SeriesTop part={part} />
+    {children}
+    <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,0.4) 100%)", pointerEvents: "none" }} />
+    <Grain f={f} />
+  </AbsoluteFill>);
+};
+// screen helpers (match JobScene camera)
+const jT = (q: V, z: number): V => [540 + (q[0] - 560) * z, 1300 + (q[1] - 1360) * z];
+const talkO = (f: number, a: number, b: number) => (f >= a && f < b ? 0.25 + 0.45 * Math.abs(Math.sin(f * 0.8)) : 0);
+const scribble = (f: number): V => [128 + Math.sin(f / 1.7) * 10, -236 + Math.cos(f / 2.3) * 6];
+const IP0 = (f: number, scrib: boolean) => SEATJ({ hF: [112, -262], elb: [0.4, 1], hB: scrib ? scribble(f) : [118, -200] });
+
+// ---------------------------------------------------------------- part 1
+export const JOB1_T = 474;
+export const JobP1: React.FC<{ still?: number }> = ({ still }) => {
+  useFonts();
+  const fr = useCurrentFrame(), f = still ?? fr; RF = f;
+  const g = f - 16, bp = popBrain(Math.max(0, g), [j_mh[0], j_mh[1] - 30], JBR1, 12, 30);
+  const z = JZ0 * (1 + 0.05 * sm(430, 470, f));
+  let mp = SEATJ(), mex: Expr = { smile: 0.6, look: 1, sweat: 0 };
+  if (f >= 104 && f < 186) { const k = Math.sin(f / 5); mp = SEATJ({ hF: [124 + k * 10, -236 - Math.abs(k) * 18], elb: [-0.2, 1] }); mex = { grin: true, open: talkO(f, 106, 180), look: 1 }; }
+  if (f >= 186 && f < 250) mex = { frown: 0.3, look: 1, brow: 0.4 };
+  if (f >= 312 && f < 352) { mp = SEATJ({ hF: [116, -262], elb: [-0.2, 1] }); mex = { smile: 1, look: 1, open: talkO(f, 314, 336) }; }
+  if (f >= 352) mex = { smile: 0.8, look: 1 };
+  if (f >= 430) { mp = mixP(SEATJ(), SEATJ({ t: -0.02, hF: [140, -196], hip: [-6, -124] }), sm(430, 444, f)); mex = { look: 1, open: 0.25 + 0.35 * sm(440, 470, f), brow: -0.5, smile: 0.4 }; }
+  const scrib = (f >= 120 && f < 186) || (f >= 318 && f < 350);
+  let iex: Expr = { smile: 0.5, look: 0 };
+  if (f < 56) iex = { smile: 0.5, open: talkO(f, -20, 40) };
+  if (f >= 104) iex = { brow: 0.6, open: 0.2, look: 0 };
+  if (f >= 190 && f < 250) iex = { smile: 0.3, open: talkO(f, 192, 236) };
+  if (f >= 318) iex = { brow: 0.5, look: 0 };
+  if (f >= 352 && f < 430) iex = { brow: 0.7, frown: 0.3, open: talkO(f, 354, 412) };
+  if (f >= 430) iex = { brow: 0.6, frown: 0.2 };
+  const bm: BM = f >= 50 && f < 104 ? { mode: "talk", look: -0.5 } : f >= 150 && f < 200 ? { mode: "yawn" } : f >= 250 && f < 312 ? { mode: "point", look: -0.6 } : f >= 430 ? { mode: "talk", look: -1 } : { mode: "idle", look: -0.6 };
+  const bt = (f >= 52 && f < 74) || (f >= 252 && f < 280) || (f >= 434 && f < 474) ? 1 : 0;
+  const shake = f >= 430 ? Math.sin(f * 1.7) * 3 : 0;
+  const st: JobState = {
+    mp, mex, ip: IP0(f, scrib), iex, zoom: z, tick: f * 0.6, scrib,
+    b1: { x: bp.x + shake, y: bp.y, m: bm, talk: bt, sy: bp.sy, rot: f >= 150 && f < 200 ? Math.sin(f / 3) * 6 : 0, behind: g < 8, show: g >= 0 },
+    sweatM: win(f, 440, 999, 6, 1), sweatB: win(f, 150, 210, 5, 5) + win(f, 430, 999, 5, 1),
+  };
+  const bTip = jT([bp.x + 6, JDT - 150], z), mTip = jT([j_mh[0] - 6, j_mh[1] - 84], z), iTip = jT([j_ih[0] + 10, j_ih[1] - 84], z);
+  return (<JobScene f={f} st={st} part="part 1">
+    <Say2 f={f} a={-30} b={56} text={"so… tell me\nabout yourself."} tip={iTip} right />
+    <Say2 f={f} a={50} b={104} text={"relax.\ni got this."} tip={bTip} size={50} />
+    <Say2 f={f} a={106} b={188} text={"hi. i'm a human.\ni have… bones."} tip={mTip} rate={0.7} />
+    <Say2 f={f} a={190} b={250} text={"what's your\nbiggest weakness?"} tip={iTip} right />
+    <Say2 f={f} a={250} b={312} text={"say honesty.\nclassic."} tip={bTip} size={48} />
+    <Say2 f={f} a={314} b={352} text={"honesty."} tip={mTip} size={60} />
+    <Say2 f={f} a={354} b={430} text={"i don't think honesty\nis a weakness."} tip={iTip} right rate={0.8} />
+    <Say2 f={f} a={434} b={999} text={"no no no\nno no—"} tip={bTip} size={48} tone="loud" />
+  </JobScene>);
+};
+export const JobP1Cover: React.FC = () => <JobP1 still={416} />;
+export const JobP1Full = withOutro(JobP1, JOB1_T, "what did he say?? 😳\nfollow for part 2", "brain", "send this to someone{BR}who'd say it anyway ↗", [74, 66]);
+
+// ---------------------------------------------------------------- part 2
+export const JOB2_T = 486;
+export const JobP2: React.FC<{ still?: number }> = ({ still }) => {
+  useFonts();
+  const fr = useCurrentFrame(), f = still ?? fr; RF = f;
+  const z = JZ0 * (1 + 0.07 * sm(150, 230, f) * (1 - sm(234, 250, f)));
+  // his brain: on the desk from the start; faints at 190, gets up at 268
+  const faint = sm(186, 196, f) * (1 - sm(266, 280, f));
+  const hi = sm(378, 392, f), b1x = lerp(JBR1[0] - 10, JBR1[0], hi);
+  // her brain pops out at 232
+  const g2 = f - 232, bp2 = popBrain(Math.max(0, g2), [j_ih[0], j_ih[1] - 30], JBR2, 12, 30);
+  let mp = SEATJ(), mex: Expr = { look: 1, open: 0.4, brow: -0.4, smile: 0.4 };
+  if (f >= 76 && f < 150) { mex = { look: 1, open: talkO(f, 78, 140), brow: 0 }; mp = SEATJ({ hF: [150, -180], hB: [128, -176] }); }
+  if (f >= 150) mex = { look: 1, smile: 0.2 };
+  if (f >= 200) mex = { look: 1, frown: 0.3, brow: -0.6 };
+  if (f >= 330) { mex = { look: 1, open: 0.8, brow: 1 }; }
+  if (f >= 356) { mex = { grin: true, look: 1 }; { const pump = Math.abs(Math.sin((f - 356) / 4)) * (1 - sm(392, 400, f)); mp = SEATJ({ hF: [120, -200 - 70 * pump], hB: [100, -196 - 60 * pump], hip: [0, -122 - 10 * pump], elb: [-0.2, 1] }); } }
+  let iex: Expr = { brow: 0.7, frown: 0.3, open: talkO(f, -30, 30) };
+  if (f >= 40) iex = { brow: 0.6, frown: 0.2 };
+  if (f >= 150) iex = { brow: 0, look: 0 };
+  if (f >= 232) iex = { brow: 0.3, look: 0, open: 0.3 };
+  if (f >= 280) iex = { smile: 0.4 };
+  if (f >= 330) iex = { smile: 0.9, open: talkO(f, 332, 354) };
+  if (f >= 360) iex = { grin: true };
+  const scrib = f >= 300 && f < 328;
+  const b1m: BM = f < 76 ? { mode: "talk", look: -1 } : f >= 150 && f < 186 ? { mode: "yawn" } : hi > 0 && f < 412 ? { mode: "point", look: 1 } : f >= 412 ? { mode: "dance" } : { mode: "idle", look: 0.4 };
+  const b2m: BM = f >= 268 && f < 330 ? { mode: "talk", look: 1 } : hi > 0 && f < 412 ? { mode: "point", look: 1 } : f >= 412 ? { mode: "dance" } : { mode: "idle", look: 1 };
+  const st: JobState = {
+    mp, mex, ip: IP0(f, scrib), iex, zoom: z, tick: f * 0.6, scrib,
+    b1: { x: b1x + (f < 76 ? Math.sin(f * 1.7) * 3 : 0), y: JBR1[1] - 34 * faint, m: b1m, talk: (f >= 30 && f < 70) ? 1 : 0, sy: 1 - 0.18 * hit(f, 196, 4, 0.9), rot: 88 * Easing.in(Easing.quad)(faint), behind: false, show: true },
+    b2: g2 >= 0 ? { x: bp2.x, y: bp2.y, m: b2m, talk: (f >= 270 && f < 300) ? 1 : 0, sy: bp2.sy, rot: 0, behind: g2 < 8 } : undefined,
+    sweatM: win(f, 160, 330, 8, 8), sweatB: win(f, 0, 186, 1, 4), dots: win(f, 160, 232, 10, 6), smack: 392, confetti: 392,
+  };
+  const bTip = jT([JBR1[0] + 6, JDT - 150], z), b2Tip = jT([JBR2[0] - 6, JDT - 150], z), mTip = jT([j_mh[0] - 6, j_mh[1] - 84], z), iTip = jT([j_ih[0] + 10, j_ih[1] - 84], z);
+  return (<JobScene f={f} st={st} part="part 2">
+    <Say2 f={f} a={-40} b={36} text={"i don't think honesty\nis a weakness."} tip={iTip} right />
+    <Say2 f={f} a={28} b={76} text={"don't.\nsay. it."} tip={bTip} size={48} tone="loud" />
+    <Say2 f={f} a={78} b={150} text={"i don't care\nwhat you think."} tip={mTip} rate={0.8} />
+    <Say2 f={f} a={150} b={186} text={"abort.\nABORT."} tip={bTip} size={46} />
+    <Say2 f={f} a={268} b={330} text={"i like him."} tip={b2Tip} size={48} right />
+    <Say2 f={f} a={332} b={378} text={"you're hired."} tip={iTip} right size={60} />
+    <EndText f={f} at={404} text={"brains do\nthe networking."} />
+  </JobScene>);
+};
+export const JobP2Cover: React.FC = () => <JobP2 still={120} />;
+export const JobP2Full = withOutro(JobP2, JOB2_T, "ep. 6?\nfollow 🧠", "brain", "send this to someone{BR}who'd say it anyway ↗");

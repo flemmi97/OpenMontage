@@ -89,3 +89,10 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 - Konzept: wortlose, satisfying Gelee-Clips (10–20 s, Loop) zum Wachsen, später 1-min-Folgen "a day in glub world".
 - Video 1: "don't touch the glub" (3x boop -> nope., Finger fliegt weg, Loop), 13 s, Texte: dont_touch_the_glub_texte.txt.
 - Abgelehnt: Mind-Tricks/Zaubereien ("Leute wollen nicht selber denken").
+
+## Brain ep. 5 "job interview" (Part 1/2) – 2026-12-10
+- job.part (Office, ChairJ, DeskJ, Clipboard, SeriesTop-Badge, JobScene, JobP1/JobP2 + Full/Cover); Brain.tsx = cat head brain ep moti walk job
+- Brain hat jetzt Prop `gl` (Brille, für ihr Hirn); FollowOutro/withOutro haben `sz` (Schriftgrößen)
+- SFX: scratchpad job_sfx.py -> assets/sfx_job1_full.wav, sfx_job2_full.wav (inkl. Outro)
+- Ausgabe: brain_job_interview_part1/2.mp4 (+cover, _texte.txt)
+- Lehre: Arme beim Gestikulieren mit elb [-0.2,1] und Hand auf Brusthöhe, sonst Arm über Gesicht

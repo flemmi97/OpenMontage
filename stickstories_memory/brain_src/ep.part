@@ -334,7 +334,7 @@ export const ExamCover: React.FC = () => <ExamShort still={770} />;
 
 // ================================================================ outro (follow CTA) appended to every episode
 export const OUT = 78;
-const FollowOutro: React.FC<{ f: number; sign: string; who?: "brain" | "moti"; share?: string }> = ({ f, sign, who = "brain", share = "send this to someone{BR}whose brain does this ↗" }) => {
+const FollowOutro: React.FC<{ f: number; sign: string; who?: "brain" | "moti"; share?: string; sz?: [number, number] }> = ({ f, sign, who = "brain", share = "send this to someone{BR}whose brain does this ↗", sz = [118, 84] }) => {
   const k = Easing.out(Easing.back(1.8))(Math.min(1, Math.max(0, f / 14))), by = lerp(2150, 1330, k);
   const land = hit(f, 14, 5, 0.9), sk = Easing.out(Easing.back(2.4))(Math.min(1, Math.max(0, (f - 8) / 12)));
   const tap = f >= 40 && f < 46, done = f >= 46, bk = Easing.out(Easing.back(2))(Math.min(1, Math.max(0, (f - 24) / 10)));
@@ -348,8 +348,8 @@ const FollowOutro: React.FC<{ f: number; sign: string; who?: "brain" | "moti"; s
     </svg>
     <div style={{ position: "absolute", top: 360, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: sm(8, 12, f) }}>
       <div style={{ background: "#FCFAF4", border: "7px solid #141A2A", borderRadius: 40, padding: "26px 64px 30px", transform: `rotate(-3deg) scale(${0.4 + 0.6 * sk})`, boxShadow: "0 18px 40px rgba(0,0,0,0.5)", textAlign: "center" }}>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 118, lineHeight: 1, color: "#141A2A" }}>{l1}</div>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 84, lineHeight: 1.1, color: "#E5536B", marginTop: 8 }}>{l2}</div>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: sz[0], lineHeight: 1, color: "#141A2A" }}>{l1}</div>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: sz[1], lineHeight: 1.1, color: "#E5536B", marginTop: 8 }}>{l2}</div>
       </div>
     </div>
     <div style={{ position: "absolute", top: 1400, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: sm(24, 28, f) }}>
@@ -361,10 +361,10 @@ const FollowOutro: React.FC<{ f: number; sign: string; who?: "brain" | "moti"; s
     <div style={{ position: "absolute", top: 1590, left: 40, right: 40, textAlign: "center", fontFamily: HAND, fontSize: 56, lineHeight: 1.15, color: "#FFFFFF", opacity: sm(34, 42, f), textShadow: "0 4px 14px rgba(0,0,0,0.9)" }}>{share.replace("{BR}", " ")}</div>
   </AbsoluteFill>);
 };
-const withOutro = (C: React.FC<{ still?: number }>, T: number, sign: string, who: "brain" | "moti" = "brain", share?: string): React.FC => () => {
+const withOutro = (C: React.FC<{ still?: number }>, T: number, sign: string, who: "brain" | "moti" = "brain", share?: string, sz?: [number, number]): React.FC => () => {
   const F = useCurrentFrame();
   if (F < T) return <C />;
-  return <AbsoluteFill><AbsoluteFill style={{ filter: `blur(${(7 * sm(0, 10, F - T)).toFixed(2)}px)`, transform: `scale(${1 + 0.04 * sm(0, 20, F - T)})` }}><C still={T - 1} /></AbsoluteFill><FollowOutro f={F - T} sign={sign} who={who} share={share} /></AbsoluteFill>;
+  return <AbsoluteFill><AbsoluteFill style={{ filter: `blur(${(7 * sm(0, 10, F - T)).toFixed(2)}px)`, transform: `scale(${1 + 0.04 * sm(0, 20, F - T)})` }}><C still={T - 1} /></AbsoluteFill><FollowOutro f={F - T} sign={sign} who={who} share={share} sz={sz} /></AbsoluteFill>;
 };
 export const BrainFull = withOutro(BrainShort, TOTAL, "part 2?\nfollow 🧠");
 export const ShowerFull = withOutro(ShowerShort, SHOWER_T, "part 3?\nfollow 🧠");
@@ -386,6 +386,25 @@ export const ShowerStory: React.FC = () => {
       </div>
     </div>}
     <div style={{ position: "absolute", bottom: 300, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "#FFFFFF", borderRadius: 18, padding: "16px 40px", fontFamily: DISPLAY, fontWeight: 700, fontSize: 48, color: "#141A2A", boxShadow: "0 8px 24px rgba(0,0,0,0.4)", transform: `scale(${1 + 0.06 * end * Math.sin(F / 3)})` }}>full video on my profile ↗</div>
+    </div>
+  </AbsoluteFill>);
+};
+export const EXSTORY_T = 375;
+export const ExamStory: React.FC = () => {
+  useFonts();
+  const F = useCurrentFrame(), src = Math.min(110 + F, 420), end = sm(310, 322, F);
+  const k = Easing.out(Easing.back(2))(Math.min(1, Math.max(0, (F - 312) / 12)));
+  return (<AbsoluteFill>
+    <AbsoluteFill style={{ filter: `blur(${(6 * end).toFixed(2)}px)` }}><ExamShort still={src} /></AbsoluteFill>
+    <AbsoluteFill style={{ background: "rgba(8,10,20,0.55)", opacity: end }} />
+    {F >= 310 && <div style={{ position: "absolute", top: 760, left: 0, right: 0, textAlign: "center", transform: `scale(${0.5 + 0.5 * k}) rotate(-3deg)` }}>
+      <div style={{ display: "inline-block", background: "#FCFAF4", border: "7px solid #141A2A", borderRadius: 40, padding: "26px 56px 30px", boxShadow: "0 18px 40px rgba(0,0,0,0.5)" }}>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 92, lineHeight: 1.05, color: "#141A2A" }}>22 min left…</div>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 70, lineHeight: 1.15, color: "#E5536B", marginTop: 6 }}>still no answer 😰</div>
+      </div>
+    </div>}
+    <div style={{ position: "absolute", bottom: 140, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <div style={{ background: "#FFFFFF", borderRadius: 18, padding: "16px 40px", fontFamily: DISPLAY, fontWeight: 700, fontSize: 48, color: "#141A2A", boxShadow: "0 8px 24px rgba(0,0,0,0.4)", transform: `scale(${1 + 0.06 * end * Math.sin(F / 3)})` }}>full video on my profile ↗</div>
     </div>
   </AbsoluteFill>);

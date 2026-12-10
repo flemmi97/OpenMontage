@@ -127,7 +127,7 @@ const Arm: React.FC<{ from: V; to: V; a?: number; noHand?: boolean }> = ({ from,
 
 // ---------------------------------------------------------------- the brain
 type BM = { mode: "idle" | "talk" | "dance" | "yawn" | "sleep" | "point"; look?: number };
-const Brain: React.FC<{ x: number; y: number; s: number; f: number; m: BM; rot?: number; talk?: number; sy?: number }> = ({ x, y, s, f, m, rot = 0, talk = 0, sy = 1 }) => {
+const Brain: React.FC<{ x: number; y: number; s: number; f: number; m: BM; rot?: number; talk?: number; sy?: number; gl?: boolean }> = ({ x, y, s, f, m, rot = 0, talk = 0, sy = 1, gl }) => {
   const dance = m.mode === "dance", sleep = m.mode === "sleep", yawn = m.mode === "yawn";
   const bob = sleep ? 0 : dance ? Math.abs(Math.sin(f / 4)) * -26 : Math.sin(f / 9) * 3;
   const sway = dance ? Math.sin(f / 8) * 10 : 0;
@@ -153,6 +153,7 @@ const Brain: React.FC<{ x: number; y: number; s: number; f: number; m: BM; rot?:
         : mo > 0 ? <ellipse cx={0} cy={28} rx={9} ry={3 + 8 * mo} fill="#5B1E25" stroke={INKD} strokeWidth={3} />
         : sleep ? <path d="M-6 28 Q0 32 6 28" stroke={INKD} strokeWidth={3} fill="none" strokeLinecap="round" />
         : <path d="M-12 24 Q0 36 14 24" stroke={INKD} strokeWidth={3.5} fill="none" strokeLinecap="round" />}
+      {gl && <g stroke={INKD} strokeWidth={3.5} fill="rgba(255,255,255,0.18)"><circle cx={-20} cy={2} r={16} /><circle cx={20} cy={2} r={16} /><path d="M-4 0 Q0 -4 4 0" fill="none" /></g>}
     </g>
   </g>);
 };
