@@ -96,3 +96,12 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 - SFX: scratchpad job_sfx.py -> assets/sfx_job1_full.wav, sfx_job2_full.wav (inkl. Outro)
 - Ausgabe: brain_job_interview_part1/2.mp4 (+cover, _texte.txt)
 - Lehre: Arme beim Gestikulieren mit elb [-0.2,1] und Hand auf Brusthöhe, sonst Arm über Gesicht
+
+## NEUE HAUPTSERIE: "he digs 1 meter every day" (digger) – ab 2026-12-10
+- Grund: Hirn-Videos bringen Likes, aber keine Follower. Gold-Video "1 meter from gold" = größter Hit (16k).
+- Konzept: Strichmann mit rotem Schal + Helm (= Profilbild) gräbt täglich 1 m. Zähler "day X · Y m deep".
+  Jede Folge: Mini-Ereignis + Rätsel-Faden + Zuschauer-Wahl (⛏️/🛑 kommentieren) -> nächste Folge startet mit "you chose: …".
+- Rätsel-Faden: day 1 Zettel "stop digging. it's not gold down there." -> "who wrote this?"
+- Code: remotion-composer/projects/digger/Dig.tsx (Kopie von onepct/One.tsx + Mine pile/ladder-Props), DigDay1, DIG1_T=640.
+  public: /home/user/OpenMontage/projects/digger/public, SFX: digger_src/dig1_sfx.py -> projects/digger/assets/sfx_day1.wav
+- Nur SFX, Musik legt der Nutzer in TikTok drunter.
