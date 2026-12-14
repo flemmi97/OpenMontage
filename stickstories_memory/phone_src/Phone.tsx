@@ -1168,7 +1168,7 @@ export const OneCover: React.FC = () => {
 };
 
 // ================================================================ series: "trapped in your phone" — ep. 1
-export const PH1_T = 790;
+export const PH1_T = 900;
 const FL = 1500, SP = 1.0, EDGE = 26;                 // floor, figure scale, glass inset
 const DOOR = { x: 600, w: 210, top: 1150 };            // door rect (world), centre x
 const HAIR_P = "#3A3346";
@@ -1292,13 +1292,13 @@ export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
     const point = sm(600, 612, f), jump = f >= 650 && f < 700 ? Math.max(0, Math.sin((f - 650) / 6 * Math.PI / 2.2)) * 70 * (1 - sm(690, 700, f)) : 0;
     y = FL - jump;
     p = f < 650 ? mixQ(STAND({ hF: [40, -200], hB: [-10, -200] }), STAND({ hF: [168, -330], hB: [-10, -200], elb: [-0.2, 1], t: 0.04 }), point)
-      : STAND({ hF: [110, -472], hB: [-150, -450], elb: [0.2, -1], fF: [38, -jump * 0.15], fB: [-30, -jump * 0.15] });
-    ex = f < 600 ? { open: 0.5, brow: -0.8, look: 0 } : f < 650 ? { smile: 0.6, brow: -0.3, look: 0.3, open: f > 612 && f < 640 ? 0.3 + 0.3 * Math.abs(Math.sin(f / 3)) : 0 } : { grin: true, look: 0 };
+      : mixQ(STAND({ hF: [110, -472], hB: [-150, -450], elb: [0.2, -1], fF: [38, -jump * 0.15], fB: [-30, -jump * 0.15] }), STAND({ hF: [34, -200], hB: [-14, -200] }), sm(716, 736, f));
+    ex = f < 600 ? { open: 0.5, brow: -0.8, look: 0 } : f < 650 ? { smile: 0.6, brow: -0.3, look: 0.3, open: f > 612 && f < 640 ? 0.3 + 0.3 * Math.abs(Math.sin(f / 3)) : 0 } : f < 770 ? { grin: true, look: 0 } : f < 800 ? { open: 0.45, brow: -0.7, look: 0 } : { grin: true, brow: 0.15, look: 0 };
   }
   // ---------- camera
   const headW = toW(540, FL, SP, 1, [15, -409]);
   const cam = camLerp(f, [[0, { k: 2.9, x: headW[0] + 10, y: headW[1] + 40 }], [118, { k: 2.9, x: headW[0] + 10, y: headW[1] + 40 }], [150, CW0],
-    [232, CW0], [256, CW1], [420, CW1], [470, { k: 1.5, x: 470, y: 1220 }], [540, { k: 1.65, x: 520, y: 1235 }], [600, { k: 1.5, x: 520, y: 1220 }]]);
+    [232, CW0], [256, CW1], [420, CW1], [470, { k: 1.5, x: 470, y: 1220 }], [540, { k: 1.65, x: 520, y: 1235 }], [600, { k: 1.5, x: 520, y: 1220 }], [770, { k: 1.5, x: 520, y: 1220 }], [806, { k: 1.42, x: 520, y: 1165 }]]);
   const light = sm(424, 438, f) * (0.85 + 0.15 * (f < 446 ? (Math.sin(f * 3) > 0 ? 1 : 0.3) : 1));
   const count = f >= 652 ? 9 : 8, bump = f >= 652 ? Math.exp(-(f - 652) / 6) : 0, doorOpen = f >= 652 ? 0.25 * sm(652, 680, f) : 0;
   const bonk = f >= 274 && f < 290 ? (1 - (f - 274) / 16) : 0;
@@ -1340,9 +1340,30 @@ export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
     <Txt f={f} top={230} lines={[{ t: "tap follow.", at: 612, gold: true, size: 100, out: 700 }]} />
     <Arrow o={sm(616, 636, f) * (1 - sm(694, 702, f))} f={f} />
     <Bubble text={"it worked!!"} x={hS[0] + 20} y={hS[1] - 130} o={fadeIn(f, 656, 6) * fadeOut(f, 700, 6)} size={60} />
-    <Txt f={f} top={230} lines={[{ t: "every follower opens", at: 704, size: 70 }, { t: "the door a little more.", at: 704, size: 70 }, { t: "how should he escape? 👇", at: 730, gold: true, size: 70 }]} />
+    <Txt f={f} top={230} lines={[{ t: "every follower opens", at: 704, size: 70, out: 760 }, { t: "the door a little more.", at: 704, size: 70, out: 760 }]} />
+    <Notif f={f} at={770} />
+    <Txt f={f} top={470} lines={[{ t: "follow if you want", at: 806, size: 66 }, { t: "to see attempt #2.", at: 806, gold: true, size: 78 }, { t: "how should he escape? 👇", at: 836, size: 58 }]} />
     <Grain f={f} /><Vignette />
   </AbsoluteFill>);
+};
+
+// phone-style notification banner teasing the next episode
+const Notif: React.FC<{ f: number; at: number }> = ({ f, at }) => {
+  if (f < at) return null;
+  const k = Math.min(1, spring({ frame: f - at, fps: 30, config: { damping: 14, stiffness: 120 } }));
+  const ding = f - at < 10 ? 1 + 0.04 * Math.sin((f - at) * 1.6) * (1 - (f - at) / 10) : 1;
+  return <div style={{ position: "absolute", left: 40, right: 40, top: -260 + 400 * k, transform: `scale(${ding})`, borderRadius: 44, padding: "26px 30px", background: "rgba(245,247,255,0.94)", boxShadow: "0 18px 50px rgba(0,0,0,0.55)", display: "flex", gap: 24, alignItems: "center" }}>
+    <svg width={104} height={104} viewBox="0 0 104 104" style={{ flexShrink: 0 }}>
+      <rect width={104} height={104} rx={26} fill="#121A38" />
+      <circle cx={52} cy={44} r={22} fill="#F4EEDF" /><path d="M30 40 Q52 12 74 40 Q52 30 30 40Z" fill={HAIR_P} />
+      <path d="M36 70 Q52 78 68 70 L64 92 L56 80 Z" fill={SCARF} />
+    </svg>
+    <div style={{ flex: 1, fontFamily: DISPLAY, color: "#141A30" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 32, fontWeight: 600, opacity: 0.55 }}><span>stickstories</span><span>now</span></div>
+      <div style={{ fontSize: 54, fontWeight: 700, lineHeight: 1.15 }}>escape attempt #2 🔓</div>
+      <div style={{ fontSize: 42, fontWeight: 600, lineHeight: 1.2, opacity: 0.82 }}>tomorrow he climbs out through your notifications.</div>
+    </div>
+  </div>;
 };
 const mixQ = (a: Pose, c: Pose, t: number): Pose => ({ hip: lv(a.hip, c.hip, t), t: lerp(a.t, c.t, t), tilt: lerp(a.tilt ?? 0, c.tilt ?? 0, t), fF: lv(a.fF, c.fF, t), fB: lv(a.fB, c.fB, t), hF: lv(a.hF ?? [24, -40], c.hF ?? [24, -40], t), hB: lv(a.hB ?? [0, -40], c.hB ?? [0, -40], t), elb: t < 0.5 ? a.elb : c.elb });
 export const PhoneEp1Cover: React.FC = () => <PhoneEp1 still={40} />;

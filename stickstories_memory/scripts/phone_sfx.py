@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/tmp/claude-0/s/886431615016/scratchpad')
 from sfxlib import *
-T=790; m=Mix(T,seed=31)
+T=900; m=Mix(T,seed=31)
 def noise(d): return m.rng.normal(0,1,int(SR*d))
 def knock(f0,g=0.5,pan=0):
     x=tt(0.18); body=np.sin(2*np.pi*(190+60*np.exp(-x/0.01))*x)*np.exp(-x/0.05)
@@ -52,5 +52,7 @@ pop(m,612,0.3)
 ding(m,652,0.25,1568); ding(m,655,0.18,2093); pop(m,652,0.3)
 x=tt(1.1); fq=140+40*np.sin(2*np.pi*1.7*x); m.add(lp(ss.sawtooth(2*np.pi*np.cumsum(fq)/SR),900)*np.sin(np.pi*x/1.1)*0.05,654,1,0.4) # door creak
 cheer(m,656,1.6,0.18); voice(m,658,"it worked",p=1.25,g=1.1)
-harp(m,704,0.05); pop(m,730,0.2)
+harp(m,704,0.05)
+ding(m,770,0.22,1319); ding(m,775,0.2,1760); x=tt(0.3); m.add(np.sin(2*np.pi*180*x)*np.exp(-x/0.08)*0.15,770)
+pop(m,806,0.22); pop(m,836,0.18)
 m.save('/tmp/claude-0/s/886431615016/scratchpad/phone_sfx.wav'); print('ok')
