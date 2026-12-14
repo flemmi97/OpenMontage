@@ -136,4 +136,11 @@ Was jetzt Standard ist (v2, Phone.tsx):
 - Knie-Richtung pro Pose steuerbar (`kn`), für Sitzen/Liegen `kn: [0.3,-1]` (sonst knickt das Knie in den Boden).
 - Arme nie übers Gesicht: Gesicht schaut lokal +x → Arme beim Fallen/Jubeln entweder unter Brusthöhe nach vorn ODER mit Ellbogen nach außen (`elb [1,0.1]`), Kopfreiben mit dem HINTEREN Arm (wird hinterm Kopf gezeichnet).
 - Zähler/Schilder dürfen nicht von Beinen/Händen verdeckt werden (Schloss höher gesetzt, Figur weiter weg).
-- QA-Ablauf: Kontaktbögen von ALLEN schnellen Bewegungen in 3–6-Frame-Abständen (`qa_stills.mjs` + `sheet.py`), nicht nur Standbilder pro Szene. Fertiges Video zusätzlich mit `ffmpeg fps=10,tile=8x4` prüfen.
+- **Arme müssen IMMER natürlich aussehen** (Nutzer: „bitte immer darauf achten, dass nichts komisch aussieht“):
+  - Ruhepose: Arme hängen fast gestreckt neben dem Körper (Hand ≈ Schulter + 158 nach unten, `[16,-186]`/`[-2,-186]`), NICHT angewinkelt an der Hüfte („Hände in die Hüfte“-Look).
+  - Gehen: Pendel-Arme aus der Schulter (gestreckt, ±0.42 rad), nicht angewinkelt.
+  - Umkippen wie ein Brett: Arme gestreckt am Körper anlegen, beim Liegen flach neben dem Körper.
+  - Aufprall: Arme fliegen nach hinten (Superman-Bauchklatscher), nie zur Brust.
+  - Übergänge (z. B. Hände oben → unten) seitlich AUSSEN am Körper vorbei führen (Bogen-Offset), nie quer über Brust/Gesicht interpolieren.
+  - Faustregel: Hand in Brusthöhe dicht am Körper = T-Rex = verboten.
+- QA-Ablauf: Kontaktbögen von ALLEN schnellen Bewegungen in 3–6-Frame-Abständen (`qa_stills.mjs` + `sheet.py`), nicht nur Standbilder pro Szene. Fertiges Video zusätzlich mit `ffmpeg fps=10,tile=8x4` prüfen. GANZES Video alle 4–8 Frames durchsehen (sheet8.py, 8 Spalten), nicht nur die geänderte Szene.

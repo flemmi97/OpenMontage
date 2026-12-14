@@ -1197,7 +1197,7 @@ const walkAt = (f: number, a: number, b: number, xa: number, xb: number, n: numb
   const F = footW(0), B = footW(1), bob = Math.abs(Math.sin(u * n * Math.PI)) * 6;
   const loc = (q: { x: number; lift: number }): V => [((q.x - x) / SP) * face, -q.lift];
   const swing = Math.sin(u * n * Math.PI);
-  return { x, p: STAND({ hip: [0, -201 + bob], t: 0.08 + 0.02 * Math.abs(swing), fF: loc(F), fB: loc(B), hF: [24 + swing * 46, -198 + 10 * Math.abs(swing)], hB: [-4 - swing * 46, -198 + 10 * Math.abs(swing)] }) };
+  return { x, p: STAND({ hip: [0, -201 + bob], t: 0.08 + 0.02 * Math.abs(swing), fF: loc(F), fB: loc(B), hF: [12 + Math.sin(0.42 * swing) * 158, -341 + Math.cos(0.42 * swing) * 158], hB: [12 - Math.sin(0.42 * swing) * 158, -341 + Math.cos(0.42 * swing) * 158] }) };
 };
 const RoomBg: React.FC<{ f: number; light: number; doorOpen: number }> = ({ f, light, doorOpen }) => {
   const dl = DOOR.x - DOOR.w / 2, dh = FL - DOOR.top;
@@ -1264,10 +1264,12 @@ const O1 = 24;                                         // everything after attem
 const CR = { k: 1.5, x: 440, y: 1220 };                // run-up camera
 const GLX = CR.x + (EDGE + 6 - 540) / CR.k;            // world x of the left glass
 const XR = 700;                                         // run-up spot
-const SPL: Pose = { hip: [0, -203], t: 0.1, tilt: 0, fF: [20, 0], fB: [0, 0], hF: [78, -300], hB: [72, -246], elb: [0.4, -1] };
+const SPL: Pose = { hip: [0, -203], t: 0.1, tilt: 0, fF: [20, 0], fB: [0, 0], hF: [-96, -226], hB: [-118, -214], elb: [-0.3, 1] };
 const X_HIT = GLX + (solve(SPL).hc[0] + 40) * SP;      // face flat on the glass
 const XL = 450;                                         // spot at the lock
 const FE = { fF: [22, 0] as V, fB: [-22, 0] as V };
+const armAt = (a: number, t: number, hipY: number, hipX = 0) => { const sh: V = [hipX + Math.sin(t) * 140 + 4, hipY - Math.cos(t) * 140], d: V = [Math.sin(a), Math.cos(a)], e = add(sh, [d[0] * 84, d[1] * 84]);
+  return { h: add(e, [Math.cos(a) * 74, -Math.sin(a) * 74]) as V, d }; };
 const runP = (ph: number): Pose => {
   const L = 62, leg = (j: number): V => { const q = (((ph + j * 0.5) % 1) + 1) % 1;
     if (q < 0.5) return [L - (q / 0.5) * 2 * L, 0];
@@ -1283,8 +1285,9 @@ const fallP = (th: number, f: number, flop: number): Pose => {
   const sn = Math.sin(th), cs = Math.cos(th), hip: V = [10 - 196 * sn, -196 * cs - 14 * sn], t = -th;
   const sh: V = [hip[0] + Math.sin(t) * 140 + 4, hip[1] - Math.cos(t) * 140];
   return { hip, t, tilt: 0, fF: [20, 0], fB: [0, 0], kn: [0.3, -1], elb: [0.4, -1],
-    hF: lv(add(sh, [Math.cos(t) * 110 - Math.sin(t) * 70 + 8 * Math.sin(f / 2), Math.sin(t) * 110 + Math.cos(t) * 70]), add(sh, [150, 6]), flop),
-    hB: lv(add(sh, [Math.cos(t) * 90 - Math.sin(t) * 90, Math.sin(t) * 90 + Math.cos(t) * 90 + 8 * Math.cos(f / 2)]), add(sh, [120, 6]), flop) };
+    // rigid plank: arms straight along the body (slightly apart so both read), then they flop onto the floor
+    hF: lv(add(sh, [-Math.sin(t - 0.22) * 158, Math.cos(t - 0.22) * 158]), add(sh, [160, 4]), flop),
+    hB: lv(add(sh, [-Math.sin(t + 0.12) * 158, Math.cos(t + 0.12) * 158]), add(sh, [154, 10]), flop), elbB: [0.4, -1] };
 };
 const SITP: Pose = { hip: [-150, -40], t: -0.25, tilt: 0.1, fF: [20, 0], fB: [0, 0], hF: [-215, -8], hB: [-230, -8], kn: [0.3, -1], elb: [0.4, -1] };
 type St = { x: number; y: number; face: number; p: Pose; ex: Expr; sq: number; spl: number };
@@ -1298,15 +1301,16 @@ const phSt = (f: number): St => {
     p = STAND({ hF: [74 + 14 * kk, -436 - 10 * kk], hB: [-44, -428], elb: [0.2, 1], t: 0.02 });
     ex = f < 40 ? { open: 0.6, brow: -0.9, sweat: 0.5, look: Math.sin(f / 5) > 0.6 ? -0.8 : 0 } : f < 92 ? { open: 0.35 + 0.3 * Math.abs(Math.sin(f / 3)), brow: -0.9, sweat: 0.5 } : { open: 0.2, brow: -0.6 };
   } else if (f < 236) { // steps back, talks, shrugs
-    const k = sm(120, 140, f), shrug = sm(176, 186, f) * (1 - sm(206, 216, f));
-    const talk = STAND({ hip: [0, -203 + breathe], hF: [60 + 10 * Math.sin(f / 5), -250], hB: [-30, -200], elb: [-0.2, 1] });
-    p = mixQ(mixQ(STAND({ hF: [74, -436], hB: [-44, -428], elb: [0.2, 1] }), talk, k), STAND({ hip: [0, -203 + breathe], t: 0.0, hF: [96, -238], hB: [-70, -236], elb: [0.3, 1] }), shrug);
+    const k = sm(120, 132, f), shrug = sm(176, 186, f) * (1 - sm(206, 216, f));
+    const talk = STAND({ hip: [0, -203 + breathe], hF: [30 + 14 * Math.sin(f / 5), -196], hB: [-2, -186], elb: [-0.6, 1] });
+    p = mixQ(mixQ(STAND({ hF: [74, -436], hB: [-44, -428], elb: [0.2, 1] }), talk, k), STAND({ hip: [0, -203 + breathe], t: 0.0, hF: [78, -196], hB: [-56, -198], elb: [-0.2, 1] }), shrug);
+    if (k > 0 && k < 1) { const o = 90 * Math.sin(Math.PI * k); p = { ...p, hF: add(p.hF!, [o, 0]), hB: add(p.hB!, [-o, 0]), elb: [0.6, 1], elbB: [-0.6, 1] }; } // arms swing down OUTSIDE the body
     ex = { open: 0.2 + 0.35 * Math.abs(Math.sin(f / 3.2)) * (f > 144 && f < 222 ? 1 : 0), brow: -0.5 - 0.3 * shrug, look: 0 };
   } else if (f < 262) { // walks right for a run-up
     const w = walkAt(f, 236, 262, 540, XR, 3, 1); x = w.x; p = w.p; ex = { smile: 0.5, brow: 0.2, look: -1 };
   } else if (f < 280) { // turns, scuffs the floor like a bull
     x = XR; face = -1; const c = sm(262, 268, f), sc = f > 268 ? Math.max(0, Math.sin((f - 268) / 6 * Math.PI)) : 0;
-    p = STAND({ hip: [0, -203 + 28 * c], t: 0.03 + 0.32 * c, fF: [22, 0], fB: [-22 - 40 * sc, -6 * sc], hF: [70, -262 + 20 * c], hB: [40, -250 + 20 * c], elb: [-0.3, 1] });
+    p = STAND({ hip: [0, -203 + 28 * c], t: 0.03 + 0.32 * c, fF: [22, 0], fB: [-22 - 40 * sc, -6 * sc], hF: armAt(-0.75, 0.03 + 0.32 * c, -203 + 28 * c).h, hB: armAt(0.9, 0.03 + 0.32 * c, -203 + 28 * c).h, elb: armAt(-0.75, 0, 0).d, elbB: armAt(0.9, 0, 0).d });
     ex = { grin: f > 270, smile: 0.4, brow: 0.6 }; sq = 0.06 * c;
   } else if (f < 308) { // sprint
     const u = (f - 280) / 28, D = XR - X_HIT, d = D * (0.35 * u * u + 0.65 * u);
@@ -1316,6 +1320,7 @@ const phSt = (f: number): St => {
   } else if (f < 340) { // plank fall backwards, bounce
     x = X_HIT; face = -1; const u = Math.min(1, (f - 312) / 18), th = (Math.PI / 2) * u * u;
     p = fallP(th, f, sm(332, 340, f));
+    if (f < 318) { const k = io((f - 312) / 6); p = { ...p, hF: lv(SPL.hF!, p.hF!, k), hB: lv(SPL.hB!, p.hB!, k) }; }
     if (f >= 330) p = { ...p, hip: [p.hip[0], p.hip[1] - 12 * Math.max(0, Math.sin(Math.PI * (f - 330) / 8))] };
     ex = { closed: true, frown: 0.6 }; spl = f < 318 ? 1 - (f - 312) / 6 : 0;
   } else if (f < 380) { x = X_HIT; face = -1; p = fallP(Math.PI / 2, f, 1); ex = { closed: f < 360, frown: 0.6, tired: 0.6 };
@@ -1326,12 +1331,12 @@ const phSt = (f: number): St => {
     ex = { frown: 0.7, brow: -0.6, tired: 0.5, closed: f < 390 };
   } else if (f < 470) { // gets up, dazed
     x = X_HIT; face = -1; const k = io(sm(420, 442, f)), stand = STAND({ fF: [20, 0], fB: [-30, 0], hip: [0, -203 + breathe] });
-    p = mixQ(SITP, stand, k); p = { ...p, t: p.t + 0.5 * Math.sin(Math.PI * k), fB: [lerp(0, -30, k), -20 * Math.sin(Math.PI * k)], hF: lv([-215, -8], [24, -190], k), hB: lv([-230, -8], [-10, -190], k) };
+    p = mixQ(SITP, stand, k); p = { ...p, t: p.t + 0.5 * Math.sin(Math.PI * k), fB: [lerp(0, -30, k), -20 * Math.sin(Math.PI * k)], hF: lv([-215, -8], [16, -186], k), hB: lv([-230, -8], [-2, -186], k) };
     p = { ...p, t: p.t + 0.04 * Math.sin(f / 5) };
     ex = { frown: 0.5, brow: -0.6, tired: 0.4 };
     const g = f - O1;
     if (g >= 424) { face = 1; const hop = g >= 430 && g < 440 ? Math.sin(Math.PI * (g - 430) / 10) : 0; y = FL - 26 * hop;
-      p = STAND({ fF: [30, 0], fB: [-20, 0], hF: lv([24, -190], [70, -270], sm(428, 434, g)), hB: lv([-10, -190], [-50, -268], sm(428, 434, g)), hip: [0, -203 + breathe], elb: [-0.2, 1] });
+      p = STAND({ fF: [30, 0], fB: [-20, 0], hF: lv([16, -186], [96, -176], sm(428, 434, g)), hB: lv([-2, -186], [-78, -180], sm(428, 434, g)), hip: [0, -203 + breathe], elb: [0.6, 1] });
       ex = { open: g < 440 ? 0.85 : 0.4, brow: -0.8, look: 1 }; sq = -0.1 * hop; }
   } else {
     const g = f - O1;
@@ -1340,11 +1345,11 @@ const phSt = (f: number): St => {
       x = XL; const reach = sm(496, 506, g), pull = g >= 510 && g < 550 ? Math.sin(Math.PI * 3 * (g - 510) / 40) ** 2 : 0, rel = sm(552, 566, g);
       const BR: Pose = { hip: [0, -185], t: 0.05, ...FE, hF: [116, -235], hB: [108, -228], elb: [-0.2, 1] };
       const LN: Pose = { hip: [-16, -180], t: -0.1, tilt: 0.12, ...FE, hF: [116, -235], hB: [108, -228], elb: [-0.2, 1] };
-      p = mixQ(mixQ(mixQ(STAND({ ...FE, hF: [24, -190], hB: [-10, -190] }), BR, reach), LN, pull), STAND({ ...FE, hip: [0, -203 + breathe], hF: [30, -196], hB: [-10, -196] }), rel);
+      p = mixQ(mixQ(mixQ(STAND({ ...FE, hF: [16, -186], hB: [-2, -186] }), BR, reach), LN, pull), STAND({ ...FE, hip: [0, -203 + breathe], hF: [16, -186], hB: [-2, -186] }), rel);
       ex = pull > 0.5 ? { closed: true, frown: 0.8, sweat: 0.8 } : { frown: 0.5, brow: -0.4, open: 0.3, look: 1, sweat: g > 520 ? 0.6 : 0 };
     } else { // turns to you, points + jabs, celebrates
       x = XL; const point = sm(600, 612, g), jab = g >= 612 && g < 648 ? Math.max(0, Math.sin((g - 612) / 2.6)) : 0, toe = g >= 612 && g < 648 ? Math.abs(Math.sin(g / 4)) : 0;
-      if (g < 650) { p = mixQ(STAND({ ...FE, hip: [0, -203 + breathe], hF: [40, -200], hB: [-10, -200] }), STAND({ ...FE, hip: [0, -203 - 7 * toe], hF: [168 + 16 * jab, -330 - 6 * jab], hB: [-10, -200], elb: [-0.2, 1], t: 0.04 }), point);
+      if (g < 650) { p = mixQ(STAND({ ...FE, hip: [0, -203 + breathe], hF: [16, -186], hB: [-2, -186] }), STAND({ ...FE, hip: [0, -203 - 7 * toe], hF: [168 + 16 * jab, -330 - 6 * jab], hB: [-2, -186], elb: [-0.2, 1], t: 0.04 }), point);
         ex = g < 600 ? { open: 0.5, brow: -0.8, look: 0 } : { smile: 0.6, brow: -0.3, look: 0.3, open: g > 612 && g < 640 ? 0.3 + 0.3 * Math.abs(Math.sin(g / 3)) : 0 };
       } else {
         const crouch = sm(650, 656, g) * (1 - sm(656, 659, g)), j1 = g >= 656 && g < 674 ? Math.sin(Math.PI * (g - 656) / 18) : 0, j2 = g >= 682 && g < 694 ? Math.sin(Math.PI * (g - 682) / 12) : 0;
@@ -1352,7 +1357,7 @@ const phSt = (f: number): St => {
         const air = Math.max(j1, j2);
         y = FL - 120 * j1 - 50 * j2;
         const up = STAND({ hip: [0, -203 + 30 * land + 26 * crouch], t: 0.03 + 0.2 * (crouch + land), fF: [22 + 18 * air, -60 * air], fB: [-22 - 10 * air, -48 * air], hF: [146, -462], hB: [-150, -450], elb: [1, 0.1] });
-        const rest = STAND({ ...FE, hip: [0, -203 + breathe], hF: [34, -200], hB: [-14, -200] });
+        const rest = STAND({ ...FE, hip: [0, -203 + breathe], hF: [16, -186], hB: [-2, -186] });
         p = mixQ(up, rest, sm(716, 736, g));
         sq = 0.16 * land - 0.1 * (g >= 656 && g < 662 ? 1 - (g - 656) / 6 : 0);
         ex = g < 794 ? { grin: true, look: 0 } : g < 824 ? { open: 0.45, brow: -0.7, look: 0, up: 1 } : { grin: true, brow: 0.15, look: 0 };
