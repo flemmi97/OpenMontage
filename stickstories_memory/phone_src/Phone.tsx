@@ -738,8 +738,8 @@ const ik2 = (A: V, T: V, L1: number, L2: number, pref: V) => {
   const sc = (m: V) => (m[0] - A[0]) * pref[0] + (m[1] - A[1]) * pref[1];
   return { m: sc(cand[0]) >= sc(cand[1]) ? cand[0] : cand[1], e: [A[0] + (dx / d0) * d, A[1] + (dy / d0) * d] as V };
 };
-type Pose = { hip: V; t: number; tilt?: number; hF?: V; hB?: V; fF: V; fB: V; elb?: V };
-type Expr = { smile?: number; frown?: number; grin?: boolean; open?: number; brow?: number; closed?: boolean; look?: number; tired?: number; sweat?: number };
+type Pose = { hip: V; t: number; tilt?: number; hF?: V; hB?: V; fF: V; fB: V; elb?: V; kn?: V };
+type Expr = { smile?: number; frown?: number; grin?: boolean; open?: number; brow?: number; closed?: boolean; look?: number; tired?: number; sweat?: number; up?: number };
 type PickS = { G: V; a: number };
 const solve = (p: Pose) => {
   const u: V = [Math.sin(p.t), -Math.cos(p.t)], ht = p.t + (p.tilt ?? 0);
@@ -762,13 +762,14 @@ const PickL: React.FC<{ k: PickS; o?: number }> = ({ k, o = 1 }) => {
   </g>);
 };
 // the character rig: two-bone IK for arms + legs, helmet with lamp
-const Rig: React.FC<{ x: number; y: number; s?: number; face?: number; f: number; p: Pose; ex?: Expr; helmet?: boolean; hair?: string; scarf?: boolean; bandage?: boolean; pick?: PickS; ghosts?: PickS[]; nugget?: number; shadow?: number }> =
-  ({ x, y, s = S0, face = 1, f, p, ex = {}, helmet = true, hair = "#4A4256", scarf = true, bandage, pick, ghosts = [], nugget = 0, shadow = 1 }) => {
+const Rig: React.FC<{ x: number; y: number; s?: number; face?: number; f: number; p: Pose; ex?: Expr; helmet?: boolean; hair?: string; scarf?: boolean; bandage?: boolean; pick?: PickS; ghosts?: PickS[]; nugget?: number; shadow?: number; wind?: number }> =
+  ({ x, y, s = S0, face = 1, f, p, ex = {}, helmet = true, hair = "#4A4256", scarf = true, bandage, pick, ghosts = [], nugget = 0, shadow = 1, wind = 0 }) => {
+  const wv = Math.max(-0.4, Math.min(1.3, wind)), eu = -(ex.up ?? 0) * 6;
   const { sh, nk, hc, ht } = solve(p);
   const hF = p.hF ?? [sh[0] + 14, sh[1] + 150], hB = p.hB ?? [sh[0] - 8, sh[1] + 150];
   const ep = p.elb ?? [-0.25, 1];
   const aF = ik2(sh, hF, 84, 78, ep), aB = ik2(sh, hB, 84, 78, ep);
-  const lF = ik2([p.hip[0] + 6, p.hip[1]], p.fF, 106, 102, [1, 0.1]), lB = ik2([p.hip[0] - 6, p.hip[1]], p.fB, 106, 102, [1, 0.1]);
+  const lF = ik2([p.hip[0] + 6, p.hip[1]], p.fF, 106, 102, p.kn ?? [1, 0.1]), lB = ik2([p.hip[0] - 6, p.hip[1]], p.fB, 106, 102, p.kn ?? [1, 0.1]);
   const st = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const, strokeWidth: 12 };
   const blink = ((f + 37) % 140) < 4 ? 0.12 : 1, br = ex.brow ?? 0, lk = ex.look ?? 0;
   const foot = (l: { e: V }, c: string) => <path d={`M${l.e[0] - 4} ${l.e[1]} l22 0`} stroke={c} {...st} strokeWidth={13} />;
@@ -784,14 +785,14 @@ const Rig: React.FC<{ x: number; y: number; s?: number; face?: number; f: number
         <path d={`M${p.hip[0]} ${p.hip[1]} Q${(p.hip[0] + sh[0]) / 2 + 10 * Math.cos(p.t)} ${(p.hip[1] + sh[1]) / 2 + 6 * Math.sin(p.t)} ${sh[0]} ${sh[1]} L${nk[0]} ${nk[1]}`} stroke={CREAM} {...st} strokeWidth={14} />
         <path d={`M${p.hip[0] + 6} ${p.hip[1]} L${lF.m[0]} ${lF.m[1]} L${lF.e[0]} ${lF.e[1]}`} stroke={CREAM} {...st} />{foot(lF, CREAM)}
         {scarf && <path d={`M${nk[0] - 18} ${nk[1] + 10} Q${nk[0]} ${nk[1] + 24} ${nk[0] + 20} ${nk[1] + 8}`} stroke={SCARF} strokeWidth={14} fill="none" strokeLinecap="round" />}
-        {scarf && <path d={`M${nk[0] - 10} ${nk[1] + 16} Q${nk[0] - 28 - 6 * Math.sin(f / 9)} ${nk[1] + 46} ${nk[0] - 34 - 8 * Math.sin(f / 7)} ${nk[1] + 78}`} stroke={SCARF} strokeWidth={12} fill="none" strokeLinecap="round" />}
+        {scarf && <path d={`M${nk[0] - 10} ${nk[1] + 16} Q${nk[0] - 28 - 6 * Math.sin(f / 9) - 40 * wv} ${nk[1] + 46 - 26 * wv} ${nk[0] - 34 - 8 * Math.sin(f / 7) - 84 * wv} ${nk[1] + 78 - 70 * wv + 10 * wv * Math.sin(f * 1.7)}`} stroke={SCARF} strokeWidth={12} fill="none" strokeLinecap="round" />}
         <g transform={`translate(${hc[0]},${hc[1]}) rotate(${ht / DEG})`}>
           <ellipse cx={0} cy={0} rx={40} ry={46} fill={SKIN} stroke={CREAM} strokeWidth={5} />
           {!helmet && <path d="M-40 -12 Q-34 -52 4 -48 Q36 -46 40 -16 Q14 -32 -40 -12 Z" fill={hair} />}
           {[-1, 1].map((k) => { const ex0 = 2 + k * 15 + lk * 4;
             return (<g key={k}>
-              {ex.closed ? <path d={`M${ex0 - 7} 0 Q${ex0} 7 ${ex0 + 7} 0`} stroke={INKD} strokeWidth={3.5} fill="none" strokeLinecap="round" />
-                : <ellipse cx={ex0} cy={0} rx={4.8} ry={6.4 * blink} fill={INKD} />}
+              {ex.closed ? <path d={`M${ex0 - 7} ${eu} Q${ex0} ${7 + eu} ${ex0 + 7} ${eu}`} stroke={INKD} strokeWidth={3.5} fill="none" strokeLinecap="round" />
+                : <ellipse cx={ex0} cy={eu} rx={4.8} ry={6.4 * blink} fill={INKD} />}
               <path d={k < 0 ? `M${ex0 - 8} -13 L${ex0 + 7} ${-13 + br * 5}` : `M${ex0 - 7} ${-13 + br * 5} L${ex0 + 8} -13`} stroke={INKD} strokeWidth={3.6} strokeLinecap="round" />
               {(ex.tired ?? 0) > 0 && <path d={`M${ex0 - 8} 10 Q${ex0} 15 ${ex0 + 8} 10`} stroke="#7B6A9E" strokeWidth={2 + 2.5 * (ex.tired ?? 0)} fill="none" strokeLinecap="round" opacity={0.4 + 0.6 * (ex.tired ?? 0)} />}
             </g>); })}
@@ -1168,10 +1169,11 @@ export const OneCover: React.FC = () => {
 };
 
 // ================================================================ series: "trapped in your phone" — ep. 1
-export const PH1_T = 900;
+export const PH1_T = 924;
 const FL = 1500, SP = 1.0, EDGE = 26;                 // floor, figure scale, glass inset
 const DOOR = { x: 600, w: 210, top: 1150 };            // door rect (world), centre x
 const HAIR_P = "#3A3346";
+const ICONS = ["#3B5BDB", "#2F9E77", "#E8590C", "#AE3EC9", "#1C7ED6", "#F08C00", "#C2255C", "#0CA678"];
 const CW0 = { k: 1.5, x: 540, y: 1220 }, CW1 = { k: 1.5, x: 420, y: 1220 };
 const X_IMP = CW1.x + (EDGE + 8 - 540) / CW1.k + 56;           // head touches the left glass
 const Y_IMP = FL - Math.sin(Math.PI * 0.9) * 300 - 80;
@@ -1189,19 +1191,22 @@ const walkAt = (f: number, a: number, b: number, xa: number, xb: number, n: numb
     let pos = (j === 0 ? xa + face * half : xa - face * half), lift = 0;
     for (let k = 0; k < n; k++) { if (k % 2 !== j) continue;
       const s0 = a + (k / n) * T, s1 = a + ((k + 1) / n) * T, tgt = lerp(xa, xb, (k + 1) / n) + face * (k === n - 1 || k === n - 2 ? (j === 0 ? half : -half) : half * 1.6);
-      if (f >= s1) pos = tgt; else if (f > s0) { const q = (f - s0) / (s1 - s0); lift = Math.sin(Math.PI * q) * 26; pos = lerp(pos, tgt, 0.5 - 0.5 * Math.cos(Math.PI * q)); break; } else break; }
+      if (f >= s1) pos = tgt; else if (f > s0) { const q = (f - s0) / (s1 - s0); lift = Math.sin(Math.PI * q) * 36; pos = lerp(pos, tgt, 0.5 - 0.5 * Math.cos(Math.PI * q)); break; } else break; }
     return { x: pos, lift };
   };
   const F = footW(0), B = footW(1), bob = Math.abs(Math.sin(u * n * Math.PI)) * 6;
   const loc = (q: { x: number; lift: number }): V => [((q.x - x) / SP) * face, -q.lift];
   const swing = Math.sin(u * n * Math.PI);
-  return { x, p: STAND({ hip: [0, -203 + bob], t: 0.06, fF: loc(F), fB: loc(B), hF: [24 + swing * 26, -196], hB: [-4 - swing * 26, -196] }) };
+  return { x, p: STAND({ hip: [0, -201 + bob], t: 0.08 + 0.02 * Math.abs(swing), fF: loc(F), fB: loc(B), hF: [24 + swing * 46, -198 + 10 * Math.abs(swing)], hB: [-4 - swing * 46, -198 + 10 * Math.abs(swing)] }) };
 };
 const RoomBg: React.FC<{ f: number; light: number; doorOpen: number }> = ({ f, light, doorOpen }) => {
   const dl = DOOR.x - DOOR.w / 2, dh = FL - DOOR.top;
   return (<g>
     <rect x={-800} y={-400} width={2700} height={2900} fill="#121A38" />
     {Array.from({ length: 30 }, (_, i) => Array.from({ length: 34 }, (_, j) => <circle key={`${i}-${j}`} cx={-300 + i * 60} cy={200 + j * 60} r={2.2} fill="#2E3A6A" opacity={0.7} />))}
+    {Array.from({ length: 7 }, (_, i) => Array.from({ length: 4 }, (_, j) => { const cx = -230 + i * 190, cy = 660 + j * 190, c = ICONS[(i * 3 + j * 5) % ICONS.length], g = (i + j * 2) % 4;
+      return <g key={`ic${i}-${j}`} opacity={0.13 + 0.3 * light}><rect x={cx - 64} y={cy - 64} width={128} height={128} rx={32} fill={c} />
+        {g === 0 ? <circle cx={cx} cy={cy} r={30} fill="none" stroke="#fff" strokeWidth={10} opacity={0.6} /> : g === 1 ? <path d={`M${cx - 34} ${cy - 24} h68 v40 h-40 l-18 16 v-16 h-10 Z`} fill="#fff" opacity={0.6} /> : g === 2 ? <path d={`M${cx - 10} ${cy + 26} a14 12 0 1 1 0 -1 V${cy - 34} l30 -8 v12 l-26 7`} fill="#fff" opacity={0.6} /> : <path d={`M${cx - 30} ${cy - 22} h60 v44 h-60 Z M${cx - 12} ${cy - 22} v-8 h24 v8`} fill="none" stroke="#fff" strokeWidth={8} opacity={0.6} />}</g>; }))}
     <rect x={-800} y={FL} width={2700} height={800} fill="#0B1028" /><line x1={-800} y1={FL} x2={1900} y2={FL} stroke="#3A4A8A" strokeWidth={4} />
     {/* door: hidden in the dark until the light comes on */}
     <g opacity={light}>
@@ -1219,7 +1224,7 @@ const RoomBg: React.FC<{ f: number; light: number; doorOpen: number }> = ({ f, l
   </g>);
 };
 const LockSign: React.FC<{ f: number; n: number; light: number; shake: number; bump: number }> = ({ f, n, light, shake, bump }) => (
-  <g transform={`translate(${DOOR.x + Math.sin(f * 2.3) * shake * 6},${DOOR.top + 250}) scale(${1 + 0.18 * bump})`} opacity={light}>
+  <g transform={`translate(${DOOR.x + Math.sin(f * 2.3) * shake * 6},${DOOR.top + 190}) scale(${1 + 0.18 * bump})`} opacity={light}>
     <path d="M-34 -40 L-34 -66 Q-34 -104 0 -104 Q34 -104 34 -66 L34 -40" stroke="#C9CED8" strokeWidth={14} fill="none" />
     <rect x={-86} y={-44} width={172} height={124} rx={18} fill="#F5C451" stroke="#141A2A" strokeWidth={6} />
     <text x={0} y={22} textAnchor="middle" fontFamily={DISPLAY} fontWeight={700} fontSize={58} fill="#141A2A">{n}/100</text>
@@ -1254,65 +1259,141 @@ const Arrow: React.FC<{ o: number; f: number }> = ({ o, f }) => o <= 0.01 ? null
     <path d={`M${948 + Math.sin(f / 4) * 6} ${990 + Math.sin(f / 4) * 6} l-44 -6 M${948 + Math.sin(f / 4) * 6} ${990 + Math.sin(f / 4) * 6} l-6 -44`} stroke="#FFFFFF" strokeWidth={10} strokeLinecap="round" opacity={Math.min(1, o * 2 - 1)} />
   </svg>
 );
-export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
-  useFonts();
-  const fr = useCurrentFrame(), f = still ?? fr;
-  const KNOCKS = [6, 18, 30, 62, 72, 82];
-  // ---------- character state
-  let x = 540, y = FL, face = 1, p: Pose = STAND(), ex: Expr = { open: 0.5, brow: 1 };
-  const knockK = (t: number) => KNOCKS.reduce((a, k) => a + (t >= k - 4 && t < k + 4 ? Math.sin(Math.PI * (t - k + 4) / 8) : 0), 0);
-  if (f < 120) { // close-up at the glass, knocking
+// ---------- v2 motion library: run cycle, plank fall, sit-up, squash & stretch
+const O1 = 24;                                         // everything after attempt #1 is shifted by this
+const CR = { k: 1.5, x: 440, y: 1220 };                // run-up camera
+const GLX = CR.x + (EDGE + 6 - 540) / CR.k;            // world x of the left glass
+const XR = 700;                                         // run-up spot
+const SPL: Pose = { hip: [0, -203], t: 0.1, tilt: 0, fF: [20, 0], fB: [0, 0], hF: [78, -300], hB: [72, -246], elb: [0.4, -1] };
+const X_HIT = GLX + (solve(SPL).hc[0] + 40) * SP;      // face flat on the glass
+const XL = 450;                                         // spot at the lock
+const FE = { fF: [22, 0] as V, fB: [-22, 0] as V };
+const runP = (ph: number): Pose => {
+  const L = 62, leg = (j: number): V => { const q = (((ph + j * 0.5) % 1) + 1) % 1;
+    if (q < 0.5) return [L - (q / 0.5) * 2 * L, 0];
+    const r = (q - 0.5) / 0.5; return [-L + 2 * L * (0.5 - 0.5 * Math.cos(Math.PI * r)), -Math.sin(Math.PI * r) * 74]; };
+  const c = Math.cos(2 * Math.PI * ph), bob = 8 * Math.cos(4 * Math.PI * ph);
+  return { hip: [10, -190 + bob], t: 0.34, tilt: -0.12, fF: leg(0), fB: leg(1), hF: lv([-80, -226], [96, -296], 0.5 - 0.5 * c), hB: lv([-80, -226], [96, -296], 0.5 + 0.5 * c), elb: [-0.3, 1] };
+};
+const fallP = (th: number, f: number, flop: number): Pose => {
+  const sn = Math.sin(th), cs = Math.cos(th), hip: V = [10 - 196 * sn, -196 * cs - 14 * sn], t = -th;
+  const sh: V = [hip[0] + Math.sin(t) * 140 + 4, hip[1] - Math.cos(t) * 140];
+  return { hip, t, tilt: 0, fF: [20, 0], fB: [0, 0], kn: [0.3, -1], elb: [0.4, -1],
+    hF: lv(add(sh, [Math.cos(t) * 110 - Math.sin(t) * 70 + 8 * Math.sin(f / 2), Math.sin(t) * 110 + Math.cos(t) * 70]), add(sh, [150, 6]), flop),
+    hB: lv(add(sh, [Math.cos(t) * 90 - Math.sin(t) * 90, Math.sin(t) * 90 + Math.cos(t) * 90 + 8 * Math.cos(f / 2)]), add(sh, [120, 6]), flop) };
+};
+const SITP: Pose = { hip: [-150, -40], t: -0.25, tilt: 0.1, fF: [20, 0], fB: [0, 0], hF: [-215, -8], hB: [-230, -8], kn: [0.3, -1], elb: [0.4, -1] };
+type St = { x: number; y: number; face: number; p: Pose; ex: Expr; sq: number; spl: number };
+const phSt = (f: number): St => {
+  const KN = [6, 18, 30, 62, 72, 82];
+  const knockK = (t: number) => KN.reduce((a, k) => a + (t >= k - 4 && t < k + 4 ? Math.sin(Math.PI * (t - k + 4) / 8) : 0), 0);
+  const breathe = Math.sin(f / 9) * 2.5;
+  let x = 540, y = FL, face = 1, p: Pose = STAND(), ex: Expr = {}, sq = 0, spl = 0;
+  if (f < 120) {
     const kk = knockK(f);
     p = STAND({ hF: [74 + 14 * kk, -436 - 10 * kk], hB: [-44, -428], elb: [0.2, 1], t: 0.02 });
-    ex = f < 40 ? { open: 0.6, brow: -0.9, sweat: 0.5 } : f < 92 ? { open: 0.35 + 0.3 * Math.abs(Math.sin(f / 3)), brow: -0.9, sweat: 0.5 } : { open: 0.2, brow: -0.6 };
-  } else if (f < 230) { // steps back, talks to you
-    const k = sm(120, 140, f); p = mixQ(STAND({ hF: [74, -436], hB: [-44, -428], elb: [0.2, 1] }), STAND({ hF: [60 + 10 * Math.sin(f / 5), -250], hB: [-30, -200], elb: [-0.2, 1] }), k);
-    ex = { open: 0.2 + 0.35 * Math.abs(Math.sin(f / 3.2)) * (f > 140 && f < 220 ? 1 : 0), brow: -0.5, look: 0 };
-  } else if (f < 420) { // attempt #1: leap into the left glass, slide down, sit, get up
-    face = -1;
-    const crouch = sm(232, 250, f) * (1 - sm(250, 256, f));
-    if (f < 256) { p = STAND({ hip: [0, -203 + 60 * crouch], t: 0.03 + 0.35 * crouch, hF: [-40, -170 + 30 * crouch], hB: [-60, -180], elb: [-0.2, 1] }); ex = { frown: 0.3, brow: 0.7 }; }
-    else if (f < 274) { const u = (f - 256) / 18; x = lerp(540, X_IMP, u); y = FL - Math.sin(Math.PI * Math.min(1, u * 0.9)) * 300 - 80 * u;
-      p = { hip: [0, -203], t: 0.45, tilt: -0.1, fF: [-40, -30], fB: [-110, -10], hF: [-70, -250], hB: [-90, -240], elb: [-0.2, 1] }; ex = { grin: true, brow: 0.7 }; }
-    else if (f < 300) { const u = sm(274, 300, f); x = X_IMP; y = lerp(Y_IMP, FL, u * u);
-      p = { hip: [0, -203], t: 0.0, tilt: 0.05, fF: [20, 0], fB: [-20, 0], hF: [24, -180], hB: [-10, -180], elb: [-0.2, 1] }; ex = { closed: true, frown: 0.6 }; }
-    else { x = X_IMP; const sit: Pose = { hip: [10, -46], t: -0.15, tilt: 0.1, fF: [130, -4], fB: [110, -4], hF: [-40, -60], hB: [-50, -60] };
-      const stand = STAND({ hF: [10, -470 + Math.sin(f / 3) * 10], hB: [-30, -200], elb: [0.4, -1] });
-      p = f < 300 + 8 ? mixQ(STAND({ hF: [24, -180], hB: [-10, -180] }), sit, sm(300, 308, f)) : f < 350 ? sit : mixQ(sit, stand, sm(350, 372, f));
-      ex = f < 350 ? { closed: f < 330, frown: 0.7, brow: -0.6 } : { frown: 0.5, brow: -0.6, tired: 0.3 }; }
-  } else if (f < 500) { // notices the door, walks over
-    x = X_IMP;
-    if (f < 446) { face = 1; p = STAND({ hF: [30, -200], hB: [-10, -200] }); ex = { open: 0.6, brow: -0.4, look: 1 }; }
-    else { const w = walkAt(f, 446, 496, X_IMP, 430, 4, 1); x = w.x; p = w.p; ex = { smile: 0.3, brow: -0.2, look: 1 }; face = 1; }
-  } else if (f < 572) { // tugs the lock
-    x = 430; const tug = f >= 510 && f < 550 ? Math.sin((f - 510) / 2.2) : 0;
-    p = STAND({ hF: [120 + 8 * tug, -250], hB: [96 + 8 * tug, -246], t: 0.12 - 0.05 * tug, elb: [-0.2, 1] }); ex = { frown: 0.5, brow: 0.5, open: 0.3, look: 1 };
-  } else { // turns to you, points, celebrates
-    x = 430;
-    const point = sm(600, 612, f), jump = f >= 650 && f < 700 ? Math.max(0, Math.sin((f - 650) / 6 * Math.PI / 2.2)) * 70 * (1 - sm(690, 700, f)) : 0;
-    y = FL - jump;
-    p = f < 650 ? mixQ(STAND({ hF: [40, -200], hB: [-10, -200] }), STAND({ hF: [168, -330], hB: [-10, -200], elb: [-0.2, 1], t: 0.04 }), point)
-      : mixQ(STAND({ hF: [110, -472], hB: [-150, -450], elb: [0.2, -1], fF: [38, -jump * 0.15], fB: [-30, -jump * 0.15] }), STAND({ hF: [34, -200], hB: [-14, -200] }), sm(716, 736, f));
-    ex = f < 600 ? { open: 0.5, brow: -0.8, look: 0 } : f < 650 ? { smile: 0.6, brow: -0.3, look: 0.3, open: f > 612 && f < 640 ? 0.3 + 0.3 * Math.abs(Math.sin(f / 3)) : 0 } : f < 770 ? { grin: true, look: 0 } : f < 800 ? { open: 0.45, brow: -0.7, look: 0 } : { grin: true, brow: 0.15, look: 0 };
+    ex = f < 40 ? { open: 0.6, brow: -0.9, sweat: 0.5, look: Math.sin(f / 5) > 0.6 ? -0.8 : 0 } : f < 92 ? { open: 0.35 + 0.3 * Math.abs(Math.sin(f / 3)), brow: -0.9, sweat: 0.5 } : { open: 0.2, brow: -0.6 };
+  } else if (f < 236) { // steps back, talks, shrugs
+    const k = sm(120, 140, f), shrug = sm(176, 186, f) * (1 - sm(206, 216, f));
+    const talk = STAND({ hip: [0, -203 + breathe], hF: [60 + 10 * Math.sin(f / 5), -250], hB: [-30, -200], elb: [-0.2, 1] });
+    p = mixQ(mixQ(STAND({ hF: [74, -436], hB: [-44, -428], elb: [0.2, 1] }), talk, k), STAND({ hip: [0, -203 + breathe], t: 0.0, hF: [96, -238], hB: [-70, -236], elb: [0.3, 1] }), shrug);
+    ex = { open: 0.2 + 0.35 * Math.abs(Math.sin(f / 3.2)) * (f > 144 && f < 222 ? 1 : 0), brow: -0.5 - 0.3 * shrug, look: 0 };
+  } else if (f < 262) { // walks right for a run-up
+    const w = walkAt(f, 236, 262, 540, XR, 3, 1); x = w.x; p = w.p; ex = { smile: 0.5, brow: 0.2, look: -1 };
+  } else if (f < 280) { // turns, scuffs the floor like a bull
+    x = XR; face = -1; const c = sm(262, 268, f), sc = f > 268 ? Math.max(0, Math.sin((f - 268) / 6 * Math.PI)) : 0;
+    p = STAND({ hip: [0, -203 + 28 * c], t: 0.03 + 0.32 * c, fF: [22, 0], fB: [-22 - 40 * sc, -6 * sc], hF: [70, -262 + 20 * c], hB: [40, -250 + 20 * c], elb: [-0.3, 1] });
+    ex = { grin: f > 270, smile: 0.4, brow: 0.6 }; sq = 0.06 * c;
+  } else if (f < 308) { // sprint
+    const u = (f - 280) / 28, D = XR - X_HIT, d = D * (0.35 * u * u + 0.65 * u);
+    x = XR - d; face = -1; p = runP(d / (4 * 62) + 0.25); ex = { grin: true, brow: 0.7 };
+  } else if (f < 312) { // hit-stop, face on the glass
+    x = X_HIT; face = -1; p = SPL; ex = { closed: true, open: 0.6 }; spl = 1;
+  } else if (f < 340) { // plank fall backwards, bounce
+    x = X_HIT; face = -1; const u = Math.min(1, (f - 312) / 18), th = (Math.PI / 2) * u * u;
+    p = fallP(th, f, sm(332, 340, f));
+    if (f >= 330) p = { ...p, hip: [p.hip[0], p.hip[1] - 12 * Math.max(0, Math.sin(Math.PI * (f - 330) / 8))] };
+    ex = { closed: true, frown: 0.6 }; spl = f < 318 ? 1 - (f - 312) / 6 : 0;
+  } else if (f < 380) { x = X_HIT; face = -1; p = fallP(Math.PI / 2, f, 1); ex = { closed: f < 360, frown: 0.6, tired: 0.6 };
+  } else if (f < 420) { // sits up, rubs his head
+    x = X_HIT; face = -1; const k = io(sm(380, 398, f));
+    p = mixQ(fallP(Math.PI / 2, f, 1), SITP, k);
+    if (f >= 396) { const hc = solve(p).hc; p = { ...p, hB: add(hc, [-6 + 10 * Math.sin(f / 1.8), -52]), elb: [-1, -0.3] }; }
+    ex = { frown: 0.7, brow: -0.6, tired: 0.5, closed: f < 390 };
+  } else if (f < 470) { // gets up, dazed
+    x = X_HIT; face = -1; const k = io(sm(420, 442, f)), stand = STAND({ fF: [20, 0], fB: [-30, 0], hip: [0, -203 + breathe] });
+    p = mixQ(SITP, stand, k); p = { ...p, t: p.t + 0.5 * Math.sin(Math.PI * k), fB: [lerp(0, -30, k), -20 * Math.sin(Math.PI * k)], hF: lv([-215, -8], [24, -190], k), hB: lv([-230, -8], [-10, -190], k) };
+    p = { ...p, t: p.t + 0.04 * Math.sin(f / 5) };
+    ex = { frown: 0.5, brow: -0.6, tired: 0.4 };
+    const g = f - O1;
+    if (g >= 424) { face = 1; const hop = g >= 430 && g < 440 ? Math.sin(Math.PI * (g - 430) / 10) : 0; y = FL - 26 * hop;
+      p = STAND({ fF: [30, 0], fB: [-20, 0], hF: lv([24, -190], [70, -270], sm(428, 434, g)), hB: lv([-10, -190], [-50, -268], sm(428, 434, g)), hip: [0, -203 + breathe], elb: [-0.2, 1] });
+      ex = { open: g < 440 ? 0.85 : 0.4, brow: -0.8, look: 1 }; sq = -0.1 * hop; }
+  } else {
+    const g = f - O1;
+    if (g < 496) { const w = walkAt(g, 446, 496, X_HIT, XL, 4, 1); x = w.x; p = w.p; ex = { smile: 0.4, brow: -0.2, look: 1 };
+    } else if (g < 572) { // grabs the lock and pulls 3x with the whole body
+      x = XL; const reach = sm(496, 506, g), pull = g >= 510 && g < 550 ? Math.sin(Math.PI * 3 * (g - 510) / 40) ** 2 : 0, rel = sm(552, 566, g);
+      const BR: Pose = { hip: [0, -185], t: 0.05, ...FE, hF: [116, -235], hB: [108, -228], elb: [-0.2, 1] };
+      const LN: Pose = { hip: [-16, -180], t: -0.1, tilt: 0.12, ...FE, hF: [116, -235], hB: [108, -228], elb: [-0.2, 1] };
+      p = mixQ(mixQ(mixQ(STAND({ ...FE, hF: [24, -190], hB: [-10, -190] }), BR, reach), LN, pull), STAND({ ...FE, hip: [0, -203 + breathe], hF: [30, -196], hB: [-10, -196] }), rel);
+      ex = pull > 0.5 ? { closed: true, frown: 0.8, sweat: 0.8 } : { frown: 0.5, brow: -0.4, open: 0.3, look: 1, sweat: g > 520 ? 0.6 : 0 };
+    } else { // turns to you, points + jabs, celebrates
+      x = XL; const point = sm(600, 612, g), jab = g >= 612 && g < 648 ? Math.max(0, Math.sin((g - 612) / 2.6)) : 0, toe = g >= 612 && g < 648 ? Math.abs(Math.sin(g / 4)) : 0;
+      if (g < 650) { p = mixQ(STAND({ ...FE, hip: [0, -203 + breathe], hF: [40, -200], hB: [-10, -200] }), STAND({ ...FE, hip: [0, -203 - 7 * toe], hF: [168 + 16 * jab, -330 - 6 * jab], hB: [-10, -200], elb: [-0.2, 1], t: 0.04 }), point);
+        ex = g < 600 ? { open: 0.5, brow: -0.8, look: 0 } : { smile: 0.6, brow: -0.3, look: 0.3, open: g > 612 && g < 640 ? 0.3 + 0.3 * Math.abs(Math.sin(g / 3)) : 0 };
+      } else {
+        const crouch = sm(650, 656, g) * (1 - sm(656, 659, g)), j1 = g >= 656 && g < 674 ? Math.sin(Math.PI * (g - 656) / 18) : 0, j2 = g >= 682 && g < 694 ? Math.sin(Math.PI * (g - 682) / 12) : 0;
+        const land = (g >= 674 && g < 682 ? Math.sin(Math.PI * (g - 674) / 8) : 0) + (g >= 694 && g < 700 ? 0.6 * Math.sin(Math.PI * (g - 694) / 6) : 0);
+        const air = Math.max(j1, j2);
+        y = FL - 120 * j1 - 50 * j2;
+        const up = STAND({ hip: [0, -203 + 30 * land + 26 * crouch], t: 0.03 + 0.2 * (crouch + land), fF: [22 + 18 * air, -60 * air], fB: [-22 - 10 * air, -48 * air], hF: [146, -462], hB: [-150, -450], elb: [1, 0.1] });
+        const rest = STAND({ ...FE, hip: [0, -203 + breathe], hF: [34, -200], hB: [-14, -200] });
+        p = mixQ(up, rest, sm(716, 736, g));
+        sq = 0.16 * land - 0.1 * (g >= 656 && g < 662 ? 1 - (g - 656) / 6 : 0);
+        ex = g < 794 ? { grin: true, look: 0 } : g < 824 ? { open: 0.45, brow: -0.7, look: 0, up: 1 } : { grin: true, brow: 0.15, look: 0 };
+      }
+    }
   }
+  return { x, y, face, p, ex, sq, spl };
+};
+export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
+  useFonts();
+  const fr = useCurrentFrame(), f = still ?? fr, g = f - O1;
+  const KNOCKS = [6, 18, 30, 62, 72, 82];
+  const knockK = (t: number) => KNOCKS.reduce((a, k) => a + (t >= k - 4 && t < k + 4 ? Math.sin(Math.PI * (t - k + 4) / 8) : 0), 0);
+  const S0t = phSt(f), S1t = phSt(f - 1);
+  const { x, y, face, p, ex, sq, spl } = S0t;
+  const wind = face === S1t.face ? ((x - S1t.x) * face) / 14 + Math.max(0, (S1t.y - y)) / 30 : 0;
   // ---------- camera
   const headW = toW(540, FL, SP, 1, [15, -409]);
   const cam = camLerp(f, [[0, { k: 2.9, x: headW[0] + 10, y: headW[1] + 40 }], [118, { k: 2.9, x: headW[0] + 10, y: headW[1] + 40 }], [150, CW0],
-    [232, CW0], [256, CW1], [420, CW1], [470, { k: 1.5, x: 470, y: 1220 }], [540, { k: 1.65, x: 520, y: 1235 }], [600, { k: 1.5, x: 520, y: 1220 }], [770, { k: 1.5, x: 520, y: 1220 }], [806, { k: 1.42, x: 520, y: 1165 }]]);
-  const light = sm(424, 438, f) * (0.85 + 0.15 * (f < 446 ? (Math.sin(f * 3) > 0 ? 1 : 0.3) : 1));
-  const count = f >= 652 ? 9 : 8, bump = f >= 652 ? Math.exp(-(f - 652) / 6) : 0, doorOpen = f >= 652 ? 0.25 * sm(652, 680, f) : 0;
-  const bonk = f >= 274 && f < 290 ? (1 - (f - 274) / 16) : 0;
-  const shake = (f >= 274 && f < 290 ? 16 * (1 - (f - 274) / 16) : 0) + KNOCKS.reduce((a, k) => a + (f >= k && f < k + 5 ? 5 * (1 - (f - k) / 5) : 0), 0);
+    [232, CW0], [256, CR], [444, CR], [494, { k: 1.5, x: 470, y: 1220 }], [564, { k: 1.65, x: 520, y: 1235 }], [624, { k: 1.5, x: 520, y: 1220 }], [794, { k: 1.5, x: 520, y: 1220 }], [830, { k: 1.42, x: 520, y: 1165 }]]);
+  const light = sm(448, 462, f) * (0.85 + 0.15 * (g < 446 ? (Math.sin(f * 3) > 0 ? 1 : 0.3) : 1));
+  const count = g >= 652 ? 9 : 8, bump = g >= 652 ? Math.exp(-(g - 652) / 6) : 0, doorOpen = g >= 652 ? 0.25 * sm(652, 680, g) : 0;
+  const HIT = 308, bonk = f >= HIT && f < HIT + 16 ? 1 - (f - HIT) / 16 : 0;
+  const shake = (f >= HIT && f < HIT + 16 ? 18 * (1 - (f - HIT) / 16) : 0) + (f >= 330 && f < 338 ? 8 * (1 - (f - 330) / 8) : 0) + KNOCKS.reduce((a, k) => a + (f >= k && f < k + 5 ? 5 * (1 - (f - k) / 5) : 0), 0);
   const sx = shake * (random(`sx${f}`) - 0.5) * 2, sy = shake * (random(`sy${f}`) - 0.5) * 2;
-  const hS = toS(cam, toW(x, y, SP, face, [15, -409])), hand = toS(cam, toW(x, y, SP, face, p.hF ?? [0, 0])), handB = toS(cam, toW(x, y, SP, face, p.hB ?? [0, 0]));
+  const hcL = solve(p).hc, hW = toW(x, y, SP, face, hcL);
+  const hS = toS(cam, hW), hand = toS(cam, toW(x, y, SP, face, p.hF ?? [0, 0])), handB = toS(cam, toW(x, y, SP, face, p.hB ?? [0, 0]));
+  const hitS = toS(cam, [GLX, FL - 407]);
+  // squash & stretch around the feet; splat squash around the glass contact
+  const xf = spl > 0 ? `translate(${GLX},${FL - 407}) scale(${1 - 0.16 * spl},${1 + 0.05 * spl}) translate(${-GLX},${-(FL - 407)})` : `translate(${x},${y}) scale(${1 + 0.5 * sq},${1 - sq}) translate(${-x},${-y})`;
+  const runSp = f >= 280 && f < 308 ? sm(280, 290, f) : 0;
+  const puff = (at: number, px: number, py: number, n = 5) => f >= at && f < at + 22 ? [...Array(n)].map((_, i) => { const t = (f - at) / 22, a = Math.PI * (0.1 + 0.8 * i / (n - 1));
+    return <circle key={`${at}-${i}`} cx={px - Math.cos(a) * 90 * t} cy={py - Math.sin(a) * 34 * t - 6} r={12 + 22 * t} fill="#AFC0F0" opacity={0.35 * (1 - t)} />; }) : null;
   return (<AbsoluteFill style={{ background: "#121A38", overflow: "hidden" }}>
     <AbsoluteFill style={{ transform: `translate(${sx}px,${sy}px)` }}>
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
         <g transform={`translate(540,960) scale(${cam.k}) translate(${-cam.x},${-cam.y})`}>
           <RoomBg f={f} light={light} doorOpen={doorOpen} />
-          {doorOpen > 0 && <g opacity={sm(652, 680, f)}><ellipse cx={DOOR.x + DOOR.w / 2 - 20} cy={FL} rx={220} ry={30} fill="#FFF4C8" opacity={0.25} style={{ filter: "blur(10px)" }} /><rect x={DOOR.x + DOOR.w / 2 - DOOR.w * 0.22 * (doorOpen / 0.25) - 4} y={DOOR.top} width={8} height={FL - DOOR.top} fill="#FFFBE8" style={{ filter: "drop-shadow(0 0 14px #FFE9A0)" }} /></g>}
-          <LockSign f={f} n={count} light={light} shake={f >= 510 && f < 550 ? 1 : 0} bump={bump} />
-          <Rig x={x} y={y} s={SP} face={face} f={f} p={p} ex={ex} helmet={false} hair={HAIR_P} shadow={y < FL - 5 ? 0.3 : 1} />
+          {doorOpen > 0 && <g opacity={sm(652, 680, g)}><ellipse cx={DOOR.x + DOOR.w / 2 - 20} cy={FL} rx={220} ry={30} fill="#FFF4C8" opacity={0.25} style={{ filter: "blur(10px)" }} /><rect x={DOOR.x + DOOR.w / 2 - DOOR.w * 0.22 * (doorOpen / 0.25) - 4} y={DOOR.top} width={8} height={FL - DOOR.top} fill="#FFFBE8" style={{ filter: "drop-shadow(0 0 14px #FFE9A0)" }} /></g>}
+          <LockSign f={f} n={count} light={light} shake={g >= 510 && g < 550 ? 1 : 0} bump={bump} />
+          {runSp > 0 && [0, 1, 2, 3].map((i) => <line key={i} x1={x + 70 + i * 14} y1={FL - 110 - i * 70} x2={x + 200 + i * 40 + 60 * random(`ln${i}${f}`)} y2={FL - 110 - i * 70} stroke="#CFE0FF" strokeWidth={6} strokeLinecap="round" opacity={0.35 * runSp} />)}
+          {puff(280, XR, FL)}{puff(330, X_HIT + 260, FL, 7)}{puff(674 + O1, XL, FL)}
+          <g transform={xf}><Rig x={x} y={y} s={SP} face={face} f={f} p={p} ex={ex} helmet={false} hair={HAIR_P} shadow={y < FL - 5 ? 0.3 : 1} wind={wind} /></g>
+          {f >= 334 && f < 432 && [0, 1, 2].map((i) => { const a = f / 6 + i * 2.09, o = Math.min(1, (f - 334) / 6) * (1 - sm(420, 432, f));
+            return <path key={i} transform={`translate(${hW[0] + Math.cos(a) * 70},${hW[1] - (f < 384 ? 80 : 60) + Math.sin(a) * 22}) scale(${0.8 + 0.2 * Math.sin(a)})`} d="M0 -16 L5 -5 L16 -4 L7 3 L10 15 L0 8 L-10 15 L-7 3 L-16 -4 L-5 -5 Z" fill={GOLD} stroke="#5A3A06" strokeWidth={2.5} opacity={o} />; })}
         </g>
       </svg>
     </AbsoluteFill>
@@ -1322,32 +1403,33 @@ export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
       {f < 126 && <Palm x={handB[0]} y={handB[1]} o={(1 - sm(118, 126, f)) * 0.8} s={-1.1} />}
       {f < 126 && <ellipse cx={hS[0] + 40} cy={hS[1] + 120} rx={90 + 20 * Math.sin(f / 6)} ry={60} fill="#DCEBFF" opacity={0.1 * (1 - sm(110, 126, f))} style={{ filter: "blur(14px)" }} />}
       {KNOCKS.map((k) => <Ripple key={k} x={hand[0]} y={hand[1]} f={f} at={k} />)}
-      <Ripple x={EDGE + 10} y={hS[1]} f={f} at={274} r={200} />
-      {bonk > 0 && [0, 1, 2, 3].map((i) => <path key={i} d={`M${EDGE} ${hS[1] - 60 + i * 40} l${40 + i * 10} ${(i - 1.5) * 26}`} stroke="#E6F2FF" strokeWidth={4} opacity={bonk} />)}
+      <Ripple x={EDGE + 10} y={hitS[1]} f={f} at={HIT} r={220} />
+      {f >= HIT && f < 456 && <g opacity={1 - sm(436, 456, f)}>{[-70, -38, -8, 22, 52, 80].map((a, i) => { const r = 70 + 50 * random(`cr${i}`), d = a * DEG;
+        return <path key={i} d={`M${EDGE + 4} ${hitS[1]} l${Math.cos(d) * r * 0.6} ${Math.sin(d) * r * 0.6} l${Math.cos(d + 0.3) * r * 0.5} ${Math.sin(d + 0.3) * r * 0.5}`} stroke="#E6F2FF" strokeWidth={3.5} fill="none" opacity={0.75} />; })}
+        <circle cx={EDGE + 4} cy={hitS[1]} r={14} fill="none" stroke="#E6F2FF" strokeWidth={3} opacity={0.7} /></g>}
+      {f >= HIT && f < HIT + 6 && <rect x={0} y={0} width={W} height={H} fill="#FFFFFF" opacity={0.18 * (1 - (f - HIT) / 6)} />}
     </svg>
     <Glass f={f} flash={bonk} />
-    {/* knock text + bonk */}
     {KNOCKS.slice(0, 3).map((k, i) => f >= k && f < k + 16 ? <div key={k} style={{ position: "absolute", left: 640 + i * 40, top: 1180 + i * 50, fontFamily: DISPLAY, fontWeight: 700, fontSize: 64, color: "#FFFFFF", opacity: 1 - (f - k) / 16, transform: `rotate(${-8 + i * 6}deg)`, textShadow: "0 4px 16px rgba(0,0,0,0.8)" }}>knock</div> : null)}
-    {f >= 274 && f < 300 && <div style={{ position: "absolute", left: 150, top: hS[1] - 40, fontFamily: DISPLAY, fontWeight: 700, fontSize: 96, color: GOLD, transform: `rotate(-10deg) scale(${0.6 + 0.4 * pop(f, 274, 6)})`, textShadow: "0 6px 20px rgba(0,0,0,0.9)" }}>BONK</div>}
+    {f >= HIT && f < 336 && <div style={{ position: "absolute", left: 150, top: hitS[1] - 60, fontFamily: DISPLAY, fontWeight: 700, fontSize: 104, color: GOLD, opacity: 1 - sm(328, 336, f), transform: `rotate(-10deg) scale(${0.6 + 0.4 * pop(f, HIT, 6)})`, textShadow: "0 6px 20px rgba(0,0,0,0.9)" }}>BONK</div>}
     <TopShade />
     <Txt f={f} top={230} lines={[{ t: "help.", at: -20, gold: true, size: 130, out: 112 }, { t: "i'm stuck inside your phone.", at: -20, size: 64, out: 112 }]} />
     <Bubble text={"i've been in here since\nyou opened this app."} x={hS[0] + 30} y={hS[1] - 120} o={fadeIn(f, 144, 8) * fadeOut(f, 222, 8)} size={46} />
-    <Txt f={f} top={230} lines={[{ t: "escape attempt #1:", at: 236, size: 70, out: 412 }, { t: "just run through it.", at: 236, gold: true, size: 76, out: 412 }, { t: "❌ failed", at: 300, size: 70, out: 412 }]} />
-    <Txt f={f} top={230} lines={[{ t: "then he saw it.", at: 428, size: 80, out: 500 }]} />
-    <Txt f={f} top={230} lines={[{ t: "the door only opens", at: 506, size: 74, out: 594 }, { t: "at 100 followers.", at: 506, gold: true, size: 84, out: 594 }]} />
-    <Bubble text={"wait…"} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(f, 580, 6) * fadeOut(f, 604, 6)} size={56} />
-    <Bubble text={"YOU can open it."} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(f, 606, 6) * fadeOut(f, 648, 6)} size={56} />
-    <Txt f={f} top={230} lines={[{ t: "tap follow.", at: 612, gold: true, size: 100, out: 700 }]} />
-    <Arrow o={sm(616, 636, f) * (1 - sm(694, 702, f))} f={f} />
-    <Bubble text={"it worked!!"} x={hS[0] + 20} y={hS[1] - 130} o={fadeIn(f, 656, 6) * fadeOut(f, 700, 6)} size={60} />
-    <Txt f={f} top={230} lines={[{ t: "every follower opens", at: 704, size: 70, out: 760 }, { t: "the door a little more.", at: 704, size: 70, out: 760 }]} />
-    <Notif f={f} at={770} />
-    <Txt f={f} top={470} lines={[{ t: "follow if you want", at: 806, size: 66 }, { t: "to see attempt #2.", at: 806, gold: true, size: 78 }, { t: "how should he escape? 👇", at: 836, size: 58 }]} />
+    <Txt f={f} top={230} lines={[{ t: "escape attempt #1:", at: 236, size: 70, out: 440 }, { t: "just run through it.", at: 236, gold: true, size: 76, out: 440 }, { t: "❌ failed", at: 336, size: 70, out: 440 }]} />
+    <Txt f={f} top={230} lines={[{ t: "then he saw it.", at: 452, size: 80, out: 524 }]} />
+    <Txt f={f} top={230} lines={[{ t: "the door only opens", at: 530, size: 74, out: 618 }, { t: "at 100 followers.", at: 530, gold: true, size: 84, out: 618 }]} />
+    <Bubble text={"wait…"} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(g, 580, 6) * fadeOut(g, 604, 6)} size={56} />
+    <Bubble text={"YOU can open it."} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(g, 606, 6) * fadeOut(g, 648, 6)} size={56} />
+    <Txt f={f} top={230} lines={[{ t: "tap follow.", at: 636, gold: true, size: 100, out: 724 }]} />
+    <Arrow o={sm(616, 636, g) * (1 - sm(694, 702, g))} f={f} />
+    <Bubble text={"it worked!!"} x={hS[0] + 20} y={hS[1] - 130} o={fadeIn(g, 676, 6) * fadeOut(g, 712, 6)} size={60} />
+    <Txt f={f} top={230} lines={[{ t: "every follower opens", at: 728, size: 70, out: 784 }, { t: "the door a little more.", at: 728, size: 70, out: 784 }]} />
+    <Notif f={f} at={794} />
+    <Txt f={f} top={470} lines={[{ t: "follow if you want", at: 830, size: 66 }, { t: "to see attempt #2.", at: 830, gold: true, size: 78 }, { t: "how should he escape? 👇", at: 860, size: 58 }]} />
     <Grain f={f} /><Vignette />
   </AbsoluteFill>);
 };
 
-// phone-style notification banner teasing the next episode
 const Notif: React.FC<{ f: number; at: number }> = ({ f, at }) => {
   if (f < at) return null;
   const k = Math.min(1, spring({ frame: f - at, fps: 30, config: { damping: 14, stiffness: 120 } }));
@@ -1365,5 +1447,5 @@ const Notif: React.FC<{ f: number; at: number }> = ({ f, at }) => {
     </div>
   </div>;
 };
-const mixQ = (a: Pose, c: Pose, t: number): Pose => ({ hip: lv(a.hip, c.hip, t), t: lerp(a.t, c.t, t), tilt: lerp(a.tilt ?? 0, c.tilt ?? 0, t), fF: lv(a.fF, c.fF, t), fB: lv(a.fB, c.fB, t), hF: lv(a.hF ?? [24, -40], c.hF ?? [24, -40], t), hB: lv(a.hB ?? [0, -40], c.hB ?? [0, -40], t), elb: t < 0.5 ? a.elb : c.elb });
+const mixQ = (a: Pose, c: Pose, t: number): Pose => ({ hip: lv(a.hip, c.hip, t), t: lerp(a.t, c.t, t), tilt: lerp(a.tilt ?? 0, c.tilt ?? 0, t), fF: lv(a.fF, c.fF, t), fB: lv(a.fB, c.fB, t), hF: lv(a.hF ?? [24, -40], c.hF ?? [24, -40], t), hB: lv(a.hB ?? [0, -40], c.hB ?? [0, -40], t), elb: t < 0.5 ? a.elb : c.elb, kn: t < 0.5 ? a.kn : c.kn });
 export const PhoneEp1Cover: React.FC = () => <PhoneEp1 still={40} />;
