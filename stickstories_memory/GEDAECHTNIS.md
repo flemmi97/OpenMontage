@@ -1,4 +1,4 @@
-# Stickstories – Gedächtnis (Stand 09.12.2026)
+# Stickstories – Gedächtnis (Stand 14.12.2026)
 
 Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session diese Datei ZUERST lesen.
 
@@ -14,7 +14,9 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 - Handy-Dateien ≤ 45 MB.
 - Bei Platzmangel nur eigene Temp-Dateien löschen.
 - Jedes neue Video muss besser sein als die vorherigen.
-- Vor dem Rendern Änderungen erst als Bild zeigen, wenn der Nutzer das verlangt (z. B. bei Klamotten).
+- IMMER vor dem Rendern ein Vorschaubild zeigen und auf „Ja“ warten. Bei Bewegungs-Änderungen zusätzlich einen kurzen Vorschau-Clip (niedrige Auflösung, `--scale=0.5 --frames=a-b`).
+- Nutzer legt Musik selbst drunter → nur SFX liefern.
+- Keine Fehler: vor jedem Vorschaubild selbst QA machen (siehe Abschnitt 14).
 
 ## 2. Stil „stickstories“
 - Kleinschrift, 2D, keine KI-Bilder.
@@ -105,3 +107,32 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 - Code: remotion-composer/projects/digger/Dig.tsx (Kopie von onepct/One.tsx + Mine pile/ladder-Props), DigDay1, DIG1_T=640.
   public: /home/user/OpenMontage/projects/digger/public, SFX: digger_src/dig1_sfx.py -> projects/digger/assets/sfx_day1.wav
 - Nur SFX, Musik legt der Nutzer in TikTok drunter.
+
+## 13. AKTUELLE HAUPTSERIE: "trapped in your phone" (ab 14.12.2026)
+- Warum: Hirn-Videos = Likes/Views aber 0 Follower (19 Profilbesucher, keiner folgt). Digger day 1 wurde verworfen („viel besser“ gefordert).
+  Lösung: Folgen ist TEIL DER STORY → Tür im Handy öffnet erst bei 100 Followern, Zähler an der Tür = echte Followerzahl.
+- Figur: Strichmann mit rotem Schal (= Profilbild), dunkle Haare (`HAIR_P`), kein Helm. Er steckt in DEINEM Handy (Glas = Bildschirm, Klopfen von innen).
+- Welt: dunkler Raum mit gedimmter App-Icon-Wand (zeigt sofort „im Handy“), Tür + grünes „exit“-Schild + gelbes Schloss „n/100 followers“.
+- Jede Folge = ein neuer Fluchtversuch („escape attempt #n: …“ → ❌ failed), Ende: Zähler +1, Tür öffnet sich ein Stück.
+- Ende/Versprechen (vom Nutzer gewünscht): Handy-Benachrichtigung „escape attempt #2 🔓 – tomorrow he climbs out through your notifications.“ + „follow if you want to see attempt #2.“ + „how should he escape? 👇“
+  → Folge 2 MUSS am nächsten Tag kommen, Idee steht schon fest (durch die Benachrichtigungen klettern). Vorher aktuelle Followerzahl erfragen.
+- Angepinnter Kommentar: „he needs 91 more followers to get out. how should he try next? best idea becomes escape attempt #3 👇“
+- Folge 1 v1 gerendert (trapped_in_your_phone_ep1.mp4, 30 s) → vom Nutzer abgelehnt: „Animation muss besser sein“. v2 = komplett neue Bewegungen (siehe 14).
+- Code: remotion-composer/projects/phone/ (Phone.tsx, Root.tsx; Kopie in stickstories_memory/phone_src/). Compositions Phone1 (PH1_T=924), Phone1Cover.
+  public: /home/user/OpenMontage/projects/phone/public (Fredoka-woff2 + patrickhand.ttf), SFX: scripts/phone_sfx.py → scratchpad phone_sfx.wav.
+
+## 14. LEHREN ANIMATION (aus Folge-1-Kritik, unbedingt anwenden)
+Was schlecht war (v1): Figur „rannte“ nicht, sondern glitt steif durch die Luft; rutschte nach dem Aufprall stehend runter; lange eingefrorene Posen (Zeigen/Jubeln); Schal tot; leerer Raum.
+Was jetzt Standard ist (v2, Phone.tsx):
+- **Echter Laufzyklus** `runP(phase)`: Standbein bewegt sich lokal genau mit Körpertempo rückwärts → Füße stehen still am Boden; Phase = zurückgelegte Strecke / (4·Schrittlänge). Arme pumpen gegenläufig, Oberkörper 0.34 nach vorn, Hüfte wippt.
+- **Antizipation** vor jeder großen Aktion: Anlauf nehmen, Fuß scharren wie ein Stier, in die Hocke vor dem Sprung.
+- **Hit-Stop + Squash**: 4 Frames Freeze beim Aufprall, Figur am Glas gestaucht, weißer Blitz, Riss im Display, Screen-Shake, „BONK“.
+- **Slapstick-Fall** `fallP(θ)`: steif wie ein Brett nach hinten umkippen (Drehpunkt = Füße, θ beschleunigt u²), Aufschlag mit kleinem Abprall + Staubwolke, Sternchen kreisen über dem Kopf, dann aufsetzen (`SITP`) und Kopf reiben, dann aufstehen mit Vorlehnen.
+- **Squash & Stretch** um die Füße (`sq`): Absprung strecken, Landung stauchen.
+- **Schal mit Wind** (`wind`-Prop am Rig, aus Geschwindigkeit berechnet), Speedlines + Staub beim Sprint.
+- **Nie stillstehen**: Atmen (Hüfte ±2.5), ungeduldiges Wippen auf Zehen, Finger-Stupsen beim Zeigen, 3 Ganzkörper-Zieher am Schloss (Hände bleiben am Schloss fixiert).
+- **Jubel** = Hocke → großer Sprung mit angezogenen Beinen → Landung → zweiter kleiner Hüpfer → entspannen.
+- Knie-Richtung pro Pose steuerbar (`kn`), für Sitzen/Liegen `kn: [0.3,-1]` (sonst knickt das Knie in den Boden).
+- Arme nie übers Gesicht: Gesicht schaut lokal +x → Arme beim Fallen/Jubeln entweder unter Brusthöhe nach vorn ODER mit Ellbogen nach außen (`elb [1,0.1]`), Kopfreiben mit dem HINTEREN Arm (wird hinterm Kopf gezeichnet).
+- Zähler/Schilder dürfen nicht von Beinen/Händen verdeckt werden (Schloss höher gesetzt, Figur weiter weg).
+- QA-Ablauf: Kontaktbögen von ALLEN schnellen Bewegungen in 3–6-Frame-Abständen (`qa_stills.mjs` + `sheet.py`), nicht nur Standbilder pro Szene. Fertiges Video zusätzlich mit `ffmpeg fps=10,tile=8x4` prüfen.
