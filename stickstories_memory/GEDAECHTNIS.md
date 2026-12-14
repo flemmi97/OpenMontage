@@ -124,7 +124,8 @@ Alles, was wir bisher gemacht und vereinbart haben. Bei einer neuen Session dies
 ## 14. LEHREN ANIMATION (aus Folge-1-Kritik, unbedingt anwenden)
 Was schlecht war (v1): Figur „rannte“ nicht, sondern glitt steif durch die Luft; rutschte nach dem Aufprall stehend runter; lange eingefrorene Posen (Zeigen/Jubeln); Schal tot; leerer Raum.
 Was jetzt Standard ist (v2, Phone.tsx):
-- **Echter Laufzyklus** `runP(phase)`: Standbein bewegt sich lokal genau mit Körpertempo rückwärts → Füße stehen still am Boden; Phase = zurückgelegte Strecke / (4·Schrittlänge). Arme pumpen gegenläufig, Oberkörper 0.34 nach vorn, Hüfte wippt.
+- **Echter Laufzyklus** `runP(phase)`: Standbein bewegt sich lokal genau mit Körpertempo rückwärts → Füße stehen still am Boden; Phase = zurückgelegte Strecke / (4·Schrittlänge). Oberkörper 0.34 nach vorn, Hüfte wippt.
+- **Sprint-Arme** (Nutzer-Kritik „Arme beim Rennen komisch“): NIE Hand zur Brust ziehen (T-Rex). Ellbogen ~90° gebeugt, ganzer Arm schwingt aus der Schulter ±1 rad gegengleich zum Bein; Ellbogen-Richtung pro Arm setzen (`elb` vorne, `elbB` hinten).
 - **Antizipation** vor jeder großen Aktion: Anlauf nehmen, Fuß scharren wie ein Stier, in die Hocke vor dem Sprung.
 - **Hit-Stop + Squash**: 4 Frames Freeze beim Aufprall, Figur am Glas gestaucht, weißer Blitz, Riss im Display, Screen-Shake, „BONK“.
 - **Slapstick-Fall** `fallP(θ)`: steif wie ein Brett nach hinten umkippen (Drehpunkt = Füße, θ beschleunigt u²), Aufschlag mit kleinem Abprall + Staubwolke, Sternchen kreisen über dem Kopf, dann aufsetzen (`SITP`) und Kopf reiben, dann aufstehen mit Vorlehnen.

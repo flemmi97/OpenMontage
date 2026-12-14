@@ -738,7 +738,7 @@ const ik2 = (A: V, T: V, L1: number, L2: number, pref: V) => {
   const sc = (m: V) => (m[0] - A[0]) * pref[0] + (m[1] - A[1]) * pref[1];
   return { m: sc(cand[0]) >= sc(cand[1]) ? cand[0] : cand[1], e: [A[0] + (dx / d0) * d, A[1] + (dy / d0) * d] as V };
 };
-type Pose = { hip: V; t: number; tilt?: number; hF?: V; hB?: V; fF: V; fB: V; elb?: V; kn?: V };
+type Pose = { hip: V; t: number; tilt?: number; hF?: V; hB?: V; fF: V; fB: V; elb?: V; elbB?: V; kn?: V };
 type Expr = { smile?: number; frown?: number; grin?: boolean; open?: number; brow?: number; closed?: boolean; look?: number; tired?: number; sweat?: number; up?: number };
 type PickS = { G: V; a: number };
 const solve = (p: Pose) => {
@@ -768,7 +768,7 @@ const Rig: React.FC<{ x: number; y: number; s?: number; face?: number; f: number
   const { sh, nk, hc, ht } = solve(p);
   const hF = p.hF ?? [sh[0] + 14, sh[1] + 150], hB = p.hB ?? [sh[0] - 8, sh[1] + 150];
   const ep = p.elb ?? [-0.25, 1];
-  const aF = ik2(sh, hF, 84, 78, ep), aB = ik2(sh, hB, 84, 78, ep);
+  const aF = ik2(sh, hF, 84, 78, ep), aB = ik2(sh, hB, 84, 78, p.elbB ?? ep);
   const lF = ik2([p.hip[0] + 6, p.hip[1]], p.fF, 106, 102, p.kn ?? [1, 0.1]), lB = ik2([p.hip[0] - 6, p.hip[1]], p.fB, 106, 102, p.kn ?? [1, 0.1]);
   const st = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const, strokeWidth: 12 };
   const blink = ((f + 37) % 140) < 4 ? 0.12 : 1, br = ex.brow ?? 0, lk = ex.look ?? 0;
@@ -1272,8 +1272,12 @@ const runP = (ph: number): Pose => {
   const L = 62, leg = (j: number): V => { const q = (((ph + j * 0.5) % 1) + 1) % 1;
     if (q < 0.5) return [L - (q / 0.5) * 2 * L, 0];
     const r = (q - 0.5) / 0.5; return [-L + 2 * L * (0.5 - 0.5 * Math.cos(Math.PI * r)), -Math.sin(Math.PI * r) * 74]; };
-  const c = Math.cos(2 * Math.PI * ph), bob = 8 * Math.cos(4 * Math.PI * ph);
-  return { hip: [10, -190 + bob], t: 0.34, tilt: -0.12, fF: leg(0), fB: leg(1), hF: lv([-80, -226], [96, -296], 0.5 - 0.5 * c), hB: lv([-80, -226], [96, -296], 0.5 + 0.5 * c), elb: [-0.3, 1] };
+  const c = Math.cos(2 * Math.PI * ph), bob = 8 * Math.cos(4 * Math.PI * ph), hip: V = [10, -190 + bob], t = 0.34;
+  const sh: V = [hip[0] + Math.sin(t) * 140 + 4, hip[1] - Math.cos(t) * 140];
+  // sprint arm: elbow bent ~90°, whole arm swings from the shoulder
+  const arm = (a: number) => { const d: V = [Math.sin(a), Math.cos(a)], e = add(sh, [d[0] * 84, d[1] * 84]); return { h: add(e, [Math.cos(a) * 74, -Math.sin(a) * 74]) as V, d }; };
+  const F = arm(-1.0 * c), B = arm(1.0 * c);
+  return { hip, t, tilt: -0.12, fF: leg(0), fB: leg(1), hF: F.h, hB: B.h, elb: F.d, elbB: B.d };
 };
 const fallP = (th: number, f: number, flop: number): Pose => {
   const sn = Math.sin(th), cs = Math.cos(th), hip: V = [10 - 196 * sn, -196 * cs - 14 * sn], t = -th;
@@ -1447,5 +1451,5 @@ const Notif: React.FC<{ f: number; at: number }> = ({ f, at }) => {
     </div>
   </div>;
 };
-const mixQ = (a: Pose, c: Pose, t: number): Pose => ({ hip: lv(a.hip, c.hip, t), t: lerp(a.t, c.t, t), tilt: lerp(a.tilt ?? 0, c.tilt ?? 0, t), fF: lv(a.fF, c.fF, t), fB: lv(a.fB, c.fB, t), hF: lv(a.hF ?? [24, -40], c.hF ?? [24, -40], t), hB: lv(a.hB ?? [0, -40], c.hB ?? [0, -40], t), elb: t < 0.5 ? a.elb : c.elb, kn: t < 0.5 ? a.kn : c.kn });
+const mixQ = (a: Pose, c: Pose, t: number): Pose => ({ hip: lv(a.hip, c.hip, t), t: lerp(a.t, c.t, t), tilt: lerp(a.tilt ?? 0, c.tilt ?? 0, t), fF: lv(a.fF, c.fF, t), fB: lv(a.fB, c.fB, t), hF: lv(a.hF ?? [24, -40], c.hF ?? [24, -40], t), hB: lv(a.hB ?? [0, -40], c.hB ?? [0, -40], t), elb: t < 0.5 ? a.elb : c.elb, elbB: t < 0.5 ? a.elbB : c.elbB, kn: t < 0.5 ? a.kn : c.kn });
 export const PhoneEp1Cover: React.FC = () => <PhoneEp1 still={40} />;
