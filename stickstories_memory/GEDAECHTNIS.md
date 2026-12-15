@@ -158,3 +158,13 @@ Was jetzt Standard ist (v2, Phone.tsx):
 - Battle3D (phone_src/Battle.tsx): Low-Poly Three.js, Stirling Bridge 1297. InstancedMesh-Armeen (Schiltron-Ringe mit Piken nach außen, rote Kolonne zu zweit über die Brücke), Terrain mit Vertex-Farben + flatShading, Fluss, Brücke, Turm, Bäume, Fahnen (CanvasTexture). Kamera fährt von oben heran. Render ~6 min.
 - Map3D (phone_src/Map3D.tsx): Pergament-CanvasTexture (2048) auf verschobener Ebene (Gebirge mit Höhenlinien), Labels in IM Fell English SC / Cormorant Garamond (fonts/), rote Tube-Route wächst pro Frame, Pin mit Puls-Ring, Meilenzähler. Kamera entlang der Routenrichtung drehen, damit die Route im Hochformat senkrecht liegt.
 - Lehren: Meer NICHT hart absenken (Sägezahn-Rand); Texte über hellem 3D-Bild brauchen dunklen Verlauf; Canvas-Texturen erst nach Font-Load zeichnen (ThreeCanvas erst rendern wenn ready).
+
+## 17. History-Kanal Pilot: "Battle #1 – Thermopylae" (15.12.2026, Vorschau v3 – wartet auf "Ja" für Final-Render)
+- Code: phone_src/Thermo.tsx (Composition Thermo, THERMO_T=1785, ThermoCover). Echte Höhendaten (AWS Terrarium), Karte + Pass in 3D, Armeen instanziert mit Armen.
+- Stimme: Gemini `gemini-3.8-flash-tts`, Voice **Alnilam**, Prompt-Format `# AUDIO PROFILE … # TRANSCRIPT` (scripts/thermo/style4.txt = "erzählt einem Freund nachts, nah am Mikro" – vom Nutzer gewählt, Version A).
+  Lange Pausen per Whisper-Wortzeiten kürzen (fit.py), dann jeden Satz exakt auf alten Szenenstart legen → Bild muss nicht neu getimt werden.
+- Nutzer-Feedback: Stimme muss sehr emotional UND persönlich sein (nicht Ansager). Ende KEIN "follow for battle #2" – nur Share-Zeile.
+- Hook: Mythos-Bruch "everyone says 300 spartans. there were 7,000 greeks… and it still wasn't enough." Erstes Bild: Phalanx vorne, Perser dahinter (nicht zu nah, sonst klobige Schilde).
+- Lehre: Instanzierte Pfeile nahe der Kamera = schwarze Balken → Kamera-Abstand-Culling (<20 m) und dünn/braun.
+- KI-Kennzeichnung bei diesem Video: JA (KI-Stimme).
+- Audio: projects/phone/assets/thermo_vo_final.wav + thermo_mix3.wav (nur Container).
