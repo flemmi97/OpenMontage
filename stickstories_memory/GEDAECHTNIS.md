@@ -146,3 +146,10 @@ Was jetzt Standard ist (v2, Phone.tsx):
   - Faustregel: Hand in Brusthöhe dicht am Körper = T-Rex = verboten.
 - QA-Ablauf: Kontaktbögen von ALLEN schnellen Bewegungen in 3–6-Frame-Abständen (`qa_stills.mjs` + `sheet.py`), nicht nur Standbilder pro Szene. Fertiges Video zusätzlich mit `ffmpeg fps=10,tile=8x4` prüfen. GANZES Video alle 4–8 Frames durchsehen (sheet8.py, 8 Spalten), nicht nur die geänderte Szene.
 - **LESEZEIT (User-Kritik: "Nachrichten gehen zu schnell weg"):** jede Sprechblase/Text mind. 1,2 s + 0,25 s pro Wort sichtbar (Faustregel: 2–3,5 s), lieber zu lang als zu kurz. Umsetzung ohne Animation neu zu timen: HOLDS-System in Phone.tsx (Story-Zeit wird an Stellen angehalten, Figur atmet/blinzelt/redet weiter auf raw-Zeit; SFX über rawOf() mappen). Texte, die über einen Hold hinweg ein-/ausfaden, auf raw-Zeit timen, sonst frieren sie halb sichtbar ein.
+
+## 15. Einzelvideo "motivated vs disciplined vs obsessed" (15.12.2026, Vorschau)
+- 3 Bahnen übereinander (orange/blau/rot, Stirnband-Farbe = Typ), gleiche Situationen: 5:00 am / it's raining / day 30 / 1 year later, Outro "motivation starts it. discipline finishes it. obsession never stops." + "which one are you? 👇 / follow if you're becoming #3." 37 s.
+- Running gag: disciplined sagt immer nur "ok." -> am Ende "…nice." mit Medaille; obsessed läuft durchs Ziel weiter ("lap 2.").
+- Code: phone_src/Mdo.tsx (nutzt exportierten Rig aus Phone.tsx, neue Rig-Prop `band`), SFX scripts/mdo_sfx.py. Texte: motivated_disciplined_obsessed_texte.txt.
+- Lehre: Bei kleiner Figur (s=0.62) reichen die Arme nur ~100 px -> Requisiten (Wecker) in Reichweite legen; im Liegen seitlich NACH UNTEN greifen, nicht über den Kopf (Gesicht zeigt nach oben). Liegehöhe so wählen, dass der Kopf AUF dem Kissen liegt.
+- User-Interesse: "9 Claude Animation styles" (3D Low-Poly, Battle 3D, Flat Glow, HD-2D Pixel, 3D Map, Glossy Space) – Testclip angeboten.

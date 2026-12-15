@@ -762,8 +762,8 @@ const PickL: React.FC<{ k: PickS; o?: number }> = ({ k, o = 1 }) => {
   </g>);
 };
 // the character rig: two-bone IK for arms + legs, helmet with lamp
-const Rig: React.FC<{ x: number; y: number; s?: number; face?: number; f: number; p: Pose; ex?: Expr; helmet?: boolean; hair?: string; scarf?: boolean; bandage?: boolean; pick?: PickS; ghosts?: PickS[]; nugget?: number; shadow?: number; wind?: number }> =
-  ({ x, y, s = S0, face = 1, f, p, ex = {}, helmet = true, hair = "#4A4256", scarf = true, bandage, pick, ghosts = [], nugget = 0, shadow = 1, wind = 0 }) => {
+const Rig: React.FC<{ x: number; y: number; s?: number; face?: number; f: number; p: Pose; ex?: Expr; helmet?: boolean; hair?: string; scarf?: boolean; bandage?: boolean; pick?: PickS; ghosts?: PickS[]; nugget?: number; shadow?: number; wind?: number; band?: string }> =
+  ({ x, y, s = S0, face = 1, f, p, ex = {}, helmet = true, hair = "#4A4256", scarf = true, bandage, pick, ghosts = [], nugget = 0, shadow = 1, wind = 0, band }) => {
   const wv = Math.max(-0.4, Math.min(1.3, wind)), eu = -(ex.up ?? 0) * 6;
   const { sh, nk, hc, ht } = solve(p);
   const hF = p.hF ?? [sh[0] + 14, sh[1] + 150], hB = p.hB ?? [sh[0] - 8, sh[1] + 150];
@@ -789,6 +789,7 @@ const Rig: React.FC<{ x: number; y: number; s?: number; face?: number; f: number
         <g transform={`translate(${hc[0]},${hc[1]}) rotate(${ht / DEG})`}>
           <ellipse cx={0} cy={0} rx={40} ry={46} fill={SKIN} stroke={CREAM} strokeWidth={5} />
           {!helmet && <path d="M-40 -12 Q-34 -52 4 -48 Q36 -46 40 -16 Q14 -32 -40 -12 Z" fill={hair} />}
+          {band && <g><path d="M-36 -2 q-26 4 -40 26" stroke={band} strokeWidth={8} fill="none" strokeLinecap="round" /><path d="M-36 -4 q-30 -6 -46 6" stroke={band} strokeWidth={8} fill="none" strokeLinecap="round" /><path d="M-41 -20 Q2 -34 42 -22" stroke={band} strokeWidth={12} fill="none" strokeLinecap="round" /></g>}
           {[-1, 1].map((k) => { const ex0 = 2 + k * 15 + lk * 4;
             return (<g key={k}>
               {ex.closed ? <path d={`M${ex0 - 7} ${eu} Q${ex0} ${7 + eu} ${ex0 + 7} ${eu}`} stroke={INKD} strokeWidth={3.5} fill="none" strokeLinecap="round" />
@@ -1508,3 +1509,6 @@ const Notif: React.FC<{ f: number; at: number }> = ({ f, at }) => {
 };
 const mixQ = (a: Pose, c: Pose, t: number): Pose => ({ hip: lv(a.hip, c.hip, t), t: lerp(a.t, c.t, t), tilt: lerp(a.tilt ?? 0, c.tilt ?? 0, t), fF: lv(a.fF, c.fF, t), fB: lv(a.fB, c.fB, t), hF: lv(a.hF ?? [24, -40], c.hF ?? [24, -40], t), hB: lv(a.hB ?? [0, -40], c.hB ?? [0, -40], t), elb: t < 0.5 ? a.elb : c.elb, elbB: t < 0.5 ? a.elbB : c.elbB, kn: t < 0.5 ? a.kn : c.kn });
 export const PhoneEp1Cover: React.FC = () => <PhoneEp1 still={40} />;
+
+export { Rig, runP, fallP, SITP, STAND, mixQ, walkAt, solve, armAt, toW, Bubble, Txt, useFonts, Grain, Vignette, sm, lerp, lv, add, io, pop, fadeIn, fadeOut, DISPLAY, HAND, GOLD, CREAM };
+export type { Pose, Expr, V };
