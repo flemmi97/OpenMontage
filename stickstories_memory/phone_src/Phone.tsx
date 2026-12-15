@@ -1169,7 +1169,7 @@ export const OneCover: React.FC = () => {
 };
 
 // ================================================================ series: "trapped in your phone" — ep. 1
-export const PH1_T = 1044;
+export const PH1_T = 924 + 30 + 250 + 12 + 22 + 24 + 16 + 40 + 45;
 const FL = 1500, SP = 1.0, EDGE = 26;                 // floor, figure scale, glass inset
 const DOOR = { x: 600, w: 210, top: 1150 };            // door rect (world), centre x
 const HAIR_P = "#3A3346";
@@ -1367,34 +1367,47 @@ const phSt = (f: number): St => {
   return { x, y, face, p, ex, sq, spl };
 };
 // ---------- the plan (inserted before attempt #1 so the viewer knows what's coming)
-const P0 = 226, PD = 120;
-const remapP = (r: number) => (r < P0 ? r : r < P0 + PD ? P0 : r - PD);
+// story-time holds: [story frame, raw length]. The plan scene is a hold with its own animation (planSt).
+const P0 = 226, PD = 250;
+const HOLDS: [number, number][] = [[200, 30], [P0, PD], [590, 12], [616, 22], [640, 24], [725, 16], [760, 40]];
+const remapP = (r: number) => { let t = r; for (const [s0, d] of HOLDS) { if (t < s0) return t; if (t < s0 + d) return s0; t -= d; } return t; };
+const rawOf = (story: number) => story + HOLDS.reduce((a, [s0, d]) => a + (s0 < story ? d : 0), 0);
+const PR0 = rawOf(P0);                                    // raw frame where the plan starts
+const holdAt = (r: number) => { let t = r; for (const [s0, d] of HOLDS) { if (t < s0) return false; if (t < s0 + d) return s0 !== P0; t -= d; } return false; };
 const GLX0 = CW0.x + (EDGE + 6 - 540) / CW0.k;
 const planSt = (r: number): St => {
-  const pr = r - P0, x = 540, breathe = Math.sin(r / 9) * 2.5;
-  const turnBack = pr >= 110, face = turnBack ? 1 : pr >= 3 ? -1 : 1;
+  const pr = r - PR0, x = 540, breathe = Math.sin(r / 9) * 2.5;
+  const face = pr >= 244 ? 1 : pr >= 3 ? -1 : 1;
   const HG = STAND({ hip: [0, -203 + breathe], hF: [16, -186], hB: [-2, -186] });
   let p: Pose = HG, ex: Expr = {}, y = FL, sq = 0;
-  if (pr < 46) { // points at the glass edge
-    const k = sm(6, 14, pr) * (1 - sm(40, 46, pr));
+  if (pr < 112) { // points at the glass edge
+    const k = sm(6, 14, pr) * (1 - sm(104, 112, pr));
     p = mixQ(HG, STAND({ hip: [0, -203 + breathe], hF: [176, -318], hB: [-2, -186], elb: [-0.2, 1], t: 0.04 }), k);
-    ex = { open: pr > 10 && pr < 40 ? 0.25 + 0.3 * Math.abs(Math.sin(r / 3)) : 0, brow: -0.2, look: 0.6 };
-  } else if (pr < 86) { // "if i hit it fast enough…" — bounces on his toes like a boxer, fists ready
-    const b = Math.abs(Math.sin(r / 4)), r0 = sm(46, 54, pr) * (1 - sm(82, 86, pr));
+    ex = { open: pr > 10 && pr < 100 ? 0.25 + 0.3 * Math.abs(Math.sin(r / 3)) : 0, brow: -0.2, look: 0.6 };
+  } else if (pr < 196) { // "if i hit it fast enough…" — bounces on his toes like a boxer, fists ready
+    const b = Math.abs(Math.sin(r / 4)), r0 = sm(112, 120, pr) * (1 - sm(192, 196, pr));
     p = mixQ(HG, STAND({ hip: [0, -203 - 8 * b], t: 0.12, hF: armAt(-0.7, 0.12, -203).h, hB: armAt(0.8, 0.12, -203).h, elb: armAt(-0.7, 0, 0).d, elbB: armAt(0.8, 0, 0).d }), r0);
-    ex = { smile: 0.3, brow: 0.5, open: pr > 50 && pr < 78 ? 0.2 + 0.25 * Math.abs(Math.sin(r / 3)) : 0, look: 0.6 };
+    ex = { smile: 0.3, brow: 0.5, open: pr > 118 && pr < 180 ? 0.2 + 0.25 * Math.abs(Math.sin(r / 3)) : 0, look: 0.6 };
   } else { // "…i'm OUT." — little hop, grin
-    const hop = pr >= 92 && pr < 104 ? Math.sin(Math.PI * (pr - 92) / 12) : 0;
-    y = FL - 40 * hop; sq = -0.08 * hop + (pr >= 104 && pr < 110 ? 0.1 * Math.sin(Math.PI * (pr - 104) / 6) : 0);
+    const hop = pr >= 204 && pr < 216 ? Math.sin(Math.PI * (pr - 204) / 12) : 0;
+    y = FL - 40 * hop; sq = -0.08 * hop + (pr >= 216 && pr < 222 ? 0.1 * Math.sin(Math.PI * (pr - 216) / 6) : 0);
     p = STAND({ hip: [0, -203 + breathe], hF: [16 + 40 * hop, -186 - 30 * hop], hB: [-2 - 40 * hop, -186 - 30 * hop], fF: [38, -20 * hop], fB: [-30, -20 * hop] });
     ex = { grin: true, brow: 0.3 };
   }
   return { x, y, face, p, ex, sq, spl: 0 };
 };
-const stAt = (r: number): St => (r >= P0 && r < P0 + PD ? planSt(r) : phSt(remapP(r)));
+// during plain holds the figure keeps breathing / talking on raw time
+const TALK_HOLDS = [200, 616, 640];
+const stAt = (r: number): St => {
+  if (r >= PR0 && r < PR0 + PD) return planSt(r);
+  const f = remapP(r), st = phSt(f);
+  if (!holdAt(r)) return st;
+  const br = Math.sin(r / 9) * 2.5, talk = TALK_HOLDS.includes(f);
+  return { ...st, p: { ...st.p, hip: [st.p.hip[0], st.p.hip[1] + br] }, ex: talk ? { ...st.ex, grin: false, open: 0.2 + 0.3 * Math.abs(Math.sin(r / 3)) } : st.ex };
+};
 export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
   useFonts();
-  const fr = useCurrentFrame(), raw = still ?? fr, f = remapP(raw), g = f - O1, inPlan = raw >= P0 && raw < P0 + PD;
+  const fr = useCurrentFrame(), raw = still ?? fr, f = remapP(raw), g = f - O1, inPlan = raw >= PR0 && raw < PR0 + PD;
   const KNOCKS = [6, 18, 30, 62, 72, 82];
   const knockK = (t: number) => KNOCKS.reduce((a, k) => a + (t >= k - 4 && t < k + 4 ? Math.sin(Math.PI * (t - k + 4) / 8) : 0), 0);
   const S0t = stAt(raw), S1t = stAt(raw - 1);
@@ -1426,7 +1439,7 @@ export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
           <LockSign f={f} n={count} light={light} shake={g >= 510 && g < 550 ? 1 : 0} bump={bump} />
           {runSp > 0 && [0, 1, 2, 3].map((i) => <line key={i} x1={x + 70 + i * 14} y1={FL - 110 - i * 70} x2={x + 200 + i * 40 + 60 * random(`ln${i}${f}`)} y2={FL - 110 - i * 70} stroke="#CFE0FF" strokeWidth={6} strokeLinecap="round" opacity={0.35 * runSp} />)}
           {puff(280, XR, FL)}{puff(330, X_HIT + 260, FL, 7)}{puff(674 + O1, XL, FL)}
-          <g transform={xf}><Rig x={x} y={y} s={SP} face={face} f={f} p={p} ex={ex} helmet={false} hair={HAIR_P} shadow={y < FL - 5 ? 0.3 : 1} wind={wind} /></g>
+          <g transform={xf}><Rig x={x} y={y} s={SP} face={face} f={raw} p={p} ex={ex} helmet={false} hair={HAIR_P} shadow={y < FL - 5 ? 0.3 : 1} wind={wind} /></g>
           {f >= 334 && f < 432 && [0, 1, 2].map((i) => { const a = f / 6 + i * 2.09, o = Math.min(1, (f - 334) / 6) * (1 - sm(420, 432, f));
             return <path key={i} transform={`translate(${hW[0] + Math.cos(a) * 70},${hW[1] - (f < 384 ? 80 : 60) + Math.sin(a) * 22}) scale(${0.8 + 0.2 * Math.sin(a)})`} d="M0 -16 L5 -5 L16 -4 L7 3 L10 15 L0 8 L-10 15 L-7 3 L-16 -4 L-5 -5 Z" fill={GOLD} stroke="#5A3A06" strokeWidth={2.5} opacity={o} />; })}
         </g>
@@ -1446,7 +1459,7 @@ export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
     </svg>
     <Glass f={raw} flash={bonk} />
     {/* the plan: glowing glass edge + dashed run path */}
-    {inPlan && (() => { const pr = raw - P0, glow = sm(8, 16, pr) * (1 - sm(110, 120, pr)), path = sm(44, 64, pr) * (1 - sm(106, 116, pr));
+    {inPlan && (() => { const pr = raw - PR0, glow = sm(8, 16, pr) * (1 - sm(224, 238, pr)), path = sm(116, 134, pr) * (1 - sm(224, 238, pr));
       const gx = toS(CW0 as Cam, [GLX0, 0])[0], a0 = toS(CW0 as Cam, [500, FL - 30]), a1: V = [gx + 40, toS(CW0 as Cam, [0, FL - 380])[1]];
       return <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
         <rect x={EDGE} y={EDGE + 300} width={22} height={H - 2 * EDGE - 600} rx={11} fill="#BFE0FF" opacity={glow * (0.35 + 0.25 * Math.sin(raw / 3))} style={{ filter: "blur(6px)" }} />
@@ -1457,11 +1470,11 @@ export const PhoneEp1: React.FC<{ still?: number }> = ({ still }) => {
     {f >= HIT && f < 336 && <div style={{ position: "absolute", left: 150, top: hitS[1] - 60, fontFamily: DISPLAY, fontWeight: 700, fontSize: 104, color: GOLD, opacity: 1 - sm(328, 336, f), transform: `rotate(-10deg) scale(${0.6 + 0.4 * pop(f, HIT, 6)})`, textShadow: "0 6px 20px rgba(0,0,0,0.9)" }}>BONK</div>}
     <TopShade />
     <Txt f={f} top={230} lines={[{ t: "help.", at: -20, gold: true, size: 130, out: 112 }, { t: "i'm stuck inside your phone.", at: -20, size: 64, out: 112 }]} />
-    <Bubble text={"i've been in here since\nyou opened this app."} x={hS[0] + 30} y={hS[1] - 120} o={fadeIn(raw, 144, 8) * fadeOut(raw, 218, 8)} size={46} />
-    <Txt f={raw} top={230} lines={[{ t: "escape attempt #1:", at: P0 + 4, size: 70, out: 440 + PD }, { t: "just run through it.", at: P0 + 4, gold: true, size: 76, out: 440 + PD }, { t: "❌ failed", at: 336 + PD, size: 70, out: 440 + PD }]} />
-    <Bubble text={"this glass is all that's\nbetween me and you."} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(raw, P0 + 10, 6) * fadeOut(raw, P0 + 42, 6)} size={46} />
-    <Bubble text={"if i hit it fast enough…"} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(raw, P0 + 46, 6) * fadeOut(raw, P0 + 82, 6)} size={50} />
-    <Bubble text={"…i'm OUT."} x={hS[0] + 20} y={hS[1] - 120} o={fadeIn(raw, P0 + 86, 6) * fadeOut(raw, P0 + 114, 6)} size={60} />
+    <Bubble text={"i've been in here since\nyou opened this app."} x={hS[0] + 30} y={hS[1] - 120} o={fadeIn(f, 144, 8) * fadeOut(raw, 244, 8)} size={46} />
+    <Txt f={raw} top={230} lines={[{ t: "escape attempt #1:", at: PR0 + 4, size: 70, out: rawOf(440) }, { t: "just run through it.", at: PR0 + 4, gold: true, size: 76, out: rawOf(440) }, { t: "❌ failed", at: rawOf(336), size: 70, out: rawOf(440) }]} />
+    <Bubble text={"this glass is all that's\nbetween me and you."} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(raw, PR0 + 8, 6) * fadeOut(raw, PR0 + 106, 6)} size={46} />
+    <Bubble text={"if i hit it fast enough…"} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(raw, PR0 + 116, 6) * fadeOut(raw, PR0 + 194, 6)} size={50} />
+    <Bubble text={"…i'm OUT."} x={hS[0] + 20} y={hS[1] - 120} o={fadeIn(raw, PR0 + 200, 6) * fadeOut(raw, PR0 + 244, 6)} size={60} />
     <Txt f={f} top={230} lines={[{ t: "then he saw it.", at: 452, size: 80, out: 524 }]} />
     <Txt f={f} top={230} lines={[{ t: "the door only opens", at: 530, size: 74, out: 618 }, { t: "at 100 followers.", at: 530, gold: true, size: 84, out: 618 }]} />
     <Bubble text={"wait…"} x={hS[0] + 20} y={hS[1] - 110} o={fadeIn(g, 580, 6) * fadeOut(g, 604, 6)} size={56} />
