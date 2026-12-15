@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame, random } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { sm, lerp, V3, FONT, M, box, tex, batTex, makeRig, pose, buildWorld, useFredoka, GU, LOOK, BOX, RX, ease } from "./Town";
+import { CAPF, pantsMat, sm, lerp, V3, FONT, M, box, tex, batTex, makeRig, pose, buildWorld, useFredoka, GU, LOOK, BOX, RX, ease } from "./Town";
 import type { Look, Rig, Pose } from "./Town";
 import { WD } from "./TownEp1Words";
 
@@ -161,23 +161,23 @@ const buildExtras = (): X => {
 
 // ---------------------------------------------------------------- cast
 const L2: Record<string, Look> = {
-  gma: { skin: "#F1C7A5", hair: "#EDEDED", shirt: "#E58FB0", pants: "#6C5B7B", long: true },
-  teach: { skin: "#E2B48F", hair: "#4A2E1F", shirt: "#4FA3A5", pants: "#2D3142", long: true },
+  gma: { skin: "#F1C7A5", hair: "#EDEDED", shirt: "#E58FB0", pants: "#6C5B7B", long: true, style: "bob", glasses: true, pat: "plaid" },
+  teach: { skin: "#E2B48F", hair: "#4A2E1F", shirt: "#4FA3A5", pants: "#2D3142", long: true, style: "long", glasses: true, pat: "suit" },
   cook: { skin: "#D9A07A", hair: "#222222", shirt: "#FFFFFF", pants: "#34343C", cap: "#FFFFFF" },
-  leo: { skin: "#8D5B3E", hair: "#111111", shirt: "#F2994A", pants: "#3A4A5C" },
-  dad: { skin: "#EFC29C", hair: "#3B2A20", shirt: "#FF7A1A", pants: "#3C4E66", cap: "#FFD43B" },
+  leo: { skin: "#8D5B3E", hair: "#111111", shirt: "#F2994A", pants: "#3A4A5C", style: "messy", pat: "hoodie", iris: "#5A3A1A" },
+  dad: { skin: "#EFC29C", hair: "#3B2A20", shirt: "#FF7A1A", pants: "#3C4E66", cap: "#FFD43B", pat: "stripe" },
   driver: { skin: "#C68F65", hair: "#555555", shirt: "#3D7FBF", pants: "#2A2A33", cap: "#23395B" },
-  fig: { skin: "#0B0B10", hair: "#0B0B10", shirt: "#0B0B10", pants: "#0B0B10", shoe: "#0B0B10" },
-  k1: { skin: "#F6D2B0", hair: "#B5651D", shirt: "#F472B6", pants: "#1E293B" },
-  k2: { skin: "#C68F65", hair: "#2B1B12", shirt: "#A78BFA", pants: "#475569", long: true },
-  k3: { skin: "#E8B48C", hair: "#E0B341", shirt: "#34D399", pants: "#334155" },
-  k4: { skin: "#8D5B3E", hair: "#111111", shirt: "#FFD166", pants: "#3F3F46", long: true },
+  fig: { skin: "#0B0B10", hair: "#0B0B10", shirt: "#0B0B10", pants: "#0B0B10", shoe: "#0B0B10", pat: "hoodie" },
+  k1: { skin: "#F6D2B0", hair: "#B5651D", shirt: "#F472B6", pants: "#1E293B", style: "messy", pat: "stripe" },
+  k2: { skin: "#C68F65", hair: "#2B1B12", shirt: "#A78BFA", pants: "#475569", long: true, style: "long", pat: "hoodie" },
+  k3: { skin: "#E8B48C", hair: "#E0B341", shirt: "#34D399", pants: "#334155", style: "spiky", pat: "plaid" },
+  k4: { skin: "#8D5B3E", hair: "#111111", shirt: "#FFD166", pants: "#3F3F46", long: true, style: "bob" },
 };
 const NPCL: Look[] = [
-  { skin: "#E8B48C", hair: "#E0B341", shirt: "#34D399", pants: "#334155", long: true }, { skin: "#8D5B3E", hair: "#111111", shirt: "#FFD166", pants: "#3F3F46" },
-  { skin: "#F6D2B0", hair: "#B5651D", shirt: "#F472B6", pants: "#1E293B" }, { skin: "#C68F65", hair: "#2B1B12", shirt: "#7DD3FC", pants: "#475569", cap: "#FF4D4D" },
-  { skin: "#F2C9A0", hair: "#555555", shirt: "#A78BFA", pants: "#2D3142" }, { skin: "#B07A55", hair: "#1A1A1A", shirt: "#FF8A5B", pants: "#2A2A33", long: true },
-  { skin: "#EAC29E", hair: "#7A4A2C", shirt: "#4ADE80", pants: "#374151", cap: "#2F80ED" }, { skin: "#9C6644", hair: "#0F0F0F", shirt: "#E879F9", pants: "#1F2937" },
+  { skin: "#E8B48C", hair: "#E0B341", shirt: "#34D399", pants: "#334155", long: true, style: "long", pat: "stripe" }, { skin: "#8D5B3E", hair: "#111111", shirt: "#FFD166", pants: "#3F3F46", style: "messy", pat: "hoodie" },
+  { skin: "#F6D2B0", hair: "#B5651D", shirt: "#F472B6", pants: "#1E293B", style: "bob", pat: "plaid" }, { skin: "#C68F65", hair: "#2B1B12", shirt: "#7DD3FC", pants: "#475569", cap: "#FF4D4D" },
+  { skin: "#F2C9A0", hair: "#555555", shirt: "#A78BFA", pants: "#2D3142", pat: "suit", glasses: true }, { skin: "#B07A55", hair: "#1A1A1A", shirt: "#FF8A5B", pants: "#2A2A33", long: true },
+  { skin: "#EAC29E", hair: "#7A4A2C", shirt: "#4ADE80", pants: "#374151", cap: "#2F80ED" }, { skin: "#9C6644", hair: "#0F0F0F", shirt: "#E879F9", pants: "#1F2937", style: "spiky", pat: "hoodie" },
 ];
 type Rigs = Record<string, Rig> & { npc: Rig[] };
 type Cam = { p: THREE.Vector3; l: THREE.Vector3; fov: number };
@@ -191,7 +191,7 @@ const stage = (f: number, R: Rigs, X: X, B: { brick: THREE.Material }) => {
   const all = [...Object.entries(R).filter(([n]) => n !== "npc").map(([, r]) => r as Rig), ...R.npc];
   all.forEach((r) => { r.root.visible = false; r.root.scale.setScalar(1); r.hL.children.forEach((c) => (c.visible = false)); r.hR.children.forEach((c) => (c.visible = false)); (r.bat.material as THREE.SpriteMaterial).depthTest = true; });
   X.dyn.children.forEach((c) => (c.visible = false)); X.bus.visible = false;
-  R.me.legs.forEach((l) => (l.material = M(R.me.look.pants)));
+  R.me.legs.forEach((l) => (l.material = pantsMat(R.me.look.pants)));
   const show = (r: Rig, p: Pose) => { r.root.visible = true; pose(r, p); r.root.updateMatrixWorld(true); };
   const prop = (r: Rig, side: "L" | "R", name: string) => { const h = side === "L" ? r.hL : r.hR; h.children.forEach((c) => { if (c.name === name) c.visible = true; }); r.root.updateMatrixWorld(true); };
   const hand = (r: Rig, side: "L" | "R") => { const v = V3(0, 0, 0); (side === "L" ? r.hL : r.hR).getWorldPosition(v); return v; };
@@ -376,8 +376,8 @@ const KEY: Record<string, string> = { unstoppable: "#7CFF6B", slow: "#FFB347", g
   stole: "#FF4D4D", charger: "#FF4D4D", sold: "#FF4D4D", out: "#FF4D4D", bricks: "#FF9A3C", fit: "#FF4D4D", dropping: "#FF4D4D", dead: "#FF4D4D", quiet: "#C9A7FF", "town's": "#FF4D4D", footsteps: "#C9A7FF", top: "#7FB8FF" };
 const numCol = (n: number) => n >= 60 ? "#7CFF6B" : n >= 25 ? "#FFD54A" : n >= 10 ? "#FF9A3C" : "#FF4D4D";
 const wordCol = (w: string, i: number) => { const c = w.toLowerCase().replace(/[^a-z0-9%']/g, ""); const n = parseFloat(c);
-  if (!isNaN(n) && /^\d/.test(c)) return numCol(n); if (i === 9) return "#7CFF6B"; return KEY[c] ?? "#FFFFFF"; };
-const capTop = (k: string) => k === "ONE" ? 620 : ["FACE", "SHOP4", "SCREENB", "STEPS"].includes(k) ? 430 : ["PLUG", "FIT"].includes(k) ? 1480 : k === "PILE" ? 1500 : 1150;
+  if (!isNaN(n) && /^\d/.test(c)) return numCol(n); if (i === 9) return "#FFE135"; const kc = KEY[c]; return kc ? (kc === "#FF4D4D" ? kc : "#FFE135") : "#FFFFFF"; };
+const capTop = (k: string) => k === "ONE" ? 1700 : ["FACE", "SHOP4", "STEPS"].includes(k) ? 1540 : k === "SCREENB" ? 430 : ["PLUG", "FIT"].includes(k) ? 1480 : k === "PILE" ? 1500 : 1150;
 const Word: React.FC<{ f: number; k: string }> = ({ f, k }) => {
   let i = -1; for (let q = 0; q < WD.length; q++) if (f >= WD[q][1]) i = q;
   if (i < 0) i = 0;
@@ -386,7 +386,7 @@ const Word: React.FC<{ f: number; k: string }> = ({ f, k }) => {
   const t = f - s, sc = t < 3 ? lerp(0.72, 1.1, t / 3) : t < 6 ? lerp(1.1, 1, (t - 3) / 3) : 1;
   const txt = w.replace(/[.,?!]/g, ""), col = wordCol(w, i);
   return (<div style={{ position: "absolute", top: capTop(k), left: 0, right: 0, textAlign: "center", transform: `scale(${sc})` }}>
-    <span style={{ fontFamily: FONT, fontWeight: 700, fontSize: txt.length > 9 ? 118 : 138, color: col, WebkitTextStroke: "14px #111216", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,0.35)", letterSpacing: 1 }}>{txt}</span>
+    <span style={{ fontFamily: CAPF, fontWeight: 400, fontSize: txt.length > 9 ? 120 : 146, color: col, WebkitTextStroke: "16px #000000", paintOrder: "stroke fill", textShadow: "0 7px 0 rgba(0,0,0,0.55)", letterSpacing: 2 }}>{txt.toUpperCase()}</span>
   </div>);
 };
 const Speed: React.FC<{ f: number; k: string }> = ({ f, k }) => { if (k !== "RUN" && k !== "RUNP") return null;
@@ -411,8 +411,8 @@ export const TownEp1: React.FC<{ still?: number }> = ({ still }) => {
     {cut ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.18)" }} /> : null}
     {f >= 2941 && f < 2950 ? <AbsoluteFill style={{ background: `rgba(255,40,40,${0.35 * (1 - (f - 2941) / 9)})` }} /> : null}
     {k === "END" ? <AbsoluteFill style={{ background: "#000", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 150, color: "#FFFFFF", opacity: sm(2990, 2998, f), transform: `scale(${lerp(0.85, 1, sm(2990, 3000, f))})` }}>part 2…</div>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 54, color: "#9AA3AD", marginTop: 30, opacity: sm(3008, 3016, f) }}>who took the chargers?</div>
+      <div style={{ fontFamily: CAPF, fontSize: 170, color: "#FFFFFF", WebkitTextStroke: "14px #000", paintOrder: "stroke fill", opacity: sm(2990, 2998, f), transform: `scale(${lerp(0.85, 1, sm(2990, 3000, f))})` }}>PART 2…</div>
+      <div style={{ fontFamily: CAPF, fontSize: 64, color: "#FFE135", marginTop: 30, opacity: sm(3008, 3016, f) }}>WHO TOOK THE CHARGERS?</div>
     </AbsoluteFill> : null}
   </AbsoluteFill>);
 };

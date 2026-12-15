@@ -3,6 +3,7 @@ import { AbsoluteFill, useCurrentFrame, staticFile, delayRender, continueRender,
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 // "in this town…" — 15 s style test. own blocky low-poly world (no third-party assets).
 export const TOWN_T = 450;
@@ -10,6 +11,7 @@ const sm = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const FONT = "'Fredoka', sans-serif";
+const CAPF = "'Lilita One', 'Fredoka', sans-serif";
 const RX = 200; // room offset
 
 // words: [text, start, end] in frames (whisper on the final voice track)
@@ -32,8 +34,8 @@ const useFredoka = () => {
   React.useEffect(() => {
     let done = false; const rel = () => { if (!done) { done = true; setOk(true); continueRender(h); } };
     const t = setTimeout(rel, 8000);
-    new FontFace("Fredoka", `url(${staticFile("fredoka-latin-700-normal.woff2")})`, { weight: "700" }).load()
-      .then((x) => (document.fonts as any).add(x)).then(rel, rel);
+    Promise.all([new FontFace("Fredoka", `url(${staticFile("fredoka-latin-700-normal.woff2")})`, { weight: "700" }).load().then((x) => (document.fonts as any).add(x)),
+      new FontFace("Lilita One", `url(${staticFile("lilita-one-latin-400-normal.woff2")})`, { weight: "400" }).load().then((x) => (document.fonts as any).add(x))]).then(rel, rel);
     return () => clearTimeout(t);
   }, [h]);
   return ok;
@@ -70,27 +72,34 @@ const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) 
 };
 type Expr = "happy" | "grin" | "grumpy" | "tired" | "shocked" | "worried" | "none";
 const FACE: Record<string, THREE.Material> = {};
-const faceMat = (skin: string, e: Expr) => FACE[skin + e] ?? (FACE[skin + e] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.85, map: tex(256, 256, (g) => {
-  g.fillStyle = skin; g.fillRect(0, 0, 256, 256);
-  g.fillStyle = "#1B1B22"; g.strokeStyle = "#1B1B22"; g.lineCap = "round"; g.lineJoin = "round";
-  const rr = (x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, r); g.fill(); };
-  const line = (pts: number[][], lw: number) => { g.lineWidth = lw; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((p) => g.lineTo(p[0], p[1])); g.stroke(); };
-  if (e === "happy" || e === "grin") { rr(84, 108, 26, 44, 13); rr(172, 108, 26, 44, 13); g.fillStyle = "#FFFFFF"; g.fillRect(80, 92, 8, 10); g.fillRect(168, 92, 8, 10); g.fillStyle = "#1B1B22"; }
-  if (e === "happy") { g.lineWidth = 13; g.beginPath(); g.arc(128, 150, 44, 0.18 * Math.PI, 0.82 * Math.PI); g.stroke(); }
-  if (e === "grin") { line([[58, 72], [104, 86]], 12); line([[198, 72], [152, 86]], 12);
-    g.beginPath(); g.moveTo(78, 156); g.quadraticCurveTo(128, 150, 178, 156); g.quadraticCurveTo(128, 222, 78, 156); g.fill(); g.fillStyle = "#FFFFFF"; g.fillRect(96, 157, 64, 12); }
-  if (e === "grumpy") { rr(86, 120, 30, 18, 6); rr(170, 120, 30, 18, 6); line([[56, 86], [110, 106]], 14); line([[200, 86], [146, 106]], 14);
-    g.lineWidth = 13; g.beginPath(); g.arc(128, 208, 36, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
-  if (e === "tired") { g.lineWidth = 11; g.beginPath(); g.arc(86, 112, 18, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke(); g.beginPath(); g.arc(170, 112, 18, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke();
-    g.strokeStyle = "rgba(90,70,110,0.45)"; g.lineWidth = 8; g.beginPath(); g.arc(86, 128, 20, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); g.beginPath(); g.arc(170, 128, 20, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke();
-    g.strokeStyle = "#1B1B22"; line([[100, 186], [116, 180], [128, 186], [140, 180], [156, 186]], 10); }
-  if (e === "shocked" || e === "worried") { const r = e === "shocked" ? 27 : 22;
-    [86, 170].forEach((x) => { g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(x, 112, r, 0, 7); g.fill(); g.lineWidth = 8; g.stroke(); g.fillStyle = "#1B1B22"; g.beginPath(); g.arc(x, 114, e === "shocked" ? 9 : 11, 0, 7); g.fill(); });
-    line([[60, e === "shocked" ? 62 : 74], [108, e === "shocked" ? 56 : 66]], 11); line([[196, e === "shocked" ? 62 : 74], [148, e === "shocked" ? 56 : 66]], 11);
-    if (e === "shocked") { g.beginPath(); g.ellipse(128, 186, 20, 27, 0, 0, 7); g.fill(); }
-    else { line([[104, 186], [152, 182]], 10); } }
+// anime-style face decal (transparent), drawn on a plane in front of the rounded head
+const faceMat = (iris: string, e: Expr, glasses = false) => FACE[iris + e + glasses] ?? (FACE[iris + e + glasses] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.8, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, map: tex(256, 256, (g) => {
+  g.clearRect(0, 0, 256, 256); if (e === "none") return;
+  const ink = "#1E1A22"; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = ink; g.fillStyle = ink;
+  const line = (pts: number[][], lw: number) => { g.lineWidth = lw; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((q) => g.lineTo(q[0], q[1])); g.stroke(); };
+  const eye = (cx: number, dir: number, open: number, pupil: number) => {
+    const ry = 30 * open; if (open > 0.15) { g.fillStyle = "#FFFFFF"; g.beginPath(); g.ellipse(cx, 124, 24, ry, 0, 0, 7); g.fill();
+      g.save(); g.beginPath(); g.ellipse(cx, 124, 24, ry, 0, 0, 7); g.clip();
+      g.fillStyle = iris; g.beginPath(); g.ellipse(cx + dir * 2, 130, 17 * pupil, 23 * pupil, 0, 0, 7); g.fill();
+      g.fillStyle = ink; g.beginPath(); g.ellipse(cx + dir * 2, 132, 9 * pupil, 13 * pupil, 0, 0, 7); g.fill();
+      g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(cx + dir * 2 - 6, 118, 6, 0, 7); g.fill(); g.restore();
+      g.lineWidth = 7; g.beginPath(); g.ellipse(cx, 124, 24, ry, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); }
+    else { line([[cx - 22, 126], [cx, 130], [cx + 22, 126]], 7); } };
+  const E: Record<string, [number, number]> = { happy: [1, 1], grin: [0.85, 1], grumpy: [0.45, 0.9], tired: [0.1, 1], shocked: [1.15, 0.55], worried: [1, 0.85] };
+  const [op, pu] = E[e]; eye(84, 1, op, pu); eye(172, -1, op, pu);
+  if (e === "happy" || e === "grin") { line([[60, 82], [104, 78]], 8); line([[196, 82], [152, 78]], 8); }
+  if (e === "grumpy") { line([[56, 78], [108, 100]], 11); line([[200, 78], [148, 100]], 11); }
+  if (e === "worried") { line([[60, 96], [106, 80]], 9); line([[196, 96], [150, 80]], 9); }
+  if (e === "shocked") { line([[58, 70], [106, 62]], 9); line([[198, 70], [150, 62]], 9); }
+  if (e === "tired") { line([[60, 98], [106, 94]], 8); line([[196, 98], [150, 94]], 8); g.strokeStyle = "rgba(110,80,120,0.35)"; line([[64, 150], [104, 150]], 6); line([[152, 150], [192, 150]], 6); g.strokeStyle = ink; }
+  if (e === "happy") { g.lineWidth = 7; g.beginPath(); g.arc(128, 176, 22, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
+  if (e === "grin") { g.fillStyle = "#3A1E24"; g.beginPath(); g.moveTo(98, 178); g.quadraticCurveTo(128, 174, 158, 178); g.quadraticCurveTo(128, 222, 98, 178); g.fill(); g.fillStyle = "#FFFFFF"; g.fillRect(106, 178, 44, 8); }
+  if (e === "grumpy") { g.lineWidth = 7; g.beginPath(); g.arc(128, 214, 22, 1.25 * Math.PI, 1.75 * Math.PI); g.stroke(); }
+  if (e === "worried") { line([[112, 194], [122, 189], [134, 194], [144, 189]], 6); }
+  if (e === "tired") { line([[114, 194], [142, 194]], 6); }
+  if (e === "shocked") { g.fillStyle = "#3A1E24"; g.beginPath(); g.ellipse(128, 196, 12, 17, 0, 0, 7); g.fill(); }
+  if (glasses) { g.strokeStyle = "#1E1A22"; g.lineWidth = 6; g.strokeRect(54, 96, 60, 56); g.strokeRect(142, 96, 60, 56); line([[114, 118], [142, 118]], 5); }
 }) })));
-
 const BAT: Record<string, THREE.Texture> = {};
 const batCol = (p: number) => p >= 60 ? "#4ADE5A" : p >= 25 ? "#FFC93C" : p >= 10 ? "#FF9A3C" : "#FF3B3B";
 const batTex = (p: number | string) => BAT[p] ?? (BAT[p] = tex(360, 150, (g) => {
@@ -101,23 +110,59 @@ const batTex = (p: number | string) => BAT[p] ?? (BAT[p] = tex(360, 150, (g) => 
   g.font = `700 70px ${FONT}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = col; g.fillText(lab, 196, 80);
 }));
 
-// ---------------------------------------------------------------- blocky character rig
-type Look = { skin: string; hair: string; shirt: string; pants: string; shoe?: string; long?: boolean; cap?: string };
-type Rig = { root: THREE.Group; body: THREE.Group; hipL: THREE.Group; hipR: THREE.Group; shL: THREE.Group; shR: THREE.Group; neck: THREE.Group; head: THREE.Mesh; bat: THREE.Sprite; look: Look; hL: THREE.Group; hR: THREE.Group; legs: THREE.Mesh[] };
+// ---------------------------------------------------------------- blocky character rig (rounded "plastic" parts, anime hair, patterned clothes)
+type Look = { skin: string; hair: string; shirt: string; pants: string; shoe?: string; long?: boolean; cap?: string; style?: "spiky" | "messy" | "bob" | "long" | "short" | "none"; pat?: "plaid" | "hoodie" | "stripe" | "plain" | "suit"; iris?: string; glasses?: boolean };
+type Rig = { root: THREE.Group; body: THREE.Group; hipL: THREE.Group; hipR: THREE.Group; shL: THREE.Group; shR: THREE.Group; neck: THREE.Group; head: THREE.Mesh; face: THREE.Mesh; bat: THREE.Sprite; look: Look; hL: THREE.Group; hR: THREE.Group; legs: THREE.Mesh[] };
+const RBG: Record<string, THREE.BufferGeometry> = {};
+const rb = (w: number, h: number, d: number, r: number) => RBG[[w, h, d, r].join()] ?? (RBG[[w, h, d, r].join()] = new RoundedBoxGeometry(w, h, d, 3, r));
+const part = (p: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; p.add(o); return o; };
+const TXM: Record<string, THREE.Material> = {};
+const shade = (c: string, k: number) => { const q = new THREE.Color(c); q.offsetHSL(0, 0, k); return `#${q.getHexString()}`; };
+const clothMat = (c: string, pat: string) => TXM[c + pat] ?? (TXM[c + pat] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.75, map: tex(128, 128, (g) => {
+  g.fillStyle = c; g.fillRect(0, 0, 128, 128);
+  if (pat === "plaid") { g.fillStyle = shade(c, -0.16); for (let k = 0; k < 128; k += 32) { g.globalAlpha = 0.55; g.fillRect(k, 0, 14, 128); g.fillRect(0, k, 128, 14); } g.globalAlpha = 0.5; g.fillStyle = "#FFFFFF"; for (let k = 22; k < 128; k += 32) { g.fillRect(k, 0, 2, 128); g.fillRect(0, k, 128, 2); } g.globalAlpha = 1; }
+  if (pat === "stripe") { g.fillStyle = shade(c, 0.2); for (let k = 8; k < 128; k += 24) g.fillRect(0, k, 128, 9); }
+  if (pat === "hoodie") { g.fillStyle = shade(c, -0.1); g.fillRect(30, 80, 68, 36); g.strokeStyle = "#F4F4F4"; g.lineWidth = 3; g.beginPath(); g.moveTo(54, 6); g.lineTo(52, 40); g.moveTo(74, 6); g.lineTo(76, 40); g.stroke(); g.fillStyle = shade(c, -0.08); g.fillRect(0, 0, 128, 8); }
+  if (pat === "suit") { g.fillStyle = "#F4F4F4"; g.beginPath(); g.moveTo(44, 0); g.lineTo(64, 60); g.lineTo(84, 0); g.fill(); g.fillStyle = "#B23A48"; g.beginPath(); g.moveTo(60, 8); g.lineTo(68, 8); g.lineTo(70, 52); g.lineTo(64, 60); g.lineTo(58, 52); g.fill(); }
+  if (pat === "plain") { g.fillStyle = shade(c, -0.08); g.beginPath(); g.ellipse(64, 0, 24, 12, 0, 0, Math.PI); g.fill(); }
+  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(255,255,255,0.06)"); gr.addColorStop(1, "rgba(0,0,0,0.12)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+}) })));
+const pantsMat = (c: string) => TXM["p" + c] ?? (TXM["p" + c] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.8, map: tex(64, 128, (g) => {
+  g.fillStyle = c; g.fillRect(0, 0, 64, 128); g.fillStyle = shade(c, -0.08); g.fillRect(0, 0, 64, 10); g.strokeStyle = shade(c, 0.08); g.lineWidth = 2; g.beginPath(); g.moveTo(32, 10); g.lineTo(32, 128); g.stroke();
+}) })));
+const CONE = new THREE.ConeGeometry(1, 1, 6);
+const spike = (p: THREE.Object3D, m: THREE.Material, x: number, y: number, z: number, len: number, r: number, rx: number, rz: number) => {
+  const o = new THREE.Mesh(CONE, m); o.scale.set(r, len, r); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; p.add(o); return o; };
+const hairOn = (neck: THREE.Group, L: Look) => {
+  const st = L.style ?? (L.long ? "long" : "short"), hm = M(L.hair, 0.6); if (st === "none") return;
+  part(neck, rb(0.72, 0.2, 0.7, 0.09), hm, 0, 0.71, -0.02);
+  part(neck, rb(0.74, st === "long" ? 1.0 : 0.5, 0.18, 0.07), hm, 0, st === "long" ? 0.24 : 0.46, -0.31);
+  [-1, 1].forEach((sd) => part(neck, rb(0.09, st === "long" || st === "bob" ? 0.78 : 0.32, 0.5, 0.04), hm, sd * 0.36, st === "long" || st === "bob" ? 0.32 : 0.5, -0.05));
+  if (st === "spiky") {
+    for (let k = 0; k < 9; k++) { const a = -1 + (k / 8) * 2; spike(neck, hm, a * 0.3, 0.8 + 0.05 * Math.cos(a * 2), -0.05 - 0.12 * Math.abs(a), 0.42 + 0.1 * random(`sp${k}`), 0.13, -0.45 - 0.2 * random(`sx${k}`), -a * 0.9); }
+    for (let k = 0; k < 5; k++) { const a = -1 + (k / 4) * 2; spike(neck, hm, a * 0.27, 0.6, 0.29, 0.32, 0.1, 2.5, -a * 0.35); }
+    for (let k = 0; k < 4; k++) spike(neck, hm, -0.3 + k * 0.2, 0.62, -0.36, 0.4, 0.12, -2.2, (k - 1.5) * 0.4);
+  } else if (st === "messy") {
+    for (let k = 0; k < 6; k++) { const a = -1 + (k / 5) * 2; spike(neck, hm, a * 0.28, 0.76, 0.0 - 0.1 * Math.abs(a), 0.26, 0.12, -0.3, -a * 0.8); }
+    for (let k = 0; k < 4; k++) { const a = -1 + (k / 3) * 2; spike(neck, hm, a * 0.24, 0.6, 0.29, 0.22, 0.09, 2.6, -a * 0.3); }
+  } else { part(neck, rb(0.72, 0.09, 0.1, 0.04), hm, 0, 0.64, 0.3); }
+  if (L.cap) { part(neck, rb(0.78, 0.22, 0.78, 0.08), M(L.cap), 0, 0.8, 0); part(neck, rb(0.64, 0.06, 0.36, 0.03), M(L.cap), 0, 0.71, 0.5); }
+};
 const makeRig = (L: Look): Rig => {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const piv = (x: number, y: number) => { const g = new THREE.Group(); g.position.set(x, y, 0); body.add(g); return g; };
-  const hipL = piv(-0.2, 0.9), hipR = piv(0.2, 0.9), shL = piv(-0.61, 1.78), shR = piv(0.61, 1.78), neck = piv(0, 1.85);
-  const legs = [hipL, hipR].map((h) => { const lg = box(h, 0.4, 0.82, 0.42, 0, -0.41, 0, L.pants); box(h, 0.42, 0.14, 0.52, 0, -0.83, 0.04, L.shoe ?? "#2B2B33"); return lg; });
-  box(body, 0.9, 0.95, 0.46, 0, 1.375, 0, L.shirt);
-  const [hL, hR] = [shL, shR].map((s) => { box(s, 0.3, 0.66, 0.32, 0, -0.3, 0, L.shirt); box(s, 0.28, 0.26, 0.3, 0, -0.75, 0, L.skin); const h = new THREE.Group(); h.position.set(0, -0.8, 0); s.add(h); return h; });
-  const sk = M(L.skin);
-  const head = new THREE.Mesh(BOX, [sk, sk, sk, sk, faceMat(L.skin, "happy"), sk]); head.scale.set(0.64, 0.64, 0.64); head.position.set(0, 0.34, 0); head.castShadow = true; neck.add(head);
-  box(neck, 0.7, 0.16, 0.7, 0, 0.7, -0.01, L.hair); box(neck, 0.7, L.long ? 0.95 : 0.4, 0.14, 0, L.long ? 0.24 : 0.48, -0.33, L.hair);
-  if (L.long) { box(neck, 0.12, 0.8, 0.6, -0.35, 0.3, -0.04, L.hair); box(neck, 0.12, 0.8, 0.6, 0.35, 0.3, -0.04, L.hair); }
-  if (L.cap) { box(neck, 0.72, 0.18, 0.72, 0, 0.74, 0, L.cap); box(neck, 0.6, 0.06, 0.34, 0, 0.66, 0.48, L.cap); }
+  const hipL = piv(-0.23, 0.9), hipR = piv(0.23, 0.9), shL = piv(-0.68, 1.78), shR = piv(0.68, 1.78), neck = piv(0, 1.85);
+  const pm = pantsMat(L.pants), sm2 = M(L.shoe ?? "#2B2B33", 0.5), skin = M(L.skin, 0.55), shirt = clothMat(L.shirt, L.pat ?? "plain");
+  const legs = [hipL, hipR].map((h) => { const lg = part(h, rb(0.45, 0.78, 0.46, 0.06), pm, 0, -0.39, 0); part(h, rb(0.47, 0.18, 0.54, 0.06), sm2, 0, -0.81, 0.03); return lg; });
+  part(body, rb(0.92, 0.98, 0.48, 0.07), shirt, 0, 1.37, 0);
+  const sleeve = L.pat === "hoodie" || L.pat === "suit" || L.pat === "plaid";
+  const [hL, hR] = [shL, shR].map((s) => { part(s, rb(0.43, sleeve ? 0.74 : 0.44, 0.45, 0.06), shirt, 0, sleeve ? -0.33 : -0.19, 0); part(s, rb(0.41, sleeve ? 0.2 : 0.48, 0.43, 0.06), skin, 0, sleeve ? -0.78 : -0.63, 0);
+    const h = new THREE.Group(); h.position.set(0, -0.8, 0); s.add(h); return h; });
+  const head = part(neck, rb(0.66, 0.62, 0.62, 0.17), skin, 0, 0.34, 0) as THREE.Mesh;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.58), faceMat(L.iris ?? "#3A2A20", "happy", L.glasses)); face.position.set(0, 0.32, 0.316); neck.add(face);
+  hairOn(neck, L);
   const bat = new THREE.Sprite(new THREE.SpriteMaterial({ map: batTex(50), transparent: true, depthWrite: false })); bat.scale.set(1.3, 0.54, 1); bat.position.set(0, 3.15, 0); root.add(bat);
-  return { root, body, hipL, hipR, shL, shR, neck, head, bat, look: L, hL, hR, legs };
+  return { root, body, hipL, hipR, shL, shR, neck, head, face, bat, look: L, hL, hR, legs };
 };
 type Pose = { x: number; z: number; y?: number; ry: number; ph?: number; A?: number; arm?: number; lean?: number; nod?: number; bob?: number; sit?: boolean;
   shL?: [number, number]; shR?: [number, number]; expr?: Expr; pct: number; batO?: number; batS?: number; turnHead?: number };
@@ -130,21 +175,44 @@ const pose = (r: Rig, p: Pose) => {
   else { r.hipL.rotation.set(A * s, 0, 0); r.hipR.rotation.set(-A * s, 0, 0); }
   r.shL.rotation.set(p.shL ? p.shL[0] : -A * arm * s, 0, p.shL ? p.shL[1] : -0.07);
   r.shR.rotation.set(p.shR ? p.shR[0] : A * arm * s, 0, p.shR ? p.shR[1] : 0.07);
-  (r.head.material as THREE.Material[])[4] = faceMat(r.look.skin, p.expr ?? "happy");
+  r.face.material = faceMat(r.look.iris ?? "#3A2A20", p.expr ?? "happy", r.look.glasses);
   const bm = r.bat.material as THREE.SpriteMaterial; if (bm.map !== batTex(p.pct)) { bm.map = batTex(p.pct); bm.needsUpdate = true; }
   bm.opacity = p.batO ?? 1; r.bat.visible = (p.batO ?? 1) > 0.01; const bs = p.batS ?? 1; r.bat.scale.set(1.3 * bs, 0.54 * bs, 1);
   r.bat.position.y = p.sit ? 2.75 : 3.15;
 };
 
+// ---------------------------------------------------------------- surface textures (grass, asphalt, walls, roofs)
+const STX: Record<string, THREE.Material> = {};
+const surf = (key: string, w: number, h: number, rep: [number, number], draw: (g: CanvasRenderingContext2D) => void, rough = 0.9) => STX[key] ?? (STX[key] = (() => {
+  const t = tex(w, h, draw); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); return grayify(new THREE.MeshStandardMaterial({ map: t, roughness: rough })); })());
+const noiseFill = (g: CanvasRenderingContext2D, w: number, h: number, base: string, n: number, amp: number, seed: string, sz = 3) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const v = (random(`${seed}${i}`) - 0.5) * amp; g.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`; g.fillRect(random(`${seed}x${i}`) * w, random(`${seed}y${i}`) * h, sz, sz * (1 + random(`${seed}h${i}`) * 2)); } };
+const grassMat = () => surf("grass", 256, 256, [160, 160], (g) => noiseFill(g, 256, 256, "#5DBB46", 2600, 0.32, "gr", 2));
+const asphaltMat = () => surf("asph", 256, 256, [60, 2], (g) => noiseFill(g, 256, 256, "#50545E", 1800, 0.18, "as", 2));
+const walkMat = () => surf("walk", 256, 128, [65, 1], (g) => { noiseFill(g, 256, 128, "#D9D6CF", 500, 0.08, "wk", 2); g.strokeStyle = "rgba(0,0,0,0.18)"; g.lineWidth = 3; for (let x = 0; x <= 256; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } g.beginPath(); g.moveTo(0, 64); g.lineTo(256, 64); g.stroke(); });
+const wallMat = (kind: number, col: string) => surf(`wall${kind}${col}`, 256, 256, [2, 2], (g) => {
+  if (kind === 0) { g.fillStyle = "#B9B4AA"; g.fillRect(0, 0, 256, 256); for (let r = 0; r < 10; r++) for (let c = 0; c < 6; c++) { const x = c * 46 + (r % 2) * 22 + random(`sx${r}${c}`) * 6, y = r * 26; const v = 150 + random(`sv${r}${c}`) * 60;
+      g.fillStyle = `rgb(${v},${v - 4},${v - 12})`; g.beginPath(); g.roundRect(x, y + 2, 40 + random(`sw${r}${c}`) * 6, 22, 7); g.fill(); } }
+  else if (kind === 1) { g.fillStyle = "#E8E1D6"; g.fillRect(0, 0, 256, 256); const b = new THREE.Color(col); for (let r = 0; r < 16; r++) for (let c = 0; c < 6; c++) { const k = 0.85 + random(`br${r}${c}`) * 0.25;
+      g.fillStyle = `rgb(${Math.min(255, b.r * 255 * k) | 0},${Math.min(255, b.g * 255 * k) | 0},${Math.min(255, b.b * 255 * k) | 0})`; g.fillRect(c * 44 + (r % 2) * 22 - 22, r * 16 + 1, 41, 14); } }
+  else { g.fillStyle = col; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 21) { g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, y + 18, 256, 3); g.fillStyle = "rgba(255,255,255,0.10)"; g.fillRect(0, y, 256, 3); } }
+});
+const roofMat = (col: string) => surf(`roof${col}`, 128, 128, [3, 3], (g) => { g.fillStyle = col; g.fillRect(0, 0, 128, 128); for (let r = 0; r < 8; r++) { g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, r * 16 + 13, 128, 3);
+  for (let c = 0; c < 6; c++) { g.fillStyle = "rgba(0,0,0,0.15)"; g.fillRect(c * 24 + (r % 2) * 12, r * 16, 2, 14); } } });
+const IC = new THREE.IcosahedronGeometry(1, 1), CYL = new THREE.CylinderGeometry(0.22, 0.3, 1, 7);
+const tree = (p: THREE.Object3D, x: number, z: number, seed: string, s = 1) => { const t = new THREE.Mesh(CYL, M("#7B5134")); t.scale.set(s, 2.2 * s, s); t.position.set(x, 1.1 * s, z); t.castShadow = true; p.add(t);
+  if (random(seed + "k") > 0.55) { [0, 1, 2].forEach((k) => { const c = new THREE.Mesh(CONE, M(k % 2 ? "#2F7D3A" : "#3B9147", 0.9)); c.scale.set((1.6 - k * 0.4) * s, 1.8 * s, (1.6 - k * 0.4) * s); c.position.set(x, (2.2 + k * 1.1) * s, z); c.castShadow = true; p.add(c); }); return; }
+  [[0, 2.9, 0, 1.45], [0.75, 2.5, 0.3, 1.0], [-0.7, 2.6, -0.2, 1.05], [0.1, 3.7, -0.1, 0.95]].forEach(([dx, dy, dz, r], k) => { const b = new THREE.Mesh(IC, M(["#3FA34D", "#4CB255", "#369443", "#5BBE5A"][(k + Math.floor(random(seed) * 4)) % 4], 0.9));
+    b.scale.setScalar(r * s); b.position.set(x + dx * s, dy * s, z + dz * s); b.castShadow = true; b.receiveShadow = true; p.add(b); }); };
 // ---------------------------------------------------------------- the world (static)
 const HOUSE_COLS = ["#FF8A5B", "#FFD166", "#6EC1E4", "#A78BFA", "#F472B6", "#34D399", "#F5F1E6", "#7DD3FC"];
 const ROOF_COLS = ["#B23A48", "#3D5A80", "#5C4B51", "#2A9D8F", "#8D5A97"];
 const buildWorld = (skip?: (side: number, x: number) => boolean) => {
   const W0 = new THREE.Group();
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), M("#7CCB62")); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; W0.add(ground);
-  box(W0, 260, 0.04, 6, 0, 0.02, 0, "#4B505C", false);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), grassMat()); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; W0.add(ground);
+  box(W0, 260, 0.04, 6, 0, 0.02, 0, asphaltMat(), false);
   for (let x = -128; x < 130; x += 4) box(W0, 1.8, 0.05, 0.22, x, 0.04, 0, "#F6F1DE", false);
-  [4.25, -4.25].forEach((z) => { box(W0, 260, 0.22, 2.5, 0, 0.11, z, "#DCD6C8", false); box(W0, 260, 0.26, 0.2, 0, 0.13, z - Math.sign(z) * 1.25, "#BDB6A6", false); });
+  [4.25, -4.25].forEach((z) => { box(W0, 260, 0.22, 2.5, 0, 0.11, z, walkMat(), false); box(W0, 260, 0.26, 0.2, 0, 0.13, z - Math.sign(z) * 1.25, "#BDB6A6", false); });
   // houses both sides
   for (const side of [-1, 1]) for (let i = -9; i <= 9; i++) {
     const x = i * 9.5 + (side > 0 ? 4 : 0), r = (k: string) => random(`h${side}${i}${k}`);
@@ -152,16 +220,16 @@ const buildWorld = (skip?: (side: number, x: number) => boolean) => {
     if (skip && skip(side, x)) continue;
     const w = 5.6 + r("w") * 2, h = 3.4 + r("h") * 2.6, d = 5.5, z = side * (9.6 + r("z") * 0.8), g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side > 0 ? Math.PI : 0; W0.add(g);
     const col = HOUSE_COLS[Math.floor(r("c") * HOUSE_COLS.length)];
-    box(g, w, h, d, 0, h / 2, 0, col);
-    const roof = new THREE.Mesh(prism(w + 0.7, 1.7 + r("r") * 0.6, d + 0.7), M(ROOF_COLS[Math.floor(r("rc") * ROOF_COLS.length)])); roof.position.set(0, h, 0); roof.castShadow = true; g.add(roof);
+    box(g, w, h, d, 0, h / 2, 0, wallMat(Math.floor(r("wk") * 3), col));
+    const roof = new THREE.Mesh(prism(w + 0.7, 1.7 + r("r") * 0.6, d + 0.7), roofMat(ROOF_COLS[Math.floor(r("rc") * ROOF_COLS.length)])); roof.position.set(0, h, 0); roof.castShadow = true; g.add(roof);
     box(g, 1.1, 2.0, 0.12, -w * 0.22, 1.0, d / 2 + 0.03, "#7A4A2C");
     box(g, 0.14, 0.14, 0.1, -w * 0.22 + 0.35, 1.0, d / 2 + 0.11, "#FFD166", false);
     const winY = h > 4.6 ? [1.4, 3.3] : [1.5];
-    winY.forEach((wy) => [w * 0.22, ...(wy > 2 ? [-w * 0.22] : [])].forEach((wx) => { box(g, 1.2, 1.0, 0.1, wx, wy + 0.1, d / 2 + 0.03, "#FFFFFF", false); box(g, 1.0, 0.8, 0.12, wx, wy + 0.1, d / 2 + 0.05, M("#9EDCFF", 0.25), false); }));
+    winY.forEach((wy) => [w * 0.22, ...(wy > 2 ? [-w * 0.22] : [])].forEach((wx) => { box(g, 1.2, 1.0, 0.1, wx, wy + 0.1, d / 2 + 0.03, "#FFFFFF", false); box(g, 1.0, 0.8, 0.12, wx, wy + 0.1, d / 2 + 0.05, M("#9EDCFF", 0.25), false); box(g, 0.06, 0.8, 0.14, wx, wy + 0.1, d / 2 + 0.06, "#FFFFFF", false); box(g, 1.0, 0.06, 0.14, wx, wy + 0.1, d / 2 + 0.06, "#FFFFFF", false); box(g, 1.3, 0.1, 0.25, wx, wy - 0.42, d / 2 + 0.1, "#FFFFFF", false); }));
     if (r("f") > 0.45) for (let k = -2; k <= 2; k++) box(W0, 0.18, 0.8, 0.18, x + k * 1.1 + 2.2, 0.4, side * 6.1, "#FFFFFF");
     // tree between houses
-    if (r("t") > 0.35) { const tx = x + 4.8, tz = side * 6.4; box(W0, 0.45, 1.6, 0.45, tx, 0.8, tz, "#7B5134");
-      box(W0, 2.2, 1.6, 2.2, tx, 2.3, tz, r("tc") > 0.5 ? "#3FA34D" : "#58B947"); box(W0, 1.5, 1.0, 1.5, tx, 3.5, tz, "#6CCB5F"); }
+    if (r("t") > 0.35) tree(W0, x + 4.8, side * 6.6, `t${side}${i}`, 0.9 + r("ts") * 0.3);
+    if (r("b") > 0.4) [-1, 1].forEach((q) => { const b = new THREE.Mesh(IC, M("#3E9B45", 0.9)); b.scale.set(0.7, 0.55, 0.5); b.position.set(x + q * (w * 0.32), 0.45, side * (9.6 - 3.1)); b.castShadow = true; W0.add(b); });
   }
   // lamps
   for (let x = -120; x <= 120; x += 16) [1, -1].forEach((s) => { if (s > 0 && Math.abs(x + 8) < 14) return; box(W0, 0.16, 3.8, 0.16, x + (s > 0 ? 8 : 0), 1.9, s * 5.3, "#3A3F4B"); box(W0, 0.5, 0.3, 0.5, x + (s > 0 ? 8 : 0), 3.85, s * 5.3, "#FFF2B3", false); });
@@ -171,7 +239,7 @@ const buildWorld = (skip?: (side: number, x: number) => boolean) => {
   box(bench, 2.4, 0.14, 0.7, 0, 0.55, 0, "#9C6B3F"); box(bench, 2.4, 0.6, 0.12, 0, 0.95, -0.32, "#9C6B3F");
   [-1, 1].forEach((s) => box(bench, 0.12, 0.55, 0.6, s * 1.05, 0.27, 0, "#3A3F4B"));
   box(W0, 0.9, 1.0, 0.9, -37, 0.5, -5.0, "#3A9D5D"); box(W0, 0.9, 0.12, 0.9, -37, 1.05, -5.0, "#2F7E4A");
-  [[-30, -9], [-38, -10], [-31, -11.5]].forEach(([x, z]) => { box(W0, 0.45, 1.6, 0.45, x, 0.8, z, "#7B5134"); box(W0, 2.4, 1.8, 2.4, x, 2.4, z, "#3FA34D"); box(W0, 1.6, 1.0, 1.6, x, 3.7, z, "#6CCB5F"); });
+  [[-30, -9], [-38, -10], [-31, -11.5]].forEach(([x, z], k) => tree(W0, x, z, `pk${k}`, 1.1));
   // crates for the sprinter
   box(W0, 1.0, 0.9, 1.0, 4.2, 0.45 + 0.22, -4.25, "#C68B4E"); box(W0, 0.8, 0.7, 0.8, 4.3, 1.27, -4.2, "#D79E5E");
   // hydrant
@@ -203,10 +271,10 @@ const buildWorld = (skip?: (side: number, x: number) => boolean) => {
 
 // ---------------------------------------------------------------- cast
 const LOOK: Record<string, Look> = {
-  me: { skin: "#F2C9A0", hair: "#3B2A20", shirt: "#2F80ED", pants: "#2D3142", shoe: "#F5F5F5" },
-  run: { skin: "#B97A50", hair: "#151515", shirt: "#FF4D4D", pants: "#1D1D24", shoe: "#FFFFFF", cap: "#FFD166" },
-  slow: { skin: "#F0C29A", hair: "#8A8A8A", shirt: "#45556B", pants: "#2A3240", shoe: "#1B1B1B" },
-  low: { skin: "#DDAA84", hair: "#6B3E26", shirt: "#9B5DE5", pants: "#3A3A55", long: true },
+  me: { skin: "#F2C9A0", hair: "#E8432E", shirt: "#2F80ED", pants: "#2D3142", shoe: "#F5F5F5", style: "spiky", pat: "hoodie", iris: "#2E7BFF" },
+  run: { skin: "#B97A50", hair: "#151515", shirt: "#FF4D4D", pants: "#1D1D24", shoe: "#FFFFFF", cap: "#FFD166", pat: "stripe" },
+  slow: { skin: "#F0C29A", hair: "#8A8A8A", shirt: "#45556B", pants: "#2A3240", shoe: "#1B1B1B", pat: "suit", glasses: true, style: "short" },
+  low: { skin: "#DDAA84", hair: "#6B3E26", shirt: "#9B5DE5", pants: "#3A3A55", long: true, style: "long", pat: "plaid" },
 };
 const NPC: { L: Look; x0: number; z: number; v: number; pct: number }[] = [
   { L: { skin: "#E8B48C", hair: "#E0B341", shirt: "#34D399", pants: "#334155", long: true }, x0: -7, z: -3.9, v: 0.035, pct: 63 },
@@ -319,5 +387,5 @@ export const TownTest: React.FC<{ still?: number }> = ({ still }) => {
 };
 export const TownCover: React.FC = () => <TownTest still={64} />;
 
-export { sm, lerp, V3, FONT, M, box, prism, tex, faceMat, batTex, batCol, makeRig, pose, buildWorld, useFredoka, GU, LOOK, grayify, BOX, RX, ease };
+export { CAPF, pantsMat, clothMat, tree, rb, part, sm, lerp, V3, FONT, M, box, prism, tex, faceMat, batTex, batCol, makeRig, pose, buildWorld, useFredoka, GU, LOOK, grayify, BOX, RX, ease };
 export type { Look, Rig, Pose, Expr };
