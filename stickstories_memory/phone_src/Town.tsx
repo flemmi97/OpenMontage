@@ -106,7 +106,7 @@ const batTex = (p: number | string) => BAT[p] ?? (BAT[p] = tex(360, 150, (g) => 
   const lab = typeof p === "number" ? `${p}%` : p, pv = typeof p === "number" ? p : 0, col = typeof p === "number" ? batCol(p) : "#C9CDD4";
   g.fillStyle = "rgba(18,20,28,0.78)"; g.beginPath(); g.roundRect(4, 14, 352, 122, 61); g.fill();
   g.strokeStyle = "#FFFFFF"; g.lineWidth = 9; g.beginPath(); g.roundRect(40, 44, 128, 62, 12); g.stroke(); g.fillStyle = "#FFFFFF"; g.fillRect(170, 62, 11, 26);
-  if (typeof p === "number") { g.fillStyle = col; g.beginPath(); g.roundRect(50, 54, Math.max(8, 108 * pv / 100), 42, 6); g.fill(); }
+  if (typeof p === "number" && pv > 0) { g.fillStyle = col; g.beginPath(); g.roundRect(50, 54, Math.max(8, 108 * pv / 100), 42, 6); g.fill(); }
   g.font = `700 70px ${FONT}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = col; g.fillText(lab, 196, 80);
 }));
 
