@@ -1,6 +1,12 @@
 import sys; sys.path.insert(0,'/tmp/claude-0/s/886431615016/scratchpad')
 from sfxlib import *
-T=924; m=Mix(T,seed=31); O1=24
+T=1044; m=Mix(T,seed=31); O1=24
+P0=226; PD=120
+_add=Mix.add
+def _radd(self,sig,f0,g=1.0,pan=0.0,_raw=False):
+    if not _raw and f0>=P0: f0+=PD
+    _add(self,sig,f0,g,pan)
+Mix.add=_radd
 def noise(d): return m.rng.normal(0,1,int(SR*d))
 def knock(f0,g=0.5,pan=0):
     x=tt(0.18); body=np.sin(2*np.pi*(190+60*np.exp(-x/0.01))*x)*np.exp(-x/0.05)
@@ -17,7 +23,7 @@ def twinkle(f0,g=0.05):
     for k,q in enumerate([2637,3136,3951]): x=tt(0.3); m.add(np.sin(2*np.pi*q*x)*np.exp(-x/0.08)*g,f0+k*3,1,(k-1)*0.5)
 hum=lambda x:(np.sin(2*np.pi*60*x)+0.4*np.sin(2*np.pi*120*x))
 m.out+=lp(m.rng.normal(0,1,(m.N,2)),300)*0.025
-m.out+=(hum(m.t)*np.where(m.fr<448,0.012,0.03))[:,None]
+m.out+=(hum(m.t)*np.where(m.fr<448+PD,0.012,0.03))[:,None]
 # hook
 for i,f0 in enumerate([6,18,30,62,72,82]): knock(f0,0.55,-0.2 if i%2 else 0.2)
 x=tt(0.5)
@@ -26,7 +32,6 @@ voice(m,8,"help",p=0.95,g=1.0)
 voice(m,146,"i've been in here since you opened this app",p=0.95,g=0.9)
 x=tt(0.3); m.add(np.sin(2*np.pi*(300+200*x)*x)*np.exp(-x/0.1)*0.08,178)  # shrug
 # attempt 1: run-up, scuff, sprint
-pop(m,236,0.25)
 for f0 in [242,251,260]: step(f0,0.15)
 scrape(268,0.22); scrape(274,0.22); lowvoice(m,270,"hmm",g=0.8)
 whoosh(280,0.9,0.32)
@@ -71,4 +76,18 @@ harp(m,728,0.05)
 ding(m,794,0.22,1319); ding(m,799,0.2,1760); x=tt(0.3); m.add(np.sin(2*np.pi*180*x)*np.exp(-x/0.08)*0.15,794)
 voice(m,800,"oh",p=1.3,g=0.7)
 pop(m,830,0.22); pop(m,860,0.18)
+# the plan (raw frames, not shifted)
+def raw(sig,f0,g=1.0,pan=0.0): _radd(m,sig,f0,g,pan,_raw=True)
+import sfxlib
+def rvoice(a,text,p=1.0,g=1.0):
+    for k in range(int(len(text)/2.5)): raw(sfxlib.blip(sfxlib.rng.uniform(520,820)*p,0.12*g),a+k*2.5,1,0.1)
+x=tt(0.6); raw(np.sin(2*np.pi*(1800+300*np.sin(2*np.pi*3*x))*x)*np.sin(np.pi*x/0.6)*0.05,P0+8)   # glass shimmer
+x=tt(0.25); raw(np.sin(2*np.pi*(250+900*x)*x)*np.exp(-x/0.07)*0.25,P0+4)  # title pop
+rvoice(P0+12,"this glass is all that's between me and you",p=0.95,g=0.9)
+x=tt(0.5); raw(bp(noise(0.5),600,5000)*np.sin(np.pi*x/0.5)*0.12,P0+46)  # path whoosh
+x=tt(0.15); raw(np.sin(2*np.pi*(200+800*x)*x)*np.exp(-x/0.05)*0.2,P0+62)  # pop of the 💥
+rvoice(P0+48,"if i hit it fast enough",p=1.0,g=0.9)
+rvoice(P0+88,"im OUT",p=1.2,g=1.1)
+x=tt(0.25); raw(np.sin(2*np.pi*(300+500*x)*x)*np.exp(-x/0.08)*0.18,P0+92)  # hop
+for f0 in [P0+92,P0+96]: pass
 m.save('/tmp/claude-0/s/886431615016/scratchpad/phone_sfx.wav'); print('ok')
