@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame, random } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { CAPF, pantsMat, sm, lerp, V3, FONT, M, box, tex, batTex, makeRig, pose, buildWorld, useFredoka, GU, LOOK, BOX, RX, ease } from "./Town";
+import { rb, part, CAPF, pantsMat, sm, lerp, V3, FONT, M, box, tex, batTex, makeRig, pose, buildWorld, useFredoka, GU, LOOK, BOX, RX, ease } from "./Town";
 import type { Look, Rig, Pose } from "./Town";
 import { WD } from "./TownEp1Words";
 
@@ -145,9 +145,15 @@ const buildExtras = (): X => {
   box(K0, 7.8, 4.4, 0.16, 0, 3.4, -4.4, "#0B0D10", false);
   const screen = new THREE.MeshBasicMaterial({ map: screenTex("off") }); plane(K0, 7.4, 4.0, 0, 3.4, -4.31, screen);
   [-2.4, 2.4].forEach((x) => { box(K0, 3, 1.0, 1.0, x, 0.5, -2.6, "#4A5468"); for (let k = 0; k < 6; k++) box(K0, 0.16, 0.06, 0.12, x - 1.1 + k * 0.42, 1.03, -2.4, new THREE.MeshBasicMaterial({ color: k % 3 === 0 ? "#5A2020" : "#203A28" }), false); });
-  for (let i = 0; i < 120; i++) { const a = random(`pa${i}`) * Math.PI * 2, r = Math.sqrt(random(`pr${i}`)) * 1.7, hgt = Math.max(0, (1 - r / 1.7)) * 1.25 + random(`ph${i}`) * 0.12;
-    const b = box(K0, 0.24, 0.16, 0.32, 4.6 + Math.cos(a) * r, 0.1 + hgt, -2.4 + Math.sin(a) * r * 0.8, ["#F2F2F2", "#1F1F24", "#9AA3AD", "#F2F2F2"][i % 4]); b.rotation.set(random(`rx${i}`) * 0.6, random(`ry${i}`) * 3, random(`rz${i}`) * 0.6); }
-  for (let i = 0; i < 26; i++) { const a = random(`ca${i}`) * Math.PI * 2, r = random(`cr${i}`) * 1.6; const b = box(K0, 0.035, 0.035, 0.8, 4.6 + Math.cos(a) * r, 0.15 + Math.max(0, 1 - r / 1.7) * 1.2, -2.4 + Math.sin(a) * r * 0.8, i % 2 ? "#F2F2F2" : "#1F1F24", false); b.rotation.set(random(`cx${i}`) * 3, random(`cy${i}`) * 3, 0); }
+  { const PB = ["#1F1F24", "#F2F2F2", "#E85D9A", "#3FA34D", "#7A5CFF", "#FF8A3D"], prong = M("#C9CED6", 0.3), led = new THREE.MeshBasicMaterial({ color: "#7CFF6B" });
+    for (let i = 0; i < 110; i++) { const a = random(`pa${i}`) * Math.PI * 2, r = Math.sqrt(random(`pr${i}`)) * 1.7, hgt = Math.max(0, (1 - r / 1.7)) * 1.25 + random(`ph${i}`) * 0.12;
+      const g = new THREE.Group(); g.position.set(4.6 + Math.cos(a) * r, 0.12 + hgt, -2.4 + Math.sin(a) * r * 0.8); g.rotation.set(random(`rx${i}`) * 0.7, random(`ry${i}`) * 6.3, random(`rz${i}`) * 0.7); K0.add(g);
+      if (i % 3 === 0) { part(g, rb(0.5, 0.11, 0.28, 0.04), M(PB[i % PB.length], 0.5), 0, 0, 0); part(g, rb(0.03, 0.03, 0.03, 0.01), led, 0.2, 0.06, 0.1); }
+      else { part(g, rb(0.22, 0.22, 0.24, 0.05), M(i % 5 === 1 ? "#1F1F24" : "#F4F4F4", 0.45), 0, 0, 0); [-0.05, 0.05].forEach((dx) => part(g, rb(0.025, 0.1, 0.012, 0.005), prong, dx, 0, 0.16).rotation.set(Math.PI / 2, 0, 0)); } }
+    for (let i = 0; i < 22; i++) { const a = random(`ca${i}`) * Math.PI * 2, r = 0.3 + random(`cr${i}`) * 1.3, y = 0.2 + Math.max(0, 1 - r / 1.7) * 1.2;
+      const c0 = V3(4.6 + Math.cos(a) * r, y, -2.4 + Math.sin(a) * r * 0.8), pts = [0, 1, 2, 3].map((k) => c0.clone().add(V3(Math.cos(a + k * 0.9) * 0.25 * k, 0.08 * Math.sin(k * 2.1), Math.sin(a + k * 0.9) * 0.2 * k)));
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.018, 5, false), M(i % 2 ? "#F2F2F2" : "#2A2A30", 0.5)); K0.add(m); }
+    const pl = new THREE.PointLight("#FFF1D6", 9, 6, 1.6); pl.position.set(4.0, 3.0, -0.8); K0.add(pl); }
   box(K0, 0.3, 0.2, 0.38, 4.6, 1.5, -2.4, "#2F80ED"); plane(K0, 0.16, 0.16, 4.6, 1.605, -2.4, basic(tex(64, 64, (g) => { g.fillStyle = "#2F80ED"; g.fillRect(0, 0, 64, 64); g.fillStyle = "#FFD43B"; g.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? 12 : 28, aa = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(32 + rr * Math.cos(aa), 32 + rr * Math.sin(aa)); } g.closePath(); g.fill(); })), 0, -Math.PI / 2);
   // macro set: phone + wrong cable
   const X0 = new THREE.Group(); X0.position.set(MX, 0, 0); R0.add(X0);
@@ -243,7 +249,7 @@ const stage = (f: number, R: Rigs, X: X, B: { brick: THREE.Material }) => {
     cam = dead ? { p: V3(lerp(33.4, 33.0, u), 2.3, lerp(1.8, 1.3, u)), l: V3(30, 1.3, -5.3), fov: 40 } : { p: V3(lerp(33.6, 33.2, u), 2.2, lerp(1.6, 1.0, u)), l: V3(30, 1.4, -5.3), fov: 40 }; }
   else if (k === "GMA") { const x = 10 + t * 0.02;
     show(R.gma, walkPose(x, 4.25, Math.PI / 2, f, 0.14, 0.3, 58, { expr: "happy", arm: 0.25, shL: [0.05, -0.12] })); prop(R.gma, "L", "purse");
-    cam = { p: V3(x + lerp(4.8, 4.2, u), lerp(1.6, 1.8, u), 0.9), l: V3(x, lerp(1.1, 1.6, sm(640, 670, f)), 4.25), fov: 40 }; }
+    cam = { p: V3(x + lerp(4.8, 4.2, u), lerp(1.7, 1.9, u), 0.9), l: V3(x, lerp(1.3, 1.85, sm(640, 670, f)), 4.25), fov: 40 }; }
   else if (k === "CLASS" || k === "OUTLET" || k === "TEACH") {
     const seat = (r: Rig, x: number, z: number, pct: number, ex: Pose["expr"] = "happy", extra: Partial<Pose> = {}) => show(r, { x: CX + x, z: z + 0.78, y: -0.16, ry: Math.PI, sit: true, A: 0, pct, expr: ex, shL: [-0.7, -0.07], shR: [-0.7, 0.07], ...extra });
     const tired = k === "TEACH";
@@ -282,7 +288,7 @@ const stage = (f: number, R: Rigs, X: X, B: { brick: THREE.Material }) => {
   else if (k === "LUNCH") { const x = -50 - t * 0.015, brick = f >= 1600;
     show(me, walkPose(x, 4.25, -Math.PI / 2, f, 0.09, 0.25, 12, { expr: "tired", lean: 0.12, nod: 0.25, arm: 0.6, batO: blink(0.4) }));
     if (brick) me.legs.forEach((l) => (l.material = B.brick));
-    const dn = sm(1592, 1612, f); cam = { p: V3(x - lerp(5.6, 3.6, dn), lerp(1.9, 1.3, dn), lerp(1.4, 2.0, dn)), l: V3(x, lerp(1.6, 0.8, dn), 4.25), fov: 40 }; }
+    const dn = sm(1592, 1612, f); cam = { p: V3(x - lerp(5.6, 3.4, dn), lerp(1.9, 0.9, dn), lerp(1.4, 2.1, dn)), l: V3(x, lerp(1.6, 0.65, dn), 4.25), fov: 40 }; }
   else if (k === "LEO") {
     show(me, { x: -70, z: 4.25, ry: Math.PI / 2, A: 0, pct: 11, expr: "worried", batO: blink(0.4) });
     show(R.leo, { x: -68.7, z: 4.25, ry: -Math.PI / 2, A: 0, pct: 69, expr: "happy", shL: [lerp(0, -1.25, sm(1665, 1680, f)), -0.07] }); prop(R.leo, "L", "cable");
@@ -377,7 +383,7 @@ const KEY: Record<string, string> = { unstoppable: "#7CFF6B", slow: "#FFB347", g
 const numCol = (n: number) => n >= 60 ? "#7CFF6B" : n >= 25 ? "#FFD54A" : n >= 10 ? "#FF9A3C" : "#FF4D4D";
 const wordCol = (w: string, i: number) => { const c = w.toLowerCase().replace(/[^a-z0-9%']/g, ""); const n = parseFloat(c);
   if (!isNaN(n) && /^\d/.test(c)) return numCol(n); if (i === 9) return "#FFE135"; const kc = KEY[c]; return kc ? (kc === "#FF4D4D" ? kc : "#FFE135") : "#FFFFFF"; };
-const capTop = (k: string) => k === "ONE" ? 1700 : ["FACE", "SHOP4", "STEPS"].includes(k) ? 1540 : k === "SCREENB" ? 430 : ["PLUG", "FIT"].includes(k) ? 1480 : k === "PILE" ? 1500 : 1150;
+const capTop = (k: string) => k === "ONE" ? 548 : ["FACE", "SHOP4", "STEPS"].includes(k) ? 1540 : k === "SCREENB" ? 430 : ["PLUG", "FIT"].includes(k) ? 1480 : k === "PILE" ? 1500 : 1150;
 const Word: React.FC<{ f: number; k: string }> = ({ f, k }) => {
   let i = -1; for (let q = 0; q < WD.length; q++) if (f >= WD[q][1]) i = q;
   if (i < 0) i = 0;
@@ -386,7 +392,7 @@ const Word: React.FC<{ f: number; k: string }> = ({ f, k }) => {
   const t = f - s, sc = t < 3 ? lerp(0.72, 1.1, t / 3) : t < 6 ? lerp(1.1, 1, (t - 3) / 3) : 1;
   const txt = w.replace(/[.,?!]/g, ""), col = wordCol(w, i);
   return (<div style={{ position: "absolute", top: capTop(k), left: 0, right: 0, textAlign: "center", transform: `scale(${sc})` }}>
-    <span style={{ fontFamily: CAPF, fontWeight: 400, fontSize: txt.length > 9 ? 120 : 146, color: col, WebkitTextStroke: "16px #000000", paintOrder: "stroke fill", textShadow: "0 7px 0 rgba(0,0,0,0.55)", letterSpacing: 2 }}>{txt.toUpperCase()}</span>
+    <span style={{ fontFamily: CAPF, fontWeight: 400, fontSize: k === "ONE" ? 96 : txt.length > 9 ? 120 : 146, color: col, WebkitTextStroke: "16px #000000", paintOrder: "stroke fill", textShadow: "0 7px 0 rgba(0,0,0,0.55)", letterSpacing: 2 }}>{txt.toUpperCase()}</span>
   </div>);
 };
 const Speed: React.FC<{ f: number; k: string }> = ({ f, k }) => { if (k !== "RUN" && k !== "RUNP") return null;

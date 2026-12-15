@@ -115,11 +115,14 @@ type Look = { skin: string; hair: string; shirt: string; pants: string; shoe?: s
 type Rig = { root: THREE.Group; body: THREE.Group; hipL: THREE.Group; hipR: THREE.Group; shL: THREE.Group; shR: THREE.Group; neck: THREE.Group; head: THREE.Mesh; face: THREE.Mesh; bat: THREE.Sprite; look: Look; hL: THREE.Group; hR: THREE.Group; legs: THREE.Mesh[] };
 const RBG: Record<string, THREE.BufferGeometry> = {};
 const rb = (w: number, h: number, d: number, r: number) => RBG[[w, h, d, r].join()] ?? (RBG[[w, h, d, r].join()] = new RoundedBoxGeometry(w, h, d, 3, r));
-const part = (p: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; p.add(o); return o; };
+const part = (p: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material | THREE.Material[], x: number, y: number, z: number) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; p.add(o); return o; };
 const TXM: Record<string, THREE.Material> = {};
 const shade = (c: string, k: number) => { const q = new THREE.Color(c); q.offsetHSL(0, 0, k); return `#${q.getHexString()}`; };
-const clothMat = (c: string, pat: string) => TXM[c + pat] ?? (TXM[c + pat] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.75, map: tex(128, 128, (g) => {
+// side: "f" = front of torso, "b" = back, "s" = torso sides/top + sleeves (no ties, no hoodie strings on arms)
+const clothMat = (c: string, pat0: string, side: "f" | "b" | "s" = "f") => TXM[c + pat0 + side] ?? (TXM[c + pat0 + side] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.75, map: tex(128, 128, (g) => {
+  const pat = side === "f" || pat0 === "plaid" || pat0 === "stripe" ? pat0 : side === "b" && pat0 === "hoodie" ? "hood" : "none";
   g.fillStyle = c; g.fillRect(0, 0, 128, 128);
+  if (pat === "hood") { g.fillStyle = shade(c, -0.12); g.beginPath(); g.moveTo(22, 0); g.quadraticCurveTo(64, 70, 106, 0); g.fill(); }
   if (pat === "plaid") { g.fillStyle = shade(c, -0.16); for (let k = 0; k < 128; k += 32) { g.globalAlpha = 0.55; g.fillRect(k, 0, 14, 128); g.fillRect(0, k, 128, 14); } g.globalAlpha = 0.5; g.fillStyle = "#FFFFFF"; for (let k = 22; k < 128; k += 32) { g.fillRect(k, 0, 2, 128); g.fillRect(0, k, 128, 2); } g.globalAlpha = 1; }
   if (pat === "stripe") { g.fillStyle = shade(c, 0.2); for (let k = 8; k < 128; k += 24) g.fillRect(0, k, 128, 9); }
   if (pat === "hoodie") { g.fillStyle = shade(c, -0.1); g.fillRect(30, 80, 68, 36); g.strokeStyle = "#F4F4F4"; g.lineWidth = 3; g.beginPath(); g.moveTo(54, 6); g.lineTo(52, 40); g.moveTo(74, 6); g.lineTo(76, 40); g.stroke(); g.fillStyle = shade(c, -0.08); g.fillRect(0, 0, 128, 8); }
@@ -137,7 +140,7 @@ const hairOn = (neck: THREE.Group, L: Look) => {
   const st = L.style ?? (L.long ? "long" : "short"), hm = M(L.hair, 0.6); if (st === "none") return;
   part(neck, rb(0.72, 0.2, 0.7, 0.09), hm, 0, 0.71, -0.02);
   part(neck, rb(0.74, st === "long" ? 1.0 : 0.5, 0.18, 0.07), hm, 0, st === "long" ? 0.24 : 0.46, -0.31);
-  [-1, 1].forEach((sd) => part(neck, rb(0.09, st === "long" || st === "bob" ? 0.78 : 0.32, 0.5, 0.04), hm, sd * 0.36, st === "long" || st === "bob" ? 0.32 : 0.5, -0.05));
+  [-1, 1].forEach((sd) => part(neck, rb(0.09, st === "long" || st === "bob" ? 0.78 : 0.16, st === "long" || st === "bob" ? 0.4 : 0.34, 0.04), hm, sd * 0.36, st === "long" || st === "bob" ? 0.32 : 0.6, st === "long" || st === "bob" ? -0.12 : -0.14));
   if (st === "spiky") {
     for (let k = 0; k < 9; k++) { const a = -1 + (k / 8) * 2; spike(neck, hm, a * 0.3, 0.8 + 0.05 * Math.cos(a * 2), -0.05 - 0.12 * Math.abs(a), 0.42 + 0.1 * random(`sp${k}`), 0.13, -0.45 - 0.2 * random(`sx${k}`), -a * 0.9); }
     for (let k = 0; k < 5; k++) { const a = -1 + (k / 4) * 2; spike(neck, hm, a * 0.27, 0.6, 0.29, 0.32, 0.1, 2.5, -a * 0.35); }
@@ -154,9 +157,10 @@ const makeRig = (L: Look): Rig => {
   const hipL = piv(-0.23, 0.9), hipR = piv(0.23, 0.9), shL = piv(-0.68, 1.78), shR = piv(0.68, 1.78), neck = piv(0, 1.85);
   const pm = pantsMat(L.pants), sm2 = M(L.shoe ?? "#2B2B33", 0.5), skin = M(L.skin, 0.55), shirt = clothMat(L.shirt, L.pat ?? "plain");
   const legs = [hipL, hipR].map((h) => { const lg = part(h, rb(0.45, 0.78, 0.46, 0.06), pm, 0, -0.39, 0); part(h, rb(0.47, 0.18, 0.54, 0.06), sm2, 0, -0.81, 0.03); return lg; });
-  part(body, rb(0.92, 0.98, 0.48, 0.07), shirt, 0, 1.37, 0);
+  { const pt = L.pat ?? "plain", sd = clothMat(L.shirt, pt, "s"); part(body, rb(0.92, 0.98, 0.48, 0.07), [sd, sd, sd, sd, shirt, clothMat(L.shirt, pt, "b")] as any, 0, 1.37, 0); }
+  const sleeveM = clothMat(L.shirt, L.pat ?? "plain", "s");
   const sleeve = L.pat === "hoodie" || L.pat === "suit" || L.pat === "plaid";
-  const [hL, hR] = [shL, shR].map((s) => { part(s, rb(0.43, sleeve ? 0.74 : 0.44, 0.45, 0.06), shirt, 0, sleeve ? -0.33 : -0.19, 0); part(s, rb(0.41, sleeve ? 0.2 : 0.48, 0.43, 0.06), skin, 0, sleeve ? -0.78 : -0.63, 0);
+  const [hL, hR] = [shL, shR].map((s) => { part(s, rb(0.43, sleeve ? 0.74 : 0.44, 0.45, 0.06), sleeveM, 0, sleeve ? -0.33 : -0.19, 0); part(s, rb(0.41, sleeve ? 0.2 : 0.48, 0.43, 0.06), skin, 0, sleeve ? -0.78 : -0.63, 0);
     const h = new THREE.Group(); h.position.set(0, -0.8, 0); s.add(h); return h; });
   const head = part(neck, rb(0.66, 0.62, 0.62, 0.17), skin, 0, 0.34, 0) as THREE.Mesh;
   const face = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.58), faceMat(L.iris ?? "#3A2A20", "happy", L.glasses)); face.position.set(0, 0.32, 0.316); neck.add(face);
