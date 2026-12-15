@@ -168,3 +168,14 @@ Was jetzt Standard ist (v2, Phone.tsx):
 - Lehre: Instanzierte Pfeile nahe der Kamera = schwarze Balken → Kamera-Abstand-Culling (<20 m) und dünn/braun.
 - KI-Kennzeichnung bei diesem Video: JA (KI-Stimme).
 - Audio: projects/phone/assets/thermo_vo_final.wav + thermo_mix3.wav (nur Container).
+
+## 18. "trapped in your phone" ep2 – Notifications (15.12.2026, Vorschau – wartet auf "Ja")
+- Code: phone_src/Phone2.tsx (PH2_T=1300, PhoneEp2TT n=8 Follower / PhoneEp2YT n=57), nutzt Exporte aus Phone.tsx. SFX: scripts/phone2/phone2_sfx.py (tt|yt).
+- Lehren: Arm-Übergänge mit arc() seitlich AUSSEN herumführen; in der Hocke folgen die Hände der Hüfte (sonst T-Rex); Texte so kürzen, dass Lesezeit-Regel passt; Figur darf Schloss/Requisit nicht verdecken.
+
+## 19. Neue Serie "In this town…" (Roblox-artiger Blockwelt-Trend, eigener Stil) – 15.12.2026
+- Trend-Analyse: Weltregel im 1. Satz, 2–3 witzige Beispiele, Ich-Erzähler-Kind mit persönlichem Mysterium, Twist + Part 2. Wort-für-Wort-Untertitel groß in der Mitte, Schnitt alle 1–2 s, >1 min (Trend-Videos 2:14+).
+- Trend-Stimmen sind hochgepitcht (165–300 Hz vs. Alnilam 78 Hz). Gewählt: Gemini **Puck**, Style "charismatic teenage storyteller" (scripts/town/style.txt), Kette: rubberband pitch +2 Halbtöne, tempo 1.06, formant=preserved, EQ +3 dB @3,2 kHz, −2 dB @250 Hz, acompressor. In Absätzen (c1–c5) generieren, Whisper-Diff gegen Text, Takes mit ähnlicher Median-Tonhöhe kombinieren. Gemini wiederholt manchmal den Text → "Read the transcript exactly once" in den Prompt + auf ersten Durchlauf schneiden. Rate-Limit 10 Requests/Minute pro Modell.
+- Code: phone_src/Town.tsx (Stiltest 15 s + gemeinsame Helfer: Block-Rig makeRig/pose mit Gesichts-Canvas, Akku-Sprites batTex, Grau-Ausbreitungs-Shader grayify/GU, Welt buildWorld), phone_src/TownEp1.tsx (Folge 1 "life battery", 102 s, Shotliste SH, stage()), TownEp1Words.ts (Whisper-Wortzeiten in Frames). SFX: scripts/town/*.py.
+- Lehren Hochformat-3D: horizontales Sichtfeld ist nur ~24° (fov 40) → zwei Figuren nebeneinander brauchen ≥5–6 m Kameraabstand; Kamera nie zwischen sitzende Figuren stellen (steckt sonst in Köpfen); immer JEDE Einstellung als Standbild prüfen. Akku-Sprites über Köpfen kollidieren mit Untertiteln → Untertitel bei y≈1150, bei Gesichts-Close-ups oben (430) bzw. zwischen Akku und Gesicht.
+- KI-Kennzeichnung: JA (KI-Stimme). Keine Roblox-Logos/Assets, kein #roblox.

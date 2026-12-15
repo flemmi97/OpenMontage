@@ -1511,4 +1511,5 @@ const mixQ = (a: Pose, c: Pose, t: number): Pose => ({ hip: lv(a.hip, c.hip, t),
 export const PhoneEp1Cover: React.FC = () => <PhoneEp1 still={40} />;
 
 export { Rig, runP, fallP, SITP, STAND, mixQ, walkAt, solve, armAt, toW, Bubble, Txt, useFonts, Grain, Vignette, sm, lerp, lv, add, io, pop, fadeIn, fadeOut, DISPLAY, HAND, GOLD, CREAM };
-export type { Pose, Expr, V };
+export { RoomBg, LockSign, Glass, Ripple, Palm, TopShade, CW0, FL, SP, EDGE, DOOR, HAIR_P, toS, camLerp, SPL, DEG, armAt as armAt2 };
+export type { Pose, Expr, V, Cam };
