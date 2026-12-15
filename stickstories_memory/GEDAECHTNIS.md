@@ -153,3 +153,8 @@ Was jetzt Standard ist (v2, Phone.tsx):
 - Code: phone_src/Mdo.tsx (nutzt exportierten Rig aus Phone.tsx, neue Rig-Prop `band`), SFX scripts/mdo_sfx.py. Texte: motivated_disciplined_obsessed_texte.txt.
 - Lehre: Bei kleiner Figur (s=0.62) reichen die Arme nur ~100 px -> Requisiten (Wecker) in Reichweite legen; im Liegen seitlich NACH UNTEN greifen, nicht über den Kopf (Gesicht zeigt nach oben). Liegehöhe so wählen, dass der Kopf AUF dem Kissen liegt.
 - User-Interesse: "9 Claude Animation styles" (3D Low-Poly, Battle 3D, Flat Glow, HD-2D Pixel, 3D Map, Glossy Space) – Testclip angeboten.
+
+## 16. 3D-Testclips (15.12.2026) – test_battle_3d.mp4, test_3d_map.mp4 (je 10 s)
+- Battle3D (phone_src/Battle.tsx): Low-Poly Three.js, Stirling Bridge 1297. InstancedMesh-Armeen (Schiltron-Ringe mit Piken nach außen, rote Kolonne zu zweit über die Brücke), Terrain mit Vertex-Farben + flatShading, Fluss, Brücke, Turm, Bäume, Fahnen (CanvasTexture). Kamera fährt von oben heran. Render ~6 min.
+- Map3D (phone_src/Map3D.tsx): Pergament-CanvasTexture (2048) auf verschobener Ebene (Gebirge mit Höhenlinien), Labels in IM Fell English SC / Cormorant Garamond (fonts/), rote Tube-Route wächst pro Frame, Pin mit Puls-Ring, Meilenzähler. Kamera entlang der Routenrichtung drehen, damit die Route im Hochformat senkrecht liegt.
+- Lehren: Meer NICHT hart absenken (Sägezahn-Rand); Texte über hellem 3D-Bild brauchen dunklen Verlauf; Canvas-Texturen erst nach Font-Load zeichnen (ThreeCanvas erst rendern wenn ready).
