@@ -23,6 +23,7 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | 3 Viral-Hits synelite1 (14–27 Mio Plays, „…except me“, HUSS HERO) analysiert → `TOWN_LEARNINGS.md` | Formel, Tempo, Loop-Ende übernommen |
 | 16.12. | funny-meitner | Runde 3: ledblocks „Dance Money“ (2,1 Mio, 100k Shares) + whatifstoriess „Floating Numbers“ (946k) analysiert; @blaubaer-Video regional gesperrt | 2 Formate (Gag kurz / Drama lang), Requisit-Payoff |
 | 16.12. | funny-meitner | YouTube-Banner 2560×1440 (`kanal/bit_stories_youtube_banner.png`): TikTok-Banner verkleinert auf Magenta-Leinwand → Gemini-Outpainting (16:9) → Gemini-Upscale 4K → Titel im Safe-Bereich 1546×423 | geliefert |
+| 16.12. | funny-meitner | Price Tag: Vorschau (126,6 s) vom Nutzer abgenommen, TikTok-Text geliefert; finaler Render auf Wunsch des Nutzers abgebrochen („muss nicht mehr gerendert werden“) | erledigt |
 | 16.12. 9:10 | funny-meitner | Geplanter Start Stimme r_2..r_7: Gemini antwortet **402 „prepayment credits are depleted“** (Prepaid-Guthaben im AI-Studio-Projekt leer, kein Tageslimit) → Schleife sofort gestoppt, nichts weiter verbraucht | wartet auf Nutzer |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
