@@ -8,6 +8,7 @@ import { Thermo, ThermoCover, THERMO_T } from "./Thermo";
 import { TownEp1, TownEp1Cover, EP1_T } from "./TownEp1";
 import { TownFull, TownFullCover, TownAvatar, FULL_T } from "./TownFull";
 import { Super, SuperCover, SUPER_T } from "./Super";
+import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { TownTest, TownCover, TOWN_T } from "./Town";
 import { PhoneEp2TT, PhoneEp2YT, PhoneEp2CoverTT, PhoneEp2CoverYT, PH2_T } from "./Phone2";
 export const Root: React.FC = () => (<>
@@ -30,6 +31,8 @@ export const Root: React.FC = () => (<>
   <Composition id="TownFull" component={TownFull} durationInFrames={FULL_T} fps={30} width={1080} height={1920} />
   <Composition id="TownAvatar" component={TownAvatar} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Super" component={Super} durationInFrames={SUPER_T} fps={30} width={1080} height={1920} />
+  <Composition id="Monster" component={Monster} durationInFrames={MONSTER_T} fps={30} width={1080} height={1920} />
+  <Composition id="MonsterCover" component={MonsterCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="SuperCover" component={SuperCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="TownFullCover" component={TownFullCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);

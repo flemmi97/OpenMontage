@@ -249,7 +249,7 @@ const stage = (c: Ctx): { cam: Cam; env: Env; k: string } => {
     X.flames.forEach((fl, i) => { fl.visible = f < blowF + i * 1.5; fl.scale.setScalar(1 + 0.15 * Math.sin(f * 0.9 + i)); fl.rotation.z = f > blowF - 6 ? 0.5 : 0.08 * Math.sin(f * 0.7 + i); });
     if (f >= blowF && f < blowF + 26) for (let i = 0; i < 5; i++) emit(c, V3(PKX + Math.cos(i * 1.26) * 0.2, 1.6 + (f - blowF) * 0.03 + i * 0.03, PKZ + 0.65 + Math.sin(i * 1.26) * 0.2), "#C9C9C9", 0.25 + (f - blowF) * 0.01, 0.6 * (1 - (f - blowF) / 26));
     const lean = f > blowF - 10 && f < blowF + 6 ? 0.18 : 0.05, boom = isMax ? ease(sm(boomF, boomF + 14, f)) : 0;
-    show(r, { x: PKX, z: PKZ - 0.55, y: boom * 6, ry: 0, pct: 0, expr: isMax ? (f >= boomF ? "grin" : f > blowF - 10 && f < blowF + 4 ? "none" : "happy") : f > blowF + 8 ? "worried" : "happy", lean, hat: true, nod: 0.15, aura: boom > 0 ? 1 : 0, shR: boom > 0 ? [-3.0, 0.2] : undefined });
+    show(r, { x: PKX, z: PKZ - 0.55, y: boom * 6, ry: 0, pct: 0, expr: isMax ? (f >= boomF ? "grin" : f > blowF - 10 && f < blowF + 4 ? "shocked" : "happy") : f > blowF + 8 ? "worried" : "happy", lean, hat: true, nod: 0.15, aura: boom > 0 ? 1 : 0, shR: boom > 0 ? [-3.0, 0.2] : undefined });
     if (isMax && f >= boomF && f < boomF + 12) sparkle(c, V3(PKX, 0.6, PKZ - 0.55), "#FFD86B", (f - boomF) / 12, 18, 1.6);
     if (!isMax) { show(R.gma, { x: PKX - 1.8, z: PKZ - 0.4, ry: 0.45, pct: 0, expr: f > S(21.4) ? "worried" : "happy", hat: true }); show(R.mom, { x: PKX + 1.8, z: PKZ - 0.4, ry: -0.45, pct: 0, expr: f > S(21.4) ? "worried" : "happy", hat: true }); }
     else fam(f >= boomF ? "shocked" : "happy", f >= boomF);

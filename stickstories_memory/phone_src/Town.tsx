@@ -71,7 +71,7 @@ const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) 
   const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d")!; draw(g);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 };
-type Expr = "happy" | "grin" | "grumpy" | "tired" | "shocked" | "worried" | "none";
+type Expr = "happy" | "grin" | "grumpy" | "tired" | "shocked" | "worried" | "creepy" | "none";
 const FACE: Record<string, THREE.Material> = {};
 // anime-style face decal (transparent), drawn on a plane in front of the rounded head
 const faceMat = (iris: string, e: Expr, glasses = false, blink = false) => FACE[iris + e + glasses + blink] ?? (FACE[iris + e + glasses + blink] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.5, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, map: tex(512, 512, (g) => {
@@ -82,7 +82,7 @@ const faceMat = (iris: string, e: Expr, glasses = false, blink = false) => FACE[
   const brow = (x0: number, y0: number, x1: number, y1: number, th: number) => { const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 5; g.beginPath(); g.moveTo(x0, y0 - th / 2); g.quadraticCurveTo(mx, my - th / 2, x1, y1 - th * 0.15);
     g.quadraticCurveTo(mx, my + th / 2, x0, y0 + th / 2); g.closePath(); g.fill(); };
   // soft blush
-  if (e !== "tired" && e !== "grumpy") [74, 182].forEach((cx) => { const gr = g.createRadialGradient(cx, 160, 2, cx, 160, 20); gr.addColorStop(0, "rgba(255,120,120,0.30)"); gr.addColorStop(1, "rgba(255,120,120,0)"); g.fillStyle = gr; g.fillRect(cx - 22, 138, 44, 44); });
+  if (e !== "tired" && e !== "grumpy" && e !== "creepy") [74, 182].forEach((cx) => { const gr = g.createRadialGradient(cx, 160, 2, cx, 160, 20); gr.addColorStop(0, "rgba(255,120,120,0.30)"); gr.addColorStop(1, "rgba(255,120,120,0)"); g.fillStyle = gr; g.fillRect(cx - 22, 138, 44, 44); });
   g.fillStyle = ink;
   const eye = (cx: number, dir: number, open: number, pupil: number) => {
     const ry = 27 * open, rx = 21; if (open > 0.15 && !blink) { g.fillStyle = "#FFFFFF"; g.beginPath(); g.ellipse(cx, 126, rx, ry, 0, 0, 7); g.fill();
@@ -95,7 +95,7 @@ const faceMat = (iris: string, e: Expr, glasses = false, blink = false) => FACE[
       g.fillStyle = ink; g.beginPath(); g.ellipse(cx, 126, rx + 1.2, ry + 1.2, 0, Math.PI * 1.0, Math.PI * 2.0); g.ellipse(cx, 126, rx + 0.2, ry - 0.8, 0, Math.PI * 2.0, Math.PI * 1.0, true); g.fill();
     }
     else { g.lineWidth = 6; g.beginPath(); g.arc(cx, 118, 18, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); } };
-  const E: Record<string, [number, number]> = { happy: [1, 1], grin: [0.85, 1], grumpy: [0.45, 0.9], tired: [0.1, 1], shocked: [1.15, 0.55], worried: [1, 0.85] };
+  const E: Record<string, [number, number]> = { happy: [1, 1], grin: [0.85, 1], grumpy: [0.45, 0.9], tired: [0.1, 1], shocked: [1.15, 0.55], worried: [1, 0.85], creepy: [1.12, 0.3] };
   const [op, pu] = E[e]; eye(84, 1, op, pu); eye(172, -1, op, pu); g.fillStyle = ink;
   if (e === "happy") { brow(62, 86, 106, 80, 9); brow(194, 86, 150, 80, 9); }
   if (e === "grin") { brow(60, 84, 106, 82, 10); brow(196, 76, 150, 86, 10); }
@@ -108,6 +108,12 @@ const faceMat = (iris: string, e: Expr, glasses = false, blink = false) => FACE[
     g.lineWidth = 4.5; g.strokeStyle = ink; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, y0 + 4, x1, y1); g.quadraticCurveTo((x0 + x1) / 2, y0 + depth, x0, y0); g.stroke(); };
   if (e === "happy") teeth(104, 180, 152, 180, 34);
   if (e === "grin") teeth(98, 182, 162, 172, 38);
+  if (e === "creepy") { brow(64, 84, 104, 84, 6); brow(152, 84, 192, 84, 6);
+    [84, 172].forEach((cx) => { const gr = g.createRadialGradient(cx, 150, 4, cx, 150, 30); gr.addColorStop(0, "rgba(60,30,70,0.55)"); gr.addColorStop(1, "rgba(60,30,70,0)"); g.fillStyle = gr; g.fillRect(cx - 32, 138, 64, 40); });
+    g.fillStyle = "#FFFFFF"; g.beginPath(); g.moveTo(58, 170); g.quadraticCurveTo(128, 186, 198, 170); g.quadraticCurveTo(128, 222, 58, 170); g.fill(); g.save(); g.clip();
+    g.strokeStyle = ink; g.lineWidth = 3; for (let x = 72; x <= 186; x += 12) { g.beginPath(); g.moveTo(x, 172); g.lineTo(x, 214); g.stroke(); }
+    g.beginPath(); g.moveTo(62, 180); g.quadraticCurveTo(128, 204, 194, 180); g.stroke(); g.restore();
+    g.lineWidth = 5; g.beginPath(); g.moveTo(58, 170); g.quadraticCurveTo(128, 186, 198, 170); g.quadraticCurveTo(128, 222, 58, 170); g.stroke(); g.fillStyle = ink; }
   if (e === "grumpy") { g.lineWidth = 7; g.beginPath(); g.arc(128, 214, 22, 1.25 * Math.PI, 1.75 * Math.PI); g.stroke(); }
   if (e === "worried") { line([[110, 196], [120, 190], [132, 196], [144, 190]], 6); }
   if (e === "tired") { line([[114, 196], [142, 196]], 6); }
@@ -197,7 +203,7 @@ const pose = (r: Rig, p: Pose) => {
   const sd = (r.root.id * 37) % 100, still = A === 0 && !p.sit;
   r.body.scale.y = still ? 1 + 0.012 * Math.sin(GF.f * 0.16 + sd) : 1;
   r.neck.rotation.z = still ? 0.035 * Math.sin(GF.f * 0.05 + sd * 0.7) : 0;
-  const ex = p.expr ?? "happy", blink = (GF.f + sd * 7) % 96 < 3 && ex !== "tired" && ex !== "none" && ex !== "shocked";
+  const ex = p.expr ?? "happy", blink = (GF.f + sd * 7) % 96 < 3 && ex !== "tired" && ex !== "none" && ex !== "shocked" && ex !== "creepy";
   r.face.material = faceMat(r.look.iris ?? "#3A2A20", ex, r.look.glasses, blink);
   const bm = r.bat.material as THREE.SpriteMaterial; if (bm.map !== batTex(p.pct)) { bm.map = batTex(p.pct); bm.needsUpdate = true; }
   bm.opacity = p.batO ?? 1; r.bat.visible = (p.batO ?? 1) > 0.01; const bs = p.batS ?? 1; r.bat.scale.set(1.3 * bs, 0.54 * bs, 1);
