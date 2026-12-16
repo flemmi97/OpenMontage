@@ -25,6 +25,7 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | YouTube-Banner 2560×1440 (`kanal/bit_stories_youtube_banner.png`): TikTok-Banner verkleinert auf Magenta-Leinwand → Gemini-Outpainting (16:9) → Gemini-Upscale 4K → Titel im Safe-Bereich 1546×423 | geliefert |
 | 16.12. | funny-meitner | Price Tag: Vorschau (126,6 s) vom Nutzer abgenommen, TikTok-Text geliefert; finaler Render auf Wunsch des Nutzers abgebrochen („muss nicht mehr gerendert werden“) | erledigt |
 | 16.12. | funny-meitner | **Neue Regel vom Nutzer:** Roblox immer in Hashtags/Tags/Texte (TikTok + YouTube). Übergabe angepasst, Price-Tag-Texte neu | gilt ab sofort |
+| 16.12. | funny-meitner | Neue Folge: Idee 1 „The Dog Who Wouldn't Talk“ gewählt. Nutzer will Stimme wie in den Viral-Videos. Messung Tonhöhe (Median): synelite 218–273 Hz (sehr hoch, jung, große Bandbreite), ledblocks 209, whatif 147, unsere Fenrir 184. Stimmvergleich (Fenrir hochgeschraubt + ElevenLabs-Library-Vorschauen hochgeschraubt, kostenlos) an Nutzer | wartet auf Wahl |
 | 16.12. 9:10 | funny-meitner | Geplanter Start Stimme r_2..r_7: Gemini antwortet **402 „prepayment credits are depleted“** (Prepaid-Guthaben im AI-Studio-Projekt leer, kein Tageslimit) → Schleife sofort gestoppt, nichts weiter verbraucht | wartet auf Nutzer |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
