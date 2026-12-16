@@ -15,7 +15,8 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | 4 Ideen, dann auf Wunsch 6 „viralere“ | Nutzer wählt **„Price Tag“** |
 | 16.12. | funny-meitner | Skript v1 „Price Tag“ (308 Wörter, ~95 s) → `price_tag/price_tag_skript_v1.txt` | Nutzer: keine Parts |
 | 16.12. | funny-meitner | Skript v2: abgeschlossenes Ende (Noah ist der Käufer, „Welcome back, owner“), 354 Wörter ≈ 105 s | Nutzer: „Ja“ – Produktion gestartet |
-| 16.12. | funny-meitner | Stimme: nach 4 Takes Tageslimit `gemini-3.8-flash-tts` erreicht → Stimmtest mit Ersatzmodellen (3.1-flash, 2.5-pro, 2.5-flash) an Nutzer | wartet auf Wahl |
+| 16.12. | funny-meitner | Stimme: nach 4 Takes Tageslimit `gemini-3.8-flash-tts` erreicht → Stimmtest mit Ersatzmodellen (3.1-flash, 2.5-pro, 2.5-flash) an Nutzer | Nutzer: **A** (warten bis Kontingent neu, ~9 Uhr MEZ) |
+| 16.12. | funny-meitner | Szenen `PriceTag.tsx` (45 Einstellungen) mit provisorischen Zeiten gebaut, 3 QA-Runden Standbilder, SFX-Skript `price_tag/pt_sfx.py` | bereit für Stimme |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
@@ -32,6 +33,14 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Lange Renders nur per `setsid nohup … & disown`; zum Warten eine Bash-Schleife `until grep -q RENDERDONE log`.
 
 - **Gemini-TTS-Tageslimit wird mit dem anderen Chat geteilt** (gleicher Key). Stimme deshalb als ERSTES erzeugen, früh am Tag, und Takes sparen (1 Take/Absatz reicht, 2. nur wenn Whisper-Ähnlichkeit < 0,9). Ersatz mit gleicher Stimme Fenrir: `gemini-3.1-flash-tts-preview`, `gemini-2.5-pro-preview-tts`, `gemini-2.5-flash-preview-tts` (eigene Limits). Nie Modelle innerhalb einer Folge mischen.
+
+### Look / Kamera (gelernt bei Price Tag)
+- Häuser stehen bei |z| ≈ 9,6–10,4, Bäume/Hecken bei |z| ≈ 6,1–6,6. **Kamera für Straßenszenen bei |z| < 4** halten, sonst steht sie in Häusern (häufigster Fehler in QA-Runde 1).
+- Über-Kopf-Schilder: Breite 1,1 m, Höhe y 3,12. Nahaufnahme: Ziel y 2,65, Abstand 3,4–3,8 m → Gesicht + Schild passen.
+- Gehaltene Gegenstände (Karte, Zeugnis, Katze) **im Weltraum vor die Brust setzen** (`hold()`), nicht an die Hand hängen – Hand-Props waren unsichtbar.
+- Verbeugen von vorne = man sieht nur Haare/Hut → Kamera tiefer, Verbeugung schwächer, Figuren mit großem Hut nicht verbeugen.
+- Kamera nie hinter einem Laser-/Glas-Plane (färbt alles grün).
+- Menge zuerst einplanen: Kamera nie in eine Menschenmenge setzen (Reihen reichen bis z = Mitte + Reihen × Abstand).
 
 ### Ideen
 - Nutzer will **„viralere“** Ideen: Hook in 3 s verständlich, betrifft jeden („was wäre MEINE Zahl?“), provoziert Kommentare, Game-/Zahlen-Logik kommt gut an.
