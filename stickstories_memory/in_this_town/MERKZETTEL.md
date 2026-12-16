@@ -17,6 +17,7 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | Skript v2: abgeschlossenes Ende (Noah ist der Käufer, „Welcome back, owner“), 354 Wörter ≈ 105 s | Nutzer: „Ja“ – Produktion gestartet |
 | 16.12. | funny-meitner | Stimme: nach 4 Takes Tageslimit `gemini-3.8-flash-tts` erreicht → Stimmtest mit Ersatzmodellen (3.1-flash, 2.5-pro, 2.5-flash) an Nutzer | Nutzer: **A** (warten bis Kontingent neu, ~9 Uhr MEZ) |
 | 16.12. | funny-meitner | Szenen `PriceTag.tsx` (45 Einstellungen) mit provisorischen Zeiten gebaut, 3 QA-Runden Standbilder, SFX-Skript `price_tag/pt_sfx.py` | bereit für Stimme |
+| 16.12. | funny-meitner | **Kanalname: „Bit Stories“** (Nutzer). TikTok-Profilhintergrund: Gemini `gemini-3-pro-image` (Hintergrund ohne Text, besser als 3.1-flash: freier Himmel für Titel) + Titel selbst gesetzt (Lilita One) → `stickstories_memory/kanal/` | geliefert |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
@@ -59,4 +60,4 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 ## C) Offene To-dos
 - [ ] Freigabe Skript „Price Tag“ v2 abwarten
 - [ ] Danach: Stimme (Fenrir), Szenen, QA-Standbilder, Vorschau, final, Cover, TikTok-Text
-- [ ] Kanalname noch offen (`tiktok_kanal_setup.txt`)
+- [x] Kanalname: **Bit Stories**
