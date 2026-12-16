@@ -1,7 +1,7 @@
 # Übergabeprotokoll – Serie „In this town…“ (Roblox-artige Blockwelt-Videos)
 
 Stand: 16.12.2026. Dieser Chat ist **nur** für die „In this town“-Videos da.
-Neuer Chat: diese Datei zuerst komplett lesen, dann `stickstories_memory/in_this_town/` und `stickstories_memory/phone_src/` anschauen.
+Neuer Chat: diese Datei zuerst komplett lesen, dann **`stickstories_memory/in_this_town/MERKZETTEL.md`** (laufende Liste: getan / verbessern / To-dos), dann `stickstories_memory/in_this_town/` und `stickstories_memory/phone_src/` anschauen.
 Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 
 ---

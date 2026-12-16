@@ -1,0 +1,48 @@
+# Merkzettel – „In this town“ (laufende Liste, immer aktualisieren)
+
+Wird in **jedem** Chat zuerst gelesen (nach `UEBERGABE_IN_THIS_TOWN.md`) und nach jedem Arbeitsschritt ergänzt.
+Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-dos**.
+
+---
+
+## A) Logbuch – was getan
+
+| Datum | Chat | Was | Ergebnis |
+|---|---|---|---|
+| 16.12. | funny-meitner | Übergabe gelesen, alten Branch `serene-galileo` in `claude/funny-meitner-971rjq` übernommen | alle Quellen wieder da |
+| 16.12. | funny-meitner | Container eingerichtet (phone_src → `remotion-composer/projects/phone`, Fonts, `npm install`) | läuft |
+| 16.12. | funny-meitner | 10-s-Testvideo (Super, Frames 0–299, nur Musik) → `test_10s_look.mp4` | Nutzer: „Das ist gut“, Look identisch |
+| 16.12. | funny-meitner | 4 Ideen, dann auf Wunsch 6 „viralere“ | Nutzer wählt **„Price Tag“** |
+| 16.12. | funny-meitner | Skript v1 „Price Tag“ (308 Wörter, ~95 s) → `price_tag/price_tag_skript_v1.txt` | wartet auf Freigabe |
+
+Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
+
+---
+
+## B) Gelernt / beim nächsten Mal besser machen
+
+### Setup
+- `Root.tsx` aus `phone_src` importiert `Phone`, `Phone2`, `Mdo` → brauchen fehlende `Characters`-Datei → Render bricht ab.
+  **Fix:** diese drei Imports + Compositions sofort beim Setup löschen (nur lokal).
+- `npm install` ändert `package-lock.json` → vor `git merge` stashen.
+- **Audio-Zwischenstände (vo.wav, Takes, words.json) liegen nur im Container** und gehen verloren.
+  **Verbesserung:** nach der Takes-Auswahl `vo.wav` + `words.json` der Folge sofort nach `stickstories_memory/in_this_town/<folge>/` committen (klein genug).
+- Lange Renders nur per `setsid nohup … & disown`; zum Warten eine Bash-Schleife `until grep -q RENDERDONE log`.
+
+### Ideen
+- Nutzer will **„viralere“** Ideen: Hook in 3 s verständlich, betrifft jeden („was wäre MEINE Zahl?“), provoziert Kommentare, Game-/Zahlen-Logik kommt gut an.
+- Erste Ideenrunde war zu „ruhig“ (Spiegelbild, Schneemänner) → direkt mit kommentarstarken Hooks starten.
+- Pro Idee kurz sagen, **warum viral**.
+
+### Skript
+- Ziel 90–130 s: bei ~3,4 Wörtern/s braucht es **≥ 300 gesprochene Wörter** (v1 hatte erst 279 → nachgebessert).
+
+### Kommunikation
+- „neues Video“ ≠ Monster: bei mehrdeutigen Aufträgen nicht losrendern, sondern zuerst klären, welche Folge gemeint ist.
+
+---
+
+## C) Offene To-dos
+- [ ] Freigabe Skript „Price Tag“ v1 abwarten
+- [ ] Danach: Stimme (Fenrir), Szenen, QA-Standbilder, Vorschau, final, Cover, TikTok-Text
+- [ ] Kanalname noch offen (`tiktok_kanal_setup.txt`)
