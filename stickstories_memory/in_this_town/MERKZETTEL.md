@@ -21,6 +21,7 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | Banner v2: Gemini mit **Profilbild + Videobildern als Referenz** (`kanal/gen2.py`), allgemein ohne Folgen-Requisiten, Titel links oben | geliefert |
 | 16.12. | funny-meitner | Referenz „Frage-Stadt“ (fruiiityvids, 827k) analysiert → `TOWN_LEARNINGS.md` | Prinzipien übernommen |
 | 16.12. | funny-meitner | 3 Viral-Hits synelite1 (14–27 Mio Plays, „…except me“, HUSS HERO) analysiert → `TOWN_LEARNINGS.md` | Formel, Tempo, Loop-Ende übernommen |
+| 17.12. 9:10 | funny-meitner | Geplanter Start Stimme r_2..r_7: Gemini antwortet **402 „prepayment credits are depleted“** (Prepaid-Guthaben im AI-Studio-Projekt leer, kein Tageslimit) → Schleife sofort gestoppt, nichts weiter verbraucht | wartet auf Nutzer |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
