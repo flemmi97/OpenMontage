@@ -17,7 +17,8 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | Skript v2: abgeschlossenes Ende (Noah ist der Käufer, „Welcome back, owner“), 354 Wörter ≈ 105 s | Nutzer: „Ja“ – Produktion gestartet |
 | 16.12. | funny-meitner | Stimme: nach 4 Takes Tageslimit `gemini-3.8-flash-tts` erreicht → Stimmtest mit Ersatzmodellen (3.1-flash, 2.5-pro, 2.5-flash) an Nutzer | Nutzer: **A** (warten bis Kontingent neu, ~9 Uhr MEZ) |
 | 16.12. | funny-meitner | Szenen `PriceTag.tsx` (45 Einstellungen) mit provisorischen Zeiten gebaut, 3 QA-Runden Standbilder, SFX-Skript `price_tag/pt_sfx.py` | bereit für Stimme |
-| 16.12. | funny-meitner | **Kanalname: „Bit Stories“** (Nutzer). TikTok-Profilhintergrund: Gemini `gemini-3-pro-image` (Hintergrund ohne Text, besser als 3.1-flash: freier Himmel für Titel) + Titel selbst gesetzt (Lilita One) → `stickstories_memory/kanal/` | geliefert |
+| 16.12. | funny-meitner | **Kanalname: „Bit Stories“** (Nutzer). TikTok-Profilhintergrund: Gemini `gemini-3-pro-image` (Hintergrund ohne Text, besser als 3.1-flash: freier Himmel für Titel) + Titel selbst gesetzt (Lilita One) → `stickstories_memory/kanal/` | Nutzer: **abgelehnt** („sieht gar nicht identisch aus“, kein Monster) |
+| 16.12. | funny-meitner | Banner v2: Gemini mit **Profilbild + Videobildern als Referenz** (`kanal/gen2.py`), allgemein ohne Folgen-Requisiten, Titel links oben | geliefert |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
@@ -42,6 +43,12 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Verbeugen von vorne = man sieht nur Haare/Hut → Kamera tiefer, Verbeugung schwächer, Figuren mit großem Hut nicht verbeugen.
 - Kamera nie hinter einem Laser-/Glas-Plane (färbt alles grün).
 - Menge zuerst einplanen: Kamera nie in eine Menschenmenge setzen (Reihen reichen bis z = Mitte + Reihen × Abstand).
+
+### Kanal-Look / Branding
+- **Hauptfigur des Kanals = Profilbild**: Junge mit roten Stachelhaaren, blauem Hoodie, selbstbewusstem Grinsen (`kanal/avatar.png`). Kanal-Grafiken immer daran ausrichten.
+- Kanal-Grafiken **allgemein** halten (Universum kann alles werden): keine Folgen-Requisiten (Akku, Preisschild), **kein Monster**, kein Serien-Untertitel.
+- Look: helle, sonnige Blockstadt, blauer Himmel, Blockwolken, glänzende Plastikfiguren. Gemini immer **Referenzbilder** mitgeben (Profilbild + 2–3 Videobilder), sonst wird es ein fremder Stil.
+- Erst die TikToks/Profilbild des Nutzers anschauen, bevor Branding entworfen wird.
 
 ### Ideen
 - Nutzer will **„viralere“** Ideen: Hook in 3 s verständlich, betrifft jeden („was wäre MEINE Zahl?“), provoziert Kommentare, Game-/Zahlen-Logik kommt gut an.
