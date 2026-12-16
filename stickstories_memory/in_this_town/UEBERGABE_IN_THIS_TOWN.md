@@ -40,8 +40,8 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 
 ### TikTok-Posting (immer dazuschreiben)
 - Beschreibung + Hashtags im Chat als **Codeblock UND als .txt-Datei**.
-- **Kein Standort**, **max. 5 Hashtags**: `#inthistown #story #animation #<thema> #fyp`.
-- **Kein #roblox / #robloxstories**, solange es kein echtes Roblox-Material ist.
+- **Kein Standort**, **max. 5 Hashtags**: `#inthistown #roblox #robloxstory #animation #fyp`.
+- **Roblox IMMER in Hashtags/Tags/Texte** (Nutzerwunsch 16.12., ersetzt die alte Regel „kein #roblox“). Gilt für TikTok UND YouTube. Weiterhin: keine Roblox-Logos/-Assets im Bild.
 - Sound: **keinen hinzufügen** (Musik ist drin). Cover-Bild separat hochladen („Cover bearbeiten“ → „Hochladen“).
 - **KI-generierte Inhalte: JA** (KI-Stimme).
 - Immer erinnern: **„Nein, nicht speziell für Kinder“**.
