@@ -14,7 +14,8 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | 10-s-Testvideo (Super, Frames 0–299, nur Musik) → `test_10s_look.mp4` | Nutzer: „Das ist gut“, Look identisch |
 | 16.12. | funny-meitner | 4 Ideen, dann auf Wunsch 6 „viralere“ | Nutzer wählt **„Price Tag“** |
 | 16.12. | funny-meitner | Skript v1 „Price Tag“ (308 Wörter, ~95 s) → `price_tag/price_tag_skript_v1.txt` | Nutzer: keine Parts |
-| 16.12. | funny-meitner | Skript v2: abgeschlossenes Ende (Noah ist der Käufer, „Welcome back, owner“), 354 Wörter ≈ 105 s | wartet auf Freigabe |
+| 16.12. | funny-meitner | Skript v2: abgeschlossenes Ende (Noah ist der Käufer, „Welcome back, owner“), 354 Wörter ≈ 105 s | Nutzer: „Ja“ – Produktion gestartet |
+| 16.12. | funny-meitner | Stimme: nach 4 Takes Tageslimit `gemini-3.8-flash-tts` erreicht → Stimmtest mit Ersatzmodellen (3.1-flash, 2.5-pro, 2.5-flash) an Nutzer | wartet auf Wahl |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
@@ -29,6 +30,8 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - **Audio-Zwischenstände (vo.wav, Takes, words.json) liegen nur im Container** und gehen verloren.
   **Verbesserung:** nach der Takes-Auswahl `vo.wav` + `words.json` der Folge sofort nach `stickstories_memory/in_this_town/<folge>/` committen (klein genug).
 - Lange Renders nur per `setsid nohup … & disown`; zum Warten eine Bash-Schleife `until grep -q RENDERDONE log`.
+
+- **Gemini-TTS-Tageslimit wird mit dem anderen Chat geteilt** (gleicher Key). Stimme deshalb als ERSTES erzeugen, früh am Tag, und Takes sparen (1 Take/Absatz reicht, 2. nur wenn Whisper-Ähnlichkeit < 0,9). Ersatz mit gleicher Stimme Fenrir: `gemini-3.1-flash-tts-preview`, `gemini-2.5-pro-preview-tts`, `gemini-2.5-flash-preview-tts` (eigene Limits). Nie Modelle innerhalb einer Folge mischen.
 
 ### Ideen
 - Nutzer will **„viralere“** Ideen: Hook in 3 s verständlich, betrifft jeden („was wäre MEINE Zahl?“), provoziert Kommentare, Game-/Zahlen-Logik kommt gut an.
