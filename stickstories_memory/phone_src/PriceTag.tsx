@@ -331,7 +331,7 @@ const EpScene: React.FC<{ f: number; onEnv: (e: Env) => void }> = ({ f, onEnv })
 // ---------------------------------------------------------------- overlays
 const KEYW = new Set(["price", "zero", "gold", "glowing", "forever", "twelve", "dollars", "thousand", "million", "hundred", "ninety", "mayor", "emma", "free", "sample", "ice", "cream", "bus", "scanner", "receipt", "supermarket", "beep", "owner", "card", "name", "golden", "number", "bowed", "lucky", "hat", "sunglasses", "marker", "tv", "jake", "peters", "lee", "noah", "a's", "cat"]);
 const REDW = new Set(["paid", "buying", "bought", "tonight", "due", "never", "somebody", "silent", "melted", "cried", "understood", "wanted", "who's", "nobody"]);
-const capTop = (k: string) => ["BP", "BL", "BM", "BJ"].includes(k) ? 1700 : ["NOAH", "ME", "GLOW", "PETERS", "LEE", "JAKE", "MARKER", "MELT", "ONLY", "LUCKY", "ZERO", "RPETERS", "RMAYOR", "BP", "BL", "BM", "BJ", "EMMA0", "EMMA2"].includes(k) ? 1500 : 1240;
+const capTop = (k: string) => ["BP", "BL", "BM", "BJ", "TRY"].includes(k) ? 1700 : ["NOAH", "ME", "GLOW", "PETERS", "LEE", "JAKE", "MARKER", "MELT", "ONLY", "LUCKY", "ZERO", "RPETERS", "RMAYOR", "BP", "BL", "BM", "BJ", "EMMA0", "EMMA2"].includes(k) ? 1500 : 1240;
 const Word: React.FC<{ f: number; k: string }> = ({ f, k }) => {
   let i = -1; for (let q = 0; q < MW.length; q++) if (f >= MW[q][1]) i = q; if (i < 0) return null;
   const [w, s] = MW[i], nxt = i + 1 < MW.length ? MW[i + 1][1] : PRICE_T, cutN = [...CUTS, PRICE_T].find((c) => c > s) ?? PRICE_T;
@@ -348,18 +348,28 @@ const Receipt: React.FC<{ f: number; a: number; b: number; lines: [string, strin
     <div style={{ background: "#FBFAF5", padding: "34px 40px 30px", fontFamily: "'Courier New', monospace", fontWeight: 700, fontSize: 40, color: "#1B1B22", boxShadow: "0 14px 30px rgba(0,0,0,0.45)", clipPath: "polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)" }}>
       <div style={{ textAlign: "center", fontSize: 46 }}>MEGA MART</div><div style={{ borderTop: "4px dashed #1B1B22", margin: "14px 0" }} />
       {lines.map(([l, c], i) => <div key={i} style={{ color: c ?? "#1B1B22", lineHeight: 1.35, opacity: sm(a + 6 + i * 5, a + 9 + i * 5, f) }}>{l}</div>)}</div></div>; };
+const Chip: React.FC<{ f: number; a: number; b: number; txt: string; red?: boolean }> = ({ f, a, b, txt, red }) => { if (f < a || f >= b) return null; const o = sm(a, a + 4, f) * (1 - sm(b - 4, b, f));
+  return <div style={{ position: "absolute", top: 62, left: 0, right: 0, textAlign: "center", opacity: o, transform: `translateY(${lerp(-20, 0, sm(a, a + 6, f))}px)` }}>
+    <span style={{ fontFamily: CAPF, fontSize: 46, color: "#FFFFFF", background: red ? "#C81E2E" : "rgba(14,16,28,0.86)", border: "4px solid rgba(255,255,255,0.9)", padding: "8px 28px", borderRadius: 40, letterSpacing: 1 }}>{txt}</span></div>; };
+const Bubble: React.FC<{ f: number; a: number; b: number; txt: string; x?: number; top?: number }> = ({ f, a, b, txt, x = 540, top = 640 }) => { if (f < a || f >= b) return null; const o = sm(a, a + 3, f) * (1 - sm(b - 3, b, f)), sc = lerp(0.6, 1, ease(sm(a, a + 6, f)));
+  return <div style={{ position: "absolute", top, left: x - 330, width: 660, textAlign: "center", opacity: o, transform: `scale(${sc})` }}>
+    <div style={{ display: "inline-block", position: "relative", fontFamily: CAPF, fontSize: 58, color: "#14141C", background: "#FFFFFF", border: "6px solid #14141C", padding: "14px 34px", borderRadius: 46, boxShadow: "0 8px 0 rgba(0,0,0,0.3)" }}>{txt}
+      <div style={{ position: "absolute", left: "50%", bottom: -30, width: 0, height: 0, borderLeft: "20px solid transparent", borderRight: "20px solid transparent", borderTop: "30px solid #14141C", transform: "translateX(-50%)" }} /></div></div>; };
 export const PriceTag: React.FC<{ still?: number }> = ({ still }) => {
   const ok = useFredoka(); const fr = useCurrentFrame(), f = still ?? fr, { k } = shotAt(f);
   const onEnv = React.useCallback((_e: Env) => {}, []);
   const dusk = f >= W(174) - 3 && k !== "EMMA2";
   const cut = CUTS.some((c) => f >= c && f < c + 2) ;
   const flash = (a: number, col: string, n = 8, o = 0.5) => f >= a && f < a + n ? <AbsoluteFill style={{ background: col, opacity: o * (1 - (f - a) / n) }} /> : null;
-  const pills: [string, number, number, string?, number?, string?][] = [["\"FREE SAMPLE\"", W(127), W(129), "#FF4D4D", 76], ["● LIVE", W(150), W(153), "#C81E2E", 56], ["WELCOME BACK, OWNER", W(298), W(301), "#0E5A26", 64, "#B6FFC9"]];
+  const pills: [string, number, number, string?, number?, string?][] = [["● LIVE", W(150), W(153), "#C81E2E", 56], ["WELCOME BACK, OWNER", W(298), W(301), "#0E5A26", 64, "#B6FFC9"]];
   const endO = sm(END0, END0 + 30, f);
   return (<AbsoluteFill style={{ background: "#000" }}>
     {ok ? <ThreeCanvas style={{ filter: dusk ? DUSK.filt : DAY.filt }} width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 500 }} gl={{ antialias: true }}><EpScene f={f} onEnv={onEnv} /></ThreeCanvas> : null}
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) ${dusk ? 42 : 52}%, rgba(8,4,16,${dusk ? 0.55 : 0.22}) 100%)` }} />
     {pills.map(([txt, a, b, bg, fs, col]) => <Pill key={txt} txt={txt} bg={bg} fs={fs} col={col} o={sm(a, a + 4, f) * (1 - sm(b - 4, b, f))} top={600} />)}
+    {([["OVERNIGHT", W(21), W(27)], ["NEW RECORD", W(86), W(90)], ["HIGH = FREE", W(98), W(104)], ["LOW = BACK", W(104), W(112)], ["4 × A+", W(133), W(137)], ["1 CAT SAVED", W(138), W(145)], ["$10?", W(160), W(170)], ["STILL $0", W(171), W(174), true],
+      ["GRAND OPENING", W(176), W(188)], ["RECEIPT", W(202), W(206) - 3], ["NOT FOR SALE", W(268), W(278)], ["EVERYONE", W(301), W(313)], ["OWNER", W(341), END0]] as [string, number, number, boolean?][]).map(([t, a, b, red]) => <Chip key={t} f={f} a={a} b={b} txt={t} red={red} />)}
+    <Bubble f={f} a={W(73)} b={W(76) + 10} txt="A solid number." x={700} top={860} /><Bubble f={f} a={W(127)} b={W(129)} txt="FREE SAMPLE!" x={560} top={560} /><Bubble f={f} a={W(191)} b={W(192) + 4} txt="BEEP!" top={520} /><Bubble f={f} a={W(290)} b={W(291)} txt="BEEP!" top={520} />
     <Receipt f={f} a={W(206) - 2} b={W(215) - 3} lines={[["MR. PETERS"], ["BOUGHT FOR   $12.00"], ["STATUS: PAID IN FULL", "#1E7F3A"]]} />
     <Receipt f={f} a={W(215) - 2} b={W(222) - 3} lines={[["THE MAYOR"], ["$4,000,000.00"], ["PAYMENT DUE: TONIGHT", "#D11A2A"]]} />
     {flash(W(191), "#FFFFFF", 6, 0.35)}{flash(W(290), "#3BFF6B", 10, 0.45)}{flash(W(222), "#000000", 6, 0.5)}{flash(W(333), "#FFE08A", 8, 0.45)}
