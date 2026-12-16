@@ -3,7 +3,8 @@ import { AbsoluteFill, useCurrentFrame, random } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { faceMat, rb, part, CAPF, pantsMat, sm, lerp, V3, FONT, M, box, tex, batTex, makeRig, pose, buildWorld, useFredoka, GU, LOOK, BOX, RX, ease } from "./Town";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { GF, faceMat, rb, part, CAPF, pantsMat, sm, lerp, V3, FONT, M, box, tex, batTex, makeRig, pose, buildWorld, useFredoka, GU, LOOK, BOX, RX, ease } from "./Town";
 import type { Look, Rig, Pose } from "./Town";
 import { WF as WD } from "./TownFullWords";
 
@@ -368,10 +369,10 @@ const stage = (f: number, R: Rigs, X: X, B: { brick: THREE.Material }) => {
   else if (k === "CTRL" || k.startsWith("SCREEN") || k === "PILE" || k === "STEPS" || k === "ONE") {
     env = { ...env, sky: "#06070A", sun: 0.35, sunC: "#9FB8FF", hemi: 0.35, fogN: 60, fogF: 200 };
     const scr: ScrState = f < 2510 ? "off" : f < 2617 ? "bat" : f < 2661 ? "town" : "two"; X.screen.map = screenTex(scr, Math.sin(f * 0.45) > -0.2); X.screen.needsUpdate = true;
-    const myPct = f >= 2941 ? 1 : f >= 2860 ? 2 : 3;
+    const myPct = AVM.on ? 1 : f >= 2941 ? 1 : f >= 2860 ? 2 : 3;
     const mz = k === "CTRL" ? lerp(4.6, 1.6, ease(u)) : 1.6;
     show(me, k === "CTRL" ? walkPose(CR, mz, Math.PI, f, 0.15, 0.35 * (1 - sm(2480, 2495, f)), 3, { expr: "worried", batO: blink(0.4) })
-      : { x: CR, z: 1.6, ry: Math.PI, A: 0, pct: myPct, batO: myPct === 1 ? blink(0.6) : blink(0.4), batS: 1 + 0.35 * sm(2941, 2947, f), expr: f >= 2870 ? "shocked" : "worried",
+      : { x: CR, z: 1.6, ry: Math.PI, A: 0, pct: myPct, batO: AVM.on ? 0 : myPct === 1 ? blink(0.6) : blink(0.4), batS: 1 + 0.35 * sm(2941, 2947, f), expr: AVM.on ? "grin" : f >= 2870 ? "shocked" : "worried",
         turnHead: k === "PILE" ? -0.6 * sm(2680, 2700, f) : 0 });
     if (k === "STEPS" || k === "ONE") { const fz = lerp(7.6, 6.2, sm(2850, 2890, f)); show(R.fig, { x: CR, z: fz, ry: Math.PI, A: f < 2890 ? 0.3 : 0, ph: f * 0.12, pct: "??%" as unknown as number, expr: "none", batO: k === "ONE" ? 0 : 1 }); R.fig.root.scale.setScalar(1.15); }
     if (k === "CTRL") cam = { p: V3(CR + 2.2, 2.8, 6.2), l: V3(CR + 0.2, 1.9, 0.6), fov: 44 };
@@ -380,7 +381,7 @@ const stage = (f: number, R: Rigs, X: X, B: { brick: THREE.Material }) => {
     else if (k === "SCREENC") { const tt = ease(u); cam = { p: V3(CR + 0.2, 3.3, lerp(0.6, -0.6, tt)), l: V3(CR, 3.35, -4.3), fov: 42 }; }
     else if (k === "PILE") { const tt = ease(sm(2676, 2700, f)), t2 = ease(sm(2772, 2800, f)); cam = { p: V3(CR + lerp(2.2, lerp(3.7, 4.45, t2), tt), lerp(2.3, lerp(2.0, 2.05, t2), tt), lerp(1.8, lerp(0.0, -1.55, t2), tt)), l: V3(CR + 4.6, lerp(1.0, 1.5, t2), -2.4), fov: 40 }; }
     else if (k === "STEPS") cam = { p: V3(CR + 1.0, 2.25, lerp(-1.1, -0.8, u)), l: V3(CR + 0.2, 2.2, 2.4), fov: 42 };
-    else { const tt = ease(Math.min(1, t / 40)); cam = { p: V3(CR + lerp(0.7, 0.45, tt), 2.5, lerp(-1.1, -0.6, tt)), l: V3(CR, 2.6, 1.6), fov: 40 };
+    else { const tt = ease(Math.min(1, t / 40)); cam = { p: V3(CR + lerp(0.7, 0.45, tt), 2.5, lerp(-1.1, -0.6, tt)), l: V3(CR, 2.6, 1.6), fov: 40 }; if (AVM.on) cam = { p: V3(CR + 0.35, 2.45, -1.3), l: V3(CR, 2.35, 1.6), fov: 40 };
       env = { ...env, gK: sm(2941, 2970, f), gR: 999, gC: [0, 0] }; } }
   else if (k === "END") cam = { p: V3(CR, 2.5, 0.3), l: V3(CR, 2.6, 1.6), fov: 40 };
   return { cam, env, k };
@@ -503,7 +504,9 @@ const nstage = (f: number, sg: SegAt, R: Rigs, X: X) => {
 // ---------------------------------------------------------------- scene
 const EpScene: React.FC<{ f: number; nf: number }> = ({ f, nf }) => {
   const { scene, camera, gl } = useThree();
-  React.useMemo(() => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.08; }, [gl]);
+  React.useMemo(() => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.08; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; (scene as any).environmentIntensity = 0.45; }, [gl, scene]);
+  GF.f = nf;
   const built = React.useMemo(() => {
     const world = buildWorld((side, x) => side < 0 && x > 50), X = buildExtras();
     const R: any = { me: makeRig(LOOK.me), run: makeRig(LOOK.run), slow: makeRig(LOOK.slow), low: makeRig(LOOK.low), npc: NPCL.map((l) => makeRig(l)) };
@@ -524,10 +527,10 @@ const EpScene: React.FC<{ f: number; nf: number }> = ({ f, nf }) => {
     const root = new THREE.Group(); root.add(world, X.root, ...all.map((r) => r.root));
     const light = new THREE.DirectionalLight("#FFF4DE", 2.3); light.castShadow = true; light.shadow.mapSize.set(2048, 2048);
     const c = light.shadow.camera as THREE.OrthographicCamera; c.left = -22; c.right = 22; c.top = 22; c.bottom = -22; c.near = 1; c.far = 120; light.shadow.bias = -0.0006; light.shadow.normalBias = 0.03;
-    const hemi = new THREE.HemisphereLight("#E8F6FF", "#8FB87A", 1.25), pt = new THREE.PointLight("#7FB8FF", 0, 14, 1.6);
-    return { root, X, R, light, hemi, pt, brick: new THREE.MeshStandardMaterial({ map: brickTex(), roughness: 0.9 }) };
+    const rim = new THREE.DirectionalLight("#DDEBFF", 1.4); const hemi = new THREE.HemisphereLight("#E8F6FF", "#8FB87A", 1.05), pt = new THREE.PointLight("#7FB8FF", 0, 14, 1.6);
+    light.shadow.radius = 3; return { root, X, R, light, rim, hemi, pt, brick: new THREE.MeshStandardMaterial({ map: brickTex(), roughness: 0.9 }) };
   }, []);
-  const { root, X, R, light, hemi, pt } = built;
+  const { root, X, R, light, rim, hemi, pt } = built;
   const sg = segAt(nf); let res: { cam: Cam; env: Env; k: string; pt?: PtCfg };
   if (sg.fo !== null) { res = stage(f, R, X, { brick: built.brick });
     if (sg.k === "OPEN3") { (R.me.bat.material as THREE.SpriteMaterial).map = batTex(1); R.me.bat.scale.set(1.3, 0.54, 1); res.env = { ...res.env, gK: 1, gR: 999, gC: [0, 0] }; }
@@ -536,7 +539,8 @@ const EpScene: React.FC<{ f: number; nf: number }> = ({ f, nf }) => {
   else res = nstage(nf, sg, R, X);
   const { cam, env, k } = res;
   const cm = camera as THREE.PerspectiveCamera; cm.position.copy(cam.p); cm.lookAt(cam.l); cm.fov = cam.fov; cm.near = 0.05; cm.far = 400; cm.updateProjectionMatrix();
-  light.position.copy(cam.l).add(V3(14, 26, 12)); light.target.position.copy(cam.l); light.target.updateMatrixWorld(); light.intensity = env.sun; light.color.set(env.sunC); hemi.intensity = env.hemi;
+  light.position.copy(cam.l).add(V3(14, 26, 12)); light.target.position.copy(cam.l); light.target.updateMatrixWorld(); light.intensity = env.sun; light.color.set(env.sunC); hemi.intensity = env.hemi * 0.85;
+  { const back = cam.l.clone().sub(cam.p).setY(0).normalize(); rim.position.copy(cam.l).add(back.multiplyScalar(12)).add(V3(0, 9, 0)); rim.target.position.copy(cam.l); rim.target.updateMatrixWorld(); rim.intensity = 1.3 * Math.min(1, env.sun / 2.0 + 0.3); }
   const inCR = ["CTRL", "SCREEN", "SCREENB", "SCREENC", "PILE", "STEPS", "ONE", "END"].includes(k);
   pt.position.set(CR, 3.2, -2.6); pt.intensity = inCR ? (f >= 2661 ? 9 + 4 * Math.sin(f * 0.45) : f >= 2510 ? 8 : 5) : 0; pt.color.set(f >= 2661 ? "#FF5A5A" : "#7FB8FF");
   if (sg.fo === null) { const P = res.pt; pt.intensity = P ? P.i : 0; if (P) { pt.color.set(P.c); pt.position.copy(P.p); } }
@@ -544,7 +548,7 @@ const EpScene: React.FC<{ f: number; nf: number }> = ({ f, nf }) => {
   const sky = new THREE.Color(env.sky).lerp(new THREE.Color("#B8BCC4"), k === "GRAY" ? sm(300, 326, f) : 0); scene.background = sky; scene.fog = new THREE.Fog(sky, env.fogN, env.fogF);
   return (<>
     <primitive object={hemi} /><ambientLight intensity={0.2} /><primitive object={pt} />
-    <primitive object={light} /><primitive object={light.target} />
+    <primitive object={light} /><primitive object={light.target} /><primitive object={rim} /><primitive object={rim.target} />
     <primitive object={root} />
   </>);
 };
@@ -576,7 +580,8 @@ const Pill: React.FC<{ txt: string; o: number; top?: number }> = ({ txt, o, top 
 const Rewind: React.FC<{ f: number }> = ({ f }) => { if (f < 215 || f >= 250) return null; const o = 1 - sm(238, 250, f);
   return (<AbsoluteFill style={{ opacity: o }}>{Array.from({ length: 7 }).map((_, i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: ((i * 290 + f * 61) % 1920), height: 18 + (i % 3) * 10, background: "rgba(255,255,255,0.35)" }} />)}
     <div style={{ position: "absolute", top: 260, left: 0, right: 0, textAlign: "center", fontFamily: CAPF, fontSize: 120, color: "#FFFFFF", WebkitTextStroke: "12px #000", paintOrder: "stroke fill" }}>◀◀ REWIND</div></AbsoluteFill>); };
-export const TownFull: React.FC<{ still?: number }> = ({ still }) => {
+const AVM = { on: false };
+export const TownFull: React.FC<{ still?: number; nocap?: boolean }> = ({ still, nocap }) => {
   const ok = useFredoka(); const fr = useCurrentFrame(), nf = still ?? fr, sg = segAt(nf), f = sg.fo ?? nf, k = sg.fo !== null ? (shotAt(f).k) : sg.k, isOld = sg.fo !== null;
   const cut = NCUTS.some((c) => nf >= c && nf < c + 2) && k !== "BLACK";
   const pills: [string, number, number][] = [["monday · 7:02 am", 1130, 1176], ["12:30 · lunch", 1517, 1585], ["5:48 pm", 2160, 2225]];
@@ -584,7 +589,7 @@ export const TownFull: React.FC<{ still?: number }> = ({ still }) => {
   const X1 = isOld && f >= 1742 && f < 1761 ? sm(1742, 1746, f) : 0;
   const blackO = sg.k === "BLACK" ? 1 : sg.k === "HITZERO" ? sm(4752, 4774, nf) : sg.k === "BED" ? 1 - sm(4905, 4925, nf) : 0;
   return (<AbsoluteFill style={{ background: "#000" }}>
-    {ok ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 400 }} gl={{ antialias: true }}><EpScene f={f} nf={nf} /></ThreeCanvas> : null}
+    {ok ? <ThreeCanvas style={{ filter: "saturate(1.22) contrast(1.07)" }} width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 400 }} gl={{ antialias: true }}><EpScene f={f} nf={nf} /></ThreeCanvas> : null}
     {isOld ? <Speed f={f} k={k} /> : null}
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 85%, rgba(0,0,0,0.25) 100%)" }} />
     {isOld && (k === "GRAY" || k === "ONE" || k === "STEPS") ? <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(10,10,14,${k === "GRAY" ? 0.45 * sm(285, 320, f) : 0.55}) 100%)` }} /> : null}
@@ -593,7 +598,7 @@ export const TownFull: React.FC<{ still?: number }> = ({ still }) => {
     {X1 > 0 ? <div style={{ position: "absolute", top: 520, left: 0, right: 0, textAlign: "center", transform: `scale(${lerp(1.4, 1, X1)})`, opacity: X1 }}><span style={{ fontFamily: FONT, fontWeight: 700, fontSize: 300, color: "#FF3B3B", WebkitTextStroke: "16px #111216", paintOrder: "stroke fill" }}>✕</span></div> : null}
     <Rewind f={nf} />
     {blackO > 0 ? <AbsoluteFill style={{ background: `rgba(0,0,0,${blackO})` }} /> : null}
-    {ok ? <Word f={nf} k={sg.fo !== null ? k : sg.k} /> : null}
+    {ok && !nocap ? <Word f={nf} k={sg.fo !== null ? k : sg.k} /> : null}
     {cut ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.18)" }} /> : null}
     {isOld && f >= 2941 && f < 2950 ? <AbsoluteFill style={{ background: `rgba(255,40,40,${0.35 * (1 - (f - 2941) / 9)})` }} /> : null}
     {nf >= 3681 && nf < 3692 ? <AbsoluteFill style={{ background: `rgba(255,40,40,${0.4 * (1 - (nf - 3681) / 11)})` }} /> : null}
@@ -603,3 +608,4 @@ export const TownFull: React.FC<{ still?: number }> = ({ still }) => {
   </AbsoluteFill>);
 };
 export const TownFullCover: React.FC = () => <TownFull still={30} />;
+export const TownAvatar: React.FC = () => { AVM.on = true; return <TownFull still={30} nocap />; };

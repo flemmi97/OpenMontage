@@ -6,7 +6,8 @@ import { Battle3D, BATTLE_T } from "./Battle";
 import { Map3D, MAP_T } from "./Map3D";
 import { Thermo, ThermoCover, THERMO_T } from "./Thermo";
 import { TownEp1, TownEp1Cover, EP1_T } from "./TownEp1";
-import { TownFull, TownFullCover, FULL_T } from "./TownFull";
+import { TownFull, TownFullCover, TownAvatar, FULL_T } from "./TownFull";
+import { Super, SuperCover, SUPER_T } from "./Super";
 import { TownTest, TownCover, TOWN_T } from "./Town";
 import { PhoneEp2TT, PhoneEp2YT, PhoneEp2CoverTT, PhoneEp2CoverYT, PH2_T } from "./Phone2";
 export const Root: React.FC = () => (<>
@@ -27,5 +28,8 @@ export const Root: React.FC = () => (<>
   <Composition id="TownEp1" component={TownEp1} durationInFrames={EP1_T} fps={30} width={1080} height={1920} />
   <Composition id="TownEp1Cover" component={TownEp1Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="TownFull" component={TownFull} durationInFrames={FULL_T} fps={30} width={1080} height={1920} />
+  <Composition id="TownAvatar" component={TownAvatar} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Super" component={Super} durationInFrames={SUPER_T} fps={30} width={1080} height={1920} />
+  <Composition id="SuperCover" component={SuperCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="TownFullCover" component={TownFullCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);

@@ -58,6 +58,7 @@ const M = (c: string, rough = 0.85) => MC[c + rough] ?? (MC[c + rough] = grayify
 
 // ---------------------------------------------------------------- geometry helpers
 const BOX = new THREE.BoxGeometry(1, 1, 1);
+const GF = { f: 0 };
 const box = (p: THREE.Object3D, w: number, h: number, d: number, x: number, y: number, z: number, c: string | THREE.Material, shadow = true) => {
   const m = new THREE.Mesh(BOX, typeof c === "string" ? M(c) : c); m.scale.set(w, h, d); m.position.set(x, y, z);
   m.castShadow = shadow; m.receiveShadow = true; p.add(m); return m;
@@ -73,32 +74,45 @@ const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) 
 type Expr = "happy" | "grin" | "grumpy" | "tired" | "shocked" | "worried" | "none";
 const FACE: Record<string, THREE.Material> = {};
 // anime-style face decal (transparent), drawn on a plane in front of the rounded head
-const faceMat = (iris: string, e: Expr, glasses = false) => FACE[iris + e + glasses] ?? (FACE[iris + e + glasses] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.8, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, map: tex(256, 256, (g) => {
-  g.clearRect(0, 0, 256, 256); if (e === "none") return;
-  const ink = "#1E1A22"; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = ink; g.fillStyle = ink;
+const faceMat = (iris: string, e: Expr, glasses = false, blink = false) => FACE[iris + e + glasses + blink] ?? (FACE[iris + e + glasses + blink] = grayify(new THREE.MeshStandardMaterial({ roughness: 0.5, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, map: tex(512, 512, (g) => {
+  g.clearRect(0, 0, 512, 512); if (e === "none") return; g.scale(2, 2);
+  const ink = "#16121A"; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = ink; g.fillStyle = ink;
   const line = (pts: number[][], lw: number) => { g.lineWidth = lw; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((q) => g.lineTo(q[0], q[1])); g.stroke(); };
+  // tapered brow: thick inner end -> thin outer end
+  const brow = (x0: number, y0: number, x1: number, y1: number, th: number) => { const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 5; g.beginPath(); g.moveTo(x0, y0 - th / 2); g.quadraticCurveTo(mx, my - th / 2, x1, y1 - th * 0.15);
+    g.quadraticCurveTo(mx, my + th / 2, x0, y0 + th / 2); g.closePath(); g.fill(); };
+  // soft blush
+  if (e !== "tired" && e !== "grumpy") [74, 182].forEach((cx) => { const gr = g.createRadialGradient(cx, 160, 2, cx, 160, 20); gr.addColorStop(0, "rgba(255,120,120,0.30)"); gr.addColorStop(1, "rgba(255,120,120,0)"); g.fillStyle = gr; g.fillRect(cx - 22, 138, 44, 44); });
+  g.fillStyle = ink;
   const eye = (cx: number, dir: number, open: number, pupil: number) => {
-    const ry = 30 * open; if (open > 0.15) { g.fillStyle = "#FFFFFF"; g.beginPath(); g.ellipse(cx, 124, 24, ry, 0, 0, 7); g.fill();
-      g.save(); g.beginPath(); g.ellipse(cx, 124, 24, ry, 0, 0, 7); g.clip();
-      g.fillStyle = iris; g.beginPath(); g.ellipse(cx + dir * 2, 130, 17 * pupil, 23 * pupil, 0, 0, 7); g.fill();
-      g.fillStyle = ink; g.beginPath(); g.ellipse(cx + dir * 2, 132, 9 * pupil, 13 * pupil, 0, 0, 7); g.fill();
-      g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(cx + dir * 2 - 6, 118, 6, 0, 7); g.fill(); g.restore();
-      g.lineWidth = 7; g.beginPath(); g.ellipse(cx, 124, 24, ry, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); }
-    else { line([[cx - 22, 126], [cx, 130], [cx + 22, 126]], 7); } };
+    const ry = 27 * open, rx = 21; if (open > 0.15 && !blink) { g.fillStyle = "#FFFFFF"; g.beginPath(); g.ellipse(cx, 126, rx, ry, 0, 0, 7); g.fill();
+      g.save(); g.beginPath(); g.ellipse(cx, 126, rx, ry, 0, 0, 7); g.clip();
+      const gi = g.createRadialGradient(cx + dir * 2, 136, 2, cx + dir * 2, 132, 19 * pupil); const c0 = new THREE.Color(iris); const lt = c0.clone().offsetHSL(0, 0, 0.22);
+      gi.addColorStop(0, `#${lt.getHexString()}`); gi.addColorStop(0.75, iris); gi.addColorStop(1, `#${c0.clone().offsetHSL(0, 0, -0.2).getHexString()}`);
+      g.fillStyle = gi; g.beginPath(); g.ellipse(cx + dir * 2, 132, 16 * pupil, 21 * pupil, 0, 0, 7); g.fill();
+      g.fillStyle = ink; g.beginPath(); g.ellipse(cx + dir * 2, 133, 8 * pupil, 11 * pupil, 0, 0, 7); g.fill();
+      g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(cx + dir * 2 - 6, 121, 6, 0, 7); g.fill(); g.beginPath(); g.arc(cx + dir * 2 + 5, 140, 2.6, 0, 7); g.fill(); g.restore();
+      g.fillStyle = ink; g.beginPath(); g.ellipse(cx, 126, rx + 1.2, ry + 1.2, 0, Math.PI * 1.0, Math.PI * 2.0); g.ellipse(cx, 126, rx + 0.2, ry - 0.8, 0, Math.PI * 2.0, Math.PI * 1.0, true); g.fill();
+    }
+    else { g.lineWidth = 6; g.beginPath(); g.arc(cx, 118, 18, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); } };
   const E: Record<string, [number, number]> = { happy: [1, 1], grin: [0.85, 1], grumpy: [0.45, 0.9], tired: [0.1, 1], shocked: [1.15, 0.55], worried: [1, 0.85] };
-  const [op, pu] = E[e]; eye(84, 1, op, pu); eye(172, -1, op, pu);
-  if (e === "happy" || e === "grin") { line([[60, 82], [104, 78]], 8); line([[196, 82], [152, 78]], 8); }
-  if (e === "grumpy") { line([[56, 78], [108, 100]], 11); line([[200, 78], [148, 100]], 11); }
-  if (e === "worried") { line([[60, 96], [106, 80]], 9); line([[196, 96], [150, 80]], 9); }
-  if (e === "shocked") { line([[58, 70], [106, 62]], 9); line([[198, 70], [150, 62]], 9); }
-  if (e === "tired") { line([[60, 98], [106, 94]], 8); line([[196, 98], [150, 94]], 8); g.strokeStyle = "rgba(110,80,120,0.35)"; line([[64, 150], [104, 150]], 6); line([[152, 150], [192, 150]], 6); g.strokeStyle = ink; }
-  if (e === "happy") { g.lineWidth = 7; g.beginPath(); g.arc(128, 176, 22, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
-  if (e === "grin") { g.fillStyle = "#3A1E24"; g.beginPath(); g.moveTo(98, 178); g.quadraticCurveTo(128, 174, 158, 178); g.quadraticCurveTo(128, 222, 98, 178); g.fill(); g.fillStyle = "#FFFFFF"; g.fillRect(106, 178, 44, 8); }
+  const [op, pu] = E[e]; eye(84, 1, op, pu); eye(172, -1, op, pu); g.fillStyle = ink;
+  if (e === "happy") { brow(62, 86, 106, 80, 9); brow(194, 86, 150, 80, 9); }
+  if (e === "grin") { brow(60, 84, 106, 82, 10); brow(196, 76, 150, 86, 10); }
+  if (e === "grumpy") { brow(108, 102, 56, 80, 12); brow(148, 102, 200, 80, 12); }
+  if (e === "worried") { brow(106, 80, 60, 96, 10); brow(150, 80, 196, 96, 10); }
+  if (e === "shocked") { brow(106, 66, 58, 70, 9); brow(150, 66, 198, 70, 9); }
+  if (e === "tired") { brow(106, 96, 60, 100, 8); brow(150, 96, 196, 100, 8); g.strokeStyle = "rgba(110,80,120,0.35)"; line([[64, 152], [104, 152]], 6); line([[152, 152], [192, 152]], 6); g.strokeStyle = ink; }
+  const teeth = (x0: number, y0: number, x1: number, y1: number, depth: number) => { g.fillStyle = "#3A1418"; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, y0 + 4, x1, y1); g.quadraticCurveTo((x0 + x1) / 2, y0 + depth, x0, y0); g.fill();
+    g.save(); g.clip(); g.fillStyle = "#FFFFFF"; g.fillRect(x0, Math.min(y0, y1) - 4, x1 - x0, 11); g.fillStyle = "#E8676F"; g.beginPath(); g.ellipse((x0 + x1) / 2, y0 + depth * 0.62, (x1 - x0) * 0.28, depth * 0.22, 0, 0, 7); g.fill(); g.restore();
+    g.lineWidth = 4.5; g.strokeStyle = ink; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, y0 + 4, x1, y1); g.quadraticCurveTo((x0 + x1) / 2, y0 + depth, x0, y0); g.stroke(); };
+  if (e === "happy") teeth(104, 180, 152, 180, 34);
+  if (e === "grin") teeth(98, 182, 162, 172, 38);
   if (e === "grumpy") { g.lineWidth = 7; g.beginPath(); g.arc(128, 214, 22, 1.25 * Math.PI, 1.75 * Math.PI); g.stroke(); }
-  if (e === "worried") { line([[112, 194], [122, 189], [134, 194], [144, 189]], 6); }
-  if (e === "tired") { line([[114, 194], [142, 194]], 6); }
-  if (e === "shocked") { g.fillStyle = "#3A1E24"; g.beginPath(); g.ellipse(128, 196, 12, 17, 0, 0, 7); g.fill(); }
-  if (glasses) { g.strokeStyle = "#1E1A22"; g.lineWidth = 6; g.strokeRect(54, 96, 60, 56); g.strokeRect(142, 96, 60, 56); line([[114, 118], [142, 118]], 5); }
+  if (e === "worried") { line([[110, 196], [120, 190], [132, 196], [144, 190]], 6); }
+  if (e === "tired") { line([[114, 196], [142, 196]], 6); }
+  if (e === "shocked") { g.fillStyle = "#3A1418"; g.beginPath(); g.ellipse(128, 196, 14, 19, 0, 0, 7); g.fill(); g.fillStyle = "#E8676F"; g.beginPath(); g.ellipse(128, 206, 8, 6, 0, 0, 7); g.fill(); g.lineWidth = 4; g.strokeStyle = ink; g.beginPath(); g.ellipse(128, 196, 14, 19, 0, 0, 7); g.stroke(); }
+  if (glasses) { g.strokeStyle = "#1E1A22"; g.lineWidth = 6; g.beginPath(); g.roundRect(52, 96, 64, 58, 10); g.roundRect(140, 96, 64, 58, 10); g.stroke(); line([[116, 118], [140, 118]], 5); }
 }) })));
 const BAT: Record<string, THREE.Texture> = {};
 const batCol = (p: number) => p >= 60 ? "#4ADE5A" : p >= 25 ? "#FFC93C" : p >= 10 ? "#FF9A3C" : "#FF3B3B";
@@ -137,7 +151,7 @@ const CONE = new THREE.ConeGeometry(1, 1, 6);
 const spike = (p: THREE.Object3D, m: THREE.Material, x: number, y: number, z: number, len: number, r: number, rx: number, rz: number) => {
   const o = new THREE.Mesh(CONE, m); o.scale.set(r, len, r); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; p.add(o); return o; };
 const hairOn = (neck: THREE.Group, L: Look) => {
-  const st = L.style ?? (L.long ? "long" : "short"), hm = M(L.hair, 0.6); if (st === "none") return;
+  const st = L.style ?? (L.long ? "long" : "short"), hm = M(L.hair, 0.38); if (st === "none") return;
   part(neck, rb(0.72, 0.2, 0.7, 0.09), hm, 0, 0.71, -0.02);
   part(neck, rb(0.74, st === "long" ? 1.0 : 0.5, 0.18, 0.07), hm, 0, st === "long" ? 0.24 : 0.46, -0.31);
   [-1, 1].forEach((sd) => part(neck, rb(0.09, st === "long" || st === "bob" ? 0.78 : 0.16, st === "long" || st === "bob" ? 0.4 : 0.34, 0.04), hm, sd * 0.36, st === "long" || st === "bob" ? 0.32 : 0.6, st === "long" || st === "bob" ? -0.12 : -0.14));
@@ -145,6 +159,7 @@ const hairOn = (neck: THREE.Group, L: Look) => {
     for (let k = 0; k < 9; k++) { const a = -1 + (k / 8) * 2; spike(neck, hm, a * 0.3, 0.8 + 0.05 * Math.cos(a * 2), -0.05 - 0.12 * Math.abs(a), 0.42 + 0.1 * random(`sp${k}`), 0.13, -0.45 - 0.2 * random(`sx${k}`), -a * 0.9); }
     for (let k = 0; k < 5; k++) { const a = -1 + (k / 4) * 2; spike(neck, hm, a * 0.27, 0.6, 0.29, 0.32, 0.1, 2.5, -a * 0.35); }
     for (let k = 0; k < 4; k++) spike(neck, hm, -0.3 + k * 0.2, 0.62, -0.36, 0.4, 0.12, -2.2, (k - 1.5) * 0.4);
+    [-1, 1].forEach((sd) => { const o = part(neck, rb(0.36, 0.17, 0.42, 0.08), hm, sd * 0.17, 0.79, 0.12); o.rotation.set(0.25, 0, -sd * 0.18); });
   } else if (st === "messy") {
     for (let k = 0; k < 6; k++) { const a = -1 + (k / 5) * 2; spike(neck, hm, a * 0.28, 0.76, 0.0 - 0.1 * Math.abs(a), 0.26, 0.12, -0.3, -a * 0.8); }
     for (let k = 0; k < 4; k++) { const a = -1 + (k / 3) * 2; spike(neck, hm, a * 0.24, 0.6, 0.29, 0.22, 0.09, 2.6, -a * 0.3); }
@@ -155,7 +170,7 @@ const makeRig = (L: Look): Rig => {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const piv = (x: number, y: number) => { const g = new THREE.Group(); g.position.set(x, y, 0); body.add(g); return g; };
   const hipL = piv(-0.23, 0.9), hipR = piv(0.23, 0.9), shL = piv(-0.68, 1.78), shR = piv(0.68, 1.78), neck = piv(0, 1.85);
-  const pm = pantsMat(L.pants), sm2 = M(L.shoe ?? "#2B2B33", 0.5), skin = M(L.skin, 0.55), shirt = clothMat(L.shirt, L.pat ?? "plain");
+  const pm = pantsMat(L.pants), sm2 = M(L.shoe ?? "#2B2B33", 0.32), skin = M(L.skin, 0.4), shirt = clothMat(L.shirt, L.pat ?? "plain");
   const legs = [hipL, hipR].map((h) => { const lg = part(h, rb(0.45, 0.78, 0.46, 0.06), pm, 0, -0.39, 0); part(h, rb(0.47, 0.18, 0.54, 0.06), sm2, 0, -0.81, 0.03); return lg; });
   { const pt = L.pat ?? "plain", sd = clothMat(L.shirt, pt, "s"); part(body, rb(0.92, 0.98, 0.48, 0.07), [sd, sd, sd, sd, shirt, clothMat(L.shirt, pt, "b")] as any, 0, 1.37, 0); }
   const sleeveM = clothMat(L.shirt, L.pat ?? "plain", "s");
@@ -179,7 +194,11 @@ const pose = (r: Rig, p: Pose) => {
   else { r.hipL.rotation.set(A * s, 0, 0); r.hipR.rotation.set(-A * s, 0, 0); }
   r.shL.rotation.set(p.shL ? p.shL[0] : -A * arm * s, 0, p.shL ? p.shL[1] : -0.07);
   r.shR.rotation.set(p.shR ? p.shR[0] : A * arm * s, 0, p.shR ? p.shR[1] : 0.07);
-  r.face.material = faceMat(r.look.iris ?? "#3A2A20", p.expr ?? "happy", r.look.glasses);
+  const sd = (r.root.id * 37) % 100, still = A === 0 && !p.sit;
+  r.body.scale.y = still ? 1 + 0.012 * Math.sin(GF.f * 0.16 + sd) : 1;
+  r.neck.rotation.z = still ? 0.035 * Math.sin(GF.f * 0.05 + sd * 0.7) : 0;
+  const ex = p.expr ?? "happy", blink = (GF.f + sd * 7) % 96 < 3 && ex !== "tired" && ex !== "none" && ex !== "shocked";
+  r.face.material = faceMat(r.look.iris ?? "#3A2A20", ex, r.look.glasses, blink);
   const bm = r.bat.material as THREE.SpriteMaterial; if (bm.map !== batTex(p.pct)) { bm.map = batTex(p.pct); bm.needsUpdate = true; }
   bm.opacity = p.batO ?? 1; r.bat.visible = (p.batO ?? 1) > 0.01; const bs = p.batS ?? 1; r.bat.scale.set(1.3 * bs, 0.54 * bs, 1);
   r.bat.position.y = p.sit ? 2.75 : 3.15;
@@ -391,5 +410,5 @@ export const TownTest: React.FC<{ still?: number }> = ({ still }) => {
 };
 export const TownCover: React.FC = () => <TownTest still={64} />;
 
-export { CAPF, pantsMat, clothMat, tree, rb, part, sm, lerp, V3, FONT, M, box, prism, tex, faceMat, batTex, batCol, makeRig, pose, buildWorld, useFredoka, GU, LOOK, grayify, BOX, RX, ease };
+export { GF, CAPF, pantsMat, clothMat, tree, rb, part, sm, lerp, V3, FONT, M, box, prism, tex, faceMat, batTex, batCol, makeRig, pose, buildWorld, useFredoka, GU, LOOK, grayify, BOX, RX, ease };
 export type { Look, Rig, Pose, Expr };
