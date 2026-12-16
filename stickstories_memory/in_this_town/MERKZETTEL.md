@@ -21,6 +21,7 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | Banner v2: Gemini mit **Profilbild + Videobildern als Referenz** (`kanal/gen2.py`), allgemein ohne Folgen-Requisiten, Titel links oben | geliefert |
 | 16.12. | funny-meitner | Referenz „Frage-Stadt“ (fruiiityvids, 827k) analysiert → `TOWN_LEARNINGS.md` | Prinzipien übernommen |
 | 16.12. | funny-meitner | 3 Viral-Hits synelite1 (14–27 Mio Plays, „…except me“, HUSS HERO) analysiert → `TOWN_LEARNINGS.md` | Formel, Tempo, Loop-Ende übernommen |
+| 16.12. | funny-meitner | Runde 3: ledblocks „Dance Money“ (2,1 Mio, 100k Shares) + whatifstoriess „Floating Numbers“ (946k) analysiert; @blaubaer-Video regional gesperrt | 2 Formate (Gag kurz / Drama lang), Requisit-Payoff |
 | 16.12. 9:10 | funny-meitner | Geplanter Start Stimme r_2..r_7: Gemini antwortet **402 „prepayment credits are depleted“** (Prepaid-Guthaben im AI-Studio-Projekt leer, kein Tageslimit) → Schleife sofort gestoppt, nichts weiter verbraucht | wartet auf Nutzer |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
@@ -68,6 +69,11 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Finale vor der ganzen Stadt mit sichtbarem Zähler; Underdog gewinnt.
 - Ende dreht die Regel um, letztes Bild = erstes Bild (Loop).
 - Trend-Thema bei jeder Ideenrunde prüfen; 60–70 s reicht bei hohem Tempo.
+
+### Format-Mix (aus Runde 3)
+- Kurze Gag-Folge (50–65 s): süße Figur/Tier, Pointe = logische Folge der Regel → Shares.
+- Lange Gefühls-Folge (110–130 s): Geheimnis-Setup, Dokument-Beweis, Twist, Requisit-Payoff → Watchtime.
+- Neue Idee immer gegen bekannte Trends prüfen (z. B. „Zahl über dem Kopf“ gibt es schon) → eigener Look/eigener Twist Pflicht.
 
 ### Skript
 - **KEINE Parts / kein „Part 2?“.** Jede Folge endet abgeschlossen oder bewusst offen, aber in sich vollendet. Letzter Satz = Pointe, die die Regel umdreht.

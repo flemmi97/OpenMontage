@@ -102,3 +102,34 @@ Link: https://vm.tiktok.com/YG7Ld65nj/ – Transkript: In dieser Stadt klopft ei
 - **Erstes Bild = letztes Bild** (Loop-Callback), Ende dreht die Regel um.
 - Großes Finale vor der ganzen Stadt + sichtbarer Zähler (Anzeigetafel/Chip).
 - Trend-Thema prüfen (Spiele-Releases, Sport, aktuelle Memes) bei jeder Ideenrunde.
+
+---
+## Analyse 16.12. (Runde 3): ledblocks „Dance Money“ + whatifstoriess „The Floating Numbers“
+| Video | Plays | Likes | Shares | Länge | Schnitte | Wörter/s |
+|---|---|---|---|---|---|---|
+| YG7LjwPyS ledblocks „money doesn't exist… everything costs a dance“ | 2,1 Mio | 448k | **100k** | 56 s | ~12 (≈4,7 s, ruhige Kamerafahrten) | 1,9 |
+| YGWtUK9K1 whatifstoriess „The Floating Numbers“ | 946k | 134k | 5,5k | 132 s | ~74 (≈1,8 s) | 3,5 |
+| YG7Lja6fX (@blaubaer) | – | – | – | – | in unserer Region gesperrt („cross_border_violation“), nicht analysierbar | – |
+
+### ledblocks – Kurzer Gag mit Pointe (Share-Monster)
+- **109 Wörter, sehr langsam gesprochen**, wenige Einstellungen, Figuren TANZEN in jeder Einstellung → Bewegung ersetzt Schnitte.
+- Aufbau: Regel („Geld gibt es nicht, alles kostet einen Tanz“) → Beispiel (Oma an der Kasse, Bürgermeister fürs Auto) → Held kann nicht tanzen → **Hund springt ein** und ist der beste Tänzer → Steigerung (Zahnarzt, Villa) → **Pointe mit Logik-Twist**: „Sie hat bezahlt, also gehört das Haus ihr. Jetzt wohne ich in der Hundehütte.“
+- Look: sauberer, hochwertiger Blocky-Look (Plüsch-Hund mit großen Augen), Kassen-Podest mit Lichtring als wiederkehrendes Set, 1-Wort-Untertitel gelb mit Kontur, „PAID“-Schild.
+- **Warum erfolgreich:** süßes Tier + Tanz + Pointe zum Weiterschicken → extrem viele Shares (100k = 1 Share auf 21 Plays). Kurz, harmlos, für alle.
+
+### whatifstoriess – Emotionales Drama mit großem Twist
+- **Hook:** „In this town, everyone's born with a number floating over their head. It tells you how many people you'll kill before you die.“ → Regel + Schockwert in 2 Sätzen.
+- Beispiele mit Gefühl statt Gag: Feuerwehrleute mit 1 rennen trotzdem rein, Busfahrer mit 2 → „der ganze Bus hält jeden Morgen den Atem an“.
+- Held hat eine **1**, Mama „ist weg“ → er lebt isoliert (keine Fahrräder, kein Schwimmen) → Papa geht jedes Jahr am Geburtstag auf den verschlossenen Dachboden (**Geheimnis-Setup**).
+- Mit 16 bricht er den Dachboden auf: Sterbeurkunde, Krankenhaus-Armband → **Twist**: Mama starb bei seiner Geburt – DAS war seine 1, schon passiert. Papa trug die Last für ihn.
+- **Payoff-Detail:** oranger Hoodie, den er seit 10 trägt, war Mamas → „Ich habe sie die ganze Zeit getragen.“ Schluss: Zahl bleibt 1, aber Bedeutung hat sich gedreht.
+- Visuell: Zahlen schweben im Bild über JEDEM Kopf (0 weiß, 1 rot), warme Dachboden-Lichtstimmung, Dokument-Großaufnahmen (Suchergebnis „No results found“, Sterbeurkunde, Armband) als Story-Beweise, Rückblenden überbelichtet/weiß.
+- **Warum erfolgreich:** dunkler Hook → Neugier, dann Herz. Kommentare/Shares eher klein, aber hohe Watchtime (132 s Drama hält).
+- ⚠ **Ähnlich zu unserem „Price Tag“** (Zahl schwebt über dem Kopf). Unser Konzept ist eigenständig (Preis/Wert statt Todeszahl, Goldschild, Supermarkt-Scanner, Käufer-Twist) – aber: das Motiv „Zahl über dem Kopf“ ist ein verbreitetes Genre-Trope. Unser Look (goldenes Preisschild statt Zahl) muss klar anders aussehen. Erfüllt.
+
+### Für uns übernehmen
+- **Zwei Formate im Wechsel:** (a) kurze Gag-Folge 50–65 s mit Logik-Pointe + süßer Figur/Tier (Shares), (b) Gefühls-Folge 110–130 s mit Geheimnis + Twist (Watchtime).
+- **Pointe als logische Konsequenz der Regel** („sie hat bezahlt → das Haus gehört ihr“) – Zuschauer lachen, weil es zwingend ist.
+- **Dokumente/Beweise als Großaufnahme** (Urkunde, Suchergebnis, Kassenbon) erzählen den Twist ohne Worte. (Price Tag hat schon den Kassenbon – gut.)
+- **Requisit, das früh beiläufig vorkommt und am Ende Bedeutung bekommt** (oranger Hoodie). Setup → Payoff.
+- Wenige Schnitte gehen, wenn sich im Bild ständig etwas bewegt (Tanz, Kamerafahrt).
