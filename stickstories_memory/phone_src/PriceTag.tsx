@@ -16,7 +16,7 @@ const BAK = 160, HOS = 230, SCH = 262, MX = 60; // bakery, hospital, school (int
 const SHOTS: [string, number][] = [["OPEN", 0], ["NOAH", 11], ["MORN", 15], ["GLOW", 27], ["PETERS", 30], ["LEE", 41], ["MAYOR", 53], ["JAKE", 64], ["EMMA", 76], ["EMMA0", 87],
   ["SOON", 90], ["ICE", 98], ["BUS", 104], ["ME", 113], ["SCHOOL", 122], ["TRY", 129], ["CAT", 137], ["TV", 145], ["WATCH", 153], ["MARKER", 158], ["MELT", 170],
   ["MART", 174], ["GATE", 188], ["SCREEN", 192], ["RPETERS", 206], ["RMAYOR", 215], ["FREEZE", 222], ["PAID", 233], ["BUYING", 238], ["EMMA2", 248],
-  ["TURNED", 259], ["ONLY", 268], ["LUCKY", 278], ["WALK", 284], ["BEEP", 290], ["OWNER", 295], ["BOW", 301], ["BP", 313], ["BL", 315], ["BM", 317], ["BJ", 319],
+  ["TURNED", 259], ["ONLY", 268], ["LUCKY", 278], ["WALK", 284], ["BEEP", 290], ["OWNER", 295], ["BOW", 301], ["BP", 313], ["BL", 315], ["BM", 317], ["BJ", 320],
   ["CARD", 321], ["NAME", 333], ["ZERO", 339], ["FINAL", 345]];
 const W = (i: number) => MW[Math.max(0, Math.min(MW.length - 1, i))][1];
 const SH = SHOTS.map(([k, i]) => [k, i < 0 ? END0 : i === 0 ? 0 : W(i) - 3] as [string, number]);
@@ -368,7 +368,7 @@ export const PriceTag: React.FC<{ still?: number }> = ({ still }) => {
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) ${dusk ? 42 : 52}%, rgba(8,4,16,${dusk ? 0.55 : 0.22}) 100%)` }} />
     {pills.map(([txt, a, b, bg, fs, col]) => <Pill key={txt} txt={txt} bg={bg} fs={fs} col={col} o={sm(a, a + 4, f) * (1 - sm(b - 4, b, f))} top={600} />)}
     {([["OVERNIGHT", W(21), W(27)], ["NEW RECORD", W(86), W(90)], ["HIGH = FREE", W(98), W(104)], ["LOW = BACK", W(104), W(112)], ["4 × A+", W(133), W(137)], ["1 CAT SAVED", W(138), W(145)], ["$10?", W(160), W(170)], ["STILL $0", W(171), W(174), true],
-      ["GRAND OPENING", W(176), W(188)], ["RECEIPT", W(202), W(206) - 3], ["NOT FOR SALE", W(268), W(278)], ["EVERYONE", W(301), W(313)], ["OWNER", W(341), END0]] as [string, number, number, boolean?][]).map(([t, a, b, red]) => <Chip key={t} f={f} a={a} b={b} txt={t} red={red} />)}
+      ["GRAND OPENING", W(176), W(188)], ["RECEIPT", W(202), W(206) - 3], ["NOT FOR SALE", W(268), W(278)], ["EVERYONE", W(301), W(313)], ["OWNER", W(341), W(345)]] as [string, number, number, boolean?][]).map(([t, a, b, red]) => <Chip key={t} f={f} a={a} b={b} txt={t} red={red} />)}
     <Bubble f={f} a={W(73)} b={W(76) + 10} txt="A solid number." x={700} top={860} /><Bubble f={f} a={W(127)} b={W(129)} txt="FREE SAMPLE!" x={560} top={560} /><Bubble f={f} a={W(191)} b={W(192) + 4} txt="BEEP!" top={520} /><Bubble f={f} a={W(290)} b={W(291)} txt="BEEP!" top={520} />
     <Receipt f={f} a={W(206) - 2} b={W(215) - 3} lines={[["MR. PETERS"], ["BOUGHT FOR   $12.00"], ["STATUS: PAID IN FULL", "#1E7F3A"]]} />
     <Receipt f={f} a={W(215) - 2} b={W(222) - 3} lines={[["THE MAYOR"], ["$4,000,000.00"], ["PAYMENT DUE: TONIGHT", "#D11A2A"]]} />
