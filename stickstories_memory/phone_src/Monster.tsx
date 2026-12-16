@@ -13,8 +13,9 @@ const LAST = MW[MW.length - 1];
 const END0 = LAST[2] + 14;
 export const MONSTER_T = END0 + 75;
 const LX = 250, PS = -150; // Leo's house interior, police station
+const TZ = -4.2, CHZ = -5.45, FAMX = [-1.45, 0, 1.45]; // kitchen table z, chair z, family seats (wide enough that nobody overlaps)
 const SHOTS: [string, number][] = [["OPEN", 0], ["PICK", 8], ["MINE", 13], ["HOW", 17], ["LIGHTS", 21], ["WALK", 30], ["KNOCKA", 37], ["NOBODY", 44], ["PETERS", 61], ["LEE", 81], ["MAYOR", 95],
-  ["WIN", 115], ["KNOCK", 130], ["RULE1", 133], ["RULE2", 140], ["RULE3", 148], ["BROKE", 156], ["THERE", 160], ["TEETH", 166], ["EYES", 170], ["PAST", 174], ["WHISPER", 188],
+  ["WIN", 115], ["KNOCKX", 130], ["KNOCK", 132], ["RULE1", 133], ["RULE2", 140], ["RULE3", 148], ["BROKE", 156], ["THERE", 160], ["TEETH", 166], ["EYES", 170], ["PAST", 174], ["WHISPER", 188],
   ["TURN", 197], ["FAMILY", 200], ["DARKF", 209], ["SMILE", 215], ["UNDER", 220], ["PETERS2", 224], ["LEE2", 234], ["MAYOR2", 244], ["NEVER", 260], ["MOVED", 268], ["HAND", 278], ["CHAIR", 289],
   ["MOM", 294], ["CLOSE", 304], ["END", -1]];
 const W = (i: number) => MW[Math.max(0, Math.min(MW.length - 1, i))][1];
@@ -51,46 +52,45 @@ const LK: Record<string, Look> = {
 };
 
 // ---------------------------------------------------------------- the monster
-type Mon = { root: THREE.Group; body: THREE.Group; neck: THREE.Group; head: THREE.Group; jaw: THREE.Group; shL: THREE.Group; shR: THREE.Group; hipL: THREE.Group; hipR: THREE.Group; eyes: THREE.Sprite[]; spots: THREE.SpotLight[]; hand: THREE.Group; knees: THREE.Group[]; fingers: THREE.Group[]; beams: THREE.Mesh[] };
+// rig: root > hips (legs, spine > chest (ribs, arms, neck > head)). legs + arms are solved with 2-bone IK so feet stay planted and hands really touch things.
+type Mon = { root: THREE.Group; hips: THREE.Group; spine: THREE.Group; chest: THREE.Group; ribs: THREE.Group; neck: THREE.Group; head: THREE.Group; jaw: THREE.Group;
+  sh: THREE.Group[]; el: THREE.Group[]; wr: THREE.Group[]; hip: THREE.Group[]; kn: THREE.Group[]; an: THREE.Group[]; eyes: THREE.Sprite[]; spots: THREE.SpotLight[]; fingers: THREE.Group[][][]; beams: THREE.Mesh[] };
 const makeMonster = (): Mon => {
-  // tall, gaunt, glossy-black creature: ball joints, open ribcage, egg head with headlight eyes + garage-door teeth
-  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const root = new THREE.Group();
   const blk = new THREE.MeshPhysicalMaterial({ color: "#0C0B11", roughness: 0.16, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.6 });
   const blkH = new THREE.MeshPhysicalMaterial({ color: "#09080D", roughness: 0.12, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.2 });
   const chrome = new THREE.MeshStandardMaterial({ color: "#C9CED6", metalness: 1, roughness: 0.18 });
-  const knees: THREE.Group[] = [], fingers: THREE.Group[] = [], beams: THREE.Mesh[] = [];
+  const beams: THREE.Mesh[] = [];
   const blk2 = new THREE.MeshPhysicalMaterial({ color: "#16141C", roughness: 0.3, metalness: 0.1, clearcoat: 0.6 });
   const gum = new THREE.MeshStandardMaterial({ color: "#2A0408", emissive: "#9A0C18", emissiveIntensity: 0.9, roughness: 0.6 });
   const piv = (p: THREE.Object3D, x: number, y: number, z: number) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
-  const ball = (p: THREE.Object3D, r: number, x: number, y: number, z: number, m: THREE.Material = blk) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), m); b.position.set(x, y, z); b.castShadow = true; p.add(b); return b; };
-  // bone from local origin pointing down (-y), length L
-  const bone = (p: THREE.Object3D, r0: number, r1: number, L: number, m: THREE.Material = blk) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, L, 12), m); c.position.y = -L / 2; c.castShadow = true; p.add(c); return c; };
-  // legs: thigh + knee + shin + long foot
-  const hipL = piv(body, -0.45, 4.1, 0), hipR = piv(body, 0.45, 4.1, 0);
-  [hipL, hipR].forEach((h) => { ball(h, 0.22, 0, 0, 0); bone(h, 0.16, 0.12, 2.0); const kn = piv(h, 0, -2.0, 0); kn.rotation.x = 0.18; knees.push(kn); ball(kn, 0.2, 0, 0, 0); bone(kn, 0.12, 0.08, 2.0);
-    const an = piv(kn, 0, -2.0, 0); an.rotation.x = -0.18; ball(an, 0.14, 0, 0, 0); const ft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.1, 0.9, 10), blk); ft.rotation.x = Math.PI / 2; ft.position.set(0, -0.1, 0.4); an.add(ft); });
-  // pelvis + spine + open ribcage
-  const torso = piv(body, 0, 4.1, 0); torso.rotation.x = 0.3;
-  const pel = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), blk); pel.scale.set(1.2, 0.55, 0.7); pel.position.y = 0.05; torso.add(pel);
-  for (let k = 0; k < 7; k++) ball(torso, 0.12 - k * 0.004, 0, 0.35 + k * 0.22, -0.15);
-  const rib = piv(torso, 0, 2.3, 0); const rm = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 14, 0, Math.PI * 2, 0, Math.PI), blk2); rm.scale.set(1, 1.25, 0.75); rm.visible = false; rib.add(rm);
-  for (let k = 0; k < 5; k++) { const w = 0.72 - Math.abs(k - 1.2) * 0.09; [1, -1].forEach((sd) => { const g = new THREE.Group(); g.position.set(0, 0.8 - k * 0.3, 0.0); g.rotation.x = 0.42; g.scale.set(sd, 0.75, 1); rib.add(g);
-    const yg = new THREE.Group(); yg.rotation.y = Math.PI / 2; g.add(yg); const r = new THREE.Mesh(new THREE.TorusGeometry(w, 0.05, 8, 24, Math.PI * 0.88), blk); r.rotation.x = Math.PI / 2; r.castShadow = true; yg.add(r); }); }
-  const st = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.4, 0.1), blk); st.position.set(0, 0.1, 0.56); rib.add(st);
-  // shoulders + very long arms with long skeletal fingers
-  const clav = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.9, 10), blk); clav.rotation.z = Math.PI / 2; clav.position.set(0, 6.55, 0.75); body.add(clav);
-  const shL = piv(body, -0.98, 6.55, 0.75), shR = piv(body, 0.98, 6.55, 0.75);
-  let hand = new THREE.Group();
-  [shL, shR].forEach((sg, i) => { ball(sg, 0.2, 0, 0, 0); bone(sg, 0.11, 0.09, 2.5); const el = piv(sg, 0, -2.5, 0); ball(el, 0.15, 0, 0, 0); bone(el, 0.09, 0.07, 2.4);
-    const h = piv(el, 0, -2.4, 0); ball(h, 0.17, 0, 0, 0);
-    [-0.22, -0.08, 0.06, 0.2, (i ? -1 : 1) * 0.28].forEach((dx, k) => { const th = k === 4, fg = piv(h, dx, -0.1, th ? 0.15 : 0.05); fg.rotation.set(0.35, 0, dx * 1.2 + (th ? (i ? -1 : 1) * 0.6 : 0));
-      ball(fg, 0.055, 0, 0, 0); bone(fg, 0.045, 0.04, th ? 0.5 : 0.75); const j = piv(fg, 0, th ? -0.5 : -0.75, 0); j.rotation.x = 0.35; ball(j, 0.048, 0, 0, 0); bone(j, 0.04, 0.034, th ? 0.4 : 0.6);
-      const j2 = piv(j, 0, th ? -0.4 : -0.6, 0); j2.rotation.x = 0.35; ball(j2, 0.04, 0, 0, 0); const cl = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.42, 8), blk); cl.rotation.x = Math.PI; cl.position.y = -0.21; cl.castShadow = true; j2.add(cl); fingers.push(j, j2); });
-    if (i === 1) hand = h; });
-  // long neck + egg head
-  const neck = piv(body, 0, 6.65, 0.95); for (let k = 0; k < 4; k++) ball(neck, 0.11, 0, 0.12 + k * 0.2, 0);
+  const ball = (p: THREE.Object3D, r: number, x: number, y: number, z: number, m: THREE.Material = blk) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), m); b.position.set(x, y, z); p.add(b); return b; };
+  const bone = (p: THREE.Object3D, r0: number, r1: number, L: number, m: THREE.Material = blk) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, L, 12), m); c.position.y = -L / 2; p.add(c); return c; };
+  const hips = piv(root, 0, 3.7, 0);
+  const pel = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), blk); pel.scale.set(1.2, 0.55, 0.7); pel.position.y = 0.05; hips.add(pel);
+  const hip: THREE.Group[] = [], kn: THREE.Group[] = [], an: THREE.Group[] = [];
+  [-0.45, 0.45].forEach((x) => { const h = piv(hips, x, 0, 0); ball(h, 0.22, 0, 0, 0); bone(h, 0.16, 0.12, 2.0); const k = piv(h, 0, -2.0, 0); ball(k, 0.2, 0, 0, 0); bone(k, 0.12, 0.08, 2.0);
+    const a = piv(k, 0, -2.0, 0); ball(a, 0.14, 0, 0, 0); const ft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.1, 0.8, 10), blk); ft.rotation.x = Math.PI / 2; ft.position.set(0, -0.09, 0.36); a.add(ft);
+    [-0.09, 0, 0.09].forEach((dx) => { const t = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.32, 8), blk); t.rotation.x = Math.PI / 2; t.position.set(dx, -0.12, 0.88); t.rotation.z = dx * 2; a.add(t); });
+    hip.push(h); kn.push(k); an.push(a); });
+  const spine = piv(hips, 0, 0, 0);
+  for (let k = 0; k < 10; k++) ball(spine, 0.12 - k * 0.003, 0, 0.3 + k * 0.22, -0.12);
+  const chest = piv(spine, 0, 2.45, 0);
+  const ribs = piv(chest, 0, -0.15, 0);
+  for (let k = 0; k < 5; k++) { const w = 0.72 - Math.abs(k - 1.2) * 0.09; [1, -1].forEach((sd) => { const g = new THREE.Group(); g.position.set(0, 0.8 - k * 0.3, 0.0); g.rotation.x = 0.42; g.scale.set(sd, 0.75, 1); ribs.add(g);
+    const yg = new THREE.Group(); yg.rotation.y = Math.PI / 2; g.add(yg); const r = new THREE.Mesh(new THREE.TorusGeometry(w, 0.05, 8, 24, Math.PI * 0.88), blk); r.rotation.x = Math.PI / 2; yg.add(r); }); }
+  const st = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.4, 0.1), blk); st.position.set(0, 0.1, 0.56); ribs.add(st);
+  const clav = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.9, 10), blk); clav.rotation.z = Math.PI / 2; clav.position.set(0, 0.55, 0.1); chest.add(clav);
+  const sh: THREE.Group[] = [], el: THREE.Group[] = [], wr: THREE.Group[] = [], fingers: THREE.Group[][][] = [];
+  [-1, 1].forEach((sd, i) => { const sg = piv(chest, sd * 0.98, 0.55, 0.1); ball(sg, 0.2, 0, 0, 0); bone(sg, 0.11, 0.09, 2.5); const e = piv(sg, 0, -2.5, 0); ball(e, 0.15, 0, 0, 0); bone(e, 0.09, 0.07, 2.4);
+    const h = piv(e, 0, -2.4, 0); ball(h, 0.17, 0, 0, 0); const fs: THREE.Group[][] = [];
+    [-0.22, -0.08, 0.06, 0.2, -sd * 0.28].forEach((dx, k) => { const th = k === 4, fg = piv(h, dx, -0.1, th ? 0.15 : 0.05); fg.rotation.z = dx * 1.2 + (th ? -sd * 0.6 : 0); fg.userData.rz = fg.rotation.z;
+      ball(fg, 0.055, 0, 0, 0); bone(fg, 0.045, 0.04, th ? 0.5 : 0.75); const j = piv(fg, 0, th ? -0.5 : -0.75, 0); ball(j, 0.048, 0, 0, 0); bone(j, 0.04, 0.034, th ? 0.4 : 0.6);
+      const j2 = piv(j, 0, th ? -0.4 : -0.6, 0); ball(j2, 0.04, 0, 0, 0); const cl = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.42, 8), blk); cl.rotation.x = Math.PI; cl.position.y = -0.21; j2.add(cl); fs.push([fg, j, j2]); });
+    sh.push(sg); el.push(e); wr.push(h); fingers.push(fs); void i; });
+  const neck = piv(chest, 0, 0.62, 0.2); for (let k = 0; k < 4; k++) ball(neck, 0.11, 0, 0.12 + k * 0.2, 0);
   const head = new THREE.Group(); head.position.y = 0.55; neck.add(head);
-  const egg = new THREE.Mesh(new THREE.SphereGeometry(0.75, 40, 30), blkH); egg.scale.set(1, 1.35, 0.95); egg.position.set(0, 1.05, 0); egg.castShadow = true; head.add(egg);
+  const egg = new THREE.Mesh(new THREE.SphereGeometry(0.75, 40, 30), blkH); egg.scale.set(1, 1.35, 0.95); egg.position.set(0, 1.05, 0); head.add(egg);
   const eyes: THREE.Sprite[] = [], spots: THREE.SpotLight[] = [];
   [-0.3, 0.3].forEach((x) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), new THREE.MeshBasicMaterial({ color: "#FFFCEB" })); e.position.set(x, 1.35, 0.62); e.scale.set(1.3, 0.5, 0.5); e.rotation.z = x > 0 ? 0.38 : -0.38; head.add(e);
     const bz = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 24), chrome); bz.position.set(x, 1.35, 0.66); bz.scale.set(1.25, 0.62, 1); bz.rotation.set(-0.15, x * 0.9, x > 0 ? 0.38 : -0.38); head.add(bz);
@@ -98,20 +98,74 @@ const makeMonster = (): Mon => {
     const bm = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 1.9, 13, 24, 1, true), new THREE.MeshBasicMaterial({ map: BEAMT, color: "#FFF3CC", transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     bm.rotation.x = -Math.PI / 2 + 0.32; bm.position.set(x, 1.35 - 2.05, 0.7 + 6.17); head.add(bm); beams.push(bm);
     const sp = new THREE.SpotLight("#FFF2C8", 0, 45, 0.42, 0.55, 1.2); sp.position.set(x, 1.35, 1.05); const tg = new THREE.Object3D(); tg.position.set(x * 6, -2.5, 12); head.add(sp, tg); sp.target = tg; spots.push(sp); });
-  // mouth: wide slot with glowing gums and yellowed garage-door teeth
-  const gumM = new THREE.Mesh(new THREE.CylinderGeometry(0.67, 0.67, 0.42, 28, 1, true, -0.78, 1.56), gum); (gum as THREE.MeshStandardMaterial).side = THREE.DoubleSide; gumM.position.set(0, 0.64, -0.04); gumM.scale.z = 0.98; head.add(gumM);
+  const gumM = new THREE.Mesh(new THREE.CylinderGeometry(0.67, 0.67, 0.42, 28, 1, true, -0.78, 1.56), gum); gum.side = THREE.DoubleSide; gumM.position.set(0, 0.64, -0.04); gumM.scale.z = 0.98; head.add(gumM);
   const toothM = new THREE.MeshStandardMaterial({ map: garageT, roughness: 0.45 });
-  const arcTooth = (p: THREE.Object3D, th: number, y: number, h: number, r: number, w: number) => { const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), toothM); t.position.set(Math.sin(th) * r, y, Math.cos(th) * r - 0.04); t.rotation.y = th; t.castShadow = true; p.add(t); return t; };
+  const arcTooth = (p: THREE.Object3D, th: number, y: number, h: number, r: number, w: number) => { const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), toothM); t.position.set(Math.sin(th) * r, y, Math.cos(th) * r - 0.04); t.rotation.y = th; p.add(t); return t; };
   [[-0.58, 0.17], [-0.29, 0.22], [0, 0.2], [0.29, 0.23], [0.58, 0.16]].forEach(([th, h]) => arcTooth(head, th, 0.84 - h / 2, h, 0.69, 0.19));
   const jaw = piv(head, 0, 0.44, 0.0); [[-0.44, 0.15], [-0.15, 0.18], [0.15, 0.17], [0.44, 0.14]].forEach(([th, h]) => arcTooth(jaw, th, 0.02 + h / 2, h, 0.67, 0.18));
-  root.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  return { root, body, neck, head, jaw, shL, shR, hipL, hipR, eyes, spots, hand, knees, fingers, beams };
+  root.traverse((o) => { if ((o as THREE.Mesh).isMesh && !((o as THREE.Mesh).material as THREE.Material).transparent) { o.castShadow = true; o.receiveShadow = true; } });
+  return { root, hips, spine, chest, ribs, neck, head, jaw, sh, el, wr, hip, kn, an, eyes, spots, fingers, beams };
 };
-type MP = { x: number; z: number; y?: number; ry: number; walk?: number; lean?: number; nod?: number; turn?: number; jaw?: number; armR?: [number, number]; armL?: [number, number]; eye?: number; sc?: number; beam?: number };
-const poseM = (m: Mon, p: MP) => { m.root.visible = true; m.root.position.set(p.x, p.y ?? 0, p.z); m.root.rotation.y = p.ry; m.root.scale.setScalar(p.sc ?? 1);
-  const w = p.walk ?? 0, s = Math.sin(w), A = w ? 0.45 : 0; m.hipL.rotation.x = A * s - (w ? 0.1 : 0); m.hipR.rotation.x = -A * s - (w ? 0.1 : 0); m.knees[0].rotation.x = 0.25 + (w ? 0.45 * Math.max(0, -Math.cos(w)) : 0); m.knees[1].rotation.x = 0.25 + (w ? 0.45 * Math.max(0, Math.cos(w)) : 0); m.fingers.forEach((g, i) => (g.rotation.x = 0.35 + 0.18 * Math.sin(GF.f * 0.07 + i * 0.9))); m.body.position.y = w ? 0.12 * Math.abs(Math.cos(w)) : 0; m.body.rotation.x = p.lean ?? 0;
-  m.shL.rotation.set(p.armL ? p.armL[0] : -A * 0.6 * s, 0, p.armL ? p.armL[1] : -0.12); m.shR.rotation.set(p.armR ? p.armR[0] : A * 0.6 * s, 0, p.armR ? p.armR[1] : 0.12);
-  m.neck.rotation.set((p.nod ?? 0) + 0.03 * Math.sin(GF.f * 0.11), p.turn ?? 0, 0.04 * Math.sin(GF.f * 0.05)); m.jaw.rotation.x = (p.jaw ?? 0.1) + 0.04 * Math.sin(GF.f * 0.11); m.body.scale.set(1, 1 + 0.012 * Math.sin(GF.f * 0.11), 1); const e = p.eye ?? 1; m.eyes.forEach((g) => ((g.material as THREE.SpriteMaterial).opacity = 0.5 * e)); m.beams.forEach((b) => { b.visible = e > 0.05 && (p.beam ?? 1) > 0; (b.material as THREE.MeshBasicMaterial).opacity = 0.16 * e * (p.beam ?? 1); }); m.spots.forEach((sp) => (sp.intensity = 90 * e)); };
+const NY = new THREE.Vector3(0, -1, 0), clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+// two-bone IK: rotate `up` and `lo` (bones pointing -y) so the end of `lo` reaches world point tW; the middle joint bends toward world direction poleW
+const ik2 = (up: THREE.Object3D, lo: THREE.Object3D, tW: THREE.Vector3, L1: number, L2: number, poleW: THREE.Vector3) => {
+  const par = up.parent!; par.updateMatrixWorld(true);
+  const pq = par.getWorldQuaternion(new THREE.Quaternion()).invert();
+  const t = par.worldToLocal(tW.clone()).sub(up.position); const D = clamp(t.length(), Math.abs(L1 - L2) + 0.01, L1 + L2 - 0.004); const n = t.normalize();
+  const p = poleW.clone().applyQuaternion(pq); p.sub(n.clone().multiplyScalar(p.dot(n))); if (p.lengthSq() < 1e-8) p.set(0, 0, 1); p.normalize();
+  const a = Math.acos(clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1));
+  const dU = n.clone().multiplyScalar(Math.cos(a)).add(p.multiplyScalar(Math.sin(a)));
+  up.quaternion.setFromUnitVectors(NY, dU);
+  const dL = n.clone().multiplyScalar(D).sub(dU.clone().multiplyScalar(L1)).normalize().applyQuaternion(up.quaternion.clone().invert());
+  lo.quaternion.setFromUnitVectors(NY, dL);
+};
+// orient `o` so its world rotation equals qW
+const orientW = (o: THREE.Object3D, qW: THREE.Quaternion) => { o.parent!.updateMatrixWorld(true); o.quaternion.copy(o.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qW)); };
+const rotX = (a: number) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), a);
+const LC = 4.0, STN = 0.62; // gait cycle length (local units) and stance fraction
+const footAt = (u: number, off: number) => { const ph = u + off, n = Math.floor(ph), q = ph - n, P = (k: number) => (k + 0.31 - off) * LC;
+  if (q < STN) return { z: P(n) - u * LC, lift: 0, pitch: 0 };
+  const s = (q - STN) / (1 - STN), e = s * s * (3 - 2 * s); return { z: lerp(P(n), P(n + 1), e) - u * LC, lift: Math.sin(Math.PI * s) * 0.6, pitch: 0.5 * Math.sin(2 * Math.PI * s) }; };
+// jerky "snap and hold" noise for creepy head twitches
+const twitch = (f: number, seed: string, per = 19) => { const i = Math.floor(f / per), fr = f / per - i; return lerp(random(seed + i) * 2 - 1, random(seed + (i + 1)) * 2 - 1, sm(0.0, 0.18, fr)); };
+type MP = { x: number; z: number; y?: number; ry: number; walk?: number; bow?: number; nod?: number; turn?: number; tilt?: number; jaw?: number;
+  reachR?: THREE.Vector3; reachL?: THREE.Vector3; handR?: number; handL?: number; curlR?: number; curlL?: number; poleR?: THREE.Vector3; poleL?: THREE.Vector3; eye?: number; sc?: number; beam?: number; spot?: number; twitchA?: number };
+const poseM = (m: Mon, p: MP) => { const f = GF.f, sc = p.sc ?? 1, b = p.bow ?? 0; m.root.visible = true; m.root.position.set(p.x, p.y ?? 0, p.z); m.root.rotation.set(0, p.ry, 0); m.root.scale.setScalar(sc);
+  const walking = p.walk !== undefined, u = walking ? (p.walk as number) / sc / LC : 0, cyc = 2 * Math.PI * u;
+  const breath = Math.sin(f * 0.09);
+  // hips + spine
+  const bob = walking ? 0.11 * Math.cos(2 * cyc - 2 * Math.PI * 0.62) : 0.03 * breath;
+  m.hips.position.set(walking ? -0.13 * Math.cos(cyc - 2 * Math.PI * 0.31) : 0, lerp(3.68, 1.2, b) + bob, lerp(0, -0.2, b));
+  m.hips.rotation.set(0, walking ? 0.1 * Math.sin(cyc) : 0, walking ? 0.05 * Math.cos(cyc - 2 * Math.PI * 0.31) : 0);
+  m.spine.rotation.set(lerp(0.3, 0.7, b) + (walking ? 0.04 * Math.cos(2 * cyc) : 0.02 * breath), walking ? -0.17 * Math.sin(cyc) : 0, walking ? -0.07 * Math.cos(cyc - 2 * Math.PI * 0.31) : 0);
+  m.chest.rotation.set(lerp(0.0, 0.25, b), walking ? -0.08 * Math.sin(cyc) : 0, 0);
+  m.ribs.scale.set(1 + 0.025 * breath, 1 + 0.02 * breath, 1 + 0.03 * breath);
+  const ta = p.twitchA ?? 1, nP = lerp(0.05, 1.2, b);
+  m.neck.rotation.set(nP + 0.03 * Math.sin(f * 0.11), (p.turn ?? 0) * 0.5 + 0.12 * ta * twitch(f, "nt"), 0.05 * ta * twitch(f, "nz", 23));
+  const totP = m.spine.rotation.x + m.chest.rotation.x + m.neck.rotation.x;
+  m.head.rotation.set(-totP + (p.nod ?? 0) + 0.06 * ta * twitch(f, "hx", 29), (p.turn ?? 0) * 0.5 + 0.1 * ta * twitch(f, "hy", 17), (p.tilt ?? 0) + 0.16 * ta * twitch(f, "hz", 31));
+  m.jaw.rotation.x = (p.jaw ?? 0.1) + 0.04 * Math.sin(f * 0.11);
+  m.root.updateMatrixWorld(true);
+  const rq = m.root.getWorldQuaternion(new THREE.Quaternion()), L2W = (v: THREE.Vector3) => m.root.localToWorld(v.clone()), D2W = (v: THREE.Vector3) => v.clone().applyQuaternion(rq).normalize();
+  // legs: planted feet
+  const fz: number[] = [];
+  [0, 1].forEach((i) => { const sd = i ? 1 : -1; let t: THREE.Vector3, pitch = 0;
+    if (walking) { const fa = footAt(u, i * 0.5); t = V3(sd * 0.5, 0.19 + fa.lift, fa.z); pitch = fa.pitch; fz.push(fa.z); }
+    else { t = V3(sd * lerp(0.5, 0.8, b), 0.19, lerp(i ? -0.1 : 0.12, i ? 0.35 : 0.6, b)); fz.push(0); }
+    ik2(m.hip[i], m.kn[i], L2W(t), 2.0, 2.0, D2W(V3(sd * lerp(0.12, 0.9, b), 0, 1)));
+    orientW(m.an[i], rq.clone().multiply(rotX(pitch))); });
+  // arms
+  [0, 1].forEach((i) => { const sd = i ? 1 : -1, reach = i ? p.reachR : p.reachL;
+    let tW: THREE.Vector3;
+    if (reach) tW = reach.clone();
+    else { m.sh[i].updateMatrixWorld(true); const s = m.root.worldToLocal(m.sh[i].getWorldPosition(new THREE.Vector3()));
+      const sw = walking ? -0.65 * fz[1 - i] : 0.05 * Math.sin(f * 0.05 + i);
+      tW = L2W(V3(s.x + sd * lerp(0.35, 0.2, b), Math.max(0.6, s.y - lerp(4.3, 3.6, b)), s.z + 0.3 + sw)); }
+    const pole = (i ? p.poleR : p.poleL) ?? D2W(V3(sd * 0.6, 0, -1));
+    ik2(m.sh[i], m.el[i], tW, 2.5, 2.4, pole);
+    const hp = i ? p.handR : p.handL; if (hp !== undefined) orientW(m.wr[i], rq.clone().multiply(rotX(-hp))); else m.wr[i].quaternion.identity();
+    const cu = (i ? p.curlR : p.curlL) ?? 0.35; m.fingers[i].forEach((fg, k) => { const tw = 0.15 * Math.sin(f * 0.13 + k * 1.3 + i * 2); fg[0].rotation.x = -(cu + tw); fg[1].rotation.x = -(cu + tw * 0.7); fg[2].rotation.x = -(cu * 0.9 + tw * 0.5); }); });
+  const e = p.eye ?? 1; m.eyes.forEach((g) => ((g.material as THREE.SpriteMaterial).opacity = 0.5 * e)); m.beams.forEach((bm) => { bm.visible = e > 0.05 && (p.beam ?? 1) > 0; (bm.material as THREE.MeshBasicMaterial).opacity = 0.16 * e * (p.beam ?? 1); }); m.spots.forEach((sp) => (sp.intensity = 90 * e * (p.spot ?? 1))); };
 
 // ---------------------------------------------------------------- sets
 type X = { root: THREE.Group; wins: { m: THREE.MeshStandardMaterial; x: number }[]; leoWin: THREE.MeshStandardMaterial; door: THREE.Group; pdoor: THREE.Group; chairM: THREE.Group; moon: THREE.Sprite; fx: THREE.Sprite[]; roller: THREE.Group; hallLamp: THREE.PointLight; kitLamp: THREE.PointLight };
@@ -139,26 +193,30 @@ const buildSets = (world: THREE.Group): X => {
   const I = new THREE.Group(); I.position.set(LX, 0, 0); R0.add(I);
   box(I, 10, 0.1, 16, 0, 0.05, 0, "#9C7550", false); for (let k = -4; k <= 4; k++) box(I, 0.03, 0.11, 12, k * 1.1, 0.06, -2, "#8A6545", false);
   box(I, 12, 0.1, 30, 0, 0.0, 12, M("#2E3B2A", 0.95), false);
-  const WC = "#C8B8A0", WZ = 4; box(I, 4.4, 3.2, 0.25, -2.8, 1.6, WZ, WC); box(I, 1.0, 3.2, 0.25, 1.1, 1.6, WZ, WC); box(I, 2.0, 3.2, 0.25, 4.0, 1.6, WZ, WC); box(I, 1.2, 0.8, 0.25, 0, 2.8, WZ, WC);
-  box(I, 1.4, 1.3, 0.25, 2.3, 0.65, WZ, WC); box(I, 1.4, 0.6, 0.25, 2.3, 2.9, WZ, WC); const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.3), new THREE.MeshStandardMaterial({ color: "#9FB8D8", transparent: true, opacity: 0.18, roughness: 0.05 })); gl.position.set(2.3, 1.95, WZ + 0.05); I.add(gl);
+  // front wall: big door hole x -0.95..0.95 (3.3 high), window hole x 2.4..3.8; walls 4.0 high
+  const WC = "#C8B8A0", WZ = 4, WH = 4.0; box(I, 4.05, WH, 0.25, -2.975, WH / 2, WZ, WC); box(I, 1.45, WH, 0.25, 1.675, WH / 2, WZ, WC); box(I, 1.2, WH, 0.25, 4.4, WH / 2, WZ, WC); box(I, 1.9, WH - 3.3, 0.25, 0, (WH + 3.3) / 2, WZ, WC);
+  box(I, 1.4, 1.3, 0.25, 3.1, 0.65, WZ, WC); box(I, 1.4, WH - 2.6, 0.25, 3.1, (WH + 2.6) / 2, WZ, WC); const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.3), new THREE.MeshStandardMaterial({ color: "#9FB8D8", transparent: true, opacity: 0.18, roughness: 0.05 })); gl.position.set(3.1, 1.95, WZ + 0.05); I.add(gl);
+  box(I, 0.12, 3.35, 0.32, -1.0, 1.675, WZ, "#EDE6D6"); box(I, 0.12, 3.35, 0.32, 1.0, 1.675, WZ, "#EDE6D6"); box(I, 2.12, 0.12, 0.32, 0, 3.36, WZ, "#EDE6D6");
   box(I, 10.4, 3.2, 0.25, 0, 1.6, WZ + 0.2, "#8FA3B8", false).scale.set(1, 1, 0.2); // (thin outside skin is merged visually)
   I.remove(I.children[I.children.length - 1]);
-  [-1, 1].forEach((s) => box(I, 0.25, 3.2, 12, s * 5, 1.6, -2, "#D9CBB0")); box(I, 10, 3.2, 0.25, 0, 1.6, -8, "#D9CBB0"); box(I, 10, 0.2, 12.4, 0, 3.3, -2, "#BFB19A");
-  box(I, 0.25, 3.2, 4.6, -1.6, 1.6, 1.4, "#D9CBB0"); box(I, 0.25, 3.2, 4.6, 1.6, 1.6, 1.4, "#D9CBB0");
-  for (let k = 0; k < 3; k++) box(I, 0.7, 0.9, 0.05, 1.47, 1.8, 2.6 - k * 1.3, ["#B23A48", "#3D5A80", "#2A9D8F"][k], false);
-  const door = new THREE.Group(); door.position.set(-0.6, 0, WZ - 0.05); I.add(door); box(door, 1.2, 2.4, 0.1, 0.6, 1.2, 0, "#6E4A2F"); box(door, 0.1, 0.1, 0.12, 1.05, 1.15, -0.08, "#FFD166"); box(door, 0.08, 0.14, 0.04, 0.6, 1.45, -0.06, "#1B1B22");
+  [-1, 1].forEach((s) => box(I, 0.25, WH, 12, s * 5, WH / 2, -2, "#D9CBB0")); box(I, 10, WH, 0.25, 0, WH / 2, -8, "#D9CBB0"); box(I, 10, 0.2, 12.4, 0, WH + 0.1, -2, "#BFB19A");
+  box(I, 0.25, WH, 4.4, -2.1, WH / 2, 1.6, "#D9CBB0"); box(I, 0.25, WH, 4.4, 2.1, WH / 2, 1.6, "#D9CBB0");
+  for (let k = 0; k < 3; k++) box(I, 0.7, 0.9, 0.05, 1.96, 2.0, 2.9 - k * 1.3, ["#B23A48", "#3D5A80", "#2A9D8F"][k], false);
+  // door hinged on the right (x +0.95), opens inward (rotation.y < 0) along the right half of the hall
+  const door = new THREE.Group(); door.position.set(0.95, 0, WZ - 0.05); I.add(door); box(door, 1.9, 3.3, 0.1, -0.95, 1.65, 0, "#6E4A2F"); box(door, 0.1, 0.1, 0.12, -1.7, 1.45, -0.08, "#FFD166"); box(door, 0.1, 0.1, 0.12, -1.7, 1.45, 0.08, "#FFD166"); box(door, 0.08, 0.14, 0.04, -1.7, 1.75, -0.06, "#1B1B22");
+  [[-0.95, 2.4], [-0.95, 0.9]].forEach(([x, y]) => box(door, 1.4, 1.1, 0.04, x, y, 0.06, "#5E3F27", false));
   // outside: porch, steps, yard
   box(I, 4, 0.2, 2.2, 0, 0.1, WZ + 1.2, "#B9B4AA"); box(I, 2.2, 0.1, 0.8, 0, 0.05, WZ + 2.6, "#B9B4AA");
   box(I, 10.4, 3.4, 0.15, 0, 1.7, WZ + 0.2, "#8FA3B8").visible = false;
     // kitchen
-  box(I, 2.6, 0.1, 1.4, 0, 0.95, -4.3, "#8B5E3C"); [[-1.2, -0.6], [1.2, -0.6], [-1.2, 0.6], [1.2, 0.6]].forEach(([a, b]) => box(I, 0.08, 0.9, 0.08, a, 0.45, -4.3 + b, "#6E4A2F"));
-  box(I, 0.3, 0.32, 0.3, 0.2, 1.16, -4.3, "#E9E2CF"); box(I, 0.5, 0.04, 0.5, -0.7, 1.02, -4.1, "#FFFFFF"); box(I, 0.5, 0.04, 0.5, 0.7, 1.02, -4.1, "#FFFFFF");
+  box(I, 4.6, 0.1, 1.4, 0, 0.95, TZ, "#8B5E3C"); [[-2.15, -0.6], [2.15, -0.6], [-2.15, 0.6], [2.15, 0.6]].forEach(([a, b]) => box(I, 0.1, 0.9, 0.1, a, 0.45, TZ + b, "#6E4A2F"));
+  box(I, 0.3, 0.32, 0.3, 0.75, 1.16, TZ + 0.1, "#E9E2CF"); FAMX.forEach((x) => { box(I, 0.55, 0.04, 0.55, x, 1.02, TZ - 0.25, "#FFFFFF"); box(I, 0.08, 0.04, 0.4, x + 0.4, 1.02, TZ - 0.25, "#C9CED6"); });
   const chair = (x: number, z: number) => { const c = new THREE.Group(); c.position.set(x, 0, z); I.add(c); box(c, 0.6, 0.08, 0.6, 0, 0.6, 0, "#6E4A2F"); box(c, 0.6, 0.8, 0.08, 0, 1.0, -0.3, "#6E4A2F");
     [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]].forEach(([a, b]) => box(c, 0.06, 0.6, 0.06, a, 0.3, b, "#5A3A22")); return c; };
-  const chairM = chair(-0.85, -5.0); chair(0.85, -5.0); chair(0, -5.4);
+  const chairM = chair(FAMX[0], CHZ); chair(FAMX[1], CHZ); chair(FAMX[2], CHZ);
   box(I, 3.0, 1.0, 0.8, -3.2, 0.5, -7.4, "#E9E2CF"); box(I, 3.0, 0.08, 0.85, -3.2, 1.02, -7.4, "#5B6B7A"); box(I, 1.2, 2.2, 0.7, 3.6, 1.1, -7.4, "#DDE3EA");
-  const hallLamp = new THREE.PointLight("#FFC98A", 0, 5, 1.6); hallLamp.position.set(0, 2.9, 1.5); I.add(hallLamp);
-  const kitLamp = new THREE.PointLight("#9FB8FF", 0, 7, 1.4); kitLamp.position.set(0, 2.8, -3.5); I.add(kitLamp);
+  const hallLamp = new THREE.PointLight("#FFC98A", 0, 5, 1.6); hallLamp.position.set(0, 3.5, 1.5); I.add(hallLamp);
+  const kitLamp = new THREE.PointLight("#9FB8FF", 0, 7, 1.4); kitLamp.position.set(0, 3.4, -3.5); I.add(kitLamp);
   // police station cell
   const P = new THREE.Group(); P.position.set(PS, 0, 0); R0.add(P);
   box(P, 12, 0.1, 10, 0, 0.05, 1, "#8E98A4", false); box(P, 12, 4, 0.2, 0, 2, -3, "#B9C2CC"); [-1, 1].forEach((s) => box(P, 0.2, 4, 10, s * 6, 2, 1, "#AEB8C3")); box(P, 12, 0.2, 10, 0, 4.0, 1, "#9AA4AF");
@@ -193,6 +251,9 @@ const sitY = 0.64 - 0.67;
 const headW = (m: Mon, off: THREE.Vector3) => { m.root.updateMatrixWorld(true); return m.head.localToWorld(off.clone()); };
 
 // ---------------------------------------------------------------- staging
+const DZ = 2.6, KD = 1.08; // monster root distance from a door face when bowing (sc 0.8); wrist-to-claw-tip reach
+// wrist offset for a knock: 0 at contact, `back` between hits (fast hit, slower pull back)
+const knockOff = (f: number, hits: number[], back = 0.75) => { let pz = 1; hits.forEach((a) => { const d = f - a; pz = Math.min(pz, 1 - (d < 0 ? Math.exp(-(d * d) / 12) : Math.exp(-(d * d) / 7))); }); return back * pz; };
 const stage = (c: Ctx): { cam: Cam; env: Env; k: string } => {
   const { R, X, Mo, f } = c; const sh = shotAt(f), { k, t, u, s } = sh; let env: Env = NIGHT; let cam: Cam = C(0, 2, 6, 0, 2, 0);
   const leo = R.leo, mom = R.mom, dad = R.dad, sis = R.sis;
@@ -200,74 +261,90 @@ const stage = (c: Ctx): { cam: Cam; env: Env; k: string } => {
   const day = ["PETERS", "LEE"].includes(k);
   X.wins.forEach((w) => { const off = f >= lightsOutF + (40 - w.x) * 0.25; w.m.emissiveIntensity = day ? 0 : off ? 0 : 2.6; w.m.color.set(day ? "#9EDCFF" : "#3A4A66"); });
   X.leoWin.emissiveIntensity = day ? 0 : 1.6;
-  X.door.rotation.y = 0; X.pdoor.rotation.y = 0; X.chairM.position.set(-0.85, 0, -5.0); X.hallLamp.intensity = 0; X.kitLamp.intensity = 0; X.moon.visible = !day; X.moon.position.set(-60, 55, -120);
-  const family = (ex: any, stand = false) => { show(mom, { x: LX - 0.85, y: stand ? 0 : sitY, z: -5.0 + (stand ? 0.6 : 0), ry: 0, sit: !stand, pct: 0, expr: ex, shL: [-1.2, -0.1], shR: [-1.2, 0.1] });
-    show(dad, { x: LX + 0.85, y: sitY, z: -5.0, ry: 0, sit: true, pct: 0, expr: ex, shL: [-1.2, -0.1], shR: [-1.2, 0.1] }); show(sis, { x: LX, y: sitY, z: -5.4, ry: 0, sit: true, pct: 0, expr: ex, shL: [-1.2, -0.1], shR: [-1.2, 0.1] }); };
-  const monDoor = (p: Partial<MP> = {}) => poseM(Mo, { x: LX, z: 9.0, ry: Math.PI, lean: 0.32, nod: 0.45, y: -0.6, ...p } as MP);
-  if (k === "OPEN") { env = NIGHT; poseM(Mo, { sc: 1.2, nod: 0.25, x: 46, z: 0.5, ry: -Math.PI / 2, walk: f * 0.12, eye: 1 });
+  X.door.rotation.y = 0; X.pdoor.rotation.y = 0; X.chairM.position.set(FAMX[0], 0, CHZ); X.hallLamp.intensity = 0; X.kitLamp.intensity = 0; X.moon.visible = !day; X.moon.position.set(-60, 55, -120);
+  const seat = (r: Rig, x: number, ex: any, stand = false) => show(r, { x: LX + x, y: stand ? 0 : sitY, z: CHZ, ry: 0, sit: !stand, pct: 0, expr: ex, shL: stand ? [-0.15, -0.1] : [-0.75, -0.12], shR: stand ? [-0.15, 0.1] : [-0.75, 0.12] });
+  const family = (ex: any, stand = false) => { seat(mom, FAMX[0], ex, stand); seat(sis, FAMX[1], ex); seat(dad, FAMX[2], ex); };
+  // the monster bowing down in front of a door: face just outside the door, left claw braced on the wall, right arm free (knock / reach)
+  const monAt = (dx: number, zFace: number, p: Partial<MP> = {}) => poseM(Mo, { x: dx, z: zFace + DZ, ry: Math.PI, bow: 1, sc: 0.72, nod: 0.1, beam: 0, spot: 0,
+    reachL: V3(dx + 1.5, 2.2, zFace + 1.0), handL: 1.25, curlL: 0.55, poleL: V3(1, 0.7, 0.5), ...p } as MP);
+  const monDoor = (p: Partial<MP> = {}) => monAt(LX, 4.13, p);
+  const LZ = 1.9, LXO = LX - 0.4; // Leo's spot in the hall once the door is open (clear of the door swing)
+  if (k === "OPEN") { env = NIGHT; poseM(Mo, { sc: 1.1, nod: 0.25, x: 50 - t * 0.06, z: 0.5, ry: -Math.PI / 2, walk: t * 0.06, eye: 1 });
     cam = CL(C(-22, 11, 0, 20, 2.5, 0), C(-16, 9, 0, 24, 3.5, 0), ease(u)); cam.fov = 50; }
-  else if (k === "PICK") { const x = 32 - t * 0.06; poseM(Mo, { sc: 1.2, nod: 0.25, x, z: 0.4, ry: -Math.PI / 2, walk: f * 0.12, eye: 1 }); cam = C(x - 14, 0.7, 3.6, x, 6.6, 0, 54); X.moon.position.set(x + 60, 40, -40); }
-  else if (k === "MINE") { show(leo, { x: LX + 2.3, z: 3.35, ry: 0, pct: 0, expr: "shocked", shL: [-0.4, -0.2], shR: [-0.4, 0.2] }); X.hallLamp.intensity = 2; X.hallLamp.position.set(2.3, 2.6, 2.0);
-    poseM(Mo, { x: LX + 4, z: 22, ry: Math.PI - 0.2, eye: 1, nod: 0.1 }); cam = CL(C(LX + 2.45, 2.1, 8.4, LX + 2.3, 2.0, 3.6), C(LX + 2.4, 2.1, 7.6, LX + 2.3, 2.05, 3.6), ease(u)); cam.fov = 40; }
+  else if (k === "PICK") { const x = 32 - t * 0.06; poseM(Mo, { sc: 1.1, nod: 0.25, x, z: 0.4, ry: -Math.PI / 2, walk: t * 0.06, eye: 1 }); cam = C(x - 14, 0.7, 3.6, x, 6.6, 0, 54); X.moon.position.set(x + 60, 40, -40); }
+  else if (k === "MINE") { show(leo, { x: LX + 3.1, z: 3.35, ry: 0, pct: 0, expr: "shocked", shL: [-0.4, -0.2], shR: [-0.4, 0.2] }); X.hallLamp.intensity = 2; X.hallLamp.position.set(3.1, 3.0, 2.0);
+    cam = CL(C(LX + 3.25, 2.1, 8.4, LX + 3.1, 2.0, 3.6), C(LX + 3.2, 2.1, 7.6, LX + 3.1, 2.05, 3.6), ease(u)); cam.fov = 40; }
   else if (k === "HOW" || k === "LIGHTS") { if (k === "HOW") cam = CL(C(-26, 7, 0, 10, 2.5, 0), C(-22, 6.5, 0, 12, 2.5, 0), ease(u)); else cam = C(38, 6, 0, 0, 3.0, 0, 50); cam.fov = 50; }
-  else if (k === "WALK") { const x = 12 - t * 0.07; poseM(Mo, { sc: 1.2, nod: 0.25, x, z: 0.2, ry: -Math.PI / 2, walk: f * 0.12, eye: 1 }); const sh2 = Math.abs(Math.sin(f * 0.12)) < 0.12 ? 0.05 : 0;
-    cam = C(x - 8, 0.6 + sh2, 5.0, x, 3.4, 0, 55); }
-  else if (k === "KNOCKA") { const kn = Math.max(0, Math.sin((f - s) * 0.42)); poseM(Mo, { x: -20.2, z: -3.4, ry: Math.PI, lean: 0.35, y: -0.6, eye: 1, nod: 0.3, armR: [-0.85 - 0.18 * kn, 0.05], armL: [-0.2, -0.15] });
-    cam = C(-10.5, 2.6, -0.5, -20.0, 3.8, -6.0, 52); }
-  else if (k === "NOBODY") { X.pdoor.rotation.y = lerp(0, -1.2, ease(sm(s + 6, e0(sh), f)));     cam = CL(C(-19.6, 1.8, -2.2, -20.3, 1.6, -7.4), C(-19.8, 1.8, -3.4, -20.3, 1.7, -7.4), ease(u)); cam.fov = 42; }
+  else if (k === "WALK") { const x = 12 - t * 0.07; poseM(Mo, { sc: 1.1, nod: 0.25, x, z: 0.2, ry: -Math.PI / 2, walk: t * 0.07, eye: 1 });
+    cam = C(x - 8, 0.6, 5.0, x, 3.4, 0, 55); }
+  else if (k === "KNOCKA") { const hits = [0, 1, 2].map((q) => W(38) + 4 + q * 9), zf = -7.12;
+    monAt(-20.2, zf, { eye: 1, reachR: V3(-20.45, 1.7, zf + KD + knockOff(f, hits)), handR: 1.5, curlR: 0.95, poleR: V3(-1, 0.6, 0.4), x: -20.2 });
+    for (const a of hits) if (f >= a && f < a + 3) X.pdoor.rotation.y = 0.02;
+    cam = C(-12.5, 2.2, -1.5, -19.8, 2.4, -6.2, 50); }
+  else if (k === "NOBODY") { X.pdoor.rotation.y = lerp(0, -1.2, ease(sm(s + 6, e0(sh), f))); cam = CL(C(-19.6, 1.8, -2.2, -20.3, 1.6, -7.4), C(-19.8, 1.8, -3.4, -20.3, 1.7, -7.4), ease(u)); cam.fov = 42; }
   else if (k === "PETERS") { env = DAY; const ph = Math.sin(f * 0.25); show(R.peters, { x: -17.4, z: -6.0, ry: 0.15, pct: 0, expr: "grin", shR: [-2.4 + 0.3 * ph, 0.2], prop: "roller" });
     cam = C(-16.9, 2.1, -2.0, -17.5, 1.9, -6.2, 44); }
   else if (k === "LEE") { env = DAY; show(R.lee, { x: 22.3, y: 0.25, z: 6.4, ry: Math.PI, pct: 0, expr: "happy", shR: [-0.3, 2.3 + 0.3 * Math.sin(f * 0.5)] }); cam = C(21.6, 2.2, 3.0, 22.3, 2.1, 6.4, 42); }
   else if (k === "MAYOR") { env = CELL; show(R.mayor, { x: PS - 0.3, z: -0.7, ry: 0.15, pct: 0, expr: "grin", shR: [-1.5, 0.2], shL: [-0.2, -0.1] }); show(R.cop, { x: PS + 2.6, z: 1.6, ry: -0.6, pct: 0, expr: "tired", shL: [-0.6, -0.9], shR: [-0.6, 0.9] });
     cam = CL(C(PS + 0.8, 2.1, 4.4, PS + 0.4, 1.8, -0.4), C(PS + 0.7, 2.1, 3.8, PS + 0.4, 1.85, -0.4), ease(u)); cam.fov = 44; }
-  else if (k === "WIN") { const x = lerp(-9, 2.5, ease(sm(s, s + 90, f))); poseM(Mo, { x, z: 0.3, ry: Math.PI / 2 + 0.6 * sm(s + 80, s + 100, f), walk: f < s + 90 ? f * 0.12 : 0, eye: 1 }); cam = C(13, 1.6, -6.5, 1.5, 4.0, 5, 56); }
+  else if (k === "WIN") { const d = 11.22 * sm(s, s + 105, f); poseM(Mo, { sc: 1.1, nod: 0.2, x: -9 + d, z: 0.3, ry: Math.PI / 2 + 0.6 * sm(s + 100, s + 122, f), walk: d, eye: 1 }); cam = C(13, 1.6, -6.5, 1.5, 4.0, 5, 56); }
+  else if (k === "KNOCKX") { env = NIGHT; const hits = [W(130), W(131), W(132)];
+    monDoor({ eye: 1, reachR: V3(LX - 0.3, 1.75, 4.05 + KD + knockOff(f, hits)), handR: 1.5, curlR: 0.95, poleR: V3(-1, 0.6, 0.4) });
+    if (hits.some((a) => f >= a && f < a + 3)) X.door.rotation.y = 0.02;
+    cam = CL(C(LX - 7.0, 1.7, 10.8, LX - 0.4, 2.5, 5.0), C(LX - 6.4, 1.7, 10.2, LX - 0.4, 2.5, 5.0), ease(u)); cam.fov = 48; }
   else if (["KNOCK", "RULE1", "RULE2", "RULE3", "BROKE"].includes(k)) { env = INDOOR; monDoor({ eye: 1 });
-    const kn = [W(130), W(131), W(132)].some((a) => f >= a && f < a + 4); X.door.rotation.y = kn ? 0.035 : 0;
-    for (let i = 0; i < 6; i++) emit(c, V3(LX - 0.5 + i * 0.2, 0.06, 4.05), "#FFF1B8", 0.5, 0.55);
-    if (k === "KNOCK") { show(leo, { x: LX + 0.1, z: 1.6, ry: 0, pct: 0, expr: "shocked" }); if (kn) for (let i = 0; i < 6; i++) emit(c, V3(LX - 0.4 + random(`d${i}${f}`) * 0.8, 2.6 + random(`e${i}`) * 0.4, 3.8), "#BBAA99", 0.12, 0.6);
-      cam = C(LX - 0.9, 2.3, -2.6, LX, 1.6, 3.5, 48); }
-    else if (k === "RULE1") { show(leo, { x: LX + 0.1, z: 2.2, ry: Math.PI, pct: 0, expr: "worried", turnHead: 0.25 }); cam = CL(C(LX + 0.3, 2.1, -0.4, LX + 0.1, 2.1, 2.5), C(LX + 0.25, 2.12, 0.0, LX + 0.1, 2.12, 2.5), ease(u)); }
-    else if (k === "RULE2") { show(leo, { x: LX, z: 3.0, ry: 0, pct: 0, expr: "worried", lean: 0.3, nod: 0.2 }); cam = C(LX + 1.4, 1.8, 0.3, LX, 1.7, 3.3, 50); }
-    else if (k === "RULE3") { show(leo, { x: LX + 0.2, z: 3.3, ry: 0, pct: 0, expr: "worried", shR: [-1.3, 0.15] }); cam = C(LX - 1.3, 1.9, 0.0, LX + 0.2, 1.4, 3.6, 50); }
-    else { X.door.rotation.y = -lerp(0, 1.5, ease(sm(s + 4, s + 30, f))); show(leo, { x: LX + 0.1, z: 3.1, ry: 0, pct: 0, expr: "shocked" }); cam = C(LX - 0.4, 1.7, -2.2, LX, 2.1, 6, 46); } }
-  else if (["THERE", "TALL", "TEETH", "EYES", "PAST", "WHISPER"].includes(k)) { env = NIGHT; X.door.rotation.y = -1.5; X.hallLamp.intensity = 1.2;
-    const look = k === "PAST" ? sm(W(176), W(182), f) * 0.35 : 0;
-    monDoor({ eye: 1, beam: ["TEETH", "EYES", "WHISPER"].includes(k) ? 0 : 1, jaw: k === "WHISPER" ? 0.12 + 0.18 * sm(s, s + 30, f) : 0.05, turn: look, nod: 0.45 + (k === "PAST" ? 0.1 : 0) });
-    show(leo, { x: LX + 0.1, z: 4.4, ry: 0, pct: 0, expr: "shocked", nod: -0.35 }); family("creepy");
+    const kn = [W(130), W(131), W(132)].some((a) => f >= a && f < a + 4); X.door.rotation.y = kn ? 0.02 : 0;
+    for (let i = 0; i < 8; i++) emit(c, V3(LX - 0.8 + i * 0.23, 0.06, 4.05), "#FFF1B8", 0.5, 0.5);
+    if (k === "KNOCK") { show(leo, { x: LX, z: 1.8, ry: 0, pct: 0, expr: "shocked" }); if (kn) for (let i = 0; i < 6; i++) emit(c, V3(LX - 0.6 + random(`d${i}${f}`) * 1.2, 3.2 + random(`e${i}`) * 0.4, 3.85), "#BBAA99", 0.12, 0.6);
+      cam = C(LX - 0.9, 2.3, -2.4, LX, 1.8, 3.8, 48); }
+    else if (k === "RULE1") { show(leo, { x: LX, z: 2.4, ry: Math.PI, pct: 0, expr: "worried", turnHead: 0.25 }); cam = CL(C(LX + 0.2, 2.1, -0.2, LX, 2.1, 2.4), C(LX + 0.15, 2.12, 0.2, LX, 2.12, 2.4), ease(u)); }
+    else if (k === "RULE2") { show(leo, { x: LX - 0.6, z: 3.05, ry: 0, pct: 0, expr: "worried", lean: 0.28, nod: 0.15 }); cam = C(LX + 1.6, 2.0, -0.5, LX - 0.6, 1.8, 3.3, 40); }
+    else if (k === "RULE3") { show(leo, { x: LX - 0.45, z: 3.15, ry: 0, pct: 0, expr: "worried", shR: [-1.3, 0.15], shL: [-1.3, -0.15] }); cam = C(LX + 1.6, 1.9, -0.2, LX - 0.45, 1.6, 3.4, 42); }
+    else { X.door.rotation.y = -lerp(0, 1.5, ease(sm(s + 4, s + 30, f))); show(leo, { x: LXO, z: LZ, ry: 0, pct: 0, expr: "shocked" }); cam = C(LX - 0.6, 1.8, -2.4, LX, 2.1, 6, 46); } }
+  else if (["THERE", "TEETH", "EYES", "PAST", "WHISPER"].includes(k)) { env = NIGHT; X.door.rotation.y = -1.5; X.hallLamp.intensity = 1.2;
+    const look = k === "PAST" ? sm(W(176), W(182), f) * 0.5 : 0, close = ["TEETH", "EYES", "WHISPER"].includes(k);
+    monDoor({ eye: 1, jaw: k === "WHISPER" ? 0.12 + 0.18 * sm(s, s + 30, f) : 0.05, turn: look, nod: 0.1 + (k === "PAST" ? 0.08 : 0), twitchA: close ? 0.35 : 1 });
+    if (!close) show(leo, { x: LXO, z: LZ, ry: 0, pct: 0, expr: "shocked", nod: -0.35 }); family("creepy");
     const mo = headW(Mo, V3(0, 0.65, 0.75)), ey = headW(Mo, V3(0, 1.3, 0.7));
-    if (k === "THERE") cam = CL(C(LX - 14.5, 2.6, 6.4, LX, 4.6, 7.0), C(LX - 13.5, 2.6, 6.4, LX, 4.7, 7.0), ease(u));
-    else if (k === "TALL") cam = C(LX + 6.0, 0.3, 4.4, LX, 5.5, 8.0, 62);
-    else if (k === "TEETH") cam = { p: mo.clone().add(V3(0.5, -0.4, -3.8)), l: mo.clone().add(V3(0, 0.25, 0)), fov: 44 };
-    else if (k === "EYES") cam = { p: ey.clone().add(V3(-0.3, -0.3, -3.4)), l: ey.clone().add(V3(0, -0.2, 0)), fov: 44 };
-    else if (k === "PAST") cam = CL(C(LX + 13.5, 3.6, 6.5, LX - 0.5, 4.4, 6.2), C(LX + 13.0, 3.6, 6.4, LX - 0.5, 4.4, 6.2), ease(u));
-    else cam = { p: mo.clone().add(V3(0.7, 0.1, -3.2)), l: mo.clone().add(V3(0, 0.3, 0)), fov: 44 };
+    if (k === "THERE") cam = CL(C(LX - 13.5, 2.4, 6.4, LX, 3.0, 6.0), C(LX - 12.5, 2.4, 6.4, LX, 3.0, 6.0), ease(u));
+    else if (k === "TEETH") cam = { p: mo.clone().add(V3(0.4, -0.3, -2.9)), l: mo.clone().add(V3(0, 0.2, 0)), fov: 44 };
+    else if (k === "EYES") cam = { p: ey.clone().add(V3(-0.25, -0.25, -2.7)), l: ey.clone().add(V3(0, -0.15, 0)), fov: 44 };
+    else if (k === "PAST") cam = CL(C(LX + 12.5, 3.0, 6.5, LX - 0.3, 3.0, 5.8), C(LX + 12.0, 3.0, 6.4, LX - 0.3, 3.0, 5.8), ease(u));
+    else cam = { p: mo.clone().add(V3(0.55, 0.1, -2.6)), l: mo.clone().add(V3(0, 0.25, 0)), fov: 44 };
     if (k === "THERE" || k === "PAST") cam.fov = 54; }
-  else if (["TURN", "FAMILY", "DARKF", "SMILE", "UNDER", "HAND", "CHAIR", "MOM", "CLOSE"].includes(k)) { env = INDOOR; X.door.rotation.y = -1.5; X.kitLamp.intensity = 2.2; monDoor({ eye: 1 });
-    if (k === "TURN") { const tr = ease(sm(s + 4, s + 22, f)); show(leo, { x: LX + 0.1, z: 3.6, ry: lerp(0, Math.PI, tr), pct: 0, expr: "worried" }); family("creepy"); cam = C(LX - 0.25, 2.1, 1.0, LX + 0.1, 2.1, 3.6, 40); }
-    else if (k === "FAMILY" || k === "DARKF") { family("creepy"); show(leo, { x: LX + 0.1, z: 3.7, ry: Math.PI, pct: 0, expr: "shocked" });
-      cam = k === "FAMILY" ? CL(C(LX + 0.35, 2.15, 1.8, LX, 1.6, -4.6), C(LX + 0.3, 2.05, 0.6, LX, 1.6, -4.6), ease(u)) : CL(C(LX - 3.7, 1.9, -1.2, LX, 1.6, -5.1), C(LX - 3.5, 1.9, -1.5, LX, 1.65, -5.1), ease(u)); cam.fov = 44; }
-    else if (k === "SMILE") { family("creepy"); const who = f < W(216) ? -0.85 : f < W(218) ? 0.85 : 0, z = who === 0 ? -5.4 : -5.0;
-      cam = CL(C(LX + who + 0.1, 2.1, z + 2.3, LX + who, 2.08, z), C(LX + who + 0.08, 2.1, z + 1.9, LX + who, 2.08, z), ease(sm(s, e0(sh), f))); cam.fov = 40; }
-    else if (k === "UNDER") { show(leo, { x: LX + 0.1, z: 3.7, ry: Math.PI, pct: 0, expr: "shocked" }); family("creepy"); cam = CL(C(LX + 0.25, 2.15, 1.3, LX + 0.1, 2.15, 3.7), C(LX + 0.2, 2.15, 1.6, LX + 0.1, 2.15, 3.7), ease(u)); }
-    else if (k === "HAND") { show(leo, { x: LX + 0.1, z: 3.4, ry: 0, pct: 0, expr: "shocked", turnHead: 0.3 }); family("creepy");
-      monDoor({ eye: 1, z: 11.5, lean: 0.36, armR: [-lerp(0.1, 1.1, ease(sm(s, s + 30, f))), 0.05], armL: [-0.1, -0.1] }); cam = C(LX + 11, 3.0, 7.8, LX, 3.6, 7.8, 56); }
-    else if (k === "CHAIR") { const mv = ease(sm(s + 2, s + 14, f)); X.chairM.position.set(-0.85, 0, -5.0 - 0.5 * mv); family("creepy", mv > 0.5); show(leo, { x: LX + 0.1, z: 3.6, ry: Math.PI, pct: 0, expr: "shocked" });
-      cam = C(LX + 2.4, 1.6, -1.8, LX - 0.8, 0.9, -5.1, 50); }
-    else if (k === "MOM") { const z = lerp(-4.2, -2.6, sm(s, e0(sh), f)); show(mom, { x: LX - 0.5, z, ry: 0.15, pct: 0, expr: "creepy", ...walkP(f * 0.5) }); show(dad, { x: LX + 0.85, y: sitY, z: -5.0, ry: 0, sit: true, pct: 0, expr: "creepy" }); show(sis, { x: LX, y: sitY, z: -5.4, ry: 0, sit: true, pct: 0, expr: "creepy" });
-      cam = C(LX - 0.3, 2.1, z + 2.0, LX - 0.5, 2.15, z, 40); }
-    else { const cl = sm(W(305), W(307) + 4, f); show(leo, { x: LX + 0.1, z: 3.7, ry: 0, pct: 0, expr: "shocked" }); show(mom, { x: LX - 0.45, z: 1.6, ry: 0, pct: 0, expr: "creepy" });
-      X.door.rotation.y = -lerp(1.5, 0, Math.pow(cl, 2)); poseM(Mo, { x: LX, z: 12.5, ry: Math.PI, eye: 0 }); cam = C(LX + 0.15, 2.1, 7.4, LX - 0.1, 2.0, 2.5, 44); } }
+  else if (["TURN", "FAMILY", "DARKF", "SMILE", "UNDER", "HAND", "CHAIR", "MOM", "CLOSE"].includes(k)) { env = INDOOR; X.door.rotation.y = -1.5; X.kitLamp.intensity = 2.2;
+    const afterHand = ["CHAIR", "MOM"].includes(k), reachIn = (a: number) => ({ reachR: V3(LX + 0.15, 1.95, lerp(5.9, 4.75, a)), handR: lerp(0.4, 1.5, a), curlR: lerp(0.35, 0.12, a), poleR: V3(-1, 0.3, 0.6) });
+    if (k !== "CLOSE") monDoor({ eye: 1, ...(afterHand ? reachIn(1) : {}) });
+    if (k === "TURN") { const tr = ease(sm(s + 4, s + 22, f)); show(leo, { x: LXO, z: LZ, ry: lerp(0, Math.PI, tr), pct: 0, expr: "worried" }); family("creepy"); cam = C(LXO - 0.15, 2.1, -0.6, LXO, 2.1, LZ, 40); }
+    else if (k === "FAMILY" || k === "DARKF") { family("creepy"); show(leo, { x: LXO, z: LZ, ry: Math.PI, pct: 0, expr: "shocked" });
+      cam = k === "FAMILY" ? CL(C(LX + 0.3, 2.2, 1.2, LX, 1.6, CHZ + 0.6), C(LX + 0.25, 2.1, 0.0, LX, 1.6, CHZ + 0.6), ease(u)) : CL(C(LX - 3.9, 1.9, -1.6, LX, 1.6, CHZ + 0.3), C(LX - 3.7, 1.9, -1.9, LX, 1.65, CHZ + 0.3), ease(u)); cam.fov = k === "FAMILY" ? 56 : 48; }
+    else if (k === "SMILE") { family("creepy"); const who = f < W(216) ? FAMX[0] : f < W(218) ? FAMX[2] : FAMX[1];
+      cam = CL(C(LX + who + 0.1, 2.1, CHZ + 2.3, LX + who, 2.08, CHZ), C(LX + who + 0.08, 2.1, CHZ + 1.9, LX + who, 2.08, CHZ), ease(sm(s, e0(sh), f))); cam.fov = 40; }
+    else if (k === "UNDER") { show(leo, { x: LXO, z: LZ, ry: Math.PI, pct: 0, expr: "shocked" }); family("creepy"); cam = CL(C(LXO + 0.15, 2.15, -0.6, LXO, 2.15, LZ), C(LXO + 0.1, 2.15, -0.3, LXO, 2.15, LZ), ease(u)); }
+    else if (k === "HAND") { show(leo, { x: LXO, z: LZ, ry: 0, pct: 0, expr: "shocked", turnHead: 0.3 }); family("creepy");
+      monDoor({ eye: 1, ...reachIn(ease(sm(s + 6, s + 50, f))) }); cam = CL(C(LX + 0.9, 2.2, -0.9, LX - 0.1, 2.1, 5.0), C(LX + 0.8, 2.2, -0.4, LX - 0.1, 2.1, 5.0), ease(u)); cam.fov = 48; }
+    else if (k === "CHAIR") { const mv = ease(sm(s + 2, s + 14, f)); X.chairM.position.set(FAMX[0], 0, CHZ - 0.55 * mv); family("creepy", mv > 0.5); show(leo, { x: LXO, z: LZ, ry: Math.PI, pct: 0, expr: "shocked" });
+      cam = C(LX + 1.1, 1.6, -1.9, LX + FAMX[0], 0.9, CHZ, 50); }
+    else if (k === "MOM") { const a = sm(s, e0(sh), f), x = lerp(-2.85, -1.5, sm(0.3, 1, a)), z = lerp(CHZ + 0.3, -2.2, a);
+      show(mom, { x: LX + x, z, ry: 0.25 * (1 - a), pct: 0, expr: "creepy", ...walkP(f * 0.5) }); seat(sis, FAMX[1], "creepy"); seat(dad, FAMX[2], "creepy");
+      cam = C(LX + x + 0.2, 2.1, z + 2.0, LX + x, 2.15, z, 40); }
+    else { const cl = sm(W(305), W(307) + 4, f); show(leo, { x: LXO, z: LZ, ry: 0, pct: 0, expr: "shocked" }); show(mom, { x: LX - 1.0, z: 0.6, ry: 0.2, pct: 0, expr: "creepy" });
+      X.door.rotation.y = -lerp(1.5, 0, Math.pow(cl, 2)); cam = C(LX + 0.15, 2.1, 7.4, LX - 0.2, 2.0, 2.5, 44); } }
   else if (["PETERS2", "LEE2", "MAYOR2", "NEVER", "MOVED"].includes(k)) { env = NIGHT;
     if (k === "PETERS2") { const rc = ease(sm(s, s + 24, f)); show(R.c0, { x: -17.6, z: lerp(-6.4, -5.2, rc), ry: 0.1, pct: 0, expr: "creepy", shL: [-0.9, -0.5], shR: [-0.9, 0.5], lean: -0.2 * rc }); cam = C(-17.0, 2.1, -1.8, -17.6, 1.9, -5.6, 44); }
     else if (k === "LEE2") { show(R.lee, { x: 22.3, y: 0.25, z: 6.4, ry: Math.PI, pct: 0, expr: "worried" }); show(R.c1, { x: 20.9, y: 0.25, z: 6.6, ry: Math.PI - 0.3, pct: 0, expr: "creepy", shR: [-0.8, 0.1] }); cam = C(21.4, 2.2, 2.4, 21.6, 2.0, 6.5, 44); }
     else if (k === "MAYOR2") { env = CELLN; show(R.mayor, { x: PS - 0.6, y: 0.2, z: -2.3, ry: Math.PI / 2, rx: -Math.PI / 2, pct: 0, expr: "tired" }); R.mayor.root.position.set(PS - 1.7, 1.0, -2.3);
       show(R.c2, { x: PS + 0.3, z: 0.75, ry: Math.PI, pct: 0, expr: "creepy", shL: [-1.5, -0.2], shR: [-1.5, 0.2] }); cam = C(PS + 1.5, 1.5, -2.3, PS + 0.2, 2.0, 0.8, 50); }
-    else if (k === "NEVER") { poseM(Mo, { sc: 1.2, nod: 0.25, x: 2, z: 0.3, ry: 0.4, eye: 1 }); [[R.c0, -19.8, -6.0], [R.c1, 22.6, 6.4], [R.c2, 12.5, -6.2], [R.c3, -6.5, 6.4]].forEach(([r, x, z]) => show(r as Rig, { x: x as number, z: z as number, ry: (z as number) > 0 ? Math.PI : 0, pct: 0, expr: "creepy" }));
+    else if (k === "NEVER") { poseM(Mo, { sc: 1.1, nod: 0.25, x: 2, z: 0.3, ry: 0.4, eye: 1 }); [[R.c0, -19.8, -6.0], [R.c1, 22.6, 6.4], [R.c2, 12.5, -6.2], [R.c3, -6.5, 6.4]].forEach(([r, x, z]) => show(r as Rig, { x: x as number, z: z as number, ry: (z as number) > 0 ? Math.PI : 0, pct: 0, expr: "creepy" }));
       cam = CL(C(-34, 15, 0, 4, 0, 0), C(-30, 13, 0, 6, 0.5, 0), ease(u)); cam.fov = 55; }
     else { show(R.c3, { x: -6.5, z: 6.4, ry: Math.PI, pct: 0, expr: "creepy" }); cam = CL(C(-6.4, 2.15, 4.2, -6.5, 2.15, 6.4), C(-6.42, 2.15, 4.6, -6.5, 2.15, 6.4), ease(u)); } }
-  else if (k === "END") { env = INDOOR; cam = C(LX, 2, 20, LX, 2, 0); }
+  else if (k === "END") { // open ending: outside Leo's house. The window light goes out. The monster keeps standing there... then its eyes go dark too.
+    env = NIGHT; const off = f >= END0 + 26; X.leoWin.emissiveIntensity = off ? 0 : 1.6; const eo = 1 - sm(END0 + 46, END0 + 62, f);
+    poseM(Mo, { sc: 1.1, nod: 0.3 + 0.1 * sm(END0 + 26, END0 + 40, f), tilt: 0.25 * sm(END0 + 28, END0 + 44, f), x: 3.2, z: 3.2, ry: 0.12, eye: eo, beam: 0.6, twitchA: 0.5 });
+    cam = CL(C(-1.5, 1.2, -6.5, 3.0, 4.6, 8.0), C(-1.2, 1.2, -5.8, 3.0, 4.6, 8.0), sm(END0, MONSTER_T, f)); cam.fov = 58; }
   return { cam, env, k };
 };
+
 const e0 = (sh: { e: number }) => sh.e - 6;
 
 // ---------------------------------------------------------------- scene
@@ -325,22 +402,22 @@ const Clock: React.FC<{ f: number }> = ({ f }) => { const a = W(5), b = W(13); i
   return <div style={{ position: "absolute", top: 250, left: 0, right: 0, textAlign: "center" }}><span style={{ fontFamily: "'Courier New', monospace", fontWeight: 700, fontSize: 150, color: f >= a ? "#FF3B3B" : "#FF8A8A", background: "rgba(0,0,0,0.7)", padding: "6px 40px", borderRadius: 24, textShadow: "0 0 30px rgba(255,40,40,0.8)", opacity: blink ? 1 : 0.85 }}>{tt}<span style={{ fontSize: 70 }}> AM</span></span></div>; };
 export const Monster: React.FC<{ still?: number }> = ({ still }) => {
   const ok = useFredoka(); const fr = useCurrentFrame(), f = still ?? fr, { k } = shotAt(f);
-  const cut = CUTS.some((c) => f >= c && f < c + 2) && k !== "END";
+  const cut = CUTS.some((c) => f >= c && f < c + 2);
   const pills: [string, number, number, boolean?, number?][] = [["RULE #1: DON'T OPEN THE DOOR", W(133), W(140)], ["RULE #2: DON'T LOOK THROUGH THE KEYHOLE", W(140), W(148)], ["RULE #3: DON'T ANSWER", W(148), W(156)],
     ["♪ The sun is bright, I'm feeling right! ♪", W(91), W(95), false, 50], ["♪ Not today, now go away! ♪", W(236), W(244), false, 50], ["❌", W(156), W(160), true, 90]];
   const flash = (a: number, col: string, n = 8, o = 0.5) => f >= a && f < a + n ? <AbsoluteFill style={{ background: col, opacity: o * (1 - (f - a) / n) }} /> : null;
   const dayV = ["PETERS", "LEE", "MAYOR"].includes(k);
   return (<AbsoluteFill style={{ background: "#000" }}>
-    {ok && k !== "END" ? <ThreeCanvas style={{ filter: dayV ? "saturate(1.2) contrast(1.06)" : "saturate(1.1) contrast(1.12)" }} width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 500 }} gl={{ antialias: true }}><EpScene f={f} /></ThreeCanvas> : null}
+    {ok ? <ThreeCanvas style={{ filter: dayV ? "saturate(1.2) contrast(1.06)" : "saturate(1.1) contrast(1.12)" }} width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 500 }} gl={{ antialias: true }}><EpScene f={f} /></ThreeCanvas> : null}
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) ${dayV ? 50 : 38}%, rgba(2,4,12,${dayV ? 0.22 : 0.7}) 100%)` }} />
-    {k !== "END" ? <AbsoluteFill style={{ opacity: 0.07, background: `repeating-linear-gradient(${(f * 37) % 180}deg, rgba(255,255,255,0.5) 0px, rgba(0,0,0,0.5) 2px, rgba(255,255,255,0.3) 3px)` }} /> : null}
+    {true ? <AbsoluteFill style={{ opacity: 0.07, background: `repeating-linear-gradient(${(f * 37) % 180}deg, rgba(255,255,255,0.5) 0px, rgba(0,0,0,0.5) 2px, rgba(255,255,255,0.3) 3px)` }} /> : null}
     <Clock f={f} />
     {pills.map(([txt, a, b, red, fs]) => <Pill key={txt} txt={txt} red={red ?? txt.startsWith("RULE")} fs={fs} o={sm(a, a + 4, f) * (1 - sm(b - 4, b, f))} top={txt === "❌" ? 520 : 330} />)}
     {[W(130), W(131), W(132)].map((a) => <React.Fragment key={a}>{flash(a, "#FFFFFF", 4, 0.25)}</React.Fragment>)}
     {flash(W(156) + 6, "#FFF6D0", 10, 0.6)}{flash(W(197), "#000000", 6, 0.6)}
-    {ok && k !== "END" ? <Word f={f} k={k} /> : null}
+    {ok ? <Word f={f} k={k} /> : null}
     {cut ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.08)" }} /> : null}
-    {k === "END" ? <AbsoluteFill style={{ background: "#000", justifyContent: "center", alignItems: "center" }}><div style={{ fontFamily: CAPF, fontSize: 170, color: "#FF3B3B", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", opacity: sm(END0 + 6, END0 + 16, f), textShadow: "0 0 40px rgba(255,40,40,0.7)" }}>PART 2?</div></AbsoluteFill> : null}
+    {k === "END" ? <AbsoluteFill style={{ background: "#000", opacity: sm(END0 + 58, END0 + 72, f) }} /> : null}
   </AbsoluteFill>);
 };
 export const MonsterCover: React.FC = () => <Monster still={W(16)} />;

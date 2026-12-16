@@ -29,6 +29,7 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
     ```
   - Neue Session: den Trailer aus der System-Erinnerung nehmen.
 - **Keine Pull Requests** ohne ausdrücklichen Wunsch.
+- **Kein „Part 2?“ / keine Ankündigung eines Teil 2 am Ende.** Geschichte abschließen oder offen lassen (Nutzer: „Das mag ich nicht.“).
 
 ### Längen
 - Diese Serie: **über 1 Minute** (TikTok Creator Rewards), Ziel 90–130 s.
@@ -61,14 +62,14 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 | Ep1 „life battery“ | town_… (TownEp1.tsx) | fertig |
 | Town Full (Akku-Story, 1 Video) | TownFull.tsx | fertig, mit Musik |
 | **Superpower – „except me“** | `superpower_FINAL_mit_musik.mp4` (114 s, 39 MB), `superpower_cover.jpg`, `superpower_tiktok_text.txt` | **fertig geliefert** 16.12. |
-| **Monster – „the 3 AM monster“** | wird final gerendert → `monster_FINAL_mit_musik.mp4` | Skript v2 freigegeben, Monster-Look freigegeben („Alles gut, schnell rendern“) |
+| **Monster – „the 3 AM monster“** | v2 (Umbau: Hocke + sichtbares Klopfen, IK-Gang, kein Durchscheinen, Familie mit Abstand, offenes Ende ohne Part 2) → `monster_FINAL_mit_musik.mp4` | Skript v2 + Look freigegeben; Umbau-Final ohne Vorschau gewünscht („Direkt das Finale rendern“) |
 
 - **Skript Monster v2:** `monster_3am_skript_v2.txt`.
   - Regel: Um 3 Uhr wählt das Monster ein Haus. Leo bricht alle 3 Regeln.
   - Twist: Das Monster schaut **an ihm vorbei**, die Familie am Tisch ist schon ersetzt („they had already moved in“).
-  - Schluss: „Leo… close the door.“ + „PART 2?“
+  - Schluss: „close the door“ → Tür fällt zu → offenes Ende draußen: Leos Fensterlicht geht aus, Monster bleibt stehen, Augen erlöschen, Schwarzblende. **Kein Text, kein Part 2.**
   - Der Nutzer hat v1 (weinender imaginärer Freund) **abgelehnt**: Ein solcher Twist nimmt die Spannung raus.
-- **Offene Ideen:** Part 2 vom Monster. Neue Ideen müssen **sofort catchen**: nicht langweilig, ausgefallen, gerne Horror/Monster mit Spannung.
+- **Offene Ideen:** Neue Ideen müssen **sofort catchen**: nicht langweilig, ausgefallen, gerne Horror/Monster mit Spannung.
 
 ---
 
@@ -78,7 +79,7 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 3. „And me?“: Ich-Erzähler (Kind, Name nennen) als Ausnahme.
 4. Versuche / Event, die ganze Stadt schaut zu.
 5. Twist, der die Regel umdreht. Spannung **nicht** rausnehmen.
-6. Letzter Satz = Pointe / Cliffhanger („Part 2?“).
+6. Letzter Satz = Pointe oder offenes Ende. **Nie „Part 2?“ einblenden/ansagen.**
 
 Weitere Eckdaten:
 - Tempo: **3,3–3,6 Wörter/s**.
@@ -209,15 +210,22 @@ python3 tools/meta.py <vm.tiktok.com-Link>
   - Gelenke und Rippen: Kugelgelenke, offener Rippenkorb aus Rippenbögen.
   - Kopf: Eierkopf, schräge Scheinwerfer-Augen mit Chromring und sichtbaren Lichtkegeln, rot glühendes Zahnfleisch, vergilbte Garagentor-Zähne auf der Kopfrundung.
   - Arme: sehr lange Arme, Finger mit 3 Gliedern und Krallen.
-  - Bewegung: Knie knicken beim Gehen, Atmen, Kopf wiegt.
+  - Rig (nach Nutzer-Kritik „bewegt sich steif, glitscht ins Haus“ neu gebaut): root > hips (Beine) > spine > chest (Rippen, Arme, Hals > Kopf).
+    - Beine und Arme per 2-Knochen-IK (`ik2`), Füße/Hände mit `orientW` ausgerichtet.
+    - Gang mit festen Füßen (`footAt`, Zykluslänge 4.0, Standphase 0.62): `walk` = zurückgelegte Weltstrecke, muss zur Positionsänderung passen, sonst rutschen die Füße. Hüftwippen, Becken-/Wirbelsäulen-Schwung, Arme im Gegentakt, ruckartiges Kopfzucken (`twitch`).
+    - An Türen: `bow: 1` = tiefe Hocke (Knie spinnenartig hoch, Kopf gesenkt), `sc 0.72`, Gesicht knapp vor der Tür (`DZ`), linke Kralle an der Wand, rechte Hand klopft per IK genau auf die Klopf-Frames (`knockOff`). Nie den ganzen Körper wie ein Brett kippen.
+    - Lichtkegel (`beam`) und Spotlights (`spot`) an Häusern und drinnen **aus**, sonst scheinen sie durch Wände.
+  - Straße `sc 1.1`.
   - Nutzer-Feedback auf dem Weg dorthin: „gruseliger“, „dünner“, „wie bei Zay“, „viel besser“. Der klobige lila Erstentwurf wurde abgelehnt.
   - In Nahaufnahmen die Lichtkegel aus (`beam: 0`).
+- **Innenraum Leo (LX=250):** Tür 1,9 × 3,3 m (Rig ist ~2,5 m groß!), Scharnier rechts, öffnet nach innen; Flurwände ±2,1; Wände 4,0 hoch. Leo nach Türöffnung immer bei (LX−0,4, z 1,9) außerhalb des Türschwungs.
+- **Familie am Tisch:** Plätze `FAMX = [-1.45, 0, 1.45]`, Stühle `CHZ`; nie enger als ~1,4 m, sonst überlappen die Figuren. Arme auf dem Tisch `[-0.75, ±0.12]`.
 
 ---
 
 ## 8. Offene Punkte
-- Monster-Folge final liefern:
+- Monster-Folge (Umbau nach Kritik) final liefern:
   - `monster_FINAL_mit_musik.mp4` + Cover + TikTok-Text (.txt + Codeblock)
   - Posting-Erinnerungen: kein Standort, max. 5 Hashtags, KI = Ja, „Nein, nicht speziell für Kinder“
-- Neue Folge: Ideen vorschlagen, die sofort catchen (Horror/Monster läuft gut; Part 2 vom Monster naheliegend).
+- Neue Folge: Ideen vorschlagen, die sofort catchen (Horror/Monster läuft gut; kein „Part 2“-Format).
 - Kanalname noch offen (`tiktok_kanal_setup.txt`).
