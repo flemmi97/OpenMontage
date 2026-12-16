@@ -19,6 +19,7 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | Szenen `PriceTag.tsx` (45 Einstellungen) mit provisorischen Zeiten gebaut, 3 QA-Runden Standbilder, SFX-Skript `price_tag/pt_sfx.py` | bereit für Stimme |
 | 16.12. | funny-meitner | **Kanalname: „Bit Stories“** (Nutzer). TikTok-Profilhintergrund: Gemini `gemini-3-pro-image` (Hintergrund ohne Text, besser als 3.1-flash: freier Himmel für Titel) + Titel selbst gesetzt (Lilita One) → `stickstories_memory/kanal/` | Nutzer: **abgelehnt** („sieht gar nicht identisch aus“, kein Monster) |
 | 16.12. | funny-meitner | Banner v2: Gemini mit **Profilbild + Videobildern als Referenz** (`kanal/gen2.py`), allgemein ohne Folgen-Requisiten, Titel links oben | geliefert |
+| 16.12. | funny-meitner | Referenz „Frage-Stadt“ (fruiiityvids, 827k) analysiert → `TOWN_LEARNINGS.md` | Prinzipien übernommen |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
@@ -51,6 +52,8 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Erst die TikToks/Profilbild des Nutzers anschauen, bevor Branding entworfen wird.
 
 ### Ideen
+- **Checkliste pro Skript (aus „Frage-Stadt“):** (1) Regel + Einsatz + „ich/meine Tür“ in den ersten 3 Sätzen, (2) Held hat eine früh gezeigte Schwäche, die am Ende die Lösung ist, (3) ein kleiner emotionaler Verlust-Moment, (4) Beispiele eskalieren (Profi → Trick → emotional/schwarzer Humor → Meta), (5) Alltagsfolgen der Regel (witzig), (6) Countdown im Finale, (7) Rätsel/Paradox für Kommentare.
+- **Visuell fest einbauen:** Info-Chips oben („1 FRAGE“, „0 RICHTIG“), Sprechblasen für wörtliche Rede, Sepia-Rückblenden.
 - Nutzer will **„viralere“** Ideen: Hook in 3 s verständlich, betrifft jeden („was wäre MEINE Zahl?“), provoziert Kommentare, Game-/Zahlen-Logik kommt gut an.
 - Erste Ideenrunde war zu „ruhig“ (Spiegelbild, Schneemänner) → direkt mit kommentarstarken Hooks starten.
 - Pro Idee kurz sagen, **warum viral**.
