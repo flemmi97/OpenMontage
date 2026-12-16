@@ -78,7 +78,7 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 3. „And me?“: Ich-Erzähler (Kind, Name nennen) als Ausnahme.
 4. Versuche / Event, die ganze Stadt schaut zu.
 5. Twist, der die Regel umdreht. Spannung **nicht** rausnehmen.
-6. Letzter Satz = Pointe / Cliffhanger („Part 2?“).
+6. Letzter Satz = Pointe. **Keine Parts / kein „Part 2?“** (Nutzer 16.12.): Geschichte endet vollendet oder bewusst offen.
 
 Weitere Eckdaten:
 - Tempo: **3,3–3,6 Wörter/s**.

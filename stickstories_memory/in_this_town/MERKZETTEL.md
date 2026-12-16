@@ -13,7 +13,8 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | Container eingerichtet (phone_src → `remotion-composer/projects/phone`, Fonts, `npm install`) | läuft |
 | 16.12. | funny-meitner | 10-s-Testvideo (Super, Frames 0–299, nur Musik) → `test_10s_look.mp4` | Nutzer: „Das ist gut“, Look identisch |
 | 16.12. | funny-meitner | 4 Ideen, dann auf Wunsch 6 „viralere“ | Nutzer wählt **„Price Tag“** |
-| 16.12. | funny-meitner | Skript v1 „Price Tag“ (308 Wörter, ~95 s) → `price_tag/price_tag_skript_v1.txt` | wartet auf Freigabe |
+| 16.12. | funny-meitner | Skript v1 „Price Tag“ (308 Wörter, ~95 s) → `price_tag/price_tag_skript_v1.txt` | Nutzer: keine Parts |
+| 16.12. | funny-meitner | Skript v2: abgeschlossenes Ende (Noah ist der Käufer, „Welcome back, owner“), 354 Wörter ≈ 105 s | wartet auf Freigabe |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
@@ -35,6 +36,7 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Pro Idee kurz sagen, **warum viral**.
 
 ### Skript
+- **KEINE Parts / kein „Part 2?“.** Jede Folge endet abgeschlossen oder bewusst offen, aber in sich vollendet. Letzter Satz = Pointe, die die Regel umdreht.
 - Ziel 90–130 s: bei ~3,4 Wörtern/s braucht es **≥ 300 gesprochene Wörter** (v1 hatte erst 279 → nachgebessert).
 
 ### Kommunikation
@@ -43,6 +45,6 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 ---
 
 ## C) Offene To-dos
-- [ ] Freigabe Skript „Price Tag“ v1 abwarten
+- [ ] Freigabe Skript „Price Tag“ v2 abwarten
 - [ ] Danach: Stimme (Fenrir), Szenen, QA-Standbilder, Vorschau, final, Cover, TikTok-Text
 - [ ] Kanalname noch offen (`tiktok_kanal_setup.txt`)
