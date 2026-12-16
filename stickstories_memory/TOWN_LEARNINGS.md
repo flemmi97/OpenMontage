@@ -60,3 +60,45 @@ Link: https://vm.tiktok.com/YG7Ld65nj/ – Transkript: In dieser Stadt klopft ei
 - Pro Folge: 1 emotionaler Verlust-Moment mit kleinem Bild (Licht, Stuhl, Foto).
 - Info-Chips + Sprechblasen + Sepia-Rückblenden als feste Werkzeuge in Remotion einbauen.
 - Rätsel-/Logik-Twists erzeugen Kommentare.
+
+---
+## Analyse 16.12.: synelite1, 3 Viral-Hits (EN, alle mit Originalsound „HUSS HERO“)
+| Video | Plays | Länge | Schnitte | Wörter/s |
+|---|---|---|---|---|
+| YG7P4Wn7P „In this town everybody huss… except me“ | **26,8 Mio** (3,5 Mio Likes) | 63,6 s | 96 (≈0,66 s/Schnitt) | 3,66 |
+| YGWPnA6b7 „Every ball sleeps… except me“ (Erzähler = Basketball) | 14,1 Mio | 66 s | 102 (≈0,65 s) | 4,11 |
+| YGWPGuUrw „Everyone plays GTA 6… except me“ | 17,4 Mio | 66,4 s | 118 (≈0,56 s) | 3,77 |
+
+### Wie es funktioniert (Aufbau, bei allen 3 gleich)
+1. **Satz 1 = Formel**: „In this town, everyone X … except me.“ Gegensatz Held ↔ Stadt in 1 Satz, sofort klar.
+2. **„You see…“ → Blitz-Beispiele**: Bäcker, Lehrerin (Mathetest), Pfarrer, Oma, Bürgermeister, Baby, Hunde – jeder Stadtbewohner macht das Absurde. 1 Beispiel ≈ 1 Satz ≈ 2–3 Schnitte. Weltbau als Gag-Salve.
+3. **Wiederkehrender Ruf / Catchphrase** („HUSS! huss, huss…“) mehrmals pro Video = akustischer Beat + Wiedererkennung + Trend-Sound zum Mitmachen.
+4. **Wendepunkt mit Einsatz**: Herausforderung/Brief („verliert die Stadt, wird GTA 6 gelöscht“), Party, die er nicht darf, Ball, der nie schlafen darf.
+5. **Emotionaler Tiefpunkt**: Regen, Ball weint, wird abgewischt, „ich versprech dir Ruhe“. Kurz (5–8 s), aber er trägt.
+6. **Großes Event, die ganze Stadt schaut zu** (Stadion, Anzeigetafel HOME/GUEST 0:30 → 40:30, Party-Haus) → **Underdog gewinnt**.
+7. **Ende dreht die Regel um + Callback auf Bild 1**: „Jetzt spielen alle Basketball… außer mir – ich sitz auf der Couch und spiele GTA 6.“ Erstes und letztes Bild sind dasselbe Motiv (TV mit GTA / Regal mit Bällen) → **Loop**, Video wird doppelt geschaut.
+8. Kein Part 2, alles in ~64 s abgeschlossen.
+
+### Visuell (aus den Kontaktbögen)
+- **Fester Serienheld mit Markenlook**: blaue Mütze mit „H“, blauer Hoodie „HUSS“ – in allen Videos gleich → Zuschauer erkennen den Kanal am Helden (wie unser roter Stachelkopf im blauen Hoodie!).
+- Extrem schnelle Schnitte (~0,6 s), viel **Nah/Gesicht-Close-ups mit klaren Emotionen** (Tränen, „o“-Mund, Grinsen), dazu **Massen-Totalen** (ganze Stadt läuft auf Kamera zu, volles Stadion, Draufsicht auf Stadt).
+- Farbige Sets pro Akt: Tag-Straße → Nacht/Lila-Party mit Disco-Boden → Regen-Nacht → sonniges Stadion.
+- **Vermenschlichte Objekte** (Bälle mit Gesichtern, Ballons) – Objekt als Erzähler funktioniert (14 Mio).
+- **Anzeigetafel als Spannungsbalken**: Zahlen im Bild zeigen den Stand ohne Erklärung.
+- Untertitel: 1 Wort, klein, weiß mit dunkler Kontur, Mitte unten. Keine weiteren Grafiken nötig.
+
+### Warum es so erfolgreich war
+- **Trend-Kopplung**: GTA 6, Basketball, „huss“-Trend – Themen, die die Zielgruppe gerade sucht/kennt.
+- **Eigener Sound als Marke**: Originalsound „HUSS HERO“ → andere nutzen ihn → Reichweite zurück zum Kanal.
+- **Serienformel + Serienheld**: gleiche Struktur jedes Mal, Zuschauer wissen, was kommt, und folgen für die nächste Variation.
+- **Tempo**: 64 s, Schnitt alle 0,6 s, kein Leerlauf → hohe Durchschau-Rate; Loop-Ende → Wiederholungen.
+- **Relatable Außenseiter** („alle außer mir“) + Underdog-Sieg = Wohlgefühl, Kommentare „I'm the except me“.
+
+### Für uns übernehmen
+- **„In this town, everyone … except me“** als Hook-Variante testen (passt 1:1 zu unserem Serientitel).
+- Kürzer testen: **60–70 s** reichen bei diesem Tempo (unsere Regel ≥ 1 min bleibt erfüllt).
+- **Schnittrate hoch**: Ziel ≤ 1 s pro Einstellung in Beispiel-Salven, Gesichts-Close-ups mit Emotion.
+- **Catchphrase/Ruf** pro Folge (oder kanalweit), der 3–4× wiederkehrt.
+- **Erstes Bild = letztes Bild** (Loop-Callback), Ende dreht die Regel um.
+- Großes Finale vor der ganzen Stadt + sichtbarer Zähler (Anzeigetafel/Chip).
+- Trend-Thema prüfen (Spiele-Releases, Sport, aktuelle Memes) bei jeder Ideenrunde.

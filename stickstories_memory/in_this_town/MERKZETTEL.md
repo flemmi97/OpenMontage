@@ -20,6 +20,7 @@ Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-d
 | 16.12. | funny-meitner | **Kanalname: „Bit Stories“** (Nutzer). TikTok-Profilhintergrund: Gemini `gemini-3-pro-image` (Hintergrund ohne Text, besser als 3.1-flash: freier Himmel für Titel) + Titel selbst gesetzt (Lilita One) → `stickstories_memory/kanal/` | Nutzer: **abgelehnt** („sieht gar nicht identisch aus“, kein Monster) |
 | 16.12. | funny-meitner | Banner v2: Gemini mit **Profilbild + Videobildern als Referenz** (`kanal/gen2.py`), allgemein ohne Folgen-Requisiten, Titel links oben | geliefert |
 | 16.12. | funny-meitner | Referenz „Frage-Stadt“ (fruiiityvids, 827k) analysiert → `TOWN_LEARNINGS.md` | Prinzipien übernommen |
+| 16.12. | funny-meitner | 3 Viral-Hits synelite1 (14–27 Mio Plays, „…except me“, HUSS HERO) analysiert → `TOWN_LEARNINGS.md` | Formel, Tempo, Loop-Ende übernommen |
 
 Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
 
@@ -57,6 +58,15 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Nutzer will **„viralere“** Ideen: Hook in 3 s verständlich, betrifft jeden („was wäre MEINE Zahl?“), provoziert Kommentare, Game-/Zahlen-Logik kommt gut an.
 - Erste Ideenrunde war zu „ruhig“ (Spiegelbild, Schneemänner) → direkt mit kommentarstarken Hooks starten.
 - Pro Idee kurz sagen, **warum viral**.
+
+### Viral-Checkliste (aus synelite1, 14–27 Mio)
+- Hook-Formel „In this town, everyone X … except me“ als Option.
+- Beispiel-Salve: jeder Stadtbewohner 1 Satz, Schnitt ≤ 1 s.
+- Catchphrase/Ruf 3–4× pro Folge.
+- Emotionaler Tiefpunkt (Regen, Tränen) kurz, aber vorhanden.
+- Finale vor der ganzen Stadt mit sichtbarem Zähler; Underdog gewinnt.
+- Ende dreht die Regel um, letztes Bild = erstes Bild (Loop).
+- Trend-Thema bei jeder Ideenrunde prüfen; 60–70 s reicht bei hohem Tempo.
 
 ### Skript
 - **KEINE Parts / kein „Part 2?“.** Jede Folge endet abgeschlossen oder bewusst offen, aber in sich vollendet. Letzter Satz = Pointe, die die Regel umdreht.
