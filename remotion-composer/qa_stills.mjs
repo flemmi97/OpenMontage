@@ -12,7 +12,7 @@ const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-
 const comp = await selectComposition({ serveUrl, id, chromiumOptions, browserExecutable });
 for (const fr of list.split(",").map(Number)) {
   const o = path.join(out, `f${String(fr).padStart(5, "0")}.jpg`);
-  await renderStill({ serveUrl, composition: comp, frame: fr, output: o, imageFormat: "jpeg", jpegQuality: 85, scale: Number(scale), chromiumOptions, browserExecutable });
+  await renderStill({ serveUrl, composition: comp, frame: fr, output: o, imageFormat: "jpeg", jpegQuality: 85, scale: Number(scale), chromiumOptions, browserExecutable, onBrowserLog: (l) => { if (l.text.startsWith("DBG")) console.log(l.text); } });
   console.log("still", fr);
 }
 console.log("QADONE");
