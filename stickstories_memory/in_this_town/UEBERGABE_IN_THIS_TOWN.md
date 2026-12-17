@@ -18,7 +18,7 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 - „Mach keine Fehler“: keine QA-Abkürzungen. **Jede Einstellung als Standbild prüfen**, bevor der Nutzer etwas sieht.
 
 ### Ablauf und Freigaben
-- Standard: **Vorschaubild + Low-Res-Vorschauclip zeigen und auf „Ja“ warten**, erst dann final rendern.
+- **NEU (17.12.): Immer direkt voll (final) rendern** – keine Low-Res-Vorschau mehr abwarten. Vorher trotzdem jede Einstellung als Standbild prüfen. Danach fertiges Video + Vorschaubild schicken.
   - Ausnahme: Sagt der Nutzer ausdrücklich „schnell rendern“ / „final rendern“, direkt final rendern.
 - Skript-Freigabe: erst Ideen (3–5), dann Skript als Text + .txt, dann auf „passt / mach die Folge“ warten.
 - **Commit & Push** auf den oben genannten Branch ist erlaubt (Quellen nach `stickstories_memory/…`).
