@@ -118,7 +118,7 @@ const buildSets = (): Sets => {
     box(winL, 1.1, 1.8, 0.05, 0.55, 0, 0, gl, false); box(winL, 0.08, 1.8, 0.1, 1.08, 0, 0, "#FFFFFF", false); box(winR, 1.1, 1.8, 0.05, -0.55, 0, 0, gl, false); box(winR, 0.08, 1.8, 0.1, -1.08, 0, 0, "#FFFFFF", false); }
   box(R, 0.12, 2.6, 0.12, MAXX + 4.2, 1.3, -5.5, "#3A3F4B"); plane(R, 0.9, 0.9, MAXX + 4.2, 2.6, -5.42, new THREE.MeshBasicMaterial({ map: signTex("BUS", "#2F80ED", "#FFFFFF", 128, 128, 60) }));
   // ---- town sign at the entrance (faces -x so the street can see it)
-  const sign = new THREE.MeshBasicMaterial({ map: badTex("0", "73,000 DAYS IN A ROW", false) }); plane(R, 4.4, 2.75, SIGNX, 3.1, -6.2, sign, -Math.PI / 2 + 0.45); [-1.6, 1.6].forEach((d) => box(R, 0.2, 2.2, 0.2, SIGNX + d * Math.sin(0.45) * 0.0, 1.1, -6.2 + d * 0.9, "#3A3F4B"));
+  const sign = new THREE.MeshBasicMaterial({ map: badTex("0", "73,000 DAYS IN A ROW", false) }); plane(R, 4.4, 2.75, SIGNX, 3.1, -6.2, sign, -Math.PI / 2 + 0.45); [-1.6, 1.6].forEach((d) => box(R, 0.2, 2.2, 0.2, SIGNX + d * 0.435 + 0.14, 1.1, -6.2 + d * 0.901 - 0.07, "#3A3F4B"));
   // ---- bus
   const bus = new THREE.Group(); R.add(bus); box(bus, 9, 2.6, 2.6, 0, 1.75, 0, "#FFC93C"); box(bus, 9.05, 0.25, 2.65, 0, 0.55, 0, "#2D3142"); box(bus, 7.6, 0.9, 2.65, -0.4, 2.35, 0, "#2C3E50", false);
   box(bus, 0.1, 1.0, 2.2, 4.53, 2.3, 0, "#2C3E50", false); [-3, 3].forEach((x) => [-1, 1].forEach((s) => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.4, 16), M("#1E1E24")); wh.rotation.x = Math.PI / 2; wh.position.set(x, 0.55, s * 1.25); bus.add(wh); }));
@@ -347,7 +347,7 @@ const EpScene: React.FC<{ f: number }> = ({ f }) => {
     const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; (scene as any).environmentIntensity = 0.3; }, [gl, scene]);
   GF.f = f;
   const built = React.useMemo(() => {
-    const world = buildWorld((side, x) => side < 0 && ((x > 15 && x < 33) || (x > -14 && x < 4)));
+    const world = buildWorld((side, x) => side < 0 && ((x > 15 && x < 33) || (x > -14 && x < 4) || (x > 52 && x < 62)));
     world.children.forEach((o) => { const p = o.position; if (p.z < 0 && ((p.x > 15 && p.x < 33) || (p.x > -14 && p.x < 4)) && p.z < -5.8) o.visible = false; if (Math.abs(p.x - 4.25) < 0.4 && Math.abs(p.z + 4.2) < 0.2) o.visible = false; if (Math.abs(Math.abs(p.z) - 5.3) < 0.05 && (Math.abs(p.x - 24) < 1 || Math.abs(p.x - 56) < 1 || Math.abs(p.x + 8) < 1)) o.visible = false; if (Math.abs(p.x - 10) < 0.4 && Math.abs(p.z - 3.4) < 0.3) o.visible = false; });
     const X = buildSets();
     const R: Record<string, Rig> = {}; Object.entries(LK).forEach(([n, l]) => { R[n] = makeRig(l); R[n].root.rotation.order = "YXZ"; });
