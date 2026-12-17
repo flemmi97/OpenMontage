@@ -121,3 +121,4 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - F_1/F_2 gespeichert: „BitStories Narrator F1“ IhTlASVT3TOQ9vhIjCLs, „F2“ 4OyBIwpp1oTX0pd7iSd7. TTS eleven_multilingual_v2, speed 1.2 → 4,0–4,2 W/s (synelite 3,4–3,6); speed 1.1 = Variante „mittel“. Runde 5 unbearbeitet in ausgabe/stimmen/voice_design4/ (Script itt/vd/tts.py).
 
 - **17.12. KANALSTIMME = ElevenLabs F1 (IhTlASVT3TOQ9vhIjCLs), Nutzer: „generell die jetzt für den Kanal nutzen“.** tools/el_tts.py, Übergabe Abschnitt 4. Dog-Folge damit neu vertont: Absatz 5 („Then why“→„And why“) und 6 („his“) nachgeneriert, Absatz 2 „dogs“ per Zischlaut-Analyse bestätigt. 98,3 s.
+- 17.12.: Pflicht-Regel „Wissen zwischen Chats teilen“ in UEBERGABE + START_NEUER_CHAT.md (Startnachricht zum Einfügen) erstellt. Nutzer startet einen frischen Chat.

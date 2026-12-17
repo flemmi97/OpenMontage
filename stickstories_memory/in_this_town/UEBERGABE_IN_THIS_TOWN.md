@@ -1,8 +1,14 @@
 # Übergabeprotokoll – Serie „In this town…“ (Roblox-artige Blockwelt-Videos)
 
-Stand: 16.12.2026. Dieser Chat ist **nur** für die „In this town“-Videos da.
-Neuer Chat: diese Datei zuerst komplett lesen, dann **`stickstories_memory/in_this_town/MERKZETTEL.md`** (laufende Liste: getan / verbessern / To-dos), dann `stickstories_memory/in_this_town/` und `stickstories_memory/phone_src/` anschauen.
-Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
+Stand: 17.12.2026. Dieser Chat ist **nur** für die „In this town“-Videos da (Kanal **„Bit Stories“**, TikTok @bit.stories_).
+Neuer Chat: **zuerst `START_NEUER_CHAT.md` befolgen**, dann diese Datei komplett lesen, dann **`MERKZETTEL.md`** (laufende Liste: getan / Fehler / Lehren), dann `stickstories_memory/in_this_town/` und `stickstories_memory/phone_src/` anschauen.
+Aktuellster Stand liegt auf Branch **`claude/funny-meitner-971rjq`** (Repo `flemmi97/OpenMontage`); ältere Stände: `claude/serene-galileo-w11hgk`. Jeder Chat committet auf **seinen eigenen** Branch (steht in der System-Erinnerung).
+
+### PFLICHT-REGEL: Wissen zwischen Chats teilen (17.12.)
+- Chats teilen kein Gedächtnis. Das Repo ist das gemeinsame Gedächtnis.
+- **Vor jeder neuen Folge** (und beim Start): neuesten Stand holen (`git fetch origin <letzter Branch>` und die Dateien in `stickstories_memory/` übernehmen) und **MERKZETTEL.md lesen**.
+- **Jeden Fehler und jede Lehre sofort** in MERKZETTEL.md (bzw. Regeln hier) eintragen, **committen und pushen** – nicht erst am Ende.
+- Laufen mehrere Chats parallel: wichtige Lehren zusätzlich per `send_message` an die andere Sitzung schicken (nur als Hinweis).
 
 ---
 
@@ -12,8 +18,9 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 - Immer **auf Deutsch** antworten.
 - **Nie nach Secrets/API-Keys fragen**, Secrets nie lesen oder greppen. Die Keys spritzt der Proxy ein:
   - **Gemini TTS:** Header `x-goog-api-key: proxy-placeholder` (siehe `tools/tts.py`).
-  - **ElevenLabs:** `xi-api-key: proxy-placeholder` (für diese Serie aktuell nicht genutzt).
-- **Kostenpflichtiges immer vorher besprechen** (Higgsfield, Everygen, ElevenLabs-Credits usw.). Gemini-TTS über den Proxy ist freigegeben und wird ohne Rückfrage genutzt.
+  - **ElevenLabs:** `xi-api-key: proxy-placeholder` – **Kanalstimme**, siehe Abschnitt 4. Host immer `api.elevenlabs.io` (api.us.elevenlabs.io blockt der Proxy).
+- **Kostenpflichtiges immer vorher besprechen** (Higgsfield, Everygen usw.). ElevenLabs-TTS mit der Kanalstimme F1 für eine freigegebene Folge ist freigegeben (≈ 2000–3500 Zeichen pro Folge; Stand 17.12. ca. 115.000 übrig, Creator-Abo). Neue Stimmen/Voice-Design vorher fragen.
+- **Keine fremden Stimmen klonen** – nur den Klang annähern (Voice Design per Beschreibung).
 - Löschen: **nur eigene Temp-Dateien**.
 - „Mach keine Fehler“: keine QA-Abkürzungen. **Jede Einstellung als Standbild prüfen**, bevor der Nutzer etwas sieht.
 
@@ -62,14 +69,17 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 | Ep1 „life battery“ | town_… (TownEp1.tsx) | fertig |
 | Town Full (Akku-Story, 1 Video) | TownFull.tsx | fertig, mit Musik |
 | **Superpower – „except me“** | `superpower_FINAL_mit_musik.mp4` (114 s, 39 MB), `superpower_cover.jpg`, `superpower_tiktok_text.txt` | **fertig geliefert** 16.12. |
-| **Monster – „the 3 AM monster“** | wird final gerendert → `monster_FINAL_mit_musik.mp4` | Skript v2 freigegeben, Monster-Look freigegeben („Alles gut, schnell rendern“) |
+| **Monster – „the 3 AM monster“** | im alten Chat gemacht | **online** (17.12.), YouTube-Texte geliefert |
+| **Price Tag** | PriceTag.tsx | **online** (17.12.) |
+| **The dog who wouldn't talk** | Dog.tsx, DogWords.ts; Ausgabe `ausgabe/dog/` (gitignored) | Puck-Fassung geliefert, Nutzer: Stimme „schrecklich“ → **mit F1 neu vertont (17.12.), 98,3 s, Render + Frame-Check im Chat funny-meitner**; Texte in `dog/` |
+| TikTok-Story-Bild | `stickstories_memory/kanal/stories/` | „2 NEW VIDEOS“ (Monster + Price Tag) geliefert |
 
 - **Skript Monster v2:** `monster_3am_skript_v2.txt`.
   - Regel: Um 3 Uhr wählt das Monster ein Haus. Leo bricht alle 3 Regeln.
   - Twist: Das Monster schaut **an ihm vorbei**, die Familie am Tisch ist schon ersetzt („they had already moved in“).
-  - Schluss: „Leo… close the door.“ + „PART 2?“
+  - Schluss: „Leo… close the door.“ (alt: „PART 2?“ – **gilt nicht mehr**: keine Parts, kein „Part 2?“; Geschichten enden oder bleiben offen.)
   - Der Nutzer hat v1 (weinender imaginärer Freund) **abgelehnt**: Ein solcher Twist nimmt die Spannung raus.
-- **Offene Ideen:** Part 2 vom Monster. Neue Ideen müssen **sofort catchen**: nicht langweilig, ausgefallen, gerne Horror/Monster mit Spannung.
+- **Offene Ideen:** keine Parts mehr. Neue Ideen müssen **sofort catchen**: nicht langweilig, ausgefallen, gerne Horror/Monster mit Spannung.
 
 ---
 
@@ -228,8 +238,7 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 ---
 
 ## 8. Offene Punkte
-- Monster-Folge final liefern:
-  - `monster_FINAL_mit_musik.mp4` + Cover + TikTok-Text (.txt + Codeblock)
-  - Posting-Erinnerungen: kein Standort, max. 5 Hashtags, KI = Ja, „Nein, nicht speziell für Kinder“
-- Neue Folge: Ideen vorschlagen, die sofort catchen (Horror/Monster läuft gut; Part 2 vom Monster naheliegend).
-- Kanalname noch offen (`tiktok_kanal_setup.txt`).
+- Bei jeder Lieferung: Video + Cover + TikTok-Text (.txt + Codeblock) + YouTube-Text. Posting-Erinnerungen: kein Standort, max. 5 Hashtags, keinen Sound hinzufügen, KI = Ja, „Nein, nicht speziell für Kinder“; YouTube: „nicht speziell für Kinder“, „Veränderte/synthetische Inhalte: Ja“.
+- Dog-Folge mit F1-Stimme: falls im alten Chat nicht mehr geliefert → aus `dog/audio_f1/vo.wav` + `DogWords.ts` (phone_src) neu mischen/rendern (SFX: `dog/dog_sfx.py`, Musik-Mix siehe Abschnitt 5), voller Frame-Check, Handy-Datei ≤45 MB, Cover = Frame 58 („MINE“).
+- Neue Folge: Ideen vorschlagen, die sofort catchen (Horror/Monster läuft gut). **Keine Parts.**
+- Kanalname: **Bit Stories** (erledigt). Kanal-Held: rothaariger Junge mit Stachelfrisur im blauen Hoodie (Details `stickstories_memory/TOWN_LEARNINGS.md`).
