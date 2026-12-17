@@ -88,7 +88,17 @@ Weitere Eckdaten:
 
 ---
 
-## 4. Stimme (vom Nutzer gewählt: **„3 fenrir“**)
+## 4. KANALSTIMME (ab 17.12., vom Nutzer gewählt, für ALLE Videos): ElevenLabs „BitStories Narrator F1“
+- voice_id **IhTlASVT3TOQ9vhIjCLs** (eigene Voice-Design-Stimme, kein Klon; Basis B2 REJODMANg9L6KRRgnwyv, Remix „etwas tiefere Grundhöhe, aufgeregt erzählt“).
+- Modell `eleven_multilingual_v2`, Settings: stability 0.5, similarity 0.8, style 0.0, speaker_boost, **speed 1.2** (= Nutzer-Favorit „01 F1 schnell ruhig“).
+- Aufruf: `python3 tools/el_tts.py <i> r_<i>.mp3` im Ordner mit t0.txt…tN.txt (previous_text/next_text automatisch).
+- **NIE nachträglich pitchen oder per rubberband strecken** → klingt metallisch/robotisch (Nutzer-Feedback). Erlaubt: silenceremove, Pausen kürzen (squeeze.py -40 0.22), highpass 80, acompressor, loudnorm.
+- Kette: je Absatz silenceremove + apad 0.3 → concat → squeeze → `highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5` 48 kHz → vo.wav.
+- Takes mit Whisper **large-v3** prüfen (small/medium verhören sich bei „dogs just“ usw.); fehlerhafte Absätze neu erzeugen (nicht deterministisch). Wort-Timings auch mit large-v3.
+- Kosten: ElevenLabs-Credits ≈ Zeichenzahl (Folge ≈ 2000 + Nachtakes). Nutzer hat F1 für den Kanal freigegeben.
+- ~4,0 Wörter/s, Median ~200 Hz.
+
+## 4b. (VERALTET) Gemini-Stimme „3 fenrir“
 - **Modell:** Gemini TTS `gemini-3.8-flash-tts`, Stimme **Fenrir**.
 - **Style-Prompts:**
   - `tools/voice_style_fenrir_energetic.txt`: energetischer 14-jähriger Junge, für lustige Folgen.

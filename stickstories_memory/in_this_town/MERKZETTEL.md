@@ -119,3 +119,5 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - User: natürliche Grundhöhe etwas tiefer (nicht per Pitch-Edit). Runde 4: Remix E/F von B_2 („slightly lower natural pitch, keep excited delivery“) → 188–211 Hz, Spanne 151–193. Ausgabe ausgabe/stimmen/voice_design3/. Nur tempo ×1.3, keine Tonhöhe editiert.
 - User: Runde 4 „robotisch/metallisch“ → Ursache: rubberband-Tempo-Streckung (Phase-Vocoder). REGEL: Stimme NIE nachträglich strecken/pitchen; Tempo über ElevenLabs voice_settings.speed (max 1.2) einbauen.
 - F_1/F_2 gespeichert: „BitStories Narrator F1“ IhTlASVT3TOQ9vhIjCLs, „F2“ 4OyBIwpp1oTX0pd7iSd7. TTS eleven_multilingual_v2, speed 1.2 → 4,0–4,2 W/s (synelite 3,4–3,6); speed 1.1 = Variante „mittel“. Runde 5 unbearbeitet in ausgabe/stimmen/voice_design4/ (Script itt/vd/tts.py).
+
+- **17.12. KANALSTIMME = ElevenLabs F1 (IhTlASVT3TOQ9vhIjCLs), Nutzer: „generell die jetzt für den Kanal nutzen“.** tools/el_tts.py, Übergabe Abschnitt 4. Dog-Folge damit neu vertont: Absatz 5 („Then why“→„And why“) und 6 („his“) nachgeneriert, Absatz 2 „dogs“ per Zischlaut-Analyse bestätigt. 98,3 s.
