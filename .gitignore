@@ -116,3 +116,6 @@ pytest-of-*/
 
 # GFPGAN/facexlib download face-detection weights to ./gfpgan/weights at runtime
 gfpgan/
+
+# Fertige Videos/Ausgaben (zu groß fürs Repo; werden direkt geliefert)
+ausgabe/
