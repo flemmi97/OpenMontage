@@ -402,7 +402,7 @@ export const DogEp: React.FC<{ still?: number }> = ({ still }) => {
     <Bubble f={f} a={W(25)} b={W(29) - 3} txt="She had THREE cookies!" x={640} top={760} />
     <Bubble f={f} a={W(36)} b={W(45) - 3} txt="BALL! BALL! BALL!" x={600} top={820} />
     <Bubble f={f} a={W(47)} b={W(57) - 3} txt="My fellow citizens…" x={540} top={560} />
-    <Bubble f={f} a={W(68)} b={W(71) - 2} txt="Say something!" x={540} top={860} /><Bubble f={f} a={W(73)} b={W(75) - 2} txt="Say something!!" x={540} top={860} /><Bubble f={f} a={W(79)} b={W(81) - 2} txt="SAY SOMETHING!!!" x={540} top={860} fs={66} />
+    <Bubble f={f} a={W(68)} b={W(71) - 3} txt="Say something!" x={540} top={860} /><Bubble f={f} a={W(73)} b={W(75) - 3} txt="Say something!!" x={540} top={860} /><Bubble f={f} a={W(79)} b={W(81) - 3} txt="SAY SOMETHING!!!" x={540} top={860} fs={66} />
     <Bubble f={f} a={W(96)} b={W(105) - 3} txt="psst… weird dog." x={400} top={480} />
     <Bubble f={f} a={W(147)} b={W(152) - 3} txt="Oh mail, oh mail…" x={600} top={560} />
     <Bubble f={f} a={W(154)} b={W(157) - 3} txt="Bob wears a WIG!" x={600} top={560} />
@@ -410,7 +410,7 @@ export const DogEp: React.FC<{ still?: number }> = ({ still }) => {
     <Bubble f={f} a={W(249)} b={W(252) - 3} txt="He's lazy." x={560} top={660} /><Bubble f={f} a={W(254)} b={W(259) - 3} txt="She cheats at bingo." x={620} top={660} /><Bubble f={f} a={W(262)} b={W(270) - 3} txt="Boring. I wrote them." x={600} top={520} />
     <Bubble f={f} a={W(298)} b={W(306) - 3} txt={"Max is the best\nhuman in this town."} x={540} top={430} fs={56} />
     <Bubble f={f} a={W(312)} b={W(318) - 3} txt={"He shares his\nsandwich with me."} x={540} top={520} fs={54} /><Bubble f={f} a={W(321)} b={W(328) - 3} txt={"She sings to me\nwhen it storms."} x={540} top={520} fs={54} />
-    <Bubble f={f} a={W(350)} b={W(353) - 2} txt="Say something!" x={420} top={250} />
+    <Bubble f={f} a={W(350)} b={W(353) - 3} txt="Say something!" x={420} top={250} />
     {flash(W(215), "#FFFFFF", 6, 0.35)}{flash(W(298), "#FFE08A", 8, 0.35)}
     {ok ? <Word f={f} k={k} /> : null}
     {cut ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.08)" }} /> : null}
