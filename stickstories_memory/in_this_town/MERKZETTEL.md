@@ -108,3 +108,9 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Runde 2: asetrate k=1.3 (leichte Formant-Verschiebung) + rubberband pitch formant=preserved, Ziel ~240 Hz → Centroid 1700–2350.
 - Erkenntnis: Pitch/Formant allein trifft synelite nicht (Spektral-Abstand ~3× größer als synelite-Clips untereinander) – Grundstimme muss passen → ElevenLabs Voice Design (Beschreibung, kein Klonen) als nächster Weg.
 - ElevenLabs-Preview-Host api.us.elevenlabs.io blockiert → api.elevenlabs.io nutzen.
+
+## Voice Design (17.12.)
+- Endpoint POST https://api.elevenlabs.io/v1/text-to-voice/design, model eleven_multilingual_ttv_v2, liefert 3 Previews (audio_base_64 + generated_voice_id). Script: scratch itt/vd/req.py.
+- BLOCKIERT: Beschreibungen mit Altersangabe Minderjähriger („14 years old“) oder „boyish“ → immer „young adult male, high-pitched, youthful“ schreiben.
+- synelite gemessen: ~3,4–3,6 Wörter/s, große Tonhöhen-Spanne (160–205 Hz Spanne), Helligkeit ~2050–2250. Voice-Design-Previews sprechen nur 2,5–2,8 W/s, Spanne 50–130 → Tempo ×1,3 nötig; mehr Ausdruck per Prompt fordern.
+- Runde 1: A_0..B_2 (IDs A: BHuwFoJ7Youh6bSIr6Yv, xoNYfzRkzGiGL3jCgzSB, zfvDWMTHWL6fOBL7K9n1; B: 4rvNcZrWUDZ9Jrpi9Wg6, UuUH2qXC8IydVegUntut, REJODMANg9L6KRRgnwyv). Previews noch nicht gespeichert (save nötig vor Nutzung).
