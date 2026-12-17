@@ -418,3 +418,5 @@ export const DogEp: React.FC<{ still?: number }> = ({ still }) => {
   </AbsoluteFill>);
 };
 export const DogCover: React.FC = () => <DogEp still={W(5)} />;
+export { makeDog, dpose };
+export type { DLook, DExpr, DP };

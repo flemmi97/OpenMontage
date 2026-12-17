@@ -155,3 +155,11 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - 17.12. funny-meitner: 5 neue Ideen nach Analyse-Aufbau → `ideen/ideen_2025-12-17_b.txt` (Geld=Größe, Wetter=Laune, Schlaf verkaufen, 10 s zurückspulen, Lügen werden wahr). Likes-Kommentar-Video später, wenn mehr Kommentare da sind. | wartet auf Wahl
 - 17.12. funny-meitner: Nutzer wählt Idee 5 „Every lie becomes real“. Skript v1 (433 Wörter ≈ 130 s bei ~3,3 W/s) → `lies/lies_skript_v1.txt`. Wendung: Monster aus allen Lügen der Stadt wächst bei jeder Lüge, schrumpft bei Wahrheit; Max (kann nicht lügen) beginnt. | wartet auf Freigabe
 - 17.12. funny-meitner: Skript v1 freigegeben. VO F1 mit **speed 1.15** (1.05 ergab 143 s ≈ 3,0 W/s = zu lang) → 9 Absätze, alle large-v3 = Text; squeeze keep 0.3 → 124,5 s, 433 Wörter ≈ 3,5 W/s. Ein-Wort-Absatz „…okay.“ an t7 gehängt (sonst klingt er abgehackt). Audio → `lies/audio_f1/`. | Szenen in Arbeit
+- 17.12. funny-meitner (Lies-Szenen): `Lies.tsx` mit 105 Einstellungen (≈1,2 s/Schnitt), eigenes Lügen-Monster (Kasten-Körper mit Lügen-Wörter-Textur, Garagentor-Zähne, Größe per Keyframes `msc(f)`), BigNum-Zahlen (40 KG, 47×, 5,000,000, 30 YEARS, BIGGER/SMALLER), Denkblasen (gestrichelt). QA-Standbilder pro Einstellung (Mitte) in 3 Runden. Lehren:
+  - **Kamera nie hinter die Häuserreihe** (z ≈ ±7…12 bei buildWorld) – Luftaufnahmen über der Straße (z≈0) machen.
+  - **Hochformat: horizontale Sicht ist nur ~0,41 × Abstand (fov 40)** → riesige Köpfe brauchen ~7–8× Monster-Skala Abstand, sonst nur Auge im Bild.
+  - Brauen-Vorzeichen prüfen: „angry“ = innere Enden runter (bei mir zuerst vertauscht → Monster sah traurig aus).
+  - Innenraum „Schlafzimmer“ bei x=200 renderte nur Nebel/Fläche (Ursache unklar) → Szene stattdessen draußen nachts gedreht. Bei neuen Räumen immer erst ein Still von außen (Kamera weit weg) prüfen.
+  - Figur mit Rücken zur Kamera (Oma GRAN) erst im Still bemerkt → bei Zwei-Personen-Szenen Blickrichtung (ry) vs. Kamera prüfen.
+  - Sitzende Rigs behalten Stehhöhe (Kopf ~2,15) → Kamera-Ziel auf Kopfhöhe, nicht Sitzhöhe.
+  - SFX `lies/lies_sfx.py` (liest LiesWords.ts direkt), Musik 0,24 + Sidechain, −15,9 LUFS.
