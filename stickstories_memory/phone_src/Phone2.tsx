@@ -249,7 +249,7 @@ export const PhoneEp2: React.FC<{ n: number; still?: number }> = ({ n, still }) 
   </AbsoluteFill>);
 };
 export const PhoneEp2TT: React.FC = () => <PhoneEp2 n={8} />;
-export const PhoneEp2YT: React.FC = () => <PhoneEp2 n={57} />;
+export const PhoneEp2YT: React.FC = () => <PhoneEp2 n={61} />;
 export const PhoneEp2CoverTT: React.FC = () => <PhoneEp2 n={8} still={20} />;
-export const PhoneEp2CoverYT: React.FC = () => <PhoneEp2 n={57} still={20} />;
+export const PhoneEp2CoverYT: React.FC = () => <PhoneEp2 n={61} still={20} />;
 export { SCARF as _S };

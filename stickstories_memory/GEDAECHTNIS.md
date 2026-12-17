@@ -169,8 +169,8 @@ Was jetzt Standard ist (v2, Phone.tsx):
 - KI-Kennzeichnung bei diesem Video: JA (KI-Stimme).
 - Audio: projects/phone/assets/thermo_vo_final.wav + thermo_mix3.wav (nur Container).
 
-## 18. "trapped in your phone" ep2 – Notifications (15.12.2026, Vorschau – wartet auf "Ja")
-- Code: phone_src/Phone2.tsx (PH2_T=1300, PhoneEp2TT n=8 Follower / PhoneEp2YT n=57), nutzt Exporte aus Phone.tsx. SFX: scripts/phone2/phone2_sfx.py (tt|yt).
+## 18. "trapped in your phone" ep2 – Notifications (FINAL 17.12.2026: TT 8, YT 61 Follower)
+- Code: phone_src/Phone2.tsx (PH2_T=1300, PhoneEp2TT n=8 Follower / PhoneEp2YT n=61), nutzt Exporte aus Phone.tsx. SFX: scripts/phone2/phone2_sfx.py (tt|yt).
 - Lehren: Arm-Übergänge mit arc() seitlich AUSSEN herumführen; in der Hocke folgen die Hände der Hüfte (sonst T-Rex); Texte so kürzen, dass Lesezeit-Regel passt; Figur darf Schloss/Requisit nicht verdecken.
 
 ## 19. Neue Serie "In this town…" (Roblox-artiger Blockwelt-Trend, eigener Stil) – 15.12.2026
