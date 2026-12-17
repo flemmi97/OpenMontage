@@ -6,8 +6,10 @@ Stand: 17.12.2026, geschrieben vom Chat `funny-meitner`.
 
 ```
 Wir machen die TikTok/YouTube-Serie „In this town…“ (Kanal Bit Stories). Antworte immer auf Deutsch.
-Hole zuerst den neuesten Stand: git fetch origin claude/funny-meitner-971rjq und übernimm den Ordner
-stickstories_memory/ von dort in deinen Branch (git checkout FETCH_HEAD -- stickstories_memory).
+Hole zuerst den neuesten Stand: git fetch origin claude/funny-meitner-971rjq (bzw. den neuesten Branch
+eines anderen Chats). Übernimm daraus nur stickstories_memory/ – aber NIE blind überschreiben:
+erst git diff --numstat HEAD FETCH_HEAD -- stickstories_memory ansehen, nur Dateien übernehmen,
+die der andere Chat geändert hat, und MERKZETTEL.md zusammenführen (beide Einträge behalten).
 Lies dann stickstories_memory/in_this_town/START_NEUER_CHAT.md, danach komplett
 UEBERGABE_IN_THIS_TOWN.md und MERKZETTEL.md im selben Ordner. Halte dich an alle Regeln dort.
 Fang erst danach mit meiner Aufgabe an.
@@ -17,6 +19,7 @@ Fang erst danach mit meiner Aufgabe an.
 
 **Pflicht-Regel Wissen teilen**
 - Chats teilen kein Gedächtnis, das Repo ist das gemeinsame Gedächtnis.
+- Stand eines anderen Chats holen: `git fetch origin <Branch>`, dann `git diff --numstat HEAD FETCH_HEAD -- stickstories_memory`, nur dessen geänderte Dateien übernehmen (`git checkout FETCH_HEAD -- <datei>`), MERKZETTEL zusammenführen. **Nie** `git checkout FETCH_HEAD -- stickstories_memory` (löscht eigene Arbeit, Hinweis Chat blissful-cerf 17.12.).
 - Vor jeder Folge den neuesten Stand holen und den MERKZETTEL lesen.
 - Jeden Fehler und jede Lehre sofort eintragen, committen und pushen.
 
@@ -38,7 +41,7 @@ Fang erst danach mit meiner Aufgabe an.
 
 **Qualität**
 - Kein Low-Res-Vorschaurender, direkt voll rendern.
-- Danach jeden Frame prüfen: Kontaktbögen plus `framecheck.py`.
+- Danach jeden Frame prüfen: Kontaktbögen plus `framecheck.py` (liegt in `tools/` auf Branch `claude/blissful-cerf-ua0gyn`, dazu `qa_stills.mjs`).
 - Das Transkript gegen die Untertitel abgleichen.
 - Erst dann liefern.
 

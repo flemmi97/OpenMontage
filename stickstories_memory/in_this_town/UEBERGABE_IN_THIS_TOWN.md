@@ -6,7 +6,7 @@ Aktuellster Stand liegt auf Branch **`claude/funny-meitner-971rjq`** (Repo `flem
 
 ### PFLICHT-REGEL: Wissen zwischen Chats teilen (17.12.)
 - Chats teilen kein Gedächtnis. Das Repo ist das gemeinsame Gedächtnis.
-- **Vor jeder neuen Folge** (und beim Start): neuesten Stand holen (`git fetch origin <letzter Branch>` und die Dateien in `stickstories_memory/` übernehmen) und **MERKZETTEL.md lesen**.
+- **Vor jeder neuen Folge** (und beim Start): neuesten Stand holen (`git fetch origin <letzter Branch>`, `git diff --numstat HEAD FETCH_HEAD -- stickstories_memory`, nur die vom anderen Chat geänderten Dateien übernehmen, MERKZETTEL zusammenführen – **nie** den ganzen Ordner per checkout überschreiben) und **MERKZETTEL.md lesen**.
 - **Jeden Fehler und jede Lehre sofort** in MERKZETTEL.md (bzw. Regeln hier) eintragen, **committen und pushen** – nicht erst am Ende.
 - Laufen mehrere Chats parallel: wichtige Lehren zusätzlich per `send_message` an die andere Sitzung schicken (nur als Hinweis).
 
