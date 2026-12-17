@@ -428,4 +428,4 @@ export const HussEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, c
     {f >= END0 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
-export const HussCover: React.FC = () => <HussEp still={2552} cover />;
+export const HussCover: React.FC = () => <HussEp still={2543} cover />;
