@@ -19,6 +19,7 @@ Branch: `claude/serene-galileo-w11hgk` (Repo `flemmi97/OpenMontage`).
 
 ### Ablauf und Freigaben
 - **NEU (17.12.): Immer direkt voll (final) rendern** – keine Low-Res-Vorschau mehr abwarten. Vorher trotzdem jede Einstellung als Standbild prüfen. Danach fertiges Video + Vorschaubild schicken.
+- **NEU (17.12.): Jeden einzelnen Frame prüfen** – nach dem Render: alle Frames als Kontaktbögen ansehen (48 Frames pro Bogen) + automatische Prüfung jedes Frames (schwarz/leer, Flackern, Kamera in Objekt = große einfarbige Fläche, Sprünge) + Ton-Transkript gegen Untertitel. Erst danach an den Nutzer schicken.
   - Ausnahme: Sagt der Nutzer ausdrücklich „schnell rendern“ / „final rendern“, direkt final rendern.
 - Skript-Freigabe: erst Ideen (3–5), dann Skript als Text + .txt, dann auf „passt / mach die Folge“ warten.
 - **Commit & Push** auf den oben genannten Branch ist erlaubt (Quellen nach `stickstories_memory/…`).
