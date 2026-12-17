@@ -124,7 +124,7 @@ const makeEye = (): EyeT => { const g = new THREE.Group();
   const ring = new THREE.Mesh(new THREE.TorusGeometry(5.4, 0.9, 10, 32), M("#3F5446", 0.9)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.2; g.add(ring);
   const ball = new THREE.Mesh(new THREE.SphereGeometry(5, 32, 20), M("#F4F1E6", 0.35)); ball.position.y = -1.6; g.add(ball);
   const pupil = new THREE.Group(); pupil.position.y = -1.6; g.add(pupil); const ir = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.3, 28), new THREE.MeshStandardMaterial({ color: "#E0A81E", roughness: 0.4, emissive: "#8A5A00", emissiveIntensity: 0.6 })); ir.rotation.x = Math.PI / 2; ir.position.z = 4.85; pupil.add(ir);
-  const pu = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.6, 0.32), M("#111114", 0.3)); pu.position.z = 5.0; pupil.add(pu); const hl = new THREE.Mesh(new THREE.CircleGeometry(0.5, 12), new THREE.MeshBasicMaterial({ color: "#FFFFFF" })); hl.position.set(-0.8, 0.8, 5.2); pupil.add(hl);
+  const pu = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.6, 0.32), new THREE.MeshBasicMaterial({ color: "#0E0E12" })); pu.position.z = 5.0; pupil.add(pu); const hl = new THREE.Mesh(new THREE.CircleGeometry(0.5, 12), new THREE.MeshBasicMaterial({ color: "#FFFFFF" })); hl.position.set(-0.8, 0.8, 5.2); pupil.add(hl);
   const lid = new THREE.Mesh(new THREE.SphereGeometry(5.35, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), hideM(2)); lid.position.y = -1.6; lid.castShadow = true; g.add(lid);
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.receiveShadow = true; }); return { g, lid, pupil }; };
 // open: 0 closed .. 1 open ; look: yaw (around y) and pitch (up from horizontal)
@@ -501,4 +501,4 @@ export const MBEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cov
     {f >= END0 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
-export const MBCover: React.FC = () => <MBEp still={W(357)} cover />;
+export const MBCover: React.FC = () => <MBEp still={2300} cover />;
