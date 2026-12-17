@@ -398,6 +398,7 @@ const stage = (c: Ctx): { cam: Cam; env: Env } => {
   else if (!IS(k, "DID", "NIGHT", "WAITS", "FIRST", "END", "HEAD", "CRAWL", "T10", "NOPLAN", "GOOD", "YAWNED", "BIGYAWN", "HEAVY", "SHOOK", "NOTLAKE")) eyeT(eyeOpenAt(f), -0.95, 0.5);
   poseEye(X.eye2, eyeOpenAt(f), 0.3, 0.5);
   X.farLand.position.set(0, farYAt(f), 0); X.farSea.position.set(seaXAt(f), farYAt(f) + 0.1, 0); X.clouds.position.y = 0;
+  const clr = IS(k, "BED", "ROOM", "CAGE"); X.clouds.children.forEach((c) => { c.visible = !clr || c.position.distanceTo(cam.p) > 45; });
   return { cam, env };
 };
 

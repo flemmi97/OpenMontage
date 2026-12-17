@@ -73,6 +73,7 @@ Aktuellster Stand liegt auf Branch **`claude/funny-meitner-971rjq`** (Repo `flem
 | **Price Tag** | PriceTag.tsx | **online** (17.12.) |
 | **The dog who wouldn't talk** | Dog.tsx, DogWords.ts; Ausgabe `ausgabe/dog/` (gitignored) | Puck-Fassung geliefert, Nutzer: Stimme „schrecklich“ → **mit F1 neu vertont (17.12.), 98,3 s, Render + Frame-Check im Chat funny-meitner**; Texte in `dog/` |
 | **Every lie becomes real** | Lies.tsx, LiesWords.ts (phone_src); Ausgabe `ausgabe/lies/` (gitignored): `every_lie_becomes_real_handy.mp4` (126,07 s, 43,1 MB), Cover, TikTok/YouTube-Text | **geliefert** 17.12. (funny-meitner) |
+| **Town on a sleeping monster** (Monster-Rücken) | MB.tsx, MBWords.ts (phone_src); Ausgabe `ausgabe/monster_back/` (gitignored): `town_on_a_sleeping_monster_handy.mp4` (122,93 s, 42,3 MB), Cover, Texte; Skript/SFX/Texte in `in_this_town/monster_back/` | **geliefert** 17.12. (funny-meitner) |
 | TikTok-Story-Bild | `stickstories_memory/kanal/stories/` | „2 NEW VIDEOS“ (Monster + Price Tag) geliefert |
 
 - **Skript Monster v2:** `monster_3am_skript_v2.txt`.
@@ -220,6 +221,8 @@ python3 tools/meta.py <vm.tiktok.com-Link>
   - Gesicht 1,8–2,4 m, halbnah 3,5–4 m, zwei Figuren ≥ 5–6 m.
   - Immer auf die Körpermitte zielen, nie auf die Füße. Das Rig ist ~2,5 m hoch, das Gesicht liegt bei root.y + 2,17.
   - Kamera nie in Wänden, Köpfen oder zwischen sitzenden Figuren. Nichts darf vor dem Motiv stehen (Bäume, Masten, Seil).
+- **Schwarze Flächen** (Pupillen, Löcher): `MeshBasicMaterial`, nie Standard-Material mit niedriger roughness (spiegelt die Umgebung → beige).
+- **Wolken/Transparentes:** Kamera nie durch Wolken fahren lassen (grauer Schleier); Einzelframe-Flackern per Ausreißer-Scan suchen.
 - **Gesichter:**
   - Keine Eyeliner-Flügel.
   - Nie Expression `"none"` (Figur ohne Gesicht).
