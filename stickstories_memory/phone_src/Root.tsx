@@ -10,6 +10,7 @@ import { PriceTag, PriceTagCover, PRICE_T } from "./PriceTag";
 import { DogEp, DogCover, DOG_T } from "./Dog";
 import { LikesEp, LikesCover, LIKES_T } from "./Likes";
 import { HussEp, HussCover, HUSS_T } from "./Huss";
+import { DragonEp, DragonCover, DRAGON_T } from "./Dragon";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { TownTest, TownCover, TOWN_T } from "./Town";
 export const Root: React.FC = () => (<>
@@ -35,5 +36,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Likes" component={LikesEp} durationInFrames={LIKES_T} fps={30} width={1080} height={1920} />
   <Composition id="LikesCover" component={LikesCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Huss" component={HussEp} durationInFrames={HUSS_T} fps={30} width={1080} height={1920} />
+  <Composition id="Dragon" component={DragonEp} durationInFrames={DRAGON_T} fps={30} width={1080} height={1920} />
+  <Composition id="DragonCover" component={DragonCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HussCover" component={HussCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);
