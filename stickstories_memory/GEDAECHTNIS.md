@@ -179,3 +179,10 @@ Was jetzt Standard ist (v2, Phone.tsx):
 - Code: phone_src/Town.tsx (Stiltest 15 s + gemeinsame Helfer: Block-Rig makeRig/pose mit Gesichts-Canvas, Akku-Sprites batTex, Grau-Ausbreitungs-Shader grayify/GU, Welt buildWorld), phone_src/TownEp1.tsx (Folge 1 "life battery", 102 s, Shotliste SH, stage()), TownEp1Words.ts (Whisper-Wortzeiten in Frames). SFX: scripts/town/*.py.
 - Lehren Hochformat-3D: horizontales Sichtfeld ist nur ~24° (fov 40) → zwei Figuren nebeneinander brauchen ≥5–6 m Kameraabstand; Kamera nie zwischen sitzende Figuren stellen (steckt sonst in Köpfen); immer JEDE Einstellung als Standbild prüfen. Akku-Sprites über Köpfen kollidieren mit Untertiteln → Untertitel bei y≈1150, bei Gesichts-Close-ups oben (430) bzw. zwischen Akku und Gesicht.
 - KI-Kennzeichnung: JA (KI-Stimme). Keine Roblox-Logos/Assets, kein #roblox.
+
+## 20. Einzelvideo "don't scroll." (17.12.2026, FINAL)
+- 40 s, Loop-Ende (letztes Bild = Hook-Pose). Strichmännchen auf Kante, Daumen wischt, Jonglieren/BONK, Keks, Ein-Hand-Hängen, "…you stayed.", Herz, "oh no—".
+- Code: remotion-composer/projects/phone/DontScroll.tsx (Comp DontScroll, DontScrollCover = still 820). Kopie in phone_src/.
+- SFX: scripts/phone/ds_sfx.py (braucht sfxlib.py + Helfer aus phone3_sfx). Nur SFX, Musik legt der User drunter. KI = Nein.
+- Output: youtube_own_music/dont_scroll_FINAL.mp4, dont_scroll_cover.jpg, dont_scroll_texte.txt
+- Phone Ep3 "1% battery" (Phone3.tsx) ist gebaut + Vorschau, aber geparkt (User wollte erst etwas ohne Follower-Gaining).

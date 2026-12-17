@@ -10,6 +10,8 @@ import { TownFull, TownFullCover, TownAvatar, FULL_T } from "./TownFull";
 import { Super, SuperCover, SUPER_T } from "./Super";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { TownTest, TownCover, TOWN_T } from "./Town";
+import { DontScroll, DontScrollCover, DS_T } from "./DontScroll";
+import { PhoneEp3TT, PhoneEp3YT, PhoneEp3CoverTT, PhoneEp3CoverYT, PH3_T } from "./Phone3";
 import { PhoneEp2TT, PhoneEp2YT, PhoneEp2CoverTT, PhoneEp2CoverYT, PH2_T } from "./Phone2";
 export const Root: React.FC = () => (<>
   <Composition id="Phone1" component={PhoneEp1} durationInFrames={PH1_T} fps={30} width={1080} height={1920} />
@@ -22,6 +24,12 @@ export const Root: React.FC = () => (<>
   <Composition id="ThermoCover" component={ThermoCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Phone2TT" component={PhoneEp2TT} durationInFrames={PH2_T} fps={30} width={1080} height={1920} />
   <Composition id="Phone2YT" component={PhoneEp2YT} durationInFrames={PH2_T} fps={30} width={1080} height={1920} />
+  <Composition id="DontScroll" component={DontScroll} durationInFrames={DS_T} fps={30} width={1080} height={1920} />
+  <Composition id="DontScrollCover" component={DontScrollCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Phone3TT" component={PhoneEp3TT} durationInFrames={PH3_T} fps={30} width={1080} height={1920} />
+  <Composition id="Phone3YT" component={PhoneEp3YT} durationInFrames={PH3_T} fps={30} width={1080} height={1920} />
+  <Composition id="Phone3CoverTT" component={PhoneEp3CoverTT} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Phone3CoverYT" component={PhoneEp3CoverYT} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Phone2CoverTT" component={PhoneEp2CoverTT} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Phone2CoverYT" component={PhoneEp2CoverYT} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="TownTest" component={TownTest} durationInFrames={TOWN_T} fps={30} width={1080} height={1920} />
