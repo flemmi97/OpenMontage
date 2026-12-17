@@ -344,7 +344,7 @@ const stage = (c: Ctx): St => {
     cam = CL(C(40, 2.6, 2.2, 40.5, 2.3, -5.5), C(40.3, 2.5, 1.6, 40.5, 2.3, -5.5), ease(u)); cam.fov = 58; }
   else if (k === "WALK") { const x = 8 + u * 20; show(max, { x, z: 4.3, ry: Math.PI / 2, ph: f * 0.38, A: 0.7, expr: v === 1 ? "tired" : "happy" }); poseC(ch, f, { x: x - 1.5, y: 0.22 + Math.abs(Math.sin(f * 0.38)) * 0.12, z: 4.5, ry: Math.PI / 2 });
     poseD(D[6], f, { x: x + 14 - u * 30, y: 6.5, z: -1, ry: -Math.PI / 2, fly: f * 0.35 }); ride(D[6], R.n6, { expr: "grin" }); poseD(D[7], f, { x: x - 18 + u * 40, y: 8.5, z: 1.5, ry: Math.PI / 2, fly: f * 0.33 + 1 }); ride(D[7], R.n7, { expr: "happy" });
-    cam = v === 1 ? C(x + 4.5, 1.5, 7.6, x, 1.6, 4.0, 48) : v === 2 ? C(x - 3, 1.2, 1.0, x + 1, 2.6, 4.3, 54) : C(x + 1.2, 2.4, 9.6, x, 2.2, 3.0, 48); }
+    cam = v === 1 ? C(x + 3.6, 1.5, 0.2, x, 1.6, 4.3, 50) : v === 2 ? C(x - 3, 1.2, 1.0, x + 1, 2.6, 4.3, 54) : C(x + 1.0, 2.3, -0.4, x - 0.4, 1.8, 4.3, 50); }
   // ---------------- night: the giant bird
   else if (["NIGHT", "BIRD", "BIGGER", "BEAK", "SANG", "KEPT", "LOOKED", "SAW", "FLEW"].includes(k)) {
     const landed = f >= W(118) - 2; const sing = ["SANG", "KEPT"].includes(k) || (k === "BEAK" && f >= W(129));
@@ -434,6 +434,7 @@ const stage = (c: Ctx): St => {
     else if (k === "RAN") { const mid = ms.clone().lerp(hide, 0.5); cam = { p: P(mid, V3(-6.5, 0, 1.5), 1.8), l: mp.clone().setY(1.4), fov: 50 }; }
     else if (k === "WAKEUP") cam = C(mp.x + 0.6, 2.4, mp.z + 5.2, mp.x, 2.6, mp.z, 50);
     else if (k === "CHICKEN2") cam = C(mp.x + 1.2, 0.95, mp.z + 3.0, mp.x + 1.0, 0.75, mp.z + 0.6, 40);
+    else if (k === "IDEA" || k === "MORNING") cam = v === 1 ? C(mp.x - 0.9, 1.6, mp.z + 3.9, mp.x + 0.4, 1.2, mp.z + 0.3, 42) : C(mp.x + 0.9, 1.55, mp.z + 4.4, mp.x + 0.5, 1.15, mp.z + 0.3, 42);
     else cam = CU(mp.x, mp.z, 3.4, 0.6, 42, 1.65); }
   else if (["TOWER", "ARM", "MIC", "HOLD", "SCREAM", "CROW", "HEARD"].includes(k)) {
     const fl = 1; const recoil = k === "HEARD" ? ease(sm(0, 0.5, u)) : k === "CROW" ? ease(sm(W(274), W(274) + 12, f)) * 0.6 : 0;
@@ -485,7 +486,7 @@ const stage = (c: Ctx): St => {
       const ex = (d: number, y = 2.2, dx = 0) => C(mx + dx, y + 0.1, mz + d, mx + 0.25, 2.25, mz, 42);
       cam = k === "LAUGHS" ? CL(C(mx - 1, 3.2, 10.5, mx, 1.9, -1), C(mx - 0.6, 3.0, 9.8, mx, 1.9, -1), ease(u)) : k === "END" ? CL(ex(3.4), C(mx + 5, 8, 6.4, mx - 4, 6, -10, 58), ease(sm(0.1, 1, u))) : ex(k === "ASK" ? 3.8 : 3.4, 2.3, 0.2); } }
   // variant cameras
-  if (v === 1) { const d = cam.p.clone().sub(cam.l); cam = { p: cam.l.clone().add(d.multiplyScalar(0.72)), l: cam.l.clone(), fov: cam.fov - 2 }; }
+  if (v === 1 && !["WALK", "IDEA", "MORNING"].includes(k)) { const d = cam.p.clone().sub(cam.l); cam = { p: cam.l.clone().add(d.multiplyScalar(0.72)), l: cam.l.clone(), fov: cam.fov - 2 }; }
   else if (v === 2) { const d = cam.p.clone().sub(cam.l); d.applyAxisAngle(V3(0, 1, 0), 0.2); cam = { p: cam.l.clone().add(d.multiplyScalar(0.92)), l: cam.l.clone(), fov: cam.fov }; cam.p.y += 0.15; }
   return { cam, env, shake };
 };
@@ -573,9 +574,9 @@ export const DragonEp: React.FC<{ still?: number; cover?: boolean }> = ({ still,
     {cover ? null : <><Ask f={f} a={W(307)} b={DRAGON_T} /><DownArrow f={f} a={W(315)} b={END0 + 20} /></>}
     {flash(B0("BOOM") + 2, "#FFE9A0", 10, 0.6)}{flash(W(274), "#FFF6C0", 12, 0.7)}{flash(B0("CHICK") + 2, "#FFFFFF", 6, 0.35)}{flash(W(280), "#FFFFFF", 6, 0.25)}{flash(W(284), "#FFFFFF", 6, 0.25)}
     {ok && !cover ? <Word f={f} k={k} /> : null}
-    {cover ? <div style={{ position: "absolute", top: 120, left: 50, right: 50, textAlign: "center" }}><span style={{ display: "inline-block", fontFamily: CAPF, fontSize: 100, lineHeight: 1.08, color: "#FFD23A", WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,0.5)" }}>EVERYONE HAS<br />A DRAGON…<br />EXCEPT ME</span></div> : null}
+    {cover ? <div style={{ position: "absolute", top: 1330, left: 50, right: 50, textAlign: "center" }}><span style={{ display: "inline-block", fontFamily: CAPF, fontSize: 100, lineHeight: 1.08, color: "#FFD23A", WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,0.5)" }}>EVERYONE HAS<br />A DRAGON…<br />EXCEPT ME</span></div> : null}
     {cut && !cover ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.08)" }} /> : null}
     {f >= END0 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
-export const DragonCover: React.FC = () => <DragonEp still={2600} cover />;
+export const DragonCover: React.FC = () => <DragonEp still={2962} cover />;

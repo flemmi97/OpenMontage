@@ -74,6 +74,7 @@ Aktuellster Stand liegt auf Branch **`claude/funny-meitner-971rjq`** (Repo `flem
 | **The dog who wouldn't talk** | Dog.tsx, DogWords.ts; Ausgabe `ausgabe/dog/` (gitignored) | Puck-Fassung geliefert, Nutzer: Stimme „schrecklich“ → **mit F1 neu vertont (17.12.), 98,3 s, Render + Frame-Check im Chat funny-meitner**; Texte in `dog/` |
 | **Houses made of likes** (blissful-cerf) | Likes.tsx; `ausgabe/likes/houses_of_likes_FINAL_mit_musik.mp4` (gitignored), Cover `likes/likes_cover.jpg` | **fertig geliefert** 17.12. |
 | **Why do we huss?** (blissful-cerf) | Huss.tsx, HussWords.ts (`phone_src/`); `ausgabe/huss/why_do_we_huss_FINAL_mit_musik.mp4` (gitignored), Cover/Texte in `huss/` | **fertig geliefert** 17.12. (F1 speed 1.05) |
+| **Everyone has a dragon… except me** (blissful-cerf) | Dragon.tsx, DragonWords.ts (`phone_src/`); `ausgabe/dragon/everyone_has_a_dragon_FINAL_mit_musik.mp4` (gitignored), Cover/Texte/SFX in `dragon/` | **fertig geliefert** 17.12. (F1 speed 1.05) |
 | TikTok-Story-Bild | `stickstories_memory/kanal/stories/` | „2 NEW VIDEOS“ (Monster + Price Tag) geliefert |
 
 - **Skript Monster v2:** `monster_3am_skript_v2.txt`.
