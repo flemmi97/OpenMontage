@@ -72,6 +72,7 @@ Aktuellster Stand liegt auf Branch **`claude/funny-meitner-971rjq`** (Repo `flem
 | **Monster – „the 3 AM monster“** | im alten Chat gemacht | **online** (17.12.), YouTube-Texte geliefert |
 | **Price Tag** | PriceTag.tsx | **online** (17.12.) |
 | **The dog who wouldn't talk** | Dog.tsx, DogWords.ts; Ausgabe `ausgabe/dog/` (gitignored) | Puck-Fassung geliefert, Nutzer: Stimme „schrecklich“ → **mit F1 neu vertont (17.12.), 98,3 s, Render + Frame-Check im Chat funny-meitner**; Texte in `dog/` |
+| **Every lie becomes real** | Lies.tsx, LiesWords.ts (phone_src); Ausgabe `ausgabe/lies/` (gitignored): `every_lie_becomes_real_handy.mp4` (126,07 s, 43,1 MB), Cover, TikTok/YouTube-Text | **geliefert** 17.12. (funny-meitner) |
 | TikTok-Story-Bild | `stickstories_memory/kanal/stories/` | „2 NEW VIDEOS“ (Monster + Price Tag) geliefert |
 
 - **Skript Monster v2:** `monster_3am_skript_v2.txt`.
