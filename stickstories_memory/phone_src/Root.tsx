@@ -7,6 +7,7 @@ import { TownEp1, TownEp1Cover, EP1_T } from "./TownEp1";
 import { TownFull, TownFullCover, TownAvatar, FULL_T } from "./TownFull";
 import { Super, SuperCover, SUPER_T } from "./Super";
 import { PriceTag, PriceTagCover, PRICE_T } from "./PriceTag";
+import { DogEp, DogCover, DOG_T } from "./Dog";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { TownTest, TownCover, TOWN_T } from "./Town";
 export const Root: React.FC = () => (<>
@@ -27,4 +28,6 @@ export const Root: React.FC = () => (<>
   <Composition id="TownFullCover" component={TownFullCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="PriceTag" component={PriceTag} durationInFrames={PRICE_T} fps={30} width={1080} height={1920} />
   <Composition id="PriceTagCover" component={PriceTagCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Dog" component={DogEp} durationInFrames={DOG_T} fps={30} width={1080} height={1920} />
+  <Composition id="DogCover" component={DogCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);

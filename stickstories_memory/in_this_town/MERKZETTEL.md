@@ -93,3 +93,5 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - [ ] Freigabe Skript „Price Tag“ v2 abwarten
 - [ ] Danach: Stimme (Fenrir), Szenen, QA-Standbilder, Vorschau, final, Cover, TikTok-Text
 - [x] Kanalname: **Bit Stories**
+| 17.12. | funny-meitner | Dog-Folge: Puck-Takes erzeugt (Absatz 1 las 2× den Style-Text mit vor → neu generiert, Whisper-Check fängt das). Takes per small+medium geprüft (medium hört „she/he“ richtig). Kette: squeeze 0,22 → pitch 1,46 / tempo 1,30, formant preserved → 92,6 s, Median 233 Hz, 3,9 W/s (= Puck-Test). Lernpunkt: Pitchfaktor pro Folge neu messen, nicht fix 1,30 | Dog.tsx in Arbeit |
+| 17.12. | funny-meitner | Fehler gemerkt: Straßenszenen-Kameras müssen |z|<5,5 bleiben (Hauswände ab 6,85), Gehweg ist 0,22 hoch → automatische y-Korrektur `walkY` in Dog.tsx | QA läuft |
