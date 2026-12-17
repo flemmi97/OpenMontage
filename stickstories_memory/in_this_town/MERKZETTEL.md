@@ -114,3 +114,5 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - BLOCKIERT: Beschreibungen mit Altersangabe Minderjähriger („14 years old“) oder „boyish“ → immer „young adult male, high-pitched, youthful“ schreiben.
 - synelite gemessen: ~3,4–3,6 Wörter/s, große Tonhöhen-Spanne (160–205 Hz Spanne), Helligkeit ~2050–2250. Voice-Design-Previews sprechen nur 2,5–2,8 W/s, Spanne 50–130 → Tempo ×1,3 nötig; mehr Ausdruck per Prompt fordern.
 - Runde 1: A_0..B_2 (IDs A: BHuwFoJ7Youh6bSIr6Yv, xoNYfzRkzGiGL3jCgzSB, zfvDWMTHWL6fOBL7K9n1; B: 4rvNcZrWUDZ9Jrpi9Wg6, UuUH2qXC8IydVegUntut, REJODMANg9L6KRRgnwyv). Previews noch nicht gespeichert (save nötig vor Nutzung).
+- User: nur B_2 kommt nah. B_2 gespeichert als „BitStories Narrator B2“ (voice_id REJODMANg9L6KRRgnwyv).
+- Runde 3: Remix POST /v1/text-to-voice/{voice_id}/remix (Script itt/vd/remix.py). C = „höher, aufgeregter, große Melodie“, D = „gleiche Stimme, dramatischer, etwas höher“. Remixe haben Spanne 143–173 (B_2: 129) → lebhafter. Messfavorit C_2 (224 Hz, Spanne 173, Hell 2117). Zusätzlich B_2 +2/+4 Halbtöne (formant preserved). Ausgabe ausgabe/stimmen/voice_design2/.
