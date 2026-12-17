@@ -133,3 +133,35 @@ Link: https://vm.tiktok.com/YG7Ld65nj/ – Transkript: In dieser Stadt klopft ei
 - **Dokumente/Beweise als Großaufnahme** (Urkunde, Suchergebnis, Kassenbon) erzählen den Twist ohne Worte. (Price Tag hat schon den Kassenbon – gut.)
 - **Requisit, das früh beiläufig vorkommt und am Ende Bedeutung bekommt** (oranger Hoodie). Setup → Payoff.
 - Wenige Schnitte gehen, wenn sich im Bild ständig etwas bewegt (Tanz, Kamerafahrt).
+
+## Analyse 17.12. (3 neue Top-Videos)
+| Video | Aufrufe / Likes | Länge | Wörter | W/s | Sek. pro Schnitt |
+|---|---|---|---|---|---|
+| goopie.yt „throw food for animals“ | 17,1 Mio / 2,1 Mio | 136 s | 440 | 3,26 | **0,81** |
+| zaylento.yt „paid for being unlucky“ | 8,4 Mio / 1,4 Mio | 145 s | 413 | 2,86 | 1,04 |
+| jexario „upside-down town above us“ | 3,0 Mio / 408k | 129 s | 388 | 3,01 | 1,18 |
+| **unsere Dog-Folge (zum Vergleich)** | – | 98 s | 362 | ~4,0 | **1,69** |
+
+**Was alle drei gemeinsam haben**
+1. **Satz 1 = Regel der Stadt.** Sofort danach kommen 2–3 Beispiele, die eskalieren, oft mit **Zahlen und Geld** („Miss your bus? $100. Rain? $500. House destroyed? $1,000,000!“). Jede Zahl erscheint groß im Bild (+$500, $1 million, 100 FT, 500, 1 HOUR, 1 WEEK LATER, BALANCE $12.00, 0%).
+2. **Absurde Nebenfiguren als Gags:** Nachbar mit 40 Pinguinen, Oma macht 500 Klimmzüge, Bürgermeister wirft eine Pizza → T-Rex, Feuerwehr weiß Brände vorher.
+3. **„But me? My name is X …“** (Milo, Eli) – der Ich-Erzähler ist der **Außenseiter**, für den die Regel NICHT funktioniert (schwache Arme, nie Pech, nur $12).
+4. **Versuche-Montage:** 3 gescheiterte Versuche, jeweils Bild + Ergebnis („Zero dollars again.“).
+5. **Wendung durch die Regel selbst** (perfektes Glück = größtes Pech → $1 Mrd.; Zukunfts-Ich war nur Putzhilfe).
+6. **Schluss = neuer Haken / offene Tür**, KEIN „Part 2?“: „Please don't tell me I have to clean that too.“ / „something very big was waiting“.
+
+**Bild**
+- **Schnitt etwa alle 0,8–1,2 s** (wir: 1,7 s) → doppelt so viele Einstellungen. Fast jedes Substantiv bekommt ein eigenes Bild (bus, rain, toilet, Lamborghini, watch).
+- Viele **Nahaufnahmen von Gesichtern** mit klaren Emotionen (ängstlich mit Schweißtropfen, Schock mit großen Augen, Grinsen) wechseln mit **großen Weitwinkeln** (ganze Stadt, Stadt kopfüber).
+- **Handy- und Bildschirm-Einblendungen** als Story-Beweis: Kontostand, Nachricht, „BAD LUCK: 0%“.
+- **Ein Wort pro Untertitel**, gelb mit schwarzem Rand, mittig unten (wie bei uns).
+- Bunt, sonnig und gesättigt; Nacht/Lila nur für den Höhepunkt (Drachen-Flug, Monster am Ende).
+
+**Ton**
+- Sprechtempo **2,9–3,3 Wörter/s** – ruhiger als unser F1 mit 4,0 W/s. → **F1 künftig mit speed 1.0–1.1 testen** (Ziel ~3,3 W/s), Länge dann 120–140 s bei ~420 Wörtern.
+- Erzählerstimme ist klar, freundlich-aufgeregt, nicht schrill.
+
+**Für unsere nächsten Folgen**
+- Skript: ~400–440 Wörter, 120–140 s, Aufbau 1–6 wie oben.
+- Pro Folge **100+ Einstellungen** einplanen (statt ~58); Zahlen-Chips für jeden Betrag.
+- Ich-Erzähler mit Namen + „But me?“-Moment in den ersten 20 s.
