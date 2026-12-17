@@ -125,3 +125,14 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 | 17.12. | blissful-cerf | Neuer Chat gestartet, Stand von funny-meitner übernommen. Dog-Folge macht der andere Chat (nicht anfassen). Neue Folge: 5 Ideen vorgeschlagen (Laternen, Sirene zählt, Schatten, Anruf aus der Zukunft, Mini-Monster) | wartet auf Wahl |
 | 17.12. | blissful-cerf | Nutzer: kein wiederkehrendes Element, eine Folge, die zum Folgen animiert. Skript v1 „What did you bring?“ (448 Wörter ≈ 115 s bei F1) → `move_in/move_in_skript_v1.txt`. Folgen-Aufruf eingebaut als Story-Regel (am Schild vorbeifahren = vergessen / „keep scrolling“) | wartet auf Freigabe |
 | 17.12. | blissful-cerf | Nutzer: v1 zu indirekt – Follower sollen **explizit** angesprochen werden (z. B. mehr Likes auf Kommentar = besseres Haus). Skript v2 „Houses made of likes“ (376 Wörter ≈ 97 s) → `move_in/likes_town_skript_v2.txt`. Lehre: Follower-Aufruf darf direkt sein, Story-Metapher allein reicht dem Nutzer nicht | wartet auf Freigabe |
+| 17.12. | blissful-cerf | Nutzer: „Passt, mach die Folge“ (Skript v2 „Houses made of likes“). F1-Stimme: 10 Absätze, alle beim 1. Take sauber (large-v3), vo.wav 102,4 s → `likes/audio_f1/` (vo.wav, words.json, Takes). Likes.tsx (45 Einstellungen) + LikesWords.ts + `likes/likes_sfx.py` | Render läuft |
+| 17.12. | blissful-cerf | Nutzer-Regel: **ab jetzt nach jeder Folge MERKZETTEL/Übergabe aktualisieren (alle Chats)** | Regel |
+
+### Lehren blissful-cerf (17.12.)
+- **`qa_stills.mjs` und `framecheck.py` lagen nicht im Repo** (nur im alten Container) → neu geschrieben, jetzt in `in_this_town/tools/`. `qa_stills.mjs` nimmt jetzt **FRAMES** (nicht Sekunden), bundelt einmal: `node qa_stills.mjs projects/phone/index.tsx <Comp> <outdir> 0.3 "f1,f2,…"` (vorher nach `remotion-composer/` kopieren). Kontaktbogen mit Shot-Namen: `tools/sheet_frames.py <outdir> <frames.txt>`.
+- Frischer Container: `three`, `@remotion/three`, `@react-three/fiber` fehlen in package.json → `npm install --no-save @remotion/three@<remotion-version> three@0.170.0 @types/three@0.170.0 @react-three/fiber@8`; für SFX `pip install scipy`.
+- `buildWorld(skip)` entfernt nur Häuser/Bäume – **Park (x −42…−26, z<−4), Laternen (|z|=5,3) und Kisten bleiben** → bei eigenem Set per `world.children`-Filter ausblenden.
+- Schwebende Kommentar-Blasen (Sprites) ragen in Nahaufnahmen riesig ins Bild → in Close-Shots ausblenden, stattdessen HTML-Karte oben (top ≈ 250, nicht über das Gesicht).
+- Kamera hinter Häusern (Hinterhof) prüfen: Häuser der Seite −1 reichen bis z ≈ −11,5; Kamera bei z −10,5 stand im Bürgermeisterhaus.
+- Schatten-Effekt (dunkle Bodenfläche) ist in grauer Umgebung unsichtbar → Schatten über **sonnige** Szene laufen lassen.
+- Halbnah = 4–4,5 m Abstand bei fov 44; 3 m wirkt wie Gesichts-Großaufnahme.
