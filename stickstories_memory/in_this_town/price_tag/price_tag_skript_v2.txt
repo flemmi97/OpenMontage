@@ -1,0 +1,38 @@
+IN THIS TOWN – "Price Tag"  (Skript v2 – abgeschlossenes Ende, kein Part 2)
+Ich-Erzähler: Noah, 13. Stimme: Fenrir, Grusel-Erzähler (monster_audio/style.txt, etwas weniger Flüstern)
+
+[t0 – HOOK | Totale Hauptstraße, über jedem Kopf schwebt ein goldenes Preisschild, Kamera fährt auf Noah: "$0"]
+In this town, everyone has a price floating above their head. And mine says zero.
+
+[t1 – BEISPIELE | Schnelle Schnitte auf die Bewohner, Preisschild groß im Bild]
+Nobody knows where they came from. One morning, they were just there. Glowing. Gold. Forever.
+Mr. Peters, the mailman? Twelve dollars. He cried for a week.
+Mrs. Lee from the bakery? Two thousand. She bought a bigger hat.
+The mayor? Four million. He hasn't taken off his sunglasses since.
+My best friend Jake? Three hundred. He says it's "a solid number."
+And when baby Emma was born, the whole hospital went silent. Ninety. Million. Dollars.
+
+[t2 – AND ME? | Eisdiele: hohe Zahlen gratis, Bus: niedrige Zahlen hinten, Schulflur lacht über Noah]
+Soon, people treated each other like their numbers. High numbers got free ice cream. Low numbers sat in the back of the bus.
+And me? Zero. Not one dollar. Not one cent. At school, they call me "Free Sample."
+
+[t3 – VERSUCHE | Zeugnis, Katze im Baum, Live-TV mit Bürgermeister, ganze Stadt vor Bildschirmen]
+So I tried everything. Straight A's. Still zero. I saved a cat from a tree. Zero. I shook the mayor's hand on live TV. The whole town watched. Zero. I even drew a one in front of it with a marker. It just… melted off.
+
+[t4 – EVENT | Neuer Supermarkt mit riesigem Scanner-Tor, alle laufen durch, Bildschirm zeigt Kassenbon]
+Then the new supermarket opened. The one with the giant scanner at the door. Everybody walked through. Beep. And for the first time, it didn't show a price. It showed a receipt.
+"Mr. Peters. Bought for twelve dollars. Paid in full."
+"The mayor. Four million. Payment due tonight."
+
+[t5 – TWIST | Gesichter frieren ein, Bürgermeister nimmt Sonnenbrille ab, Babyfenster im Krankenhaus]
+That's when we understood. The numbers were never what we're worth. They were what somebody paid. Somebody had been buying us. One by one. For years.
+And baby Emma? Ninety million… because somebody really, really wanted her.
+
+[t6 – ATEMPAUSE | Alle drehen sich zu Noah um, sein "$0" leuchtet]
+Then, slowly, everybody turned around and looked at me. Zero. The only person in town that nobody had bought. For one second… I felt lucky.
+
+[t7 – TWIST / ENDE | Noah geht durchs Scanner-Tor, Bildschirm zeigt "WELCOME BACK, OWNER", alle Preisschilder drehen sich zu ihm und verneigen sich, goldene Karte in seiner Hand]
+Then I walked through the scanner. Beep. No price. No receipt. Just one line. "Welcome back, owner."
+Behind me, every golden number in town turned toward me… and bowed. Mr. Peters. Mrs. Lee. The mayor. Even Jake.
+In my pocket, there was a card I had never seen before. Gold. With my name on it.
+That's why my number was zero. Nobody puts a price on the one who's buying.

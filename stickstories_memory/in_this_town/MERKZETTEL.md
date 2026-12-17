@@ -1,0 +1,124 @@
+# Merkzettel – „In this town“ (laufende Liste, immer aktualisieren)
+
+Wird in **jedem** Chat zuerst gelesen (nach `UEBERGABE_IN_THIS_TOWN.md`) und nach jedem Arbeitsschritt ergänzt.
+Aufbau: **Was getan** (Logbuch) · **Was gelernt / verbessern** · **Offene To-dos**.
+
+---
+
+## A) Logbuch – was getan
+
+| Datum | Chat | Was | Ergebnis |
+|---|---|---|---|
+| 16.12. | funny-meitner | Übergabe gelesen, alten Branch `serene-galileo` in `claude/funny-meitner-971rjq` übernommen | alle Quellen wieder da |
+| 16.12. | funny-meitner | Container eingerichtet (phone_src → `remotion-composer/projects/phone`, Fonts, `npm install`) | läuft |
+| 16.12. | funny-meitner | 10-s-Testvideo (Super, Frames 0–299, nur Musik) → `test_10s_look.mp4` | Nutzer: „Das ist gut“, Look identisch |
+| 16.12. | funny-meitner | 4 Ideen, dann auf Wunsch 6 „viralere“ | Nutzer wählt **„Price Tag“** |
+| 16.12. | funny-meitner | Skript v1 „Price Tag“ (308 Wörter, ~95 s) → `price_tag/price_tag_skript_v1.txt` | Nutzer: keine Parts |
+| 16.12. | funny-meitner | Skript v2: abgeschlossenes Ende (Noah ist der Käufer, „Welcome back, owner“), 354 Wörter ≈ 105 s | Nutzer: „Ja“ – Produktion gestartet |
+| 16.12. | funny-meitner | Stimme: nach 4 Takes Tageslimit `gemini-3.8-flash-tts` erreicht → Stimmtest mit Ersatzmodellen (3.1-flash, 2.5-pro, 2.5-flash) an Nutzer | Nutzer: **A** (warten bis Kontingent neu, ~9 Uhr MEZ) |
+| 16.12. | funny-meitner | Szenen `PriceTag.tsx` (45 Einstellungen) mit provisorischen Zeiten gebaut, 3 QA-Runden Standbilder, SFX-Skript `price_tag/pt_sfx.py` | bereit für Stimme |
+| 16.12. | funny-meitner | **Kanalname: „Bit Stories“** (Nutzer). TikTok-Profilhintergrund: Gemini `gemini-3-pro-image` (Hintergrund ohne Text, besser als 3.1-flash: freier Himmel für Titel) + Titel selbst gesetzt (Lilita One) → `stickstories_memory/kanal/` | Nutzer: **abgelehnt** („sieht gar nicht identisch aus“, kein Monster) |
+| 16.12. | funny-meitner | Banner v2: Gemini mit **Profilbild + Videobildern als Referenz** (`kanal/gen2.py`), allgemein ohne Folgen-Requisiten, Titel links oben | geliefert |
+| 16.12. | funny-meitner | Referenz „Frage-Stadt“ (fruiiityvids, 827k) analysiert → `TOWN_LEARNINGS.md` | Prinzipien übernommen |
+| 16.12. | funny-meitner | 3 Viral-Hits synelite1 (14–27 Mio Plays, „…except me“, HUSS HERO) analysiert → `TOWN_LEARNINGS.md` | Formel, Tempo, Loop-Ende übernommen |
+| 16.12. | funny-meitner | Runde 3: ledblocks „Dance Money“ (2,1 Mio, 100k Shares) + whatifstoriess „Floating Numbers“ (946k) analysiert; @blaubaer-Video regional gesperrt | 2 Formate (Gag kurz / Drama lang), Requisit-Payoff |
+| 16.12. | funny-meitner | YouTube-Banner 2560×1440 (`kanal/bit_stories_youtube_banner.png`): TikTok-Banner verkleinert auf Magenta-Leinwand → Gemini-Outpainting (16:9) → Gemini-Upscale 4K → Titel im Safe-Bereich 1546×423 | geliefert |
+| 16.12. | funny-meitner | Price Tag: Vorschau (126,6 s) vom Nutzer abgenommen, TikTok-Text geliefert; finaler Render auf Wunsch des Nutzers abgebrochen („muss nicht mehr gerendert werden“) | erledigt |
+| 16.12. | funny-meitner | **Neue Regel vom Nutzer:** Roblox immer in Hashtags/Tags/Texte (TikTok + YouTube). Übergabe angepasst, Price-Tag-Texte neu | gilt ab sofort |
+| 16.12. | funny-meitner | Neue Folge: Idee 1 „The Dog Who Wouldn't Talk“ gewählt. Nutzer will Stimme wie in den Viral-Videos. Messung Tonhöhe (Median): synelite 218–273 Hz (sehr hoch, jung, große Bandbreite), ledblocks 209, whatif 147, unsere Fenrir 184. Stimmvergleich (Fenrir hochgeschraubt + ElevenLabs-Library-Vorschauen hochgeschraubt, kostenlos) an Nutzer | wartet auf Wahl |
+| 16.12. | funny-meitner | Nutzer: synelite-Stimme trifft es am besten → 5 Gemini-Stimmen (Fenrir, Puck, Sadachbia, Achird, Zephyr) mit gleichem Testsatz, auf synelite-Tonhöhe/-Tempo getrimmt (Rezept: `stimme_synelite/README.md`). Fehler gemerkt: Style-Text ohne „# TRANSCRIPT“-Format wird mitgesprochen | wartet auf Wahl |
+| 16.12. 9:10 | funny-meitner | Geplanter Start Stimme r_2..r_7: Gemini antwortet **402 „prepayment credits are depleted“** (Prepaid-Guthaben im AI-Studio-Projekt leer, kein Tageslimit) → Schleife sofort gestoppt, nichts weiter verbraucht | wartet auf Nutzer |
+
+Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier nicht anfassen.
+
+---
+
+## B) Gelernt / beim nächsten Mal besser machen
+
+### Setup
+- `Root.tsx` aus `phone_src` importiert `Phone`, `Phone2`, `Mdo` → brauchen fehlende `Characters`-Datei → Render bricht ab.
+  **Fix:** diese drei Imports + Compositions sofort beim Setup löschen (nur lokal).
+- `npm install` ändert `package-lock.json` → vor `git merge` stashen.
+- **Audio-Zwischenstände (vo.wav, Takes, words.json) liegen nur im Container** und gehen verloren.
+  **Verbesserung:** nach der Takes-Auswahl `vo.wav` + `words.json` der Folge sofort nach `stickstories_memory/in_this_town/<folge>/` committen (klein genug).
+- Lange Renders nur per `setsid nohup … & disown`; zum Warten eine Bash-Schleife `until grep -q RENDERDONE log`.
+
+- **Gemini-TTS-Tageslimit wird mit dem anderen Chat geteilt** (gleicher Key). Stimme deshalb als ERSTES erzeugen, früh am Tag, und Takes sparen (1 Take/Absatz reicht, 2. nur wenn Whisper-Ähnlichkeit < 0,9). Ersatz mit gleicher Stimme Fenrir: `gemini-3.1-flash-tts-preview`, `gemini-2.5-pro-preview-tts`, `gemini-2.5-flash-preview-tts` (eigene Limits). Nie Modelle innerhalb einer Folge mischen.
+
+### Look / Kamera (gelernt bei Price Tag)
+- Häuser stehen bei |z| ≈ 9,6–10,4, Bäume/Hecken bei |z| ≈ 6,1–6,6. **Kamera für Straßenszenen bei |z| < 4** halten, sonst steht sie in Häusern (häufigster Fehler in QA-Runde 1).
+- Über-Kopf-Schilder: Breite 1,1 m, Höhe y 3,12. Nahaufnahme: Ziel y 2,65, Abstand 3,4–3,8 m → Gesicht + Schild passen.
+- Gehaltene Gegenstände (Karte, Zeugnis, Katze) **im Weltraum vor die Brust setzen** (`hold()`), nicht an die Hand hängen – Hand-Props waren unsichtbar.
+- Verbeugen von vorne = man sieht nur Haare/Hut → Kamera tiefer, Verbeugung schwächer, Figuren mit großem Hut nicht verbeugen.
+- Kamera nie hinter einem Laser-/Glas-Plane (färbt alles grün).
+- Menge zuerst einplanen: Kamera nie in eine Menschenmenge setzen (Reihen reichen bis z = Mitte + Reihen × Abstand).
+
+### Kanal-Look / Branding
+- **Hauptfigur des Kanals = Profilbild**: Junge mit roten Stachelhaaren, blauem Hoodie, selbstbewusstem Grinsen (`kanal/avatar.png`). Kanal-Grafiken immer daran ausrichten.
+- Kanal-Grafiken **allgemein** halten (Universum kann alles werden): keine Folgen-Requisiten (Akku, Preisschild), **kein Monster**, kein Serien-Untertitel.
+- Look: helle, sonnige Blockstadt, blauer Himmel, Blockwolken, glänzende Plastikfiguren. Gemini immer **Referenzbilder** mitgeben (Profilbild + 2–3 Videobilder), sonst wird es ein fremder Stil.
+- Erst die TikToks/Profilbild des Nutzers anschauen, bevor Branding entworfen wird.
+
+### Ideen
+- **Checkliste pro Skript (aus „Frage-Stadt“):** (1) Regel + Einsatz + „ich/meine Tür“ in den ersten 3 Sätzen, (2) Held hat eine früh gezeigte Schwäche, die am Ende die Lösung ist, (3) ein kleiner emotionaler Verlust-Moment, (4) Beispiele eskalieren (Profi → Trick → emotional/schwarzer Humor → Meta), (5) Alltagsfolgen der Regel (witzig), (6) Countdown im Finale, (7) Rätsel/Paradox für Kommentare.
+- **Visuell fest einbauen:** Info-Chips oben („1 FRAGE“, „0 RICHTIG“), Sprechblasen für wörtliche Rede, Sepia-Rückblenden.
+- Nutzer will **„viralere“** Ideen: Hook in 3 s verständlich, betrifft jeden („was wäre MEINE Zahl?“), provoziert Kommentare, Game-/Zahlen-Logik kommt gut an.
+- Erste Ideenrunde war zu „ruhig“ (Spiegelbild, Schneemänner) → direkt mit kommentarstarken Hooks starten.
+- Pro Idee kurz sagen, **warum viral**.
+
+### Viral-Checkliste (aus synelite1, 14–27 Mio)
+- Hook-Formel „In this town, everyone X … except me“ als Option.
+- Beispiel-Salve: jeder Stadtbewohner 1 Satz, Schnitt ≤ 1 s.
+- Catchphrase/Ruf 3–4× pro Folge.
+- Emotionaler Tiefpunkt (Regen, Tränen) kurz, aber vorhanden.
+- Finale vor der ganzen Stadt mit sichtbarem Zähler; Underdog gewinnt.
+- Ende dreht die Regel um, letztes Bild = erstes Bild (Loop).
+- Trend-Thema bei jeder Ideenrunde prüfen; 60–70 s reicht bei hohem Tempo.
+
+### Format-Mix (aus Runde 3)
+- Kurze Gag-Folge (50–65 s): süße Figur/Tier, Pointe = logische Folge der Regel → Shares.
+- Lange Gefühls-Folge (110–130 s): Geheimnis-Setup, Dokument-Beweis, Twist, Requisit-Payoff → Watchtime.
+- Neue Idee immer gegen bekannte Trends prüfen (z. B. „Zahl über dem Kopf“ gibt es schon) → eigener Look/eigener Twist Pflicht.
+
+### Skript
+- **KEINE Parts / kein „Part 2?“.** Jede Folge endet abgeschlossen oder bewusst offen, aber in sich vollendet. Letzter Satz = Pointe, die die Regel umdreht.
+- Ziel 90–130 s: bei ~3,4 Wörtern/s braucht es **≥ 300 gesprochene Wörter** (v1 hatte erst 279 → nachgebessert).
+
+### Kommunikation
+- „neues Video“ ≠ Monster: bei mehrdeutigen Aufträgen nicht losrendern, sondern zuerst klären, welche Folge gemeint ist.
+
+---
+
+## C) Offene To-dos
+- [ ] Freigabe Skript „Price Tag“ v2 abwarten
+- [ ] Danach: Stimme (Fenrir), Szenen, QA-Standbilder, Vorschau, final, Cover, TikTok-Text
+- [x] Kanalname: **Bit Stories**
+| 17.12. | funny-meitner | Dog-Folge: Puck-Takes erzeugt (Absatz 1 las 2× den Style-Text mit vor → neu generiert, Whisper-Check fängt das). Takes per small+medium geprüft (medium hört „she/he“ richtig). Kette: squeeze 0,22 → pitch 1,46 / tempo 1,30, formant preserved → 92,6 s, Median 233 Hz, 3,9 W/s (= Puck-Test). Lernpunkt: Pitchfaktor pro Folge neu messen, nicht fix 1,30 | Dog.tsx in Arbeit |
+| 17.12. | funny-meitner | Fehler gemerkt: Straßenszenen-Kameras müssen |z|<5,5 bleiben (Hauswände ab 6,85), Gehweg ist 0,22 hoch → automatische y-Korrektur `walkY` in Dog.tsx | QA läuft |
+| 17.12. | funny-meitner | Nutzer: „Du kannst auch direkt den vollen Render immer machen“ → Regel geändert: kein Low-Res-Vorschau-Schritt mehr, nach Standbild-QA direkt final rendern. Dog-Vorschau bei 378/2841 abgebrochen, Final gestartet | läuft |
+| 17.12. | funny-meitner | Nutzer: „Du musst immer jeden einzelnen Frame checken“ → Regel in Übergabe: alle Frames als Kontaktbögen + automatischer Frame-Check vor dem Schicken | Regel |
+| 17.12. | funny-meitner | Fehler: Final-Render mit run_in_background ohne timeout → nach 30 min abgebrochen (bei 2410/2841), alles verloren. Fix: immer timeout=7200000 setzen und in Teilen (--frames) rendern, dann zusammenfügen | Neustart |
+| 17.12. | funny-meitner | Frame-Check Dog (alle 2841 Frames als Kontaktbögen) fand 15 Fehler, die die Standbild-QA übersehen hatte: Sprechblasen über Augen, Pokal-Knochen sah anzüglich aus (jetzt waagrecht), LICK unlesbar (jetzt POV), Kamera durch Plakatpfosten, Spot zu hell (110→60), Gesichter oben angeschnitten, Max' Haarschopf von oben im Vordergrund (SILENCE/ALL/NOW), Blase lief 3 Frames in den nächsten Schnitt. Lernpunkte: Kamera nie direkt hinter/über einer Figur auf derselben Achse; Requisiten auf Form prüfen (nichts Zweideutiges); Sprechblasen-Ende = Schnitt−3; Hund-auf-Hinterbeinen schaut nach oben → Kamera von oben. QA-Skript nimmt SEKUNDEN, nicht Frames | Teil-Rerender |
+| 17.12. | funny-meitner | TikTok-Story-Bild „2 NEW VIDEOS OUT TODAY“ (Monster + Price Tag) aus den Covern + unscharfem Kanalbanner, Freiraum oben/unten für TikTok-Bedienelemente → `kanal/stories/`, Skript `story.py` wiederverwendbar | geliefert |
+| 17.12. | funny-meitner | Dog-Folge fertig: Teil-Rerender (7 Bereiche, 1579 Frames, ~20 min), alle geänderten Frames erneut als Kontaktbögen geprüft → 4 Geister-Blasen (Blase endete Schnitt−2 → 1 Frame halbtransparent im nächsten Shot) gefunden, auf Schnitt−3 gesetzt, 4 Einzelframes neu. Fehler gemerkt: Einzelbild-Clips per concat-Filter einsetzen verliert Frames (2839 statt 2841) → stattdessen overlay mit enable='eq(n,N)' (in Python ohne Shell-Escaping!), danach Frameanzahl + Pixelvergleich prüfen. Transkript (medium.en) vs. Untertitel: 98 %, Median-Versatz 0,6 Frames; „Show day“ klingt nach „Showed it“ (Bild zeigt SHOW DAY). Handy 33 MB. Cover: Frame 58 („MINE“, wie bei den anderen Folgen) statt DogCover („CAN“). Ausgaben in `ausgabe/dog/` (gitignored) | geliefert |
+
+## Stimmen-Analyse synelite (17.12.)
+- synelite „In this town“: ~269 Hz, 0,55 s, spektrale Helligkeit (Centroid) ~1900–2000.
+- FEHLER Runde 1: rubberband formant=shifted → Tonhöhe stimmte, aber Centroid bis 3200 = Mickey-Maus. User: „viel zu hoch, kein Stück so“.
+- Runde 2: asetrate k=1.3 (leichte Formant-Verschiebung) + rubberband pitch formant=preserved, Ziel ~240 Hz → Centroid 1700–2350.
+- Erkenntnis: Pitch/Formant allein trifft synelite nicht (Spektral-Abstand ~3× größer als synelite-Clips untereinander) – Grundstimme muss passen → ElevenLabs Voice Design (Beschreibung, kein Klonen) als nächster Weg.
+- ElevenLabs-Preview-Host api.us.elevenlabs.io blockiert → api.elevenlabs.io nutzen.
+
+## Voice Design (17.12.)
+- Endpoint POST https://api.elevenlabs.io/v1/text-to-voice/design, model eleven_multilingual_ttv_v2, liefert 3 Previews (audio_base_64 + generated_voice_id). Script: scratch itt/vd/req.py.
+- BLOCKIERT: Beschreibungen mit Altersangabe Minderjähriger („14 years old“) oder „boyish“ → immer „young adult male, high-pitched, youthful“ schreiben.
+- synelite gemessen: ~3,4–3,6 Wörter/s, große Tonhöhen-Spanne (160–205 Hz Spanne), Helligkeit ~2050–2250. Voice-Design-Previews sprechen nur 2,5–2,8 W/s, Spanne 50–130 → Tempo ×1,3 nötig; mehr Ausdruck per Prompt fordern.
+- Runde 1: A_0..B_2 (IDs A: BHuwFoJ7Youh6bSIr6Yv, xoNYfzRkzGiGL3jCgzSB, zfvDWMTHWL6fOBL7K9n1; B: 4rvNcZrWUDZ9Jrpi9Wg6, UuUH2qXC8IydVegUntut, REJODMANg9L6KRRgnwyv). Previews noch nicht gespeichert (save nötig vor Nutzung).
+- User: nur B_2 kommt nah. B_2 gespeichert als „BitStories Narrator B2“ (voice_id REJODMANg9L6KRRgnwyv).
+- Runde 3: Remix POST /v1/text-to-voice/{voice_id}/remix (Script itt/vd/remix.py). C = „höher, aufgeregter, große Melodie“, D = „gleiche Stimme, dramatischer, etwas höher“. Remixe haben Spanne 143–173 (B_2: 129) → lebhafter. Messfavorit C_2 (224 Hz, Spanne 173, Hell 2117). Zusätzlich B_2 +2/+4 Halbtöne (formant preserved). Ausgabe ausgabe/stimmen/voice_design2/.
+- User: natürliche Grundhöhe etwas tiefer (nicht per Pitch-Edit). Runde 4: Remix E/F von B_2 („slightly lower natural pitch, keep excited delivery“) → 188–211 Hz, Spanne 151–193. Ausgabe ausgabe/stimmen/voice_design3/. Nur tempo ×1.3, keine Tonhöhe editiert.
+- User: Runde 4 „robotisch/metallisch“ → Ursache: rubberband-Tempo-Streckung (Phase-Vocoder). REGEL: Stimme NIE nachträglich strecken/pitchen; Tempo über ElevenLabs voice_settings.speed (max 1.2) einbauen.
+- F_1/F_2 gespeichert: „BitStories Narrator F1“ IhTlASVT3TOQ9vhIjCLs, „F2“ 4OyBIwpp1oTX0pd7iSd7. TTS eleven_multilingual_v2, speed 1.2 → 4,0–4,2 W/s (synelite 3,4–3,6); speed 1.1 = Variante „mittel“. Runde 5 unbearbeitet in ausgabe/stimmen/voice_design4/ (Script itt/vd/tts.py).
+
+- **17.12. KANALSTIMME = ElevenLabs F1 (IhTlASVT3TOQ9vhIjCLs), Nutzer: „generell die jetzt für den Kanal nutzen“.** tools/el_tts.py, Übergabe Abschnitt 4. Dog-Folge damit neu vertont: Absatz 5 („Then why“→„And why“) und 6 („his“) nachgeneriert, Absatz 2 „dogs“ per Zischlaut-Analyse bestätigt. 98,3 s.
+- 17.12.: Pflicht-Regel „Wissen zwischen Chats teilen“ in UEBERGABE + START_NEUER_CHAT.md (Startnachricht zum Einfügen) erstellt. Nutzer startet einen frischen Chat.

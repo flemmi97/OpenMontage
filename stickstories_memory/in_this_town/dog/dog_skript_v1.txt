@@ -1,0 +1,64 @@
+THE DOG WHO WOULDN'T TALK – Skript v1
+(Erzähler: Max, 13 – Stimme Puck „wie synelite“)
+
+[HOOK]
+In this town, every dog can talk. Except mine.
+
+[BEISPIELE]
+You see, the mailman's dog complains about the mail. All day.
+Grandma's dog snitches on everybody. "She had three cookies."
+The baby's puppy only knows one word. "Ball." He says it four thousand times a day.
+And the mayor's dog? He gives the speeches now. Honestly? Way better.
+
+[HELD + PROBLEM]
+But my dog, Biscuit? Not. One. Word.
+Every morning I tried.
+"Biscuit, say something!" He wagged.
+"Say something!" He licked my face.
+"SAY SOMETHING!" He brought me a sock.
+The vet said some dogs just don't talk.
+The other dogs said worse. Behind his back. Every single day.
+
+[EINSATZ]
+Then the town announced the Talking Dog Show. Winner gets the Golden Bone.
+Every dog in town signed up. Even the baby's puppy.
+And me? I signed up Biscuit. The whole school laughed.
+
+[EVENT]
+Show day. The whole town came.
+The mailman's dog read a poem. About mail.
+Grandma's dog told everyone's secrets. The crowd went wild.
+The mayor's dog talked for forty minutes. Nobody could stop him.
+Then it was us. Me and Biscuit. On the big stage.
+"Say something," I whispered.
+Nothing.
+Someone laughed. Then everyone laughed.
+
+[TIEFPUNKT]
+That night I sat on the porch. In the rain.
+"It's okay, buddy. You don't have to talk."
+And then… a voice.
+"I can talk, Max."
+I almost fell off the porch.
+"I could always talk."
+"Then why didn't you?"
+"Because every dog in this town only talks about one thing. Their owner.
+The mailman's dog says he's lazy. Grandma's dog says she cheats at bingo.
+The mayor's dog says his speeches are boring. He wrote them.
+And I never had anything bad to say about you."
+
+[WENDE + SIEG]
+The next morning, Biscuit walked into the town square.
+Every dog went quiet.
+And he said one sentence.
+"Max is the best human in this town."
+Silence.
+Then the mailman's dog said: "He shares his sandwich with me."
+Grandma's dog said: "She sings to me when it storms."
+One by one… every dog in town said one nice thing.
+
+[ENDE = ANFANG GEDREHT]
+Now every dog in this town says something nice. Except mine.
+"Biscuit, say something!"
+He brings me a sock.
+He already said it.

@@ -1,0 +1,33 @@
+import React from "react";
+import { Composition } from "remotion";
+import { Battle3D, BATTLE_T } from "./Battle";
+import { Map3D, MAP_T } from "./Map3D";
+import { Thermo, ThermoCover, THERMO_T } from "./Thermo";
+import { TownEp1, TownEp1Cover, EP1_T } from "./TownEp1";
+import { TownFull, TownFullCover, TownAvatar, FULL_T } from "./TownFull";
+import { Super, SuperCover, SUPER_T } from "./Super";
+import { PriceTag, PriceTagCover, PRICE_T } from "./PriceTag";
+import { DogEp, DogCover, DOG_T } from "./Dog";
+import { Monster, MonsterCover, MONSTER_T } from "./Monster";
+import { TownTest, TownCover, TOWN_T } from "./Town";
+export const Root: React.FC = () => (<>
+  <Composition id="Battle3D" component={Battle3D} durationInFrames={BATTLE_T} fps={30} width={1080} height={1920} />
+  <Composition id="Map3D" component={Map3D} durationInFrames={MAP_T} fps={30} width={1080} height={1920} />
+  <Composition id="Thermo" component={Thermo} durationInFrames={THERMO_T} fps={30} width={1080} height={1920} />
+  <Composition id="ThermoCover" component={ThermoCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="TownTest" component={TownTest} durationInFrames={TOWN_T} fps={30} width={1080} height={1920} />
+  <Composition id="TownCover" component={TownCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="TownEp1" component={TownEp1} durationInFrames={EP1_T} fps={30} width={1080} height={1920} />
+  <Composition id="TownEp1Cover" component={TownEp1Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="TownFull" component={TownFull} durationInFrames={FULL_T} fps={30} width={1080} height={1920} />
+  <Composition id="TownAvatar" component={TownAvatar} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Super" component={Super} durationInFrames={SUPER_T} fps={30} width={1080} height={1920} />
+  <Composition id="Monster" component={Monster} durationInFrames={MONSTER_T} fps={30} width={1080} height={1920} />
+  <Composition id="MonsterCover" component={MonsterCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="SuperCover" component={SuperCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="TownFullCover" component={TownFullCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="PriceTag" component={PriceTag} durationInFrames={PRICE_T} fps={30} width={1080} height={1920} />
+  <Composition id="PriceTagCover" component={PriceTagCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Dog" component={DogEp} durationInFrames={DOG_T} fps={30} width={1080} height={1920} />
+  <Composition id="DogCover" component={DogCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+</>);

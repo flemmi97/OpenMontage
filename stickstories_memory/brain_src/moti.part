@@ -1,0 +1,218 @@
+
+// ================================================================ series 2 — "pov: your motivation" (a little flame with a sweatband)
+type MM = "idle" | "talk" | "point" | "hype" | "dance";
+const Moti: React.FC<{ x: number; y: number; s: number; f: number; m: MM; lvl?: number; talk?: number; sy?: number; look?: number; rot?: number }> = ({ x, y, s, f, m, lvl = 1, talk = 0, sy = 1, look = 0, rot = 0 }) => {
+  const k = 0.78 + 0.3 * lvl, dance = m === "dance" || m === "hype";
+  const bob = dance ? -Math.abs(Math.sin(f / 4)) * 22 : Math.sin(f / 8) * 3;
+  const fl = (a: number, sp: number, amp: number) => Math.sin(f / sp + a) * amp;
+  const ct = -258 - 14 * Math.max(0, lvl - 1) + fl(0, 2.6, 10), rt = -214 + fl(1.3, 2.2, 9), lt = -206 + fl(2.6, 2.4, 9);
+  const body = `M0 -16 C50 -16 82 -50 80 -100 C79 -128 68 -150 58 -166 C62 -184 66 -198 ${62 + fl(4, 3, 4)} ${rt} C50 -192 38 -182 30 -172 C32 -202 18 -232 ${fl(0.5, 2.6, 6)} ${ct} C-12 -232 -22 -202 -24 -178 C-32 -186 -46 -196 ${-56 + fl(5, 3, 4)} ${lt} C-54 -182 -66 -160 -72 -138 C-86 -98 -64 -16 0 -16 Z`;
+  const inner = `M0 -24 C34 -24 50 -48 48 -80 C46 -110 28 -130 ${fl(1, 2.2, 5)} ${-176 + fl(2, 2.8, 6)} C-22 -132 -46 -112 -48 -80 C-50 -48 -34 -24 0 -24 Z`;
+  const col = mixX("#B8482A", "#FF7A2E", Math.min(1, lvl)), mo = talk > 0 ? 0.35 + 0.65 * Math.abs(Math.sin(f * 0.9)) : 0;
+  const hand = (q: number): V => dance ? [q * 100, -196 + Math.sin(f / 3 + q) * 22] : m === "point" && q > 0 ? [104, -214 + Math.sin(f / 5) * 6] : m === "talk" ? (q > 0 ? [100, -120 + Math.sin(f / 4) * 18] : [-94, -66 + Math.sin(f / 4 + 1.5) * 10]) : m === "point" ? [-70, -46] : [q * 92, -46 + fl(q, 9, 4)];
+  const leg = (q: number): V => dance ? [q * 26 + Math.sin(f / 4 + (q > 0 ? Math.PI : 0)) * 8, -Math.max(0, Math.sin(f / 4 + (q > 0 ? Math.PI : 0))) * 18] : [q * 24, 0];
+  return (<g transform={`translate(${x},${y + bob}) rotate(${rot}) scale(${s * k * (2 - sy) ** 0.6},${s * k * sy})`}>
+    <ellipse cx={0} cy={2} rx={56} ry={9} fill="#000" opacity={0.25} />
+    <circle cx={0} cy={-110} r={150 + 30 * lvl} fill="url(#mglow)" opacity={0.55 + 0.35 * Math.min(1.4, lvl) + 0.08 * Math.sin(f / 3)} />
+    <g style={{ filter: "drop-shadow(0 0 2.5px rgba(12,8,14,0.95))" }}>
+      {[-1, 1].map((q) => { const p = leg(q); return <g key={q}><path d={`M${q * 20} -24 L${p[0]} ${p[1] - 4}`} stroke={CREAM} strokeWidth={9} strokeLinecap="round" /><path d={`M${p[0] - 4} ${p[1] - 2} l${q * 14} 0`} stroke="#E8DCC8" strokeWidth={11} strokeLinecap="round" /></g>; })}
+      {[-1, 1].map((q) => { const h = hand(q); return <g key={q}><path d={`M${q * 66} -88 Q${(q * 66 + h[0]) / 2} ${(h[1] - 88) / 2 + 16} ${h[0]} ${h[1]}`} stroke={CREAM} strokeWidth={9} fill="none" strokeLinecap="round" />
+        <circle cx={h[0]} cy={h[1]} r={11} fill="#F6F1E7" stroke="#141A2A" strokeWidth={2.5} /></g>; })}
+    </g>
+    <path d={body} fill={col} stroke="#141A2A" strokeWidth={5} strokeLinejoin="round" />
+    <path d={inner} fill="#FFC94A" />
+    <ellipse cx={0} cy={-50} rx={26} ry={20} fill="#FFF1B0" opacity={0.9} />
+    <path d={`M-56 -130 Q-60 -100 -52 -76`} stroke="#FFFFFF" strokeOpacity={0.3} strokeWidth={6} fill="none" strokeLinecap="round" />
+    {/* sweatband */}
+    <path d="M-76 -146 Q0 -126 74 -150 L76 -130 Q0 -106 -78 -126 Z" fill="#E5484D" stroke="#141A2A" strokeWidth={4} strokeLinejoin="round" />
+    <path d="M-60 -136 Q0 -120 60 -138" stroke="#FFFFFF" strokeOpacity={0.5} strokeWidth={3} fill="none" />
+    <path d={`M-74 -138 L${-104 + fl(0, 2, 5)} ${-150 + fl(1, 2.5, 6)} L${-100 + fl(2, 2.2, 4)} -128 Z M-74 -134 L${-98 + fl(3, 2.4, 5)} ${-116 + fl(4, 2.1, 5)} L-84 -112 Z`} fill="#E5484D" stroke="#141A2A" strokeWidth={3} strokeLinejoin="round" />
+    {/* face */}
+    {[-1, 1].map((q) => (<g key={q}>
+      <ellipse cx={q * 22} cy={-96} rx={13} ry={15} fill="#FFFFFF" stroke={INKD} strokeWidth={3} />
+      <circle cx={q * 22 + look * 5} cy={-94} r={6} fill={INKD} /><circle cx={q * 22 + look * 5 + 2} cy={-97} r={2} fill="#FFFFFF" />
+      <path d={q < 0 ? `M-36 ${-120 - (dance ? 4 : 0)} L-10 -113` : `M10 -113 L36 ${-120 - (dance ? 4 : 0)}`} stroke={INKD} strokeWidth={4.5} strokeLinecap="round" />
+    </g>))}
+    {mo > 0 ? <ellipse cx={0} cy={-62} rx={11} ry={3 + 10 * mo} fill="#5B1E25" stroke={INKD} strokeWidth={3} />
+      : dance ? <path d="M-18 -70 Q0 -44 18 -70 Z" fill="#5B1E25" stroke={INKD} strokeWidth={3} strokeLinejoin="round" />
+      : <path d="M-14 -68 Q0 -56 14 -68" stroke={INKD} strokeWidth={3.5} fill="none" strokeLinecap="round" />}
+    {/* sparks */}
+    {lvl > 1.02 && Array.from({ length: 12 }, (_, i) => { const t = ((f * 2.4 + i * 37) % 200) / 200, sx = Math.sin(i * 12.9) * 80 + Math.sin(f / 6 + i) * 10;
+      return <circle key={i} cx={sx} cy={-80 - t * 260} r={3 + (i % 3) * 2} fill={i % 2 ? "#FFD24A" : "#FF9A3A"} opacity={Math.min(1, (lvl - 1) * 3) * Math.sin(Math.PI * t)} />; })}
+  </g>);
+};
+
+// ---- episode 1: pov: your motivation at 11pm
+export const MOTI_T = 900;
+const MOX = 300, MOY = BEDT + 16, MSs = 1.2;
+const SIT_BED = (o: Partial<Pose> = {}): Pose => ({ hip: [0, -24], t: -0.06, tilt: 0, fF: [200, -8], fB: [192, -14], hF: [74, -150], hB: [60, -146], elb: [-0.3, 1], ...o });
+const PJ_LK: Look = { hair: "#4A4256", shirt: "#6E86B8", check: true, mitt: "#F6F1E7" };
+const MSPOT: V = [560, BEDT - 34];
+const LegBlanket: React.FC = () => (<g>
+  <path d={`M282 1378 Q330 1352 400 1356 Q470 1344 530 1356 Q575 1330 606 1360 Q660 1384 1030 1392 L1036 ${BEDT + 170} Q760 ${BEDT + 184} 290 ${BEDT + 172} Z`} fill="#5E7AB8" stroke="#141A2A" strokeWidth={5} strokeLinejoin="round" />
+  <path d="M300 1392 Q600 1376 1010 1400" stroke="#B8C8EE" strokeWidth={12} fill="none" opacity={0.55} />
+  <path d="M640 1440 Q700 1462 760 1444 M820 1470 Q880 1450 930 1478" stroke="#3E5A98" strokeWidth={5} fill="none" strokeLinecap="round" />
+</g>);
+const Phone: React.FC<{ p: V; f: number; rot?: number }> = ({ p, f, rot = -14 }) => (
+  <g transform={`translate(${p[0]},${p[1]}) rotate(${rot})`}>
+    <rect x={-24} y={-44} width={48} height={84} rx={9} fill="#1A1C26" stroke="#141A2A" strokeWidth={4} />
+    <rect x={-19} y={-38} width={38} height={70} rx={5} fill="#BFE3FF" />
+    <rect x={-14} y={-30} width={28} height={8} rx={2} fill="#7AA8D8" opacity={0.8} /><rect x={-14} y={-16 + (f % 40) * 0.3} width={20} height={6} rx={2} fill="#7AA8D8" opacity={0.6} />
+  </g>);
+const PlanCard: React.FC<{ f: number; o: number }> = ({ f, o }) => {
+  const items = ["wake up at 5am", "cold shower", "gym", "no phone", "learn japanese", "read 50 pages", "start a business"];
+  if (o <= 0.01) return null;
+  const k = Easing.out(Easing.back(1.6))(Math.min(1, Math.max(0, (f - 112) / 12)));
+  return (<div style={{ position: "absolute", top: 300, left: 250, width: 580, opacity: o, transform: `rotate(-2deg) scale(${0.6 + 0.4 * k})`, transformOrigin: "50% 0%" }}>
+    <div style={{ background: "#FCFAF4", border: "6px solid #141A2A", borderRadius: 26, padding: "22px 34px 26px", boxShadow: "0 18px 40px rgba(0,0,0,0.55)", backgroundImage: "repeating-linear-gradient(transparent 0 60px, #DCE6F4 60px 63px)" }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 60, color: "#E5484D", lineHeight: 1.1, marginBottom: 6 }}>tomorrow:</div>
+      {items.map((t, i) => { const at = 124 + i * 22, q = Easing.out(Easing.back(2.2))(Math.min(1, Math.max(0, (f - at) / 8)));
+        return <div key={t} style={{ display: "flex", alignItems: "center", gap: 18, height: 63, opacity: q > 0 ? 1 : 0, transform: `translateX(${(1 - q) * 60}px)` }}>
+          <div style={{ width: 40, height: 40, border: "4px solid #141A2A", borderRadius: 8, background: "#FFFFFF", position: "relative", flexShrink: 0 }}>
+            {f >= at + 4 && <div style={{ position: "absolute", left: 2, top: -14, fontFamily: DISPLAY, fontWeight: 700, fontSize: 50, color: "#2FA84F", transform: `scale(${Easing.out(Easing.back(3))(Math.min(1, (f - at - 4) / 6))})` }}>✓</div>}
+          </div>
+          <div style={{ fontFamily: HAND, fontSize: 52, color: "#141A2A", whiteSpace: "nowrap" }}>{t}</div>
+        </div>; })}
+    </div>
+  </div>);
+};
+const AlarmPhone: React.FC<{ f: number; o: number }> = ({ f, o }) => {
+  if (o <= 0.01) return null;
+  const k = Easing.out(Easing.back(1.8))(Math.min(1, Math.max(0, (f - 300) / 12))), on = f >= 326, sw = Easing.out(Easing.back(2))(Math.min(1, Math.max(0, (f - 326) / 8)));
+  return (<div style={{ position: "absolute", top: 310, left: 360, width: 360, height: 560, opacity: o, transform: `rotate(4deg) scale(${0.5 + 0.5 * k})`, background: "#1A1C26", border: "7px solid #141A2A", borderRadius: 54, boxShadow: "0 20px 50px rgba(0,0,0,0.6)", padding: 16 }}>
+    <div style={{ width: "100%", height: "100%", borderRadius: 40, background: "linear-gradient(#0F1730, #1C2A52)", display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 54 }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 34, color: "#9FB4E0" }}>alarm</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 104, color: "#FFFFFF", lineHeight: 1.1, marginTop: 10 }}>5:00</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 40, color: "#FFFFFF", opacity: 0.8 }}>am</div>
+      <div style={{ marginTop: 40, width: 150, height: 80, borderRadius: 40, background: on ? "#34C759" : "#3A4466", border: "4px solid #0A0C14", position: "relative", transition: "none" }}>
+        <div style={{ position: "absolute", top: 6, left: 6 + 70 * (on ? sw : 0), width: 60, height: 60, borderRadius: 30, background: "#FFFFFF" }} />
+      </div>
+      <div style={{ marginTop: 34, fontFamily: HAND, fontSize: 40, color: "#FFFFFF", opacity: sm(334, 342, f) }}>new me starts tomorrow 💪</div>
+    </div>
+  </div>);
+};
+const BrbNote: React.FC<{ f: number; o: number }> = ({ f, o }) => o <= 0.01 ? null : (
+  <g opacity={o} transform={`translate(256,1318) rotate(${-9 + Math.sin(f / 20) * 1.5})`}>
+    <path d="M-46 -42 L46 -42 L46 30 L30 44 L-46 44 Z" fill="#FFE27A" stroke="#141A2A" strokeWidth={4} strokeLinejoin="round" />
+    <path d="M30 44 L30 30 L46 30" fill="#E6C45A" stroke="#141A2A" strokeWidth={3} strokeLinejoin="round" />
+    <text x={0} y={-6} textAnchor="middle" fontFamily={HAND} fontSize={38} fill="#141A2A">brb</text>
+    <text x={0} y={34} textAnchor="middle" fontSize={30}>🔥</text>
+  </g>
+);
+const MotiClock: React.FC<{ f: number }> = ({ f }) => {
+  const vals: [number, string][] = [[0, "11:02 pm"], [110, "11:19 pm"], [300, "11:41 pm"], [360, "11:58 pm"], [410, "5:00 am"], [575, "5:09 am"], [594, "7:30 am"], [614, "9:47 am"], [660, "11:02 pm"]];
+  let k = 0; for (let i = 0; i < vals.length; i++) if (f >= vals[i][0]) k = i;
+  const at = vals[k][0], p = Easing.out(Easing.back(2))(Math.min(1, Math.max(0, (f - at) / 10))), red = f >= 410 && f < 575, late = f >= 614 && f < 660;
+  const sh = red ? Math.sin(f * 2.2) * 8 * (1 - sm(440, 470, f)) : 0;
+  return (<div style={{ position: "absolute", top: 120, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 54, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>pov: your motivation at 11pm</div>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: red ? 128 : 112, lineHeight: 1.05, color: red ? "#FF5A4A" : late ? "#FFB23A" : "#FFFFFF", transform: `translateX(${sh}px) scale(${0.7 + 0.3 * p})`, textShadow: red ? "0 0 40px rgba(255,80,60,0.8), 0 6px 24px rgba(0,0,0,0.9)" : "0 6px 24px rgba(0,0,0,0.85)" }}>{vals[k][1]}</div>
+  </div>);
+};
+const Stamp: React.FC<{ f: number; at: number; text: string; x: number; y: number; r: number }> = ({ f, at, text, x, y, r }) => f < at ? null : (
+  <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${r}deg) scale(${1 + 1.2 * Math.max(0, 1 - (f - at) / 5)})`, opacity: Math.min(1, (f - at) / 3), fontFamily: DISPLAY, fontWeight: 700, fontSize: 64, color: "#FF5A4A", border: "6px solid #FF5A4A", borderRadius: 14, padding: "2px 22px", background: "rgba(20,10,20,0.35)" }}>{text}</div>
+);
+export const MotiShort: React.FC<{ still?: number }> = ({ still }) => {
+  useFonts();
+  const fr = useCurrentFrame(), f = still ?? fr; RF = f;
+  const sceneB = f >= 410 && f < 660, sc2 = f >= 660;
+  // ---------- man (sitting) timeline, scene A + C
+  const fa = sc2 ? f - 660 : f;
+  let p: Pose = SIT_BED(), ex: Expr = { look: 0.6, tired: 0.7, smile: 0.1 };
+  let phone = true, items = Math.max(0, Math.min(7, Math.floor((f - 124) / 22) + 1));
+  if (!sc2) {
+    if (f >= 30) ex = { look: 1, open: 0.35, tired: 0.5 };
+    if (f >= 120) ex = { look: 1, smile: 0.6, brow: -0.3 };
+    if (f >= 180) ex = { look: 1, grin: true, brow: -0.5 };
+    if (f >= 262 && f < 300) { p = mixP(SIT_BED(), SIT_BED({ hB: [-56, -350], elb: [0.6, -1] }), sm(262, 270, f) * (1 - sm(292, 300, f))); ex = { look: 1, grin: true, brow: 0.6 }; }
+    if (f >= 300 && f < 360) { p = mixP(SIT_BED(), SIT_BED({ hF: [96, -232], hB: [70, -160] }), sm(300, 308, f) * (1 - sm(352, 360, f))); ex = { look: 0.4, grin: true, brow: -0.3 }; }
+    if (f >= 360) { const a = Math.sin((f - 360) / 2.2), b = Math.sin((f - 360) / 2.2 + Math.PI);
+      p = SIT_BED({ hF: [100 + 60 * Math.max(0, a), -176 - 8 * a], hB: [84 + 60 * Math.max(0, b), -170 - 8 * b], elb: [0.2, 1] }); ex = { look: 1, grin: true, brow: 0.9 }; phone = false; }
+  } else {
+    ex = fa < 14 ? { look: 0.6, tired: 0.8 } : { look: 0, tired: 1, frown: 0.15 + 0.1 * sm(60, 120, fa) };
+    items = 0;
+  }
+  const lvl = sc2 ? 1.25 : f < 124 ? 1 : f < 360 ? 1 + 0.06 * items : 1.6;
+  const mp = popBrain(fa, [MOX + 70, MOY - 240], MSPOT, 12, 30);
+  const mm: MM = sc2 ? (fa >= 14 && fa < 130 ? "talk" : "hype") : f < 110 ? (f >= 12 ? "talk" : "idle") : f < 300 ? "point" : f < 360 ? "hype" : "dance";
+  const mtalk = sc2 ? ((fa >= 14 && fa < 40) || (fa >= 44 && fa < 100) ? 1 : 0) : (f >= 10 && f < 40) || (f >= 44 && f < 104) || (f >= 362 && f < 392) ? 1 : 0;
+  const motiEl = <Moti x={mp.x} y={mp.y} s={0.72} f={f} m={mm} lvl={lvl} talk={mtalk} sy={mp.sy * (mm === "dance" ? 1 + 0.08 * Math.sin(f / 2) : 1)} look={-0.8} rot={mm === "dance" ? Math.sin(f / 8) * 8 : 0} />;
+  const hand = hw2(MOX, MOY, MSs, 1, p.hF ?? [0, 0]);
+  // ---------- man (lying) timeline, scene B
+  const REST1: V = [458, 1388], REST2: V = [512, 1384];
+  let e: HE = { eyes: "wide", mouth: "o", look: [0, 0], bags: 0.6 }, hands: [V, V] = [REST1, REST2], cover = 0, hdy = 0, hrot = HROT + 4;
+  if (sceneB) {
+    hdy = -34 * Math.max(0, hit(f, 410, 6, 0.5));
+    if (f >= 432) e = { eyes: "half", mouth: "smile", look: [0, 0], bags: 0.8 };
+    if (f >= 500) e = { eyes: "half", mouth: "flat", look: [-1, 0], bags: 0.8 };
+    if (f >= 520) e = { eyes: "wide", mouth: "o", look: [-1, 0.2], bags: 0.8 };
+    if (f >= 546) e = { eyes: "half", mouth: "flat", look: [0, 0], bags: 1 };
+    if (f >= 562 && f < 600) { const k = sm(562, 568, f) * (1 - sm(578, 590, f)); hands = [lv(REST1, [96, 1400], k), REST2]; e = { eyes: "squeeze", mouth: "flat", bags: 1 }; }
+    if (f >= 596) { cover = sm(596, 606, f); e = { eyes: "closed", mouth: "flat", bags: 1 }; }
+  }
+  const red = f >= 410 && f < 566 ? 0.55 + 0.45 * Math.sin((f - 410) * 0.55) : 0;
+  const day = sm(594, 614, f) * (1 - sm(654, 660, f));
+  const nightClock = f < 575 ? "5:00 am" : f < 594 ? "5:09 am" : f < 614 ? "7:30 am" : "9:47 am";
+  // ---------- camera
+  const notePunch = win(f, 506, 556, 6, 8);
+  const zoom = sceneB ? 1.8 * (1 + 0.08 * win(f, 410, 450, 2, 16) + 0.3 * notePunch) : 1.9 * (1 + 0.05 * win(f, 360, 400, 6, 6) + (sc2 ? 0.12 * sm(80, 200, fa) : 0));
+  const cc: V = sceneB ? [lerp(330, 270, notePunch), lerp(1340, 1325, notePunch)] : sc2 ? [lerp(450, 400, sm(80, 200, fa)), lerp(1250, 1200, sm(80, 200, fa))] : [450, 1250];
+  const scy = 1290;
+  const T = (q: V): V => [540 + (q[0] - cc[0]) * zoom, scy + (q[1] - cc[1]) * zoom];
+  const shake = f >= 410 && f < 440 ? (1 - (f - 410) / 30) * 12 : 0;
+  const mouth0 = T([mp.x - 10, mp.y - 190 * 0.72 * (0.78 + 0.3 * lvl)]), mouth: V = [mouth0[0] + 40, mouth0[1] - 110];
+  const manMouth = T([HC[0] + 40, HC[1] - 50]);
+  const flash = win(f, 392, 418, 4, 6), flash2 = win(f, 656, 668, 2, 6);
+  return (<AbsoluteFill style={{ background: "#120F1C", overflow: "hidden" }}>
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <defs><radialGradient id="mglow"><stop offset="0" stopColor="#FFB347" stopOpacity={0.55} /><stop offset="0.6" stopColor="#FF8A3D" stopOpacity={0.16} /><stop offset="1" stopColor="#FF8A3D" stopOpacity={0} /></radialGradient></defs>
+      <g transform={`translate(${Math.sin(f * 2.9) * shake},${Math.cos(f * 3.3) * shake}) translate(540,${scy}) scale(${zoom}) translate(${-cc[0]},${-cc[1]})`}>
+        <Room f={f} red={red} />
+        {day > 0 && <g opacity={day}><rect x={698} y={648} width={284} height={364} fill="#9ED8FF" /><circle cx={900} cy={740} r={50} fill="#FFE07A" /><path d="M690 830 h300 M840 640 v380" stroke="#3E3048" strokeWidth={10} /><path d={`M690 1020 L990 1020 L760 ${BEDT + 40} L200 ${BEDT + 40} Z`} fill="#FFE9A8" opacity={0.25} /></g>}
+        <BedM />
+        <Pillow />
+        {!sceneB ? <g>
+          {mp.behind && motiEl}
+          <ManR x={MOX} y={MOY} s={MSs} face={1} f={f} p={p} ex={ex} lk={PJ_LK} />
+          {phone && <Phone p={[hand[0] + 6, hand[1] - 20]} f={f} />}
+          {phone && <ellipse cx={MOX + 60} cy={MOY - 320} rx={70} ry={60} fill="#BFE3FF" opacity={0.12} />}
+          <LegBlanket />
+          {!mp.behind && motiEl}
+        </g> : <g>
+          <Nightstand f={f} t={nightClock} red={red} />
+          <BrbNote f={f} o={1} />
+          <Arm from={[446, 1414]} to={hands[0]} noHand />
+          <Arm from={[488, 1412]} to={hands[1]} noHand />
+          <Head f={f} e={e} rot={hrot} dy={hdy} />
+          <Blanket2 f={f} kick={0} breathe={0.4} />
+          <Mitt p={hands[0]} a={-10} /><Mitt p={hands[1]} a={10} />
+          <HeadCover k={cover} f={f} />
+          <Zs x={HC[0] + 70} y={1250} f={f} o={sm(606, 620, f) * (1 - sm(650, 658, f))} />
+        </g>}
+        {!sceneB && <Nightstand f={f} t={sc2 ? "11:02 pm" : f < 110 ? "11:02 pm" : f < 300 ? "11:19 pm" : f < 360 ? "11:41 pm" : "11:58 pm"} red={0} />}
+      </g>
+      {day > 0 && <rect width={W} height={H} fill="#FFD890" opacity={0.12 * day} style={{ mixBlendMode: "screen" }} />}
+      <rect width={W} height={H} fill="#FF2A1A" opacity={red * 0.1} style={{ mixBlendMode: "screen" }} />
+    </svg>
+    <PlanCard f={f} o={sc2 ? 0 : win(f, 112, 300, 6, 8)} />
+    <AlarmPhone f={f} o={sc2 ? 0 : win(f, 300, 358, 4, 6)} />
+    {!sc2 && <Say2 f={f} a={8} b={42} text={"BRO."} tip={mouth} tone="loud" size={72} right />}
+    {!sc2 && <Say2 f={f} a={44} b={110} text={"tomorrow we\nchange our life."} tip={mouth} tone="loud" size={58} right />}
+    {!sc2 && <Say2 f={f} a={362} b={396} text={"we're gonna be\nUNSTOPPABLE!!"} tip={mouth} tone="loud" size={58} right />}
+    <Say2 f={f} a={444} b={500} text={"ok motivation…\nlet's go 💪"} tip={manMouth} tone="sleepy" size={52} />
+    <Say2 f={f} a={530} b={560} text={"…"} tip={manMouth} tone="sleepy" size={60} />
+    {f < 658 && <Stamp f={f} at={568} text="snooze" x={600} y={560} r={-8} />}
+    {f < 658 && <Stamp f={f} at={588} text="snooze" x={180} y={660} r={6} />}
+    {f < 658 && <Stamp f={f} at={606} text="snooze" x={560} y={770} r={-4} />}
+    {sc2 && <Say2 f={f} a={674} b={700} text={"BRO."} tip={mouth} tone="loud" size={72} right />}
+    {sc2 && <Say2 f={f} a={704} b={800} text={"tomorrow we\nchange our life."} tip={mouth} tone="loud" size={58} right />}
+    <MotiClock f={f} />
+    <EndText f={f} at={790} text={"it only works at 11pm."} />
+    <AbsoluteFill style={{ background: "#000000", opacity: flash, pointerEvents: "none" }} />
+    <AbsoluteFill style={{ background: "#FFFFFF", opacity: flash2 * 0.8, pointerEvents: "none" }} />
+    <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,0.5) 100%)", pointerEvents: "none" }} />
+    <Grain f={f} />
+  </AbsoluteFill>);
+};
+export const MotiCover: React.FC = () => <MotiShort still={250} />;
+export const MotiFull = withOutro(MotiShort, MOTI_T, "part 2?\nfollow 🔥", "moti", "send this to someone who does this ↗");
