@@ -84,10 +84,10 @@ const makeDog = (L: DLook): Dog => {
   if (L.acc === "bow") { [-1, 1].forEach((s) => { const b = part(neck, rb(0.14, 0.12, 0.05, 0.03), M("#C81E2E", 0.4), s * 0.09, -0.12, 0.32); b.rotation.z = s * 0.3; }); part(neck, rb(0.06, 0.06, 0.06, 0.02), M("#8A0F1C"), 0, -0.12, 0.34); }
   const tail = new THREE.Group(); tail.position.set(0, 0.9, -0.47); body.add(tail); const tl = part(tail, rb(0.09, 0.4, 0.09, 0.04), fm, 0, 0.18, 0);
   if (L.kind === "poodle") { const pp = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 1), fm); pp.position.set(0, 0.42, 0); tail.add(pp); } void tl;
-  const sock = new THREE.Group(); sock.visible = false; jaw.add(sock); box(sock, 0.13, 0.13, 0.36, 0.2, -0.12, 0.3, "#F4F4F4").rotation.y = 0.8; box(sock, 0.14, 0.14, 0.06, 0.12, -0.12, 0.38, "#E63946").rotation.y = 0.8; box(sock, 0.14, 0.2, 0.14, 0.34, -0.2, 0.18, "#F4F4F4").rotation.y = 0.8;
+  const sock = new THREE.Group(); sock.visible = false; jaw.add(sock); sock.position.set(0, -0.02, 0.2); box(sock, 0.5, 0.11, 0.11, -0.12, 0, 0, "#F4F4F4"); [-0.3, -0.22].forEach((x) => box(sock, 0.05, 0.12, 0.12, x, 0, 0, "#E63946")); box(sock, 0.12, 0.11, 0.24, 0.17, 0, 0.07, "#F4F4F4"); box(sock, 0.13, 0.12, 0.08, 0.17, 0, 0.17, "#E63946");
   return { root, body, neck, jaw, tail, legs, eyes, sock, tongue, L };
 };
-type DP = { x: number; z: number; ry: number; y?: number; ph?: number; A?: number; sit?: boolean; wag?: number; talk?: number; e?: DExpr; tilt?: number; nod?: number; tongue?: boolean; sock?: boolean; lie?: boolean; jump?: number };
+type DP = { x: number; z: number; ry: number; y?: number; ph?: number; A?: number; sit?: boolean; wag?: number; talk?: number; e?: DExpr; tilt?: number; nod?: number; tongue?: boolean; sock?: boolean; lie?: boolean; jump?: number; rear?: number };
 const walkY = (x: number, z: number) => (Math.abs(x) < 130 && Math.abs(z) > 3.0 && Math.abs(z) < 5.6 ? 0.22 : 0);
 const dpose = (d: Dog, p: DP) => {
   d.root.visible = true; d.root.position.set(p.x, (p.y ?? walkY(p.x, p.z)) + (p.jump ?? 0), p.z); d.root.rotation.y = p.ry;
@@ -95,6 +95,7 @@ const dpose = (d: Dog, p: DP) => {
   d.body.position.set(0, A > 0 ? 0.04 * Math.abs(Math.sin(ph)) : 0, 0); d.body.rotation.set(0, 0, 0);
   d.legs.forEach((l, i) => l.rotation.set((i % 2 ? 1 : -1) * (i < 2 ? 1 : -1) * A * Math.sin(ph), 0, 0));
   if (p.sit) { d.body.rotation.x = -0.5; d.body.position.y = -0.12; d.body.position.z = -0.12; d.legs[0].rotation.x = 0.5; d.legs[1].rotation.x = 0.5; d.legs[2].rotation.x = -1.0; d.legs[3].rotation.x = -1.0; }
+  if (p.rear) { d.body.rotation.x = -p.rear; d.body.position.y = 0.45 * p.rear; d.body.position.z = -0.3 * p.rear; d.legs[2].rotation.x = p.rear; d.legs[3].rotation.x = p.rear; d.legs[0].rotation.x = -0.4; d.legs[1].rotation.x = -0.6; }
   if (p.lie) { d.body.position.y = -0.36; d.legs.forEach((l, i) => (l.rotation.x = i < 2 ? -1.4 : 1.4)); }
   const talk = p.talk ?? 0; d.jaw.rotation.x = talk > 0 ? talk * (0.22 + 0.2 * Math.sin(GF.f * 1.3 + sd)) : p.tongue || p.sock ? 0.25 : 0;
   d.neck.rotation.set((p.nod ?? 0) + (p.sit ? 0.42 : 0) + 0.03 * Math.sin(GF.f * 0.07 + sd), 0, (p.tilt ?? 0) + 0.04 * Math.sin(GF.f * 0.05 + sd));
@@ -145,7 +146,7 @@ const buildSets = (): X => {
   [-2.6, 2.4].forEach((x) => { box(P, 1.7, 1.4, 0.1, x, 1.9, -2.98, "#FFFFFF", false); box(P, 1.5, 1.2, 0.12, x, 1.9, -2.95, winM, false); box(P, 0.08, 1.2, 0.14, x, 1.9, -2.93, "#FFFFFF", false); });
   box(P, 0.3, 0.35, 0.2, 1.0, 2.7, -3.0, "#3A3F4B"); const lampM = new THREE.MeshStandardMaterial({ color: "#FFF2B3", emissive: "#FFC76B", emissiveIntensity: 1.5 }); box(P, 0.22, 0.25, 0.22, 1.0, 2.45, -2.9, lampM, false);
   const porchL = new THREE.PointLight("#FFC77A", 0, 14, 1.4); porchL.position.set(PX + 1.0, 2.4, -2.4); R0.add(porchL);
-  box(P, 2.6, 0.08, 0.7, 0, 0.93, -0.05, "#FFFFFF"); box(P, 2.6, 0.7, 0.1, 0, 1.3, -0.42, "#FFFFFF"); [-1.2, 1.2].forEach((x) => box(P, 0.1, 0.62, 0.6, x, 0.6, -0.05, "#E8E8E8"));
+  box(P, 2.6, 0.08, 0.7, -2.6, 0.93, -0.05, "#FFFFFF"); box(P, 2.6, 0.7, 0.1, -2.6, 1.3, -0.42, "#FFFFFF"); [-1.2, 1.2].forEach((x) => box(P, 0.1, 0.62, 0.6, x - 2.6, 0.6, -0.05, "#E8E8E8"));
   // bowl + mat
   box(P, 1.2, 0.03, 0.8, 1.6, 0.31, -0.2, "#C0392B", false); const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.14, 16), M("#4A90D9", 0.3)); bowl.position.set(2.6, 0.38, -0.5); P.add(bowl);
   for (let k = -3; k <= 3; k++) box(P, 0.18, 0.8, 0.18, k * 2.4, 0.4, 5.5, "#FFFFFF"); box(P, 16, 0.1, 0.1, 0, 0.7, 5.5, "#FFFFFF");
@@ -165,7 +166,7 @@ const buildSets = (): X => {
   box(Q, 12.4, 6.5, 0.3, 0, 3.25, -8.6, "#5B1A2A"); [-1, 1].forEach((s) => { box(Q, 2.2, 5.4, 0.4, s * 5.2, 3.8, -8.2, "#C81E2E"); for (let k = 0; k < 5; k++) box(Q, 0.12, 5.4, 0.45, s * (4.3 + k * 0.45), 3.8, -8.15, "#A8152A", false); });
   box(Q, 12.4, 1.0, 0.5, 0, 6.6, -8.2, "#C81E2E"); plane(Q, 9, 1.3, 0, 6.0, -8.42 + 0.9, new THREE.MeshBasicMaterial({ map: signTex("TALKING DOG SHOW", "#FFD166", "#5B1A2A", 1024, 150, 110), toneMapped: false }));
   for (let k = -6; k <= 6; k++) { const fl = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 3), M(SHI[(k + 6) % SHI.length])); fl.rotation.x = Math.PI; fl.position.set(k * 1.0, 7.2, -7.8); Q.add(fl); }
-  const mic = new THREE.Group(); mic.position.set(0.9, 1.1, -4.6); Q.add(mic); box(mic, 0.05, 1.3, 0.05, 0, 0.65, 0, "#222"); box(mic, 0.4, 0.04, 0.4, 0, 0.02, 0, "#222"); const mh = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), M("#333", 0.3)); mh.position.set(0, 1.35, 0.04); mic.add(mh);
+  const mic = new THREE.Group(); mic.position.set(1.55, 1.1, -4.55); Q.add(mic); box(mic, 0.05, 0.85, 0.05, 0, 0.42, 0, "#222"); box(mic, 0.4, 0.04, 0.4, 0, 0.02, 0, "#222"); const mh = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), M("#333", 0.3)); mh.position.set(-0.08, 0.9, 0.04); mic.add(mh);
   const trophy = new THREE.Group(); trophy.position.set(-4.2, 1.1, -5.2); Q.add(trophy); box(trophy, 0.7, 0.9, 0.7, 0, 0.45, 0, "#FFFFFF");
   const gold = new THREE.MeshStandardMaterial({ color: "#FFC93C", metalness: 0.8, roughness: 0.2, emissive: "#6A4A00", emissiveIntensity: 0.4 });
   box(trophy, 0.18, 0.7, 0.18, 0, 1.35, 0, gold); [[-0.12, 1.0], [0.12, 1.0], [-0.12, 1.7], [0.12, 1.7]].forEach(([x, y]) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 10), gold); s.position.set(x, y, 0); trophy.add(s); });
@@ -201,7 +202,7 @@ type Env = { top: string; hor: string; sun: number; sunC: string; hemi: number; 
 const DAY: Env = { top: "#3E95EA", hor: "#BFE6FF", sun: 2.4, sunC: "#FFF4DE", hemi: 1.1, hemiC: "#E8F6FF", fogN: 50, fogF: 210, sd: [14, 26, 12], exp: 1.08, filt: "saturate(1.22) contrast(1.07)" };
 const MORN: Env = { top: "#6E8BD8", hor: "#FFD3B0", sun: 2.0, sunC: "#FFE2BE", hemi: 1.0, hemiC: "#FFEEDD", fogN: 45, fogF: 190, sd: [30, 14, 10], exp: 1.06, filt: "saturate(1.2) contrast(1.07)" };
 const IN: Env = { ...DAY, sun: 1.2, hemi: 1.25, sd: [4, 30, 8] };
-const NIGHT: Env = { top: "#070B1E", hor: "#1E2A52", sun: 0.35, sunC: "#9DB4FF", hemi: 0.32, hemiC: "#7F93D9", fogN: 18, fogF: 70, sd: [-10, 20, 14], exp: 1.0, filt: "saturate(1.05) contrast(1.1)" };
+const NIGHT: Env = { top: "#070B1E", hor: "#1E2A52", sun: 0.35, sunC: "#9DB4FF", hemi: 0.3, hemiC: "#7F93D9", fogN: 18, fogF: 70, sd: [-10, 20, 14], exp: 0.95, filt: "saturate(1.05) contrast(1.1) brightness(0.92)" };
 type Cam = { p: THREE.Vector3; l: THREE.Vector3; fov: number };
 const C = (px: number, py: number, pz: number, lx: number, ly: number, lz: number, fov = 40): Cam => ({ p: V3(px, py, pz), l: V3(lx, ly, lz), fov });
 const CL = (a: Cam, b: Cam, t: number): Cam => ({ p: a.p.clone().lerp(b.p, t), l: a.l.clone().lerp(b.l, t), fov: lerp(a.fov, b.fov, t) });
@@ -233,37 +234,37 @@ const stage = (c: Ctx): { cam: Cam; env: Env; rain: boolean; spot: number; porch
     if (k === "FINAL") { show(max, { x: 1.2, z: 1.6, ry: 0.4, expr: "grin" }); dpose(bis, { x: 2.2, z: 1.8, ry: -0.4, sit: true, wag: 1, sock: true, e: "smug" }); } }
   else if (k === "MAX" || k === "EXCEPT") { env = DAY; show(max, { x: 1.2, z: 1.6, ry: 0.4, expr: k === "MAX" ? "worried" : "grin" }); dpose(bis, { x: 2.2, z: 1.8, ry: -0.4, sit: true, wag: 0.6, e: "happy" });
     pairs(c, 8, 2, -0.8, () => ({ talk: 1 })); cam = CL(C(1.9, 1.8, 5.3, 1.7, 1.5, 1.7), C(1.85, 1.7, 4.8, 1.7, 1.4, 1.7), ease(u)); cam.fov = 42; }
-  else if (k === "MAIL") { show(R.mail, { x: 12, z: 1.6, ry: -0.3, expr: "tired", shR: [-0.9, 0.15] }); hold(c, R.mail, "paper", 1.55, 0.45, -0.3); dpose(D.mdog, { x: 13.1, z: 2.0, ry: -0.5, sit: true, talk: 1, e: "smug", wag: 0.1 });
-    cam = CL(C(12.4, 1.7, 5.4, 12.6, 1.5, 1.8), C(12.5, 1.6, 4.9, 12.7, 1.45, 1.8), ease(u)); }
-  else if (k === "GRAN") { show(R.gran, { x: -12, z: 1.6, ry: 0.35, expr: f >= W(25) ? "shocked" : "grin", ...HOLDA }); hold(c, R.gran, "jar", 1.55, 0.55);
-    dpose(D.gdog, { x: -10.9, z: 2.1, ry: -0.6, sit: true, talk: f >= W(25) ? 1 : 0, e: "smug", tilt: 0.15 }); cam = CL(C(-11.4, 1.8, 5.4, -11.3, 1.55, 1.8), C(-11.4, 1.7, 4.8, -11.3, 1.5, 1.8), ease(u)); }
-  else if (k === "BABY") { show(R.baby, { x: 22, y: 0.0, z: 1.6, ry: 0.4, sit: true, sc: 0.42, expr: "happy", shR: [-1.2, 0.3], shL: [-1.2, -0.3] }); X.hold.ball.visible = true; X.hold.ball.position.set(22.5 + 0.2 * Math.sin(f * 0.3), 0.2 + 0.25 * Math.abs(Math.sin(f * 0.25)), 2.4);
-    dpose(D.pup, { x: 23.3, z: 2.1, ry: -0.7, talk: f >= W(35) ? 1 : 0, e: "shocked", wag: 1.2, jump: 0.15 * Math.abs(Math.sin(f * 0.25)) }); cam = CL(C(22.6, 1.0, 5.2, 22.7, 0.6, 2.0), C(22.65, 0.95, 4.7, 22.7, 0.6, 2.0), ease(u)); cam.fov = 44; }
+  else if (k === "MAIL") { show(R.mail, { x: 12.15, z: 0.7, ry: 0.25, expr: "tired" }); dpose(D.mdog, { x: 13.05, z: 1.2, ry: -0.3, sit: true, talk: 1, e: "smug", wag: 0.1 });
+    cam = CL(C(12.6, 1.75, 5.4, 12.6, 1.3, 0.9), C(12.6, 1.7, 5.0, 12.6, 1.3, 0.9), ease(u)); cam.fov = 46; }
+  else if (k === "GRAN") { show(R.gran, { x: -12.05, z: 0.7, ry: 0.35, expr: f >= W(25) ? "shocked" : "grin" });
+    dpose(D.gdog, { x: -11.15, z: 1.2, ry: -0.4, sit: true, talk: f >= W(25) ? 1 : 0, e: "smug", tilt: 0.15 }); cam = CL(C(-11.6, 1.75, 5.4, -11.6, 1.3, 0.9), C(-11.6, 1.7, 5.0, -11.6, 1.3, 0.9), ease(u)); cam.fov = 46; }
+  else if (k === "BABY") { show(R.baby, { x: 22.25, y: 0.0, z: 1.7, ry: 0.4, sit: true, sc: 0.42, expr: "happy", shR: [-1.2, 0.3], shL: [-1.2, -0.3] }); X.hold.ball.visible = true; X.hold.ball.position.set(22.65 + 0.12 * Math.sin(f * 0.3), 0.2 + 0.25 * Math.abs(Math.sin(f * 0.25)), 2.4);
+    dpose(D.pup, { x: 23.05, z: 2.0, ry: -0.7, talk: f >= W(35) ? 1 : 0, e: "shocked", wag: 1.2, jump: 0.15 * Math.abs(Math.sin(f * 0.25)) }); cam = CL(C(22.65, 1.05, 5.4, 22.65, 0.55, 2.0), C(22.65, 1.0, 5.0, 22.65, 0.55, 2.0), ease(u)); cam.fov = 44; }
   else if (k === "MAYOR" || k === "HONEST") { X.podium.visible = true; X.podium.position.set(-22, 0, -2.0); dpose(D.ydog, { x: -22, y: 1.27, z: -2.1, ry: 0, sit: true, talk: 1, e: "happy", wag: 0.2 });
-    show(R.mayor, { x: -23.6, z: -2.6, ry: 0.4, expr: k === "HONEST" ? "worried" : "grin", shL: [-0.2, -0.2] }); for (let q = 0; q < 8; q++) show(R["n" + q], { x: -25 + (q % 4) * 1.6 + 0.3 * (Math.floor(q / 4)), z: 1.4 + Math.floor(q / 4) * 1.2, ry: Math.PI, expr: "happy", shR: k === "HONEST" ? [-2.6 + 0.3 * Math.sin(f * 0.6 + q), 0.3] : undefined });
-    cam = k === "MAYOR" ? CL(C(-21.6, 3.7, 5.0, -22, 2.0, -2), C(-21.7, 3.5, 4.4, -22, 2.0, -2), ease(u)) : CL(C(-22.3, 2.3, 2.0, -22.2, 2.25, -2.1), C(-22.25, 2.3, 1.6, -22.2, 2.25, -2.1), ease(u)); }
+    show(R.mayor, { x: -23.6, z: -2.6, ry: 0.4, expr: k === "HONEST" ? "worried" : "grin", shL: [-0.2, -0.2] }); for (let q = 0; q < 8; q++) show(R["n" + q], { x: [-25.6, -24.6, -19.4, -18.4][q % 4], z: -0.2 + Math.floor(q / 4) * 1.1, ry: Math.PI + (q % 4 < 2 ? 0.4 : -0.4), expr: "happy", shR: k === "HONEST" ? [-2.6 + 0.3 * Math.sin(f * 0.6 + q), 0.3] : undefined });
+    cam = k === "MAYOR" ? CL(C(-22, 2.6, 4.6, -22, 1.9, -2), C(-22, 2.55, 4.0, -22, 1.9, -2), ease(u)) : CL(C(-22.3, 2.3, 2.0, -22.2, 2.25, -2.1), C(-22.25, 2.3, 1.6, -22.2, 2.25, -2.1), ease(u)); }
   else if (k === "BISC" || k === "ZERO") { env = MORN; porch = 0; dpose(bis, { x: PX, y: 0.3, z: 0.2, ry: 0, sit: true, wag: 0.5, e: "happy", tilt: k === "ZERO" ? 0.25 : 0 }); show(max, { x: PX - 1.2, y: 0.3, z: -0.3, ry: 0.3 });
     cam = k === "BISC" ? CL(C(PX + 0.1, 1.5, 3.4, PX, 1.25, 0.2), C(PX + 0.1, 1.45, 2.9, PX, 1.25, 0.2), ease(u)) : CL(C(PX + 0.05, 1.42, 2.4, PX, 1.3, 0.2), C(PX + 0.05, 1.42, 2.1, PX, 1.3, 0.2), ease(u)); }
   else if (["TRY1", "WAG", "TRY2", "LICK", "TRY3", "SOCK"].includes(k)) { env = MORN; const shout = k === "TRY3";
-    show(max, { x: PX, y: 0.3, z: 1.2, ry: Math.PI, expr: shout ? "grumpy" : k === "LICK" ? "shocked" : "grin", lean: shout ? 0.25 : 0.12, shR: shout ? [-0.4, 1.2] : [-0.5, 0.25], shL: shout ? [-0.4, -1.2] : [-0.5, -0.25] });
-    dpose(bis, { x: PX, y: 0.3, z: 0.1, ry: 0, sit: k !== "LICK", wag: k === "WAG" ? 1.6 : 0.6, tongue: k === "LICK", sock: k === "SOCK", jump: k === "LICK" ? 0.35 * Math.abs(Math.sin(f * 0.3)) : 0, e: k === "LICK" ? "closed" : k === "SOCK" ? "smug" : "happy", tilt: k === "TRY1" ? 0.3 : 0 });
-    if (k === "TRY1" || k === "TRY3") cam = CL(C(PX + 0.9, 1.5, -1.8, PX, 2.1, 1.2), C(PX + 0.8, 1.5, -1.4, PX, 2.1, 1.2), ease(u));
-    else if (k === "WAG") cam = CL(C(PX - 2.2, 1.0, -1.4, PX, 0.9, 0.0), C(PX - 2.0, 1.0, -1.0, PX, 0.9, 0.0), ease(u));
-    else if (k === "LICK") cam = CL(C(PX + 2.2, 1.9, 1.6, PX, 1.7, 0.8), C(PX + 1.9, 1.9, 1.5, PX, 1.7, 0.8), ease(u));
-    else if (k === "SOCK") cam = CL(C(PX + 0.2, 1.4, 2.0, PX, 1.15, 0.1), C(PX + 0.15, 1.35, 1.6, PX, 1.15, 0.1), ease(u));
-    else cam = CL(C(PX + 0.1, 1.5, 3.4, PX, 1.25, 0.2), C(PX, 1.5, 3.0, PX, 1.25, 0.2), ease(u)); }
+    show(max, { x: PX - 0.7, y: 0.3, z: 1.2, ry: Math.PI - 0.3, expr: shout ? "grumpy" : k === "LICK" ? "shocked" : "grin", lean: shout ? 0.25 : k === "LICK" ? 0.1 : 0.12, shR: shout ? [-0.4, 1.2] : undefined, shL: shout ? [-0.4, -1.2] : undefined });
+    dpose(bis, { x: PX - 0.15, y: 0.3, z: k === "LICK" ? 0.55 : 0.1, ry: k === "LICK" ? -0.3 : 0, sit: k !== "LICK" && k !== "WAG", rear: k === "LICK" ? 1.0 : 0, wag: k === "WAG" ? 1.6 : 0.6, tongue: k === "LICK", sock: k === "SOCK", jump: k === "LICK" ? 0.35 + 0.15 * Math.abs(Math.sin(f * 0.35)) : 0, e: k === "LICK" ? "closed" : k === "SOCK" ? "smug" : "happy", tilt: k === "TRY1" ? 0.3 : 0 });
+    if (k === "TRY1" || k === "TRY3") cam = CL(C(PX + 0.5, 1.5, -1.6, PX - 0.65, 2.2, 1.2), C(PX + 0.4, 1.5, -1.3, PX - 0.65, 2.2, 1.2), ease(u));
+    else if (k === "WAG") cam = CL(C(PX + 1.8, 1.15, -1.7, PX - 0.15, 0.9, 0.1), C(PX + 1.6, 1.15, -1.5, PX - 0.15, 0.9, 0.1), ease(u));
+    else if (k === "LICK") cam = CL(C(PX + 2.3, 2.35, -1.2, PX - 0.2, 2.15, 0.9), C(PX + 2.1, 2.35, -1.0, PX - 0.2, 2.15, 0.9), ease(u));
+    else if (k === "SOCK") cam = CL(C(PX + 1.45, 1.4, 2.3, PX + 0.05, 1.1, 0.1), C(PX + 1.3, 1.35, 2.0, PX + 0.05, 1.1, 0.1), ease(u));
+    else cam = CL(C(PX + 1.25, 1.35, 2.5, PX, 1.0, 0.1), C(PX + 1.15, 1.3, 2.2, PX, 1.0, 0.1), ease(u)); }
   else if (k === "VET") { env = IN; show(R.vet, { x: VX + 1.5, z: -1.9, ry: -0.4, expr: "worried", ...HOLDA }); hold(c, R.vet, "clip", 1.7, 0.55); dpose(bis, { x: VX, y: 1.2, z: -1.2, ry: 0.3, sit: true, wag: 0.1, e: "sad" });
     show(max, { x: VX - 1.4, z: -0.8, ry: 0.6, expr: "worried" }); cam = CL(C(VX - 0.2, 2.4, 3.8, VX + 0.2, 1.9, -1.4), C(VX - 0.1, 2.4, 3.3, VX + 0.2, 1.9, -1.4), ease(u)); }
-  else if (k === "GOSSIP") { dpose(bis, { x: 6, z: 1.6, ry: 0.2, wag: 0, e: "sad", nod: 0.3 }); ["mdog", "gdog", "d1", "d4"].forEach((d, q) => dpose(D[d], { x: 3.6 + q * 0.9, z: 0.2 - (q % 2) * 0.5, ry: 0.9 - q * 0.5, talk: 1, e: "smug", tilt: 0.2 * (q % 2 ? 1 : -1) }));
-    cam = CL(C(7.8, 1.3, 4.4, 5.0, 1.0, 0.6), C(7.5, 1.25, 4.0, 5.0, 1.0, 0.6), ease(u)); }
-  else if (k === "POSTER") { cam = CL(C(SQ + 12.8, 2.7, 8.4, SQ + 14, 2.6, 6), C(SQ + 13.2, 2.65, 7.8, SQ + 14, 2.6, 6), ease(u)); show(max, { x: SQ + 12.4, z: 7.6, ry: Math.PI - 0.7, expr: "shocked" }); }
+  else if (k === "GOSSIP") { dpose(bis, { x: 8.7, z: 1.5, ry: Math.PI / 2 + 0.3, wag: 0, e: "sad", nod: 0.3 }); ["mdog", "gdog", "d1", "d4"].forEach((d, q) => dpose(D[d], { x: 5.0 + (q % 2) * 0.9, z: 0.9 - q * 0.55, ry: 1.2 + (q % 2 ? 0.5 : -0.3), talk: 1, e: "smug", tilt: 0.2 * (q % 2 ? 1 : -1) }));
+    cam = CL(C(11.4, 1.45, 1.9, 6.6, 0.85, 0.5), C(11.1, 1.4, 1.85, 6.6, 0.85, 0.5), ease(u)); cam.fov = 46; }
+  else if (k === "POSTER") { cam = CL(C(SQ + 11.0, 2.45, 10.5, SQ + 14, 2.4, 6), C(SQ + 11.4, 2.45, 9.9, SQ + 14, 2.4, 6), ease(u)); show(max, { x: SQ + 14.2, z: 8.1, ry: 2.54, expr: "shocked" }); }
   else if (k === "BONE") { X.trophy.visible = true; spot = 1; const tp = V3(SQ - 4.2, 2.6, -5.2); for (let q = 0; q < 6; q++) { const a = f * 0.08 + q; emit(c, V3(tp.x + 0.6 * Math.cos(a), tp.y + 0.6 * Math.sin(a * 1.3), tp.z + 0.3), "#FFE08A", 0.35, 0.8); }
     cam = CL(C(SQ - 3.6, 2.8, -2.6, SQ - 4.2, 2.5, -5.2), C(SQ - 3.8, 2.75, -3.1, SQ - 4.2, 2.5, -5.2), ease(u)); }
-  else if (k === "LINE" || k === "PUPLINE" || k === "SIGN") { X.table.visible = true; X.table.position.set(SQ + 6, 0, 2); show(R.n10, { x: SQ + 6, z: 1.0, ry: 0, expr: "happy" });
+  else if (k === "LINE" || k === "PUPLINE" || k === "SIGN") { X.table.visible = true; X.table.position.set(SQ + 6, 0, 2); show(R.n10, { x: SQ + 7.0, z: 1.0, ry: 0, expr: "happy" });
     ["mdog", "gdog", "ydog", "d0", "d2", "d5", "pup"].forEach((d, q) => dpose(D[d], { x: SQ + 6 + (q + 1) * 1.15, z: 3.0, ry: -Math.PI / 2, wag: 0.8, e: "happy", talk: Math.sin(f * 0.1 + q) > 0.3 ? 1 : 0 }));
-    if (k === "SIGN") { show(max, { x: SQ + 5.6, z: 3.0, ry: Math.PI - 0.3, expr: "grin", shR: [-1.0, 0.1] }); dpose(bis, { x: SQ + 4.6, z: 3.3, ry: Math.PI / 2, sit: true, wag: 0.6 }); cam = CL(C(SQ + 4.0, 2.2, 6.8, SQ + 5.6, 1.6, 2.4), C(SQ + 4.2, 2.15, 6.3, SQ + 5.6, 1.6, 2.4), ease(u)); }
+    if (k === "SIGN") { show(max, { x: SQ + 5.6, z: 3.0, ry: Math.PI - 0.15, expr: "grin", shR: [-0.9, 0.1] }); dpose(bis, { x: SQ + 4.5, z: 3.3, ry: Math.PI - 0.6, sit: true, wag: 0.6 }); cam = CL(C(SQ + 4.4, 2.4, -0.9, SQ + 5.3, 1.75, 2.9), C(SQ + 4.5, 2.35, -0.5, SQ + 5.3, 1.75, 2.9), ease(u)); }
     else if (k === "PUPLINE") cam = CL(C(SQ + 13.2, 0.9, 5.6, SQ + 14.0, 0.7, 3.0), C(SQ + 13.0, 0.9, 5.2, SQ + 14.0, 0.7, 3.0), ease(u));
-    else cam = CL(C(SQ + 15, 2.4, 6.8, SQ + 8.5, 1.1, 2.8), C(SQ + 14, 2.3, 6.2, SQ + 8.5, 1.1, 2.8), ease(u)); }
+    else cam = CL(C(SQ + 16.8, 1.7, 4.4, SQ + 8.0, 1.0, 2.6), C(SQ + 16.3, 1.65, 4.2, SQ + 8.0, 1.0, 2.6), ease(u)); }
   else if (k === "LAUGH") { show(max, { x: 0, z: 1.4, ry: Math.PI, expr: "worried" }); dpose(bis, { x: 1.0, z: 1.6, ry: Math.PI, sit: true, wag: 0.1, e: "sad" });
     NP(0, 6).forEach((n, q) => show(R[n], { x: -2.6 + q * 1.05, z: -1.8 - (q % 2) * 0.8, ry: 0, expr: "grin", lean: -0.1, shR: [-1.6 + 0.2 * Math.sin(f * 0.6 + q), 0.15], body: undefined } as any));
     cam = CL(C(1.5, 2.6, 4.0, -0.4, 2.1, -2.2), C(1.4, 2.5, 3.5, -0.4, 2.1, -2.2), ease(u)); cam.fov = 48; }
@@ -274,32 +275,32 @@ const stage = (c: Ctx): { cam: Cam; env: Env; rain: boolean; spot: number; porch
       expr: laugh || wild ? "grin" : bored ? "tired" : "happy", nod: bored ? 0.35 : 0, shR: wild || laugh ? [-2.6 + 0.3 * Math.sin(f * 0.7 + q), 0.3] : undefined, shL: wild ? [-2.6 + 0.3 * Math.cos(f * 0.7 + q), -0.3] : undefined }); });
     const onStage = k === "SMAIL" ? "mdog" : k === "SGRAN" || k === "WILD" ? "gdog" : k === "SMAYOR" || k === "BORED" ? "ydog" : "";
     if (onStage) dpose(D[onStage], { x: SQ + 0.9, y: 1.1, z: -5.0, ry: 0, sit: true, talk: 1, e: onStage === "gdog" ? "smug" : "happy", wag: 0.4 });
-    if (k === "SMAIL") { X.hold.paper.visible = true; X.hold.paper.position.set(SQ + 0.9, 2.05, -4.45); X.hold.paper.rotation.set(-0.3, 0, 0); }
+    if (k === "SMAIL") { X.hold.paper.visible = true; X.hold.paper.position.set(SQ + 0.2, 1.75, -4.7); X.hold.paper.rotation.set(-0.2, 0.3, 0); }
     const us = ["US", "WHISPER", "NOTHING", "CROWDLAUGH"].includes(k);
-    if (us) { const wz = k === "US" ? lerp(-7.0, -5.6, ease(u)) : -5.6; show(max, { x: SQ - 0.4, y: 1.1, z: wz, ry: k === "WHISPER" ? Math.PI / 2 - 0.3 : 0, expr: laugh ? "worried" : k === "WHISPER" ? "worried" : "grin", ...(k === "US" ? walkP(f) : {}), lean: k === "WHISPER" ? 0.3 : 0 });
+    if (us) { const wz = k === "US" ? lerp(-7.0, -5.6, ease(u)) : -5.6; show(max, { x: SQ - 0.4, y: 1.1, z: wz, ry: k === "WHISPER" ? 1.35 : 0, expr: laugh ? "worried" : k === "WHISPER" ? "worried" : "grin", ...(k === "US" ? walkP(f) : {}), lean: k === "WHISPER" ? 0.3 : 0 });
       dpose(bis, { x: SQ + 0.6, y: 1.1, z: k === "US" ? wz + 0.2 : -5.4, ry: k === "US" ? 0 : 0, sit: k !== "US", ph: f * 0.4, A: k === "US" ? 0.5 : 0, wag: laugh ? 0 : 0.3, e: laugh ? "sad" : "happy" }); }
     if (k === "SHOW") cam = CL(C(SQ, 9, 16, SQ, 2.2, -4), C(SQ, 6.2, 12.5, SQ, 2.4, -4), ease(u));
     else if (k === "SMAIL" || k === "SGRAN" || k === "SMAYOR") { cam = CL(C(SQ + 1.1, 2.7, -1.8, SQ + 0.9, 2.25, -5.0), C(SQ + 1.05, 2.65, -2.3, SQ + 0.9, 2.25, -5.0), ease(u)); }
     else if (wild || bored) cam = CL(C(SQ - 2, 3.2, -3.6, SQ, 2.0, 4), C(SQ + 2, 3.2, -3.6, SQ, 2.0, 4), u);
     else if (k === "US") cam = CL(C(SQ, 3.2, 3.8, SQ, 2.4, -5.6), C(SQ, 3.0, 2.6, SQ, 2.3, -5.6), ease(u));
-    else if (k === "WHISPER") cam = CL(C(SQ - 2.2, 3.0, -3.6, SQ - 0.3, 3.0, -5.6), C(SQ - 2.0, 3.0, -3.9, SQ - 0.3, 3.0, -5.6), ease(u));
+    else if (k === "WHISPER") cam = CL(C(SQ + 1.9, 2.6, -2.4, SQ + 0.1, 2.3, -5.5), C(SQ + 1.75, 2.55, -2.75, SQ + 0.1, 2.3, -5.5), ease(u));
     else if (k === "NOTHING") cam = CL(C(SQ + 0.65, 2.45, -3.4, SQ + 0.6, 2.3, -5.3), C(SQ + 0.62, 2.42, -3.8, SQ + 0.6, 2.3, -5.3), ease(u));
     else cam = CL(C(SQ - 3, 2.6, -2.8, SQ, 2.0, 4), C(SQ + 3, 2.6, -2.8, SQ, 2.0, 4), u);
     cam.fov = k === "SHOW" ? 52 : 46; }
-  // ---------- night porch
-  else if (["PORCH", "OKAY", "VOICE", "TALK", "FALL", "ALWAYS", "WHY", "BECAUSE", "NEVER"].includes(k)) { env = NIGHT; rain = true; porch = 1;
+  // ---------- night porch (bench at BX)
+  else if (["PORCH", "OKAY", "VOICE", "TALK", "FALL", "ALWAYS", "WHY", "BECAUSE", "NEVER"].includes(k)) { env = NIGHT; rain = true; porch = 1; const BX = PX - 2.6;
     const fall = k === "FALL" ? ease(sm(s, s + 10, f)) : 0; const shocked = f >= W(215) && f < W(229);
-    show(max, { x: PX - 0.5, y: 0.3, z: -0.05, ry: 0.15, sit: true, expr: k === "NEVER" ? "happy" : shocked || k === "FALL" ? "shocked" : f >= W(229) ? "worried" : "tired", nod: k === "PORCH" || k === "OKAY" ? 0.25 : 0, lean: -0.5 * fall, shR: k === "OKAY" ? [-0.9, 0.5] : undefined } as HP);
+    show(max, { x: BX - 0.55, y: 0.3, z: -0.05, ry: 0.2, sit: true, expr: k === "NEVER" ? "happy" : shocked || k === "FALL" ? "shocked" : f >= W(229) ? "worried" : "tired", nod: k === "PORCH" || k === "OKAY" ? 0.25 : 0, lean: -0.5 * fall, shR: k === "OKAY" ? [-1.0, -0.4] : undefined } as HP);
     if (k === "FALL") max.root.rotation.x = -0.35 * fall;
     const bt = ["TALK", "ALWAYS", "BECAUSE", "NEVER"].includes(k) ? 1 : 0;
-    dpose(bis, { x: PX + 0.55, y: 0.97, z: -0.05, ry: -0.45, sit: true, wag: k === "NEVER" ? 0.8 : 0.1, talk: bt, e: k === "NEVER" ? "love" : k === "PORCH" || k === "OKAY" ? "sad" : "happy", nod: k === "PORCH" ? 0.25 : -0.1, tilt: k === "VOICE" ? 0.25 : 0 });
-    if (k === "PORCH") cam = CL(C(PX + 3.5, 2.4, 8.0, PX, 1.5, 0.2), C(PX + 2.8, 2.2, 6.6, PX, 1.5, 0.2), ease(u));
-    else if (k === "OKAY") cam = CL(C(PX + 0.2, 2.3, 3.4, PX, 1.95, 0), C(PX + 0.15, 2.25, 3.0, PX, 1.95, 0), ease(u));
-    else if (k === "VOICE" || k === "TALK" || k === "ALWAYS" || k === "BECAUSE" || k === "NEVER") cam = CL(C(PX - 0.4, 2.0, 2.2, PX + 0.55, 1.85, -0.05), C(PX - 0.3, 2.0, 1.8, PX + 0.55, 1.85, -0.05), ease(u));
-    else cam = CL(C(PX + 1.2, 2.3, 2.8, PX - 0.5, 2.2, 0), C(PX + 1.05, 2.3, 2.4, PX - 0.5, 2.2, 0), ease(u)); }
+    dpose(bis, { x: BX + 0.7, y: 0.97, z: -0.05, ry: k === "PORCH" || k === "OKAY" ? -0.3 : 0.05, sit: true, wag: k === "NEVER" ? 0.8 : 0.1, talk: bt, e: k === "NEVER" ? "love" : k === "PORCH" || k === "OKAY" ? "sad" : "happy", nod: k === "PORCH" ? 0.25 : -0.1, tilt: k === "VOICE" ? 0.25 : 0 });
+    if (k === "PORCH") cam = CL(C(BX + 2.6, 2.6, 7.5, BX + 0.1, 1.6, 0), C(BX + 2.0, 2.4, 6.2, BX + 0.1, 1.6, 0), ease(u));
+    else if (k === "OKAY") cam = CL(C(BX + 0.15, 2.3, 4.4, BX + 0.1, 1.75, 0), C(BX + 0.15, 2.25, 4.0, BX + 0.1, 1.75, 0), ease(u));
+    else if (k === "VOICE" || k === "TALK" || k === "ALWAYS" || k === "BECAUSE" || k === "NEVER") cam = CL(C(BX + 0.78, 2.2, 2.5, BX + 0.7, 1.95, -0.05), C(BX + 0.76, 2.2, 2.15, BX + 0.7, 1.95, -0.05), ease(u));
+    else cam = CL(C(BX + 1.3, 2.8, 3.6, BX - 0.5, 2.0, -0.2), C(BX + 1.2, 2.8, 3.2, BX - 0.5, 2.0, -0.2), ease(u)); }
   // ---------- flashbacks (sepia)
-  else if (k === "FB1") { show(R.mail, { x: 12, z: 1.6, ry: -0.3, expr: "tired", nod: 0.3 }); dpose(D.mdog, { x: 13.1, z: 2.0, ry: -1.2, sit: true, talk: 1, e: "smug" }); cam = CL(C(14.6, 1.4, 4.0, 13.0, 1.3, 2.0), C(14.4, 1.4, 3.7, 13.0, 1.3, 2.0), ease(u)); }
-  else if (k === "FB2") { show(R.gran, { x: -12, z: 1.6, ry: 0.35, expr: "grin", shR: [-1.6, 0.2] }); dpose(D.gdog, { x: -10.9, z: 2.1, ry: 1.0, sit: true, talk: 1, e: "smug" }); cam = CL(C(-9.4, 1.4, 4.2, -10.8, 1.3, 2.1), C(-9.5, 1.4, 3.9, -10.8, 1.3, 2.1), ease(u)); }
+  else if (k === "FB1") { show(R.mail, { x: 12.1, z: 1.5, ry: 0.4, expr: "tired", nod: 0.3 }); dpose(D.mdog, { x: 13.1, z: 2.0, ry: 0.5, sit: true, talk: 1, e: "smug" }); cam = CL(C(14.0, 1.6, 5.2, 12.7, 1.4, 1.7), C(13.9, 1.6, 4.8, 12.7, 1.4, 1.7), ease(u)); }
+  else if (k === "FB2") { show(R.gran, { x: -12, z: 1.6, ry: 0.35, expr: "grin", shR: [-1.6, 0.2] }); dpose(D.gdog, { x: -10.9, z: 2.1, ry: 0.2, sit: true, talk: 1, e: "smug" }); cam = CL(C(-10.3, 1.75, 5.3, -11.4, 1.5, 1.8), C(-10.35, 1.75, 4.9, -11.4, 1.5, 1.8), ease(u)); }
   else if (k === "FB3") { X.podium.visible = true; X.podium.position.set(-22, 0, -2.0); dpose(D.ydog, { x: -22, y: 1.27, z: -2.1, ry: 0.6, sit: true, talk: 1, e: "closed" }); show(R.mayor, { x: -23.6, z: -2.6, ry: 0.4, expr: "grin" });
     cam = CL(C(-21.0, 2.3, 0.6, -21.9, 2.2, -2.1), C(-21.1, 2.3, 0.2, -21.9, 2.2, -2.1), ease(u)); }
   // ---------- next morning, square
@@ -312,13 +313,13 @@ const stage = (c: Ctx): { cam: Cam; env: Env; rain: boolean; spot: number; porch
     show(max, { x: SQ + 0.4, z: 8.6, ry: Math.PI, expr: k === "SENT" || k === "SILENCE" ? "shocked" : k === "ALL" ? "grin" : "worried" });
     if (k === "ALL") for (let q = 0; q < 14; q++) { const ph = ((f * 0.02 + q * 0.13) % 1); heart(c, V3(SQ - 4 + (q % 7) * 1.3, 1.4 + ph * 2.6, 1.0 + Math.floor(q / 7) * 2.2), 0.45, 1 - ph); }
     if (k === "SQUARE") cam = CL(C(SQ + 6, 5.5, 13, SQ, 1.0, 3.4), C(SQ + 4, 4.0, 10, SQ, 1.0, 3.4), ease(u));
-    else if (k === "QUIET") cam = CL(C(SQ - 2.5, 1.2, 4.2, SQ - 3.6, 1.0, 1.4), C(SQ - 2.2, 1.2, 4.0, SQ - 3.6, 1.0, 1.4), ease(u));
+    else if (k === "QUIET") cam = CL(C(SQ - 1.6, 1.6, 5.2, SQ - 3.4, 1.2, 1.2), C(SQ - 1.7, 1.55, 4.8, SQ - 3.4, 1.2, 1.2), ease(u));
     else if (k === "SAYS" || k === "SENT") cam = CL(C(SQ + 0.2, 1.15, 1.2, SQ, 1.15, 3.4), C(SQ + 0.15, 1.15, 1.6, SQ, 1.15, 3.4), ease(u));
     else if (k === "SILENCE") cam = CL(C(SQ, 7, 12, SQ, 0.8, 3.0), C(SQ, 7.4, 12.6, SQ, 0.8, 3.0), ease(u));
     else if (k === "NICE1" || k === "NICE2") { const p = D[k === "NICE1" ? "mdog" : "gdog"].root.position; const dir = p.x > SQ ? 1 : -1; cam = CL(C(p.x - dir * 1.6, 1.6, p.z + 2.6, p.x + dir * 0.4, 1.2, p.z - 0.3), C(p.x - dir * 1.4, 1.55, p.z + 2.3, p.x + dir * 0.4, 1.2, p.z - 0.3), ease(u)); }
     else { cam = CL(C(SQ, 3.6, 10.5, SQ, 1.2, 2.0), C(SQ, 4.6, 12, SQ, 1.2, 2.0), ease(u)); cam.fov = 50; } }
   else if (k === "SAY" || k === "SOCK2") { env = DAY; show(max, { x: 1.2, z: 1.6, ry: 0.4 + (k === "SAY" ? 0.6 : 0), expr: k === "SAY" ? "grin" : "happy", lean: k === "SAY" ? 0.15 : 0 }); dpose(bis, { x: 2.2, z: 1.8, ry: -0.4, sit: true, wag: 1.2, sock: k === "SOCK2", e: k === "SOCK2" ? "smug" : "happy", tilt: k === "SAY" ? 0.3 : 0 });
-    cam = k === "SAY" ? CL(C(3.2, 2.0, 4.4, 1.3, 2.1, 1.6), C(3.0, 2.0, 4.0, 1.3, 2.1, 1.6), ease(u)) : CL(C(2.35, 1.2, 3.8, 2.15, 1.1, 1.8), C(2.3, 1.2, 3.4, 2.15, 1.1, 1.8), ease(u)); }
+    cam = k === "SAY" ? CL(C(3.2, 2.0, 4.4, 1.3, 2.1, 1.6), C(3.0, 2.0, 4.0, 1.3, 2.1, 1.6), ease(u)) : CL(C(2.55, 1.4, 4.4, 2.15, 1.05, 1.8), C(2.5, 1.35, 4.1, 2.15, 1.05, 1.8), ease(u)); }
   void t; void talkTo;
   return { cam, env, rain, spot, porch };
 };
@@ -346,12 +347,12 @@ const EpScene: React.FC<{ f: number }> = ({ f }) => {
   const ctx: Ctx = { R, D, X, f, fxi: { i: 0 }, hi: { i: 0 } };
   const { cam, env, rain, spot, porch } = stage(ctx);
   const cm = camera as THREE.PerspectiveCamera; cm.position.copy(cam.p); cm.lookAt(cam.l); cm.fov = cam.fov; cm.near = 0.05; cm.far = 500; cm.updateProjectionMatrix();
-  gl.toneMappingExposure = env.exp;
+  gl.toneMappingExposure = env.exp; (scene as any).environmentIntensity = env === NIGHT ? 0.08 : 0.3;
   light.position.copy(cam.l).add(V3(env.sd[0], env.sd[1], env.sd[2])); light.target.position.copy(cam.l); light.target.updateMatrixWorld(); light.intensity = env.sun; light.color.set(env.sunC);
   hemi.intensity = env.hemi * 0.85; hemi.color.set(env.hemiC);
   { const back = cam.l.clone().sub(cam.p).setY(0).normalize(); rim.position.copy(cam.l).add(back.multiplyScalar(12)).add(V3(0, 9, 0)); rim.target.position.copy(cam.l); rim.target.updateMatrixWorld();
     rim.intensity = env === NIGHT ? 0.6 : 1.0; rim.color.set(env === NIGHT ? "#8FA8FF" : "#FFE9C8"); }
-  X.porchL.intensity = porch ? 22 : 0; X.spot.intensity = spot ? 260 : 0;
+  X.porchL.intensity = porch ? 22 : 0; X.spot.intensity = spot ? 110 : 0;
   if (rain) { const dir = cam.l.clone().sub(cam.p).normalize(); X.rain.forEach((m, i) => { const r1 = random(`rx${i}`), r2 = random(`rz${i}`), r3 = random(`ry${i}`); const d = 0.8 + r2 * 6, side = (r1 - 0.5) * d * 1.2;
       const perp = V3(-dir.z, 0, dir.x); const base = cam.p.clone().add(dir.clone().multiplyScalar(d)).add(perp.multiplyScalar(side)); const y = ((r3 * 6 - f * 0.45) % 6 + 6) % 6 - 1.5;
       m.visible = true; m.position.set(base.x, cam.p.y + y, base.z); m.quaternion.copy(cm.quaternion); }); }
@@ -402,7 +403,7 @@ export const DogEp: React.FC<{ still?: number }> = ({ still }) => {
     <Bubble f={f} a={W(36)} b={W(45) - 3} txt="BALL! BALL! BALL!" x={600} top={820} />
     <Bubble f={f} a={W(47)} b={W(57) - 3} txt="My fellow citizens…" x={540} top={560} />
     <Bubble f={f} a={W(68)} b={W(71) - 2} txt="Say something!" x={540} top={420} /><Bubble f={f} a={W(73)} b={W(75) - 2} txt="Say something!!" x={540} top={420} /><Bubble f={f} a={W(79)} b={W(81) - 2} txt="SAY SOMETHING!!!" x={540} top={420} fs={66} />
-    <Bubble f={f} a={W(96)} b={W(105) - 3} txt="psst… weird dog." x={420} top={760} />
+    <Bubble f={f} a={W(96)} b={W(105) - 3} txt="psst… weird dog." x={400} top={480} />
     <Bubble f={f} a={W(147)} b={W(152) - 3} txt="Oh mail, oh mail…" x={600} top={560} />
     <Bubble f={f} a={W(154)} b={W(157) - 3} txt="Bob wears a WIG!" x={600} top={560} />
     <Bubble f={f} a={W(164)} b={W(172) - 3} txt="…and point 47…" x={600} top={560} />
