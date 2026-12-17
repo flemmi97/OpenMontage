@@ -171,6 +171,7 @@ node qa_stills.mjs projects/phone/index.tsx <Comp> tools/empty.json /home/user/O
   ```
   --public-dir=/home/user/OpenMontage/projects/phone/public --muted --concurrency=2 --gl=swangle --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
   ```
+- **Lange Renders:** Bash run_in_background IMMER mit `timeout: 7200000` (Standard bricht nach 30 min ab!) und in Teilen rendern (`--frames=0-949` usw.), danach mit ffmpeg concat zusammenfügen.
 - Vorschau zusätzlich `--scale=0.5 --crf=24`; final `--crf=18` (concurrency 3, wenn nichts anderes läuft).
 - Dauer: ~45 Min für 115 s final.
 - Lange Jobs **immer** so starten, sonst werden sie gekillt:

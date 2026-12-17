@@ -97,3 +97,4 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 | 17.12. | funny-meitner | Fehler gemerkt: Straßenszenen-Kameras müssen |z|<5,5 bleiben (Hauswände ab 6,85), Gehweg ist 0,22 hoch → automatische y-Korrektur `walkY` in Dog.tsx | QA läuft |
 | 17.12. | funny-meitner | Nutzer: „Du kannst auch direkt den vollen Render immer machen“ → Regel geändert: kein Low-Res-Vorschau-Schritt mehr, nach Standbild-QA direkt final rendern. Dog-Vorschau bei 378/2841 abgebrochen, Final gestartet | läuft |
 | 17.12. | funny-meitner | Nutzer: „Du musst immer jeden einzelnen Frame checken“ → Regel in Übergabe: alle Frames als Kontaktbögen + automatischer Frame-Check vor dem Schicken | Regel |
+| 17.12. | funny-meitner | Fehler: Final-Render mit run_in_background ohne timeout → nach 30 min abgebrochen (bei 2410/2841), alles verloren. Fix: immer timeout=7200000 setzen und in Teilen (--frames) rendern, dann zusammenfügen | Neustart |
