@@ -374,7 +374,7 @@ const DownArrow: React.FC<{ f: number; a: number; b: number }> = ({ f, a, b }) =
   return <div style={{ position: "absolute", top: 1130 + y, left: 0, right: 0, textAlign: "center", opacity: o }}>
     <div style={{ display: "inline-block", fontFamily: CAPF, fontSize: 64, color: "#14141C", background: "#D4FF3A", border: "6px solid #14141C", padding: "10px 34px", borderRadius: 40 }}>WRITE A COMMENT</div>
     <svg style={{ display: "block", margin: "16px auto 0" }} width="140" height="120" viewBox="0 0 140 120"><path d="M40 0 H100 V60 H135 L70 118 L5 60 H40 Z" fill="#D4FF3A" stroke="#14141C" strokeWidth="8" strokeLinejoin="round" /></svg></div>; };
-export const LikesEp: React.FC<{ still?: number }> = ({ still }) => {
+export const LikesEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cover }) => {
   const ok = useFredoka(); const fr = useCurrentFrame(), f = still ?? fr, { k } = shotAt(f);
   const night = ["UNF", "NEWC"].includes(k); const gray = ["FORGET", "PETERS", "SKULLGONE", "CLOCKSTOP", "COUNT", "CHANCE", "TIME", "LIKE1", "TENT"].includes(k);
   const cut = CUTS.some((c) => f >= c && f < c + 2);
@@ -395,9 +395,9 @@ export const LikesEp: React.FC<{ still?: number }> = ({ still }) => {
     <Card f={f} a={SHOT0("HI") + 2} b={SHOT0("BACK") - 3} txt="hi" n={f >= W(261) ? "1.3K" : "980"} top={250} />
     <FollowBtn f={f} a={W(360)} b={W(364) - 3} /><DownArrow f={f} a={W(364)} b={W(369) - 3} />
     {flash(W(138), "#FFFFFF", 6, 0.3)}{flash(W(242), "#FFE08A", 8, 0.35)}{flash(W(291), "#FFFFFF", 8, 0.4)}
-    {ok ? <Word f={f} k={k} /> : null}
+    {ok && !cover ? <Word f={f} k={k} /> : null}
     {cut ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.08)" }} /> : null}
     {f >= END0 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
-export const LikesCover: React.FC = () => <LikesEp still={40} />;
+export const LikesCover: React.FC = () => <LikesEp still={40} cover />;
