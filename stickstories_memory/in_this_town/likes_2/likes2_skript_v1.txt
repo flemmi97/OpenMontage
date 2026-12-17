@@ -1,0 +1,64 @@
+HOUSES MADE OF LIKES 2 – "The first two move in" – Skript v1
+(Follow-up zur Likes-Folge, Erzähler: Max – Stimme F1, speed 1.15)
+
+[HOOK]
+In this town, every follower gets a house. The more likes your comment gets, the bigger your house.
+And last night… the first real followers moved in.
+
+[RIP_WE1RD]
+The first one was RIP_WE1RD.
+He wrote one word. "hi."
+Remember the guy who just wrote "hi"? I thought I made him up.
+Two likes.
+So he got a tiny house. With a door that waves at everyone who walks by.
+I said: "Let's see how big your house gets."
+He said: "yeah 😁"
+The next morning, his whole house was smiling.
+
+[LUKA]
+The second one was Luka the Great 4.
+He didn't write hi. He wrote: "Who is that?"
+Four likes. The most liked comment in town.
+So Luka got the biggest new house. A tower. With a giant spotlight on top.
+And every night, the spotlight searches the town. Looking for someone.
+
+[DAS GEHEIMNIS]
+At first, I laughed. Who is that? Who is what?
+Then, at three in the morning, the spotlight stopped.
+Right on the empty lot next to my box.
+The lot I saved for you.
+Somebody was standing there.
+No house. No name. No comment.
+Just… watching.
+
+[ESKALATION]
+The next night, he was there again. A little closer.
+The third night, he was standing at my door.
+Luka's spotlight shook. RIP_WE1RD's door stopped waving.
+And the whole town asked the same question.
+Who is that?
+
+[WENDUNG]
+So I walked up to him and asked.
+He didn't answer. He just pointed. Not at me.
+At you.
+Because he's not a monster. He's not a ghost.
+He's everyone who watched… and never commented.
+He has no house… because nobody ever gave him a single like.
+
+[ENDE]
+So here's the deal.
+The empty lot is still free. But not for long.
+Write your comment down there.
+The most liked one gets the next house.
+And maybe… we finally find out who that is.
+
+---
+Visuelle Notizen (kurz):
+- Gleiche Stadt/Figuren wie Likes.tsx (Kommentar-Blasen mit Herz-Zähler, eigener Look, keine TikTok-UI/-Logos).
+- Kommentar-Karten zeigen nur Name + Text: „RIP_WE1RD: hi“ (2 ♥), „Luka the Great 4: Who is that?“ (4 ♥). KEINE Profilbilder, KEIN Bild aus Lukas Kommentar (fremde Spielfigur).
+- RIP_WE1RD-Haus: klein, gelb, Tür winkt (Hand-Klinke), am Morgen ein Smiley-Gesicht auf der Fassade.
+- Luka-Haus: höchster neuer Bau, Leuchtturm mit großem Suchscheinwerfer, „?“-Wetterfahne.
+- „Der Fremde“: graue, gesichtslose Blockfigur ohne Farbe auf dem leeren Grundstück „YOURS?“ neben Max' Karton; kommt jede Nacht näher (gleiche Kamera, 3 Nächte).
+- Wendung: Fremder zeigt in die Kamera, Max dreht sich zur Kamera.
+- Letztes Bild: leeres Grundstück, Scheinwerfer, Herz-Zähler „0“.
