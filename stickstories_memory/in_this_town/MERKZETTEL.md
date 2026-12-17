@@ -122,3 +122,4 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 
 - **17.12. KANALSTIMME = ElevenLabs F1 (IhTlASVT3TOQ9vhIjCLs), Nutzer: „generell die jetzt für den Kanal nutzen“.** tools/el_tts.py, Übergabe Abschnitt 4. Dog-Folge damit neu vertont: Absatz 5 („Then why“→„And why“) und 6 („his“) nachgeneriert, Absatz 2 „dogs“ per Zischlaut-Analyse bestätigt. 98,3 s.
 - 17.12.: Pflicht-Regel „Wissen zwischen Chats teilen“ in UEBERGABE + START_NEUER_CHAT.md (Startnachricht zum Einfügen) erstellt. Nutzer startet einen frischen Chat.
+- 17.12. Lernvideos (goopie 17 Mio, Zay 8,4 Mio, jexario 3 Mio) analysiert → `stickstories_memory/TOWN_LEARNINGS.md` Abschnitt „Analyse 17.12.“. Kern: Schnitt alle 0,8–1,2 s (wir 1,7), 2,9–3,3 W/s (wir 4,0 → F1 speed 1.0–1.1 testen), Regel+Geld-Eskalation, „But me? My name is…“, 3 Fehlversuche, Wendung durch die Regel, Schluss-Haken ohne Part 2.
