@@ -204,3 +204,5 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
   - Schilder an Häusern vor den Dachüberstand setzen (z = d/2 + 0,47), sonst im Dach versteckt.
   - Additive Glitzer-Sprites nah an der Kamera = weiße Kugeln → weglassen oder winzig.
   - Starke Einstellung: „Hey. It's me.“ aus Sicht des Hauses (Kamera an der Tür, Leo schaut hinein).
+  - **Wackeln (shake) nur als weicher Sinus** (`S.shake*0.5*sin(f*0.62)`, `sin(f*0.83+1.3)`), NIE Zufalls-Jitter pro 1–2 Frames: framecheck meldet das als „Sprung“ und es wirkt wie Ruckeln. Betroffene Bereiche nachrendern und per trim/concat einsetzen.
+  - Vor dem Rendern alte Part-Dateien im scratchpad prüfen: das Skript überspringt vorhandene Teile → eindeutiges Präfix pro Folge (`hspart_`).

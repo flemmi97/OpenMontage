@@ -347,7 +347,7 @@ const EpScene: React.FC<{ f: number }> = ({ f }) => {
   { const back = cam.l.clone().sub(cam.p).setY(0).normalize(); rim.position.copy(cam.l).add(back.multiplyScalar(14)).add(V3(0, 8, 0)); rim.target.position.copy(cam.l); rim.target.updateMatrixWorld(); rim.color.set(night ? "#B48CFF" : "#FFE3C0"); }
   { const near = X.posts.map((p, q) => ({ p, q, d: p.distanceTo(cam.l) })).sort((a, b) => a.d - b.d).slice(0, 4); X.pl.forEach((l, q) => { l.position.copy(near[q].p); l.intensity = night && near[q].d < 40 ? 4 : 0; }); }
   gl.toneMappingExposure = mood.exp; scene.fog = new THREE.Fog(new THREE.Color(mood.fog), night ? 45 : 70, night ? 300 : 380);
-  const cm = camera as THREE.PerspectiveCamera; const sx = S.shake * (random("sx" + Math.floor(f / 2)) - 0.5), sy = S.shake * (random("sy" + Math.floor(f / 2)) - 0.5);
+  const cm = camera as THREE.PerspectiveCamera; const sx = S.shake * 0.5 * Math.sin(f * 0.62), sy = S.shake * 0.5 * Math.sin(f * 0.83 + 1.3); // smooth (~3-4 Hz), no random jitter
   cm.position.copy(cam.p).add(V3(sx, sy, 0)); cm.lookAt(cam.l.clone().add(V3(sx * 0.6, sy * 0.6, 0))); if (S.roll) cm.rotateZ(S.roll); cm.fov = cam.fov; cm.near = 0.1; cm.far = 900; cm.updateProjectionMatrix();
   return (<>
     <primitive object={hemi} /><primitive object={moonL} /><primitive object={moonL.target} /><primitive object={rim} /><primitive object={rim.target} />
