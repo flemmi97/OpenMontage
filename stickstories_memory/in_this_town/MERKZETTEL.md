@@ -167,3 +167,12 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
   - Sitzender Max + Huhn: Huhn neben Max nur in Halbnah (≈4,4 m, Blick auf y≈1,1) sichtbar; in der CU (3,4 m) bleibt vom Huhn nur ein weißer Klotz am Bildrand.
   - Cover: Titel oben verdeckt Gesichter in Nahaufnahmen → Titel bei Bedarf nach unten (top ≈ 1330) und Close-up mit offenen Augen wählen (Blinzel-Frames meiden).
   - Nachbesserung nach Framecheck: Bereich mit `--frames=a-b` neu rendern, dann `trim=start_frame/end_frame` + `concat` (crf 16) und Zweipass neu – Audio-Mix bleibt.
+  - **Lava (Folge 5, Produktion):** Eigener Hügel = eigene Gruppe `H` (gekippt um z, `toW`/`CH` für lokale→Welt-Koordinaten). Laternen der Hügelstraße liegen bei x = 16k (Seite −) bzw. 16k+8 (Seite +): NPCs „an der Laterne“ exakt dort platzieren, sonst schweben sie.
+  - Kameras bei z > 7 standen in Häusern (Häuserblock 7,45–12,95) → Häuser rund um Haupt-Schauplätze (Bus) entfernen statt Kameras zu verbiegen. Einzelfarbige Vollbild-Frames (braun/rosa) = Kamera steckt in Figur oder Objekt → Debug-Log (`console.log("DBG"…)` + `onBrowserLog` in qa_stills.mjs) zeigt Positionen.
+  - Haken/Krücke an Kinderwagen: Geometrie erst ausrechnen (Schulterhöhe sitzend auf dem Dach ≈ 3,3; Griff 1,5) → Krücke kurz (1,1) und Arm −0,85 (Körperneigung `lean` dreht hängende Arme nach hinten!). Kinderwagen per Live-Spitzenposition (`tipW`) an den Haken setzen.
+  - Baby-Nase-Gag: Babykopf per Weltkoordinate an Max' Gesicht schieben (Stroller um Delta mitbewegen), Kamera auf Mittelpunkt beider Köpfe.
+  - Schaukelnde Figur (Oma am Kronleuchter): CU-Kamera auf `neck.localToWorld` statt auf Root-Position, sonst pendelt das Gesicht aus dem Bild.
+  - Figur an Laterne mit Blick zur Straße: ry = 0 auf Seite −, ry = π auf Seite +. Postbote stand falsch herum (nur Rücken).
+  - Render-Abbruch durch Worker-Neustart: fertige Teile bleiben im Scratchpad → Fortsetzungsskript rendert nur fehlende Teile + Fix-Bereiche und setzt alles per trim/concat zusammen.
+  - Nutzerwunsch 17./18.12.: **besseres Licht/Schatten** wie in Referenz-TikToks (Link nicht ladbar, TikTok-Host blockiert) → für nächste Folge testen: tiefere Sonne/lange Schatten, Ambient Occlusion (Kontaktschatten), stärkeres Rim-Light, warm/kalt-Kontrast, Bloom auf Leuchtendem; vorher Vergleichs-Stills zeigen.
+  - Log 18.12.: Lava-Folge fertig geliefert (97,4 s, 33,3 MB, Fix-Bereiche 362-572, 1001-1335, 1484-1568, 1700-1744 nachgerendert; Ausreißer-Scan 0, Transkript = Untertitel).

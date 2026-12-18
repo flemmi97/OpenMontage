@@ -222,7 +222,7 @@ const stage = (c: Ctx): St => {
   X.lavaH.visible = hl > 0 && cool < 0.999 && hill; X.lavaH.scale.x = front + 150; X.lavaH.position.set((front - 150) / 2, lavaY, 0); X.lavaTH.repeat.set((front + 150) / 9, 4);
   (X.lavaH.material as THREE.MeshBasicMaterial).color.set("#FFFFFF").lerp(new THREE.Color("#3A3434"), sm(0, 0.6, cool));
   X.cracks.color.set("#2A1A14").lerp(new THREE.Color("#FF8A1A"), k === "CRACKS" ? sm(0.2, 0.9, u) : k === "CAME" ? 1 : 0);
-  const lavaHot = hill && hl > 0 ? 1 - sm(0, 0.5, cool) : 0;
+  const lavaHot = hill && (hl > 0 || k === "CAME") ? 1 - sm(0, 0.5, cool) : 0;
   if (lavaHot > 0.5 || (mainLava > 0.6 && !["BAKER", "GRANNY", "NINETY"].includes(k))) env = HOT;
   X.fountainL.material = X.fountainL.material as THREE.MeshBasicMaterial; (X.fountainL.material as THREE.MeshBasicMaterial).color.set(f >= B0("FOUNTAIN") && f < B0("STOP") + 20 ? "#FF7A1A" : "#5FB4E8");
   X.chair.g.visible = false; X.stroller.g.visible = false; X.crutch.visible = false; X.toy.visible = false; X.cast.visible = hill; X.beamM.opacity = 0;
@@ -237,7 +237,7 @@ const stage = (c: Ctx): St => {
     S.forEach(([r, x, z, y, ry], q) => { const j = Math.max(0, Math.min(1, jump * 1.4 - q * 0.06)); const yy = lerp(0.22, y, ease(j)) + Math.sin(j * Math.PI) * 0.9; const x0 = x + (q % 2 ? 1.2 : -1.2) * (1 - j), z0 = lerp(q < 3 ? -4.2 : z, z, j);
       show(R[r], { x: x0, z: z0, y: yy, ry, expr: look === "shock" ? "shocked" : "grin", shR: j > 0.2 && j < 0.95 ? [-2.6, 0.3] : [-0.3, 0.15], shL: j > 0.2 && j < 0.95 ? [-2.6, -0.3] : [-0.3, -0.15] }); }); };
   // ================= act 1: the town
-  if (k === "OPEN") { crowdMain(1, "grin"); show(R.mailman, { x: 16, z: -4.85, y: 1.7, ry: Math.PI, sit: false, shR: [-2.8, 0.2], shL: [-2.8, -0.2], expr: "grin" });
+  if (k === "OPEN") { crowdMain(1, "grin"); show(R.mailman, { x: 16, z: -4.85, y: 1.7, ry: 0, sit: false, shR: [-2.8, 0.2], shL: [-2.8, -0.2], expr: "grin" });
     lavaFx(c, V3(-2, 0, 1), 0.3, 8, 14, 18); cam = CL(C(-26, 15, 6, 0, 0, -2, 56), C(-15, 8.5, 5.8, 2, 0.6, -2, 56), ease(u)); }
   else if (k === "REAL") { lavaFx(c, V3(2, 0, 1.6), 0.3, 1.6, 10, 20); { const m = X.bubbles[c.bu.i++]; const a = sm(0, 0.7, u); m.visible = a < 1; m.position.set(2, 0.3, 1.2); m.scale.set(0.15 + a * 0.4, (0.15 + a * 0.4) * 0.85, 0.15 + a * 0.4); }
     burst(c, V3(2, 0.9, 1.2), B0("REAL") + 16, 1.2, "#FFB23A"); cam = CL(C(7, 3.2, 7.5, 2, 0.5, 1.2, 44), C(6.4, 3.0, 7.0, 2, 0.5, 1.2, 42), ease(u)); }
@@ -251,13 +251,13 @@ const stage = (c: Ctx): St => {
   else if (k === "KNOWS") { crowdMain(1, "grin"); lavaFx(c, V3(-2, 0, 0), 0.3, 6, 10, 14); cam = CL(C(-5, 3.6, 5.8, -3, 2.0, -1.4, 50), C(-1, 3.4, 5.8, 1, 2.0, -1.4, 50), ease(u)); }
   else if (k === "BAKER") { env = ROOM; X.lavaR[0].visible = true; const j = sm(0, 0.35, u); show(R.baker, { x: RB - 0.4, z: lerp(0.8, -1.2, ease(j)), y: lerp(0, X.counterTop, ease(j)) + Math.sin(j * Math.PI) * 1.0, ry: 0.15, expr: "grin", shR: j < 0.99 ? [-2.6, 0.3] : [-2.2, 0.5], shL: j < 0.99 ? [-2.6, -0.3] : [-0.4, -0.2] });
     lavaFx(c, V3(RB, 0, 1.2), 0.1, 4.5, 8, 12); cam = CL(C(RB + 1.6, 2.4, 6.8, RB - 0.2, 1.8, -1.0, 52), C(RB + 1.2, 2.6, 6.0, RB - 0.2, 2.2, -1.2, 50), ease(u)); }
-  else if (k === "MAIL") { crowdMain(1, "grin"); const cl = sm(0, 0.7, u); show(R.mailman, { x: 16, z: -4.85, y: lerp(0.22, 1.7, ease(cl)), ry: Math.PI, shR: [-2.8 + 0.3 * Math.sin(f * 0.4) * (1 - cl), 0.2], shL: [-2.8 - 0.3 * Math.sin(f * 0.4) * (1 - cl), -0.2], expr: "grin" });
+  else if (k === "MAIL") { crowdMain(1, "grin"); const cl = sm(0, 0.7, u); show(R.mailman, { x: 16, z: -4.85, y: lerp(0.22, 1.7, ease(cl)), ry: 0, shR: [-2.8 + 0.3 * Math.sin(f * 0.4) * (1 - cl), 0.2], shL: [-2.8 - 0.3 * Math.sin(f * 0.4) * (1 - cl), -0.2], expr: "grin" });
     lavaFx(c, V3(16, 0, -2), 0.3, 4, 8, 12); cam = CL(C(19.5, 1.8, 0.2, 16, 2.4, -5.3, 50), C(19, 2.6, -0.6, 16, 3.2, -5.3, 48), ease(u)); }
   else if (k === "GRANNY" || k === "NINETY") { env = ROOM; X.lavaR[1].visible = true; const sw = 0.42 * Math.sin((f - B0("GRANNY")) * 0.09); X.chand.rotation.z = sw;
     const hand = V3(GR, 7.9, -0.5).add(V3(Math.sin(sw) * 2.0, -Math.cos(sw) * 2.0, 0)); show(R.granny, { x: hand.x, z: hand.z, y: hand.y - 3.45, ry: 0, expr: "grin", shR: [-3.05, 0.12], shL: [-3.05, -0.12] });
     R.granny.root.rotation.z = sw; R.granny.root.position.copy(hand.clone().add(V3(Math.sin(sw) * 3.45, -Math.cos(sw) * 3.45, 0))); R.granny.hipL.rotation.set(-0.5 + 0.3 * Math.sin(f * 0.2), 0, 0); R.granny.hipR.rotation.set(-0.3 - 0.3 * Math.sin(f * 0.2), 0, 0);
     lavaFx(c, V3(GR, 0, 1.0), 0.1, 4.5, 8, 12);
-    cam = k === "GRANNY" ? CL(C(GR + 0.5, 3.0, 7.0, GR, 4.6, -0.5, 54), C(GR + 0.3, 3.2, 6.4, GR, 4.8, -0.5, 52), ease(u)) : C(R.granny.root.position.x + 0.3, R.granny.root.position.y + 2.3, 2.6, R.granny.root.position.x, R.granny.root.position.y + 2.3, -0.5, 40); }
+    R.granny.root.updateMatrixWorld(true); const gh = R.granny.neck.localToWorld(V3(0, 0.3, 0)); cam = k === "GRANNY" ? CL(C(GR + 0.5, 3.6, 9.5, GR, 4.4, -0.5, 60), C(GR + 0.3, 3.8, 9.0, GR, 4.5, -0.5, 58), ease(u)) : { p: gh.clone().add(V3(0.3, 0.1, 3.2)), l: gh, fov: 40 }; }
   else if (k === "MAX" || k === "BEST" || k === "NEVER") { crowdMain(1, "grin"); X.cast.visible = false;
     // Max hops car -> car (no cast yet)
     const ub = UB(f, "BEST", "BEST"), sj = k === "BEST" ? ease(sm(0.1, 0.8, ub)) : k === "MAX" ? 0 : 1;
@@ -342,16 +342,16 @@ const stage = (c: Ctx): St => {
     else if (k === "CAME") cam = CL(CH(cx + 4.5, 1.3, 2.5, cx - 2, 0.9, 0, 54), CH(cx + 5.2, 1.6, 2.8, cx - 2, 0.9, 0, 56), ease(u));
     else if (k === "ROLL") cam = CH(cx + 4.4, 1.2, cz + 0.8, cx - 1, 1.1, cz, 54);
     else if (k === "FASTER") cam = CH(cx + 0.5, 1.6, cz + 5.6, cx + 0.3, 1.1, cz, 56);
-    else if (k === "BAKERY") cam = CH(-12.5, 1.5, 3.6, -20, 2.0, -7.5, 62);
-    else if (k === "FOUNTAIN") cam = CH(9, 2.6, 5.0, -2, 0.8, -5.5, 60);
-    else if (k === "BEHIND") cam = CH(cx + 3.6, 0.7, cz - 1.2, cx - 2.5, 1.0, cz, 58);
+    else if (k === "BAKERY") cam = CH(cx + 5, 2.0, cz + 4.5, cx - 3, 1.8, -8, 58);
+    else if (k === "FOUNTAIN") cam = CH(cx + 5, 2.2, cz + 4.5, cx - 2, 1.0, -5, 58);
+    else if (k === "BEHIND") cam = CH(cx + 3.6, 0.8, cz + 1.4, cx - 2.5, 1.0, cz, 58);
     else if (k === "SMOKE") cam = CH(cx + 3.5, 1.4, cz - 3.0, cx - 0.5, 0.8, cz, 52);
     else if (k === "BUMP") cam = CH(BMX + 4, 3.0, 15, BMX + 4.5, 2.6, BUSZ, 56);
     else if (k === "BUS") cam = CL(CH(BUSX - 2.6 + 3.6, ROOF + 2.4, BUSZ + 4.2, BUSX - 2.6, ROOF + 1.2, BUSZ, 52), CH(BUSX - 2.6 + 3.0, ROOF + 2.2, BUSZ + 3.6, BUSX - 2.6, ROOF + 1.3, BUSZ, 50), ease(u));
-    else if (k === "FORTY") cam = CH(BUSX + 4, ROOF + 2.0, BUSZ - 3.5, BUSX - 8, 2.4, 1.0, 58);
+    else if (k === "FORTY") cam = CH(cx + 1.5, ROOF + 1.2, BUSZ + 4.4, cx, ROOF + 1.6, cz, 50);
     else if (k === "SCREAM") cam = CH(BUSX - 2, ROOF + 2.4, BUSZ - 1.2, momX, 2.0, 4.6, 30);
     else if (k === "STROLLER") cam = CH(sx + 4.5, 1.4, 1.0, sx, 0.8, sz, 50);
-    else if (k === "TOWARD") cam = CH(GAP0 + 2.5, 0.6, 4.0, sx, 0.7, sz, 50);
+    else if (k === "TOWARD") cam = CH(sx + 3.5, 1.8, 2.2, sx, 0.7, sz, 50);
     else if (k === "MOM") cam = CH(momX + 3.5, 3.0, 0.8, momX, 2.6, 4.95, 46);
     else if (k === "LAUGH") { const bp = R.baby.root.position.clone(); cam = { p: bp.clone().add(toW(1, 0, 0).sub(toW(0, 0, 0)).multiplyScalar(2.6)).add(V3(0, 1.3, 0)), l: bp.clone().add(V3(0, 0.8, 0)), fov: 42 }; }
     else if (k === "NOBODY") cam = CH(BUSX + 6, 6.5, -3.5, BUSX - 3, 0.8, 3.0, 56);
@@ -371,7 +371,7 @@ const stage = (c: Ctx): St => {
     void mW;
   }
   // variant cameras
-  const noVar = ["BUMP", "LAUGH", "NOSE", "SMOKE", "TOUCH", "COULDNT", "BUT"];
+  const noVar = ["BUMP", "LAUGH", "NOSE", "SMOKE", "TOUCH", "COULDNT", "BUT", "CRACKS", "BEHIND", "NINETY", "MAIL"];
   if (v === 1 && !noVar.includes(k)) { const d = cam.p.clone().sub(cam.l); cam = { p: cam.l.clone().add(d.multiplyScalar(0.78)), l: cam.l.clone(), fov: cam.fov - 2 }; }
   else if (v === 2 && !noVar.includes(k)) { const d = cam.p.clone().sub(cam.l); d.applyAxisAngle(V3(0, 1, 0), 0.2); cam = { p: cam.l.clone().add(d.multiplyScalar(0.92)), l: cam.l.clone(), fov: cam.fov }; cam.p.y += 0.15; }
   return { cam, env, shake, lavaOn: env === HOT ? 1 : 0 };
