@@ -181,3 +181,12 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
   - Scheinwerfer-Lehren: SpotLight-Schatten wurden von der eigenen Turm-Plattform/Zinnen blockiert (diagonaler Schatten auf der Figur) → Lampe über die Geometrie setzen bzw. castShadow aus; Schild-Schatten fiel auf die Figur → Figur verschoben; helle graue Figur im Spot wird weiß/beige → dunkleres Grau + Intensität 9→5. Lampen-Nahaufnahmen = schwarze Kleckse → lieber weite Einstellungen.
   - Erstes Cover (Frame 1466) war schwach (Schild angeschnitten, kein Titel) → Frame mit ganzem Schild + großer Chip (`scale(1.9)`), über Props `fr` testbar.
   - Transkript large-v3: Rest nur Schreibweise (Luca/Luka, 3/three, r i p); „uh“ vor „Write“ = Atemgeräusch (Wahrscheinlichkeit 0,3, Silbenzählung passt) → ok. Einzelframe-Ausreißer-Scan: 0 Treffer.
+
+## Look v2 – Test (12 s, Likes-2-Anfang neu gebaut) – geliefert als ausgabe/looktest/
+- Quelle: phone_src/LookTest.tsx (Composition "LookTest"), SFX: tools/lt_sfx.py. Vergleich: ausgabe/looktest/vorher_nachher.mp4
+- Post-Pipeline: RenderPass → Bokeh(DOF) → UnrealBloom (halbe Auflösung) → Output → Grade-Shader (Sättigung/Kontrast/Tint/Vignette/Grain).
+- Bloom-Schwelle: Tag 1.5, Nacht 1.3. Sonst wird alles weiß. Punktlichter ×1, nicht ×5. Nacht = blau-lila (#141A5A/#5E45A8), nie schwarz.
+- Neon: auf dunkle Platte direkt an die Hauswand (nicht frei im Garten), Füllfarbe getönt, Helligkeit 1.5–1.6, toneMapped:false.
+- Getragene Objekte an die Weltposition der Hände hängen (hL/hR.getWorldPosition, vorher root.updateMatrixWorld(true)). Kiste oberhalb der Hände + etwas nach vorn, sonst verdeckt Arm/Kopf sie. Koffer an die Hand auf der Kameraseite.
+- Comic-Wörter (BOOM!/BOING!) weg vom Gesicht platzieren. Winkender Arm darf das Schild nicht verdecken: Figur seitlich versetzen.
+- Kamera frontal auf Schild + Figur, nicht schräg (Verandapfosten verdeckt sonst den Schriftzug).
