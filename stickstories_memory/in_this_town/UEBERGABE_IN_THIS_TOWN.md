@@ -75,6 +75,7 @@ Aktuellster Stand liegt auf Branch **`claude/funny-meitner-971rjq`** (Repo `flem
 | **Every lie becomes real** | Lies.tsx, LiesWords.ts (phone_src); Ausgabe `ausgabe/lies/` (gitignored): `every_lie_becomes_real_handy.mp4` (126,07 s, 43,1 MB), Cover, TikTok/YouTube-Text | **geliefert** 17.12. (funny-meitner) |
 | **Town on a sleeping monster** (Monster-Rücken) | MB.tsx, MBWords.ts (phone_src); Ausgabe `ausgabe/monster_back/` (gitignored): `town_on_a_sleeping_monster_handy.mp4` (122,93 s, 42,3 MB), Cover, Texte; Skript/SFX/Texte in `in_this_town/monster_back/` | **geliefert** 17.12. (funny-meitner) |
 | **Houses made of likes 2** (Follow-up Likes, echte Kommentare RIP_WE1RD + Luka the Great 4) | L2.tsx, L2Words.ts (phone_src); Ausgabe `ausgabe/likes_2/` (gitignored): `houses_of_likes_2_handy.mp4` (90,87 s, 31,3 MB), Cover, Texte; Skript/SFX/Texte/Cover in `in_this_town/likes_2/` | **geliefert** 18.12. (funny-meitner) |
+| **Houses made of likes 3 – That's me** (Look v2; Caden „Mee“, melody..powell Mansion, Beobachter „Hey, that's me“) | L3.tsx, L3Words.ts (phone_src); Ausgabe `ausgabe/likes_3/` (gitignored): `houses_of_likes_3_handy.mp4` (95,5 s, 32,7 MB), Cover, Texte; Skript/VO/SFX/Texte/Cover/Likes-4-Ideen in `in_this_town/likes_3/` | **geliefert** 18.12. (funny-meitner) |
 | TikTok-Story-Bild | `stickstories_memory/kanal/stories/` | „2 NEW VIDEOS“ (Monster + Price Tag) geliefert |
 
 - **Skript Monster v2:** `monster_3am_skript_v2.txt`.
