@@ -176,3 +176,10 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
   - Render-Abbruch durch Worker-Neustart: fertige Teile bleiben im Scratchpad → Fortsetzungsskript rendert nur fehlende Teile + Fix-Bereiche und setzt alles per trim/concat zusammen.
   - Nutzerwunsch 17./18.12.: **besseres Licht/Schatten** wie in Referenz-TikToks (Link nicht ladbar, TikTok-Host blockiert) → für nächste Folge testen: tiefere Sonne/lange Schatten, Ambient Occlusion (Kontaktschatten), stärkeres Rim-Light, warm/kalt-Kontrast, Bloom auf Leuchtendem; vorher Vergleichs-Stills zeigen.
   - Log 18.12.: Lava-Folge fertig geliefert (97,4 s, 33,3 MB, Fix-Bereiche 362-572, 1001-1335, 1484-1568, 1700-1744 nachgerendert; Ausreißer-Scan 0, Transkript = Untertitel).
+  - **Nutzer-Feedback 18.12. zur Lava-Folge (5 Fehler, alle beim eigenen QA übersehen!):**
+    1. *Figur im Rollstuhl saß ~0,9 zu tief* (Sitz ging durch den Bauch). Rig-Maße: Hüfte 0,9 über Root, Beinunterseite beim Sitzen 0,67 über Root, Torso z ±0,24. → Root = Sitzoberkante − 0,67, z so dass Rücken an der Lehne. Beim Stills-Check **immer eine Seitenansicht** jeder sitzenden Figur prüfen.
+    2. *Figur hält sich an Laterne fest, wo keine ist*: Laternen-x in Town.tsx nachrechnen (Hauptstraße Seite −: x = −120+16k → …−24, −8, 8, 24; Seite +: +8). Kletterpose: Rücken an den Mast (0,35 davor), Arme `[-3.6, ±0.15]` (Hände hinter dem Kopf am Mast), Füße ~1,1 hoch, nicht AUF dem Mast stehen.
+    3. *Oma am Kronleuchter berührt ihn nicht*: Hände per `hR/hL.getWorldPosition` messen und Root so verschieben, dass die Handmitte am Ring liegt; Ringradius = halbe Handspanne (0,78).
+    4. *Lava „glitcht durch den Boden“*: Lava-Ebene NIE durch Straße/Gehweg hoch- oder runterschieben (z-Fighting). Feste Höhe, Ein-/Ausblenden per `opacity` (transparent, depthWrite false).
+    5. *Baby schaute zu weit aus dem Kinderwagen*: Wanne höher (0,66) und Baby tiefer, nur Kopf + Arme sichtbar.
+    - Folge: Kameras auf Max-Höhe angepasst, Krücke 1,3 lang + lean 0,95, Griff des Wagens bei 1,45 (hookP tip.y−1,45).

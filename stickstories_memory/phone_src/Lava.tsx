@@ -37,6 +37,7 @@ const RB = 230, GR = 262; // bakery room, granny's living room (far away)
 const HZ = 170, HY = 7, SL = 0.1; // the hill street: own group, tilted (down toward +x)
 const MAXS = -45, BUSX = 40, BMX = BUSX - 9.5, BUSZ = 1.6, ROOF = 2.55, GAP0 = BUSX + 2.5, GAP1 = BUSX + 9; // gap in the right sidewalk = lava pool
 const SIRX = 2.2, SIRZ = -5.6; // siren pole on the main street
+const HOLD_R: [number, number] = [-3.6, 0.15], HOLD_L: [number, number] = [-3.6, -0.15]; // back to a lamp post, hands on the pole above the head
 const CARS: [number, number, string][] = [[-9, -1.6, "#E63946"], [-3, -1.4, "#2F7DE1"], [3.2, -1.7, "#FFC93C"], [9.5, -1.5, "#3FB27F"], [-15, 1.6, "#8E5BD6"], [15, 1.5, "#F28C28"]];
 
 // ---------------------------------------------------------------- textures
@@ -68,9 +69,9 @@ const makeChair = (p: THREE.Object3D): Chair => { const g = new THREE.Group(); p
   const wheels = [wheel(g, 0.56, -0.55, 0.58, -0.08, "#22252C", 0.07), wheel(g, 0.56, 0.55, 0.58, -0.08, "#22252C", 0.07), wheel(g, 0.15, -0.38, 0.15, 0.5), wheel(g, 0.15, 0.38, 0.15, 0.5)]; g.visible = false; return { g, wheels }; };
 type Stroller = { g: THREE.Group; wheels: Wheel[] };
 const makeStroller = (p: THREE.Object3D): Stroller => { const g = new THREE.Group(); p.add(g);
-  part(g, rb(0.8, 0.5, 1.0, 0.12), M("#FF7EB6", 0.6), 0, 0.75, 0); const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.82, 16, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: "#E0509A", roughness: 0.6, side: THREE.DoubleSide }));
-  hood.rotation.set(0, 0, Math.PI / 2); hood.position.set(0, 1.0, -0.32); hood.rotation.order = "ZYX"; g.add(hood);
-  [-0.38, 0.38].forEach((x) => { box(g, 0.04, 0.04, 0.9, x, 0.42, 0, "#C8CCD4"); box(g, 0.04, 0.7, 0.04, x, 0.95, -0.62, "#C8CCD4"); }); box(g, 0.84, 0.06, 0.06, 0, 1.3, -0.66, "#2A2A30");
+  part(g, rb(0.8, 0.66, 1.0, 0.12), M("#FF7EB6", 0.6), 0, 0.83, 0); const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.82, 16, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: "#E0509A", roughness: 0.6, side: THREE.DoubleSide }));
+  hood.rotation.set(0, 0, Math.PI / 2); hood.position.set(0, 1.16, -0.32); hood.rotation.order = "ZYX"; g.add(hood);
+  [-0.38, 0.38].forEach((x) => { box(g, 0.04, 0.04, 0.9, x, 0.42, 0, "#C8CCD4"); box(g, 0.04, 0.85, 0.04, x, 1.03, -0.62, "#C8CCD4"); }); box(g, 0.84, 0.06, 0.06, 0, 1.45, -0.66, "#2A2A30");
   const wheels = [wheel(g, 0.2, -0.4, 0.2, 0.35), wheel(g, 0.2, 0.4, 0.2, 0.35), wheel(g, 0.2, -0.4, 0.2, -0.35), wheel(g, 0.2, 0.4, 0.2, -0.35)]; g.visible = false; return { g, wheels }; };
 const makeCar = (p: THREE.Object3D, col: string) => { const g = new THREE.Group(); p.add(g); part(g, rb(2.0, 0.8, 4.0, 0.2), M(col, 0.35), 0, 0.75, 0); part(g, rb(1.8, 0.7, 2.2, 0.2), M(col, 0.35), 0, 1.45, -0.2);
   [[0.91, 1.45, -0.2, 0.02, 0.5, 1.9], [-0.91, 1.45, -0.2, 0.02, 0.5, 1.9]].forEach(([x, y, z, w, h, d]) => box(g, w, h, d, x, y, z, M("#9EDCFF", 0.2), false)); box(g, 1.6, 0.5, 0.02, 0, 1.45, 0.91, M("#9EDCFF", 0.2), false);
@@ -90,7 +91,7 @@ const sirenPole = (p: THREE.Object3D, x: number, z: number, h = 4.6) => { const 
 const buildSets = (): Sets => {
   const R = new THREE.Group();
   // ---- lava for the main street + rooms
-  const lavaTM = lavaTex(); lavaTM.repeat.set(36, 5); const lavaM = new THREE.Mesh(new THREE.PlaneGeometry(260, 36), new THREE.MeshBasicMaterial({ map: lavaTM, color: "#FFFFFF" })); lavaM.rotation.x = -Math.PI / 2; R.add(lavaM);
+  const lavaTM = lavaTex(); lavaTM.repeat.set(36, 5); const lavaM = new THREE.Mesh(new THREE.PlaneGeometry(260, 36), new THREE.MeshBasicMaterial({ map: lavaTM, color: "#FFFFFF", transparent: true, depthWrite: false })); lavaM.rotation.x = -Math.PI / 2; R.add(lavaM);
   const lavaTR = lavaTex(); lavaTR.repeat.set(3, 2.5); const lavaR = [RB, GR].map((x) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(13.8, 11.8), new THREE.MeshBasicMaterial({ map: lavaTR })); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.1, 0); R.add(m); return m; });
   const cracksM = new THREE.MeshBasicMaterial({ color: "#2A1A14" });
   const beacon = [sirenPole(R, SIRX, SIRZ)];
@@ -104,9 +105,9 @@ const buildSets = (): Sets => {
   room(R, GR, "#E8D6F2", "#9C7BB0"); box(R, 3.6, 2.4, 0.1, GR - 2.5, 4.2, -3.98, "#FFFFFF", false); box(R, 3.3, 2.1, 0.12, GR - 2.5, 4.2, -3.95, "#F2B8C6", false);
   part(R, rb(3.6, 1.0, 1.4, 0.3), M("#7A4FA0", 0.7), GR + 3.2, 0.7, -3.1); part(R, rb(3.6, 1.2, 0.4, 0.2), M("#7A4FA0", 0.7), GR + 3.2, 1.5, -3.7);
   const chand = new THREE.Group(); chand.position.set(GR, 7.9, -0.5); R.add(chand); box(chand, 0.06, 1.6, 0.06, 0, -0.8, 0, "#C9A227");
-  { const rg = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.07, 8, 32), new THREE.MeshStandardMaterial({ color: "#E8C547", metalness: 0.8, roughness: 0.3 })); rg.rotation.x = Math.PI / 2; rg.position.y = -1.7; chand.add(rg);
-    for (let q = 0; q < 8; q++) { const a = (q / 8) * Math.PI * 2; box(chand, 0.08, 0.3, 0.08, Math.cos(a) * 0.9, -1.5, Math.sin(a) * 0.9, "#FFF8E6", false); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), new THREE.MeshBasicMaterial({ color: "#FFD966" })); fl.position.set(Math.cos(a) * 0.9, -1.3, Math.sin(a) * 0.9); chand.add(fl); }
-    for (let q = 0; q < 6; q++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshStandardMaterial({ color: "#DFF4FF", metalness: 0.2, roughness: 0.05 })); const a = (q / 6) * Math.PI * 2 + 0.3; c.position.set(Math.cos(a) * 0.6, -2.0, Math.sin(a) * 0.6); chand.add(c); } }
+  { const rg = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.07, 8, 32), new THREE.MeshStandardMaterial({ color: "#E8C547", metalness: 0.8, roughness: 0.3 })); rg.rotation.x = Math.PI / 2; rg.position.y = -1.7; chand.add(rg);
+    for (let q = 0; q < 8; q++) { const a = (q / 8) * Math.PI * 2; box(chand, 0.08, 0.3, 0.08, Math.cos(a) * 0.78, -1.5, Math.sin(a) * 0.78, "#FFF8E6", false); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), new THREE.MeshBasicMaterial({ color: "#FFD966" })); fl.position.set(Math.cos(a) * 0.78, -1.3, Math.sin(a) * 0.78); chand.add(fl); }
+    for (let q = 0; q < 6; q++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshStandardMaterial({ color: "#DFF4FF", metalness: 0.2, roughness: 0.05 })); const a = (q / 6) * Math.PI * 2 + 0.3; c.position.set(Math.cos(a) * 0.5, -2.0, Math.sin(a) * 0.5); chand.add(c); } }
   // ---- the hill street (own group, tilted)
   const H = new THREE.Group(); H.position.set(0, HY, HZ); H.rotation.z = -SL; R.add(H);
   box(H, 300, 40, 160, 0, -20.02, 0, "#5DB04E", false); box(H, 300, 0.04, 6, 0, 0.02, 0, "#4A4E57", false); for (let x = -140; x < 140; x += 4) box(H, 1.8, 0.05, 0.22, x, 0.05, 0, "#F6F1DE", false);
@@ -135,12 +136,12 @@ const buildSets = (): Sets => {
     [[-3, 1.3], [3, 1.3], [-3, -1.3], [3, -1.3]].forEach(([x, z]) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 18), M("#22252C", 0.6)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.5, z); g.add(w); }); }
   beacon.push(sirenPole(H, MAXS + 5, -5.7));
   [[-8, -1.6, "#3FB27F"], [MAXS + 9, -1.6, "#E63946"], [12, -1.6, "#2F7DE1"]].forEach(([x, z, col]) => { const c = makeCar(H, col as string); c.position.set(x as number, 0, z as number); });
-  const lavaTH = lavaTex(); lavaTH.repeat.set(30, 4); const lavaH = new THREE.Mesh(new THREE.PlaneGeometry(1, 30), new THREE.MeshBasicMaterial({ map: lavaTH })); lavaH.rotation.x = -Math.PI / 2; H.add(lavaH);
+  const lavaTH = lavaTex(); lavaTH.repeat.set(30, 4); const lavaH = new THREE.Mesh(new THREE.PlaneGeometry(1, 30), new THREE.MeshBasicMaterial({ map: lavaTH, transparent: true, depthWrite: false })); lavaH.rotation.x = -Math.PI / 2; H.add(lavaH);
   const beamM = new THREE.MeshBasicMaterial({ color: "#FF3A2A", transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
   beacon.forEach((b) => { const bm = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4, 16, 1, true), beamM); bm.rotation.z = Math.PI / 2; bm.position.x = 2.2; b.add(bm); });
   const chair = makeChair(H), stroller = makeStroller(H);
-  const crutch = new THREE.Group(); { box(crutch, 0.08, 1.1, 0.08, 0, -0.55, 0, "#B8BEC8"); box(crutch, 0.07, 0.07, 0.28, 0, -0.15, 0.1, "#2A2A30");
-    const cf = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 20, Math.PI * 1.3), M("#E63946", 0.4)); cf.position.set(0, -1.15, 0.12); cf.rotation.set(0, Math.PI / 2, Math.PI * 0.85); crutch.add(cf); } crutch.visible = false;
+  const crutch = new THREE.Group(); { box(crutch, 0.08, 1.3, 0.08, 0, -0.65, 0, "#B8BEC8"); box(crutch, 0.07, 0.07, 0.28, 0, -0.15, 0.1, "#2A2A30");
+    const cf = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 20, Math.PI * 1.3), M("#E63946", 0.4)); cf.position.set(0, -1.35, 0.12); cf.rotation.set(0, Math.PI / 2, Math.PI * 0.85); crutch.add(cf); } crutch.visible = false;
   const toy = new THREE.Group(); { box(toy, 0.1, 1.8, 0.1, 0, -0.6, 0, "#B8BEC8"); const cf = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.05, 8, 20, Math.PI * 1.3), M("#E63946", 0.4)); cf.position.set(0, -1.55, 0.14); cf.rotation.set(0, Math.PI / 2, Math.PI * 0.85); toy.add(cf); } toy.visible = false;
   const cast = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.66, 0.58), M("#F7F7F2", 0.8)); cast.position.set(0, -0.48, 0); cast.castShadow = true; cast.visible = false;
   // fx pools
@@ -208,7 +209,7 @@ const stage = (c: Ctx): St => {
   // lava state
   const hill = !["OPEN", "REAL", "NOON", "SIREN", "SIXTY", "KNOWS", "BAKER", "MAIL", "GRANNY", "NINETY", "MAX", "BEST", "NEVER"].includes(k);
   const mainLava = hill ? 0 : k === "OPEN" || k === "REAL" ? 1 : k === "NOON" ? 0 : k === "SIREN" ? 0 : k === "SIXTY" ? sm(0.15, 0.8, u) : 1;
-  X.lavaM.visible = mainLava > 0; X.lavaM.position.y = lerp(-0.1, 0.3, mainLava); X.cracksM.color.set("#2A1A14").lerp(new THREE.Color("#FF8A1A"), k === "SIREN" ? sm(0.4, 1, u) : k === "SIXTY" ? 1 - sm(0.6, 1, u) : 0);
+  X.lavaM.visible = mainLava > 0; X.lavaM.position.y = 0.3; (X.lavaM.material as THREE.MeshBasicMaterial).opacity = mainLava; X.cracksM.color.set("#2A1A14").lerp(new THREE.Color("#FF8A1A"), k === "SIREN" ? sm(0.4, 1, u) : k === "SIXTY" ? 1 - sm(0.6, 1, u) : 0);
   X.lavaTM.offset.set(f * 0.0016, f * 0.0007); X.lavaTH.offset.set(f * 0.0016, f * 0.0007); X.lavaR.forEach((m) => (m.visible = false));
   // hill lava: from top (-150) to the front; height rises, later cools
   let front = -150, hl = 0, cool = 0;
@@ -218,8 +219,8 @@ const stage = (c: Ctx): St => {
   if (["ROLL", "FASTER", "BAKERY", "FOUNTAIN", "BEHIND", "SMOKE", "BUMP"].includes(k)) { front = (k === "BUMP" ? lerp(BMX - 3, BUSX - 4.6, ease(u)) : mxChase - lerp(3.2, 1.4, chaseU)); hl = 1; }
   if (f >= B0("BUS")) { front = 150; hl = 1; }
   if (f >= B0("STOP")) { cool = sm(B0("STOP") + 6, BE("COOL") - 10, f); }
-  const lavaY = lerp(-0.05, 0.17, hl) - 0.25 * sm(0.6, 1, cool);
-  X.lavaH.visible = hl > 0 && cool < 0.999 && hill; X.lavaH.scale.x = front + 150; X.lavaH.position.set((front - 150) / 2, lavaY, 0); X.lavaTH.repeat.set((front + 150) / 9, 4);
+  const lavaY = 0.17;
+  X.lavaH.visible = hl > 0 && cool < 0.999 && hill; X.lavaH.scale.x = front + 150; X.lavaH.position.set((front - 150) / 2, lavaY, 0); (X.lavaH.material as THREE.MeshBasicMaterial).opacity = hl * (1 - sm(0.6, 1, cool)); X.lavaTH.repeat.set((front + 150) / 9, 4);
   (X.lavaH.material as THREE.MeshBasicMaterial).color.set("#FFFFFF").lerp(new THREE.Color("#3A3434"), sm(0, 0.6, cool));
   X.cracks.color.set("#2A1A14").lerp(new THREE.Color("#FF8A1A"), k === "CRACKS" ? sm(0.2, 0.9, u) : k === "CAME" ? 1 : 0);
   const lavaHot = hill && (hl > 0 || k === "CAME") ? 1 - sm(0, 0.5, cool) : 0;
@@ -232,12 +233,12 @@ const stage = (c: Ctx): St => {
   X.beacon.forEach((b) => { b.rotation.y = f * 0.35; }); if (sirenOn) X.beamM.opacity = 0.35;
   // ---------------- main street NPC positions (on things during lava)
   const onCar = (i: number, dx = 0) => { const [x, z] = CARS[i]; return { x: x + dx, z, y: 2.0 }; };
-  const crowdMain = (jump: number, look: string) => { const S: [string, number, number, number, number][] = [["n0", -16, -4.95, 1.4, 0], ["n1", ...Object.values(onCar(1)) as [number, number, number], -0.2],
+  const crowdMain = (jump: number, look: string) => { const S: [string, number, number, number, number][] = [["n0", -24, -4.95, 1.1, 0], ["n1", ...Object.values(onCar(1)) as [number, number, number], -0.2],
       ["n2", ...Object.values(onCar(3, 0.4)) as [number, number, number], 0.4], ["n3", 10, 3.4, 1.0, 0], ["n4", -6, -6.1, 0.8, 0.1], ["n5", ...Object.values(onCar(4)) as [number, number, number], 2.8], ["n6", ...Object.values(onCar(5)) as [number, number, number], 3.0]];
-    S.forEach(([r, x, z, y, ry], q) => { const j = Math.max(0, Math.min(1, jump * 1.4 - q * 0.06)); const yy = lerp(0.22, y, ease(j)) + Math.sin(j * Math.PI) * 0.9; const x0 = x + (q % 2 ? 1.2 : -1.2) * (1 - j), z0 = lerp(q < 3 ? -4.2 : z, z, j);
-      show(R[r], { x: x0, z: z0, y: yy, ry, expr: look === "shock" ? "shocked" : "grin", shR: j > 0.2 && j < 0.95 ? [-2.6, 0.3] : [-0.3, 0.15], shL: j > 0.2 && j < 0.95 ? [-2.6, -0.3] : [-0.3, -0.15] }); }); };
+    S.forEach(([r, x, z, y, ry], q) => { const j = Math.max(0, Math.min(1, jump * 1.4 - q * 0.06)); const pole = r === "n0" && j > 0.9; const yy = lerp(0.22, y, ease(j)) + Math.sin(j * Math.PI) * 0.9; const x0 = x + (q % 2 ? 1.2 : -1.2) * (1 - j), z0 = lerp(q < 3 ? -4.2 : z, z, j);
+      show(R[r], { x: x0, z: z0, y: yy, ry, expr: look === "shock" ? "shocked" : "grin", shR: pole ? HOLD_R : j > 0.2 && j < 0.95 ? [-2.6, 0.3] : [-0.3, 0.15], shL: pole ? HOLD_L : j > 0.2 && j < 0.95 ? [-2.6, -0.3] : [-0.3, -0.15] }); }); };
   // ================= act 1: the town
-  if (k === "OPEN") { crowdMain(1, "grin"); show(R.mailman, { x: 16, z: -4.85, y: 1.7, ry: 0, sit: false, shR: [-2.8, 0.2], shL: [-2.8, -0.2], expr: "grin" });
+  if (k === "OPEN") { crowdMain(1, "grin"); show(R.mailman, { x: 24, z: -4.95, y: 1.1, ry: 0, sit: false, shR: HOLD_R, shL: HOLD_L, expr: "grin" });
     lavaFx(c, V3(-2, 0, 1), 0.3, 8, 14, 18); cam = CL(C(-26, 15, 6, 0, 0, -2, 56), C(-15, 8.5, 5.8, 2, 0.6, -2, 56), ease(u)); }
   else if (k === "REAL") { lavaFx(c, V3(2, 0, 1.6), 0.3, 1.6, 10, 20); { const m = X.bubbles[c.bu.i++]; const a = sm(0, 0.7, u); m.visible = a < 1; m.position.set(2, 0.3, 1.2); m.scale.set(0.15 + a * 0.4, (0.15 + a * 0.4) * 0.85, 0.15 + a * 0.4); }
     burst(c, V3(2, 0.9, 1.2), B0("REAL") + 16, 1.2, "#FFB23A"); cam = CL(C(7, 3.2, 7.5, 2, 0.5, 1.2, 44), C(6.4, 3.0, 7.0, 2, 0.5, 1.2, 42), ease(u)); }
@@ -251,11 +252,13 @@ const stage = (c: Ctx): St => {
   else if (k === "KNOWS") { crowdMain(1, "grin"); lavaFx(c, V3(-2, 0, 0), 0.3, 6, 10, 14); cam = CL(C(-5, 3.6, 5.8, -3, 2.0, -1.4, 50), C(-1, 3.4, 5.8, 1, 2.0, -1.4, 50), ease(u)); }
   else if (k === "BAKER") { env = ROOM; X.lavaR[0].visible = true; const j = sm(0, 0.35, u); show(R.baker, { x: RB - 0.4, z: lerp(0.8, -1.2, ease(j)), y: lerp(0, X.counterTop, ease(j)) + Math.sin(j * Math.PI) * 1.0, ry: 0.15, expr: "grin", shR: j < 0.99 ? [-2.6, 0.3] : [-2.2, 0.5], shL: j < 0.99 ? [-2.6, -0.3] : [-0.4, -0.2] });
     lavaFx(c, V3(RB, 0, 1.2), 0.1, 4.5, 8, 12); cam = CL(C(RB + 1.6, 2.4, 6.8, RB - 0.2, 1.8, -1.0, 52), C(RB + 1.2, 2.6, 6.0, RB - 0.2, 2.2, -1.2, 50), ease(u)); }
-  else if (k === "MAIL") { crowdMain(1, "grin"); const cl = sm(0, 0.7, u); show(R.mailman, { x: 16, z: -4.85, y: lerp(0.22, 1.7, ease(cl)), ry: 0, shR: [-2.8 + 0.3 * Math.sin(f * 0.4) * (1 - cl), 0.2], shL: [-2.8 - 0.3 * Math.sin(f * 0.4) * (1 - cl), -0.2], expr: "grin" });
-    lavaFx(c, V3(16, 0, -2), 0.3, 4, 8, 12); cam = CL(C(19.5, 1.8, 0.2, 16, 2.4, -5.3, 50), C(19, 2.6, -0.6, 16, 3.2, -5.3, 48), ease(u)); }
+  else if (k === "MAIL") { crowdMain(1, "grin"); const cl = sm(0, 0.7, u); show(R.mailman, { x: 24, z: -4.95, y: lerp(0.22, 1.1, ease(cl)), ry: 0, shR: [HOLD_R[0] + 0.25 * Math.sin(f * 0.4) * (1 - cl), HOLD_R[1]], shL: [HOLD_L[0] - 0.25 * Math.sin(f * 0.4) * (1 - cl), HOLD_L[1]], expr: "grin" });
+    lavaFx(c, V3(24, 0, -2), 0.3, 4, 8, 12); cam = CL(C(27.5, 1.8, 0.2, 24, 2.4, -5.3, 50), C(27, 2.6, -0.6, 24, 3.2, -5.3, 48), ease(u)); }
   else if (k === "GRANNY" || k === "NINETY") { env = ROOM; X.lavaR[1].visible = true; const sw = 0.42 * Math.sin((f - B0("GRANNY")) * 0.09); X.chand.rotation.z = sw;
     const hand = V3(GR, 7.9, -0.5).add(V3(Math.sin(sw) * 2.0, -Math.cos(sw) * 2.0, 0)); show(R.granny, { x: hand.x, z: hand.z, y: hand.y - 3.45, ry: 0, expr: "grin", shR: [-3.05, 0.12], shL: [-3.05, -0.12] });
     R.granny.root.rotation.z = sw; R.granny.root.position.copy(hand.clone().add(V3(Math.sin(sw) * 3.45, -Math.cos(sw) * 3.45, 0))); R.granny.hipL.rotation.set(-0.5 + 0.3 * Math.sin(f * 0.2), 0, 0); R.granny.hipR.rotation.set(-0.3 - 0.3 * Math.sin(f * 0.2), 0, 0);
+    // hands exactly on the chandelier ring (left + right rim)
+    R.granny.root.updateMatrixWorld(true); X.chand.updateMatrixWorld(true); { const ha = R.granny.hR.getWorldPosition(V3(0, 0, 0)), hb = R.granny.hL.getWorldPosition(V3(0, 0, 0)); const hm = ha.clone().add(hb).multiplyScalar(0.5);  R.granny.root.position.add(X.chand.localToWorld(V3(0, -1.66, 0)).sub(hm)); }
     lavaFx(c, V3(GR, 0, 1.0), 0.1, 4.5, 8, 12);
     R.granny.root.updateMatrixWorld(true); const gh = R.granny.neck.localToWorld(V3(0, 0.3, 0)); cam = k === "GRANNY" ? CL(C(GR + 0.5, 3.6, 9.5, GR, 4.4, -0.5, 60), C(GR + 0.3, 3.8, 9.0, GR, 4.5, -0.5, 58), ease(u)) : { p: gh.clone().add(V3(0.3, 0.1, 3.2)), l: gh, fov: 40 }; }
   else if (k === "MAX" || k === "BEST" || k === "NEVER") { crowdMain(1, "grin"); X.cast.visible = false;
@@ -276,13 +279,13 @@ const stage = (c: Ctx): St => {
       cx = lerp(BMX - 0.6, BUSX - 2.6, sq); cz = BUSZ; cy = Math.max(0, Math.sin(Math.min(1, sq * 1.15) * Math.PI) * 4.2 + lerp(0, ROOF, sm(0.45, 0.85, sq))); spin = -cx / 0.56; fly = sq; if (sq > 0.86) cy = ROOF; }
     if (onRoof) { const turn = sm(0, 1, UB(f, "BUS", "FORTY")); cx = BUSX - 2.6 + 0.6 * ease(sm(0, 0.3, UB(f, "BUS", "BUS"))) + 2.6 * ease(UB(f, "NOBODY", "EXCEPT")); cy = ROOF; cz = BUSZ + lerp(0, 0.7, ease(turn)); cry = lerp(Math.PI / 2, 0.15, ease(turn)); }
     if (f >= B0("CRUTCH") && f < B0("TOWN")) { cz = BUSZ + 1.0; cry = 0.1; }
-    const leanT = f >= B0("LEAN") && f < B0("NOSE") ? (f < B0("PULL") ? sm(B0("LEAN"), B0("LEAN") + 14, f) : 1 - sm(B0("PULL"), BE("PULL"), f)) : 0; lean = 0.55 * leanT;
+    const leanT = f >= B0("LEAN") && f < B0("NOSE") ? (f < B0("PULL") ? sm(B0("LEAN"), B0("LEAN") + 14, f) : 1 - sm(B0("PULL"), BE("PULL"), f)) : 0; lean = 0.95 * leanT;
     const ch = X.chair; ch.g.visible = true; ch.g.position.set(cx, cy, cz); ch.g.rotation.set(fly > 0 && fly < 0.9 ? -0.25 * Math.sin(fly * Math.PI) : 0, cry, 0); ch.wheels.forEach((w) => (w.g.rotation.x = spin));
-    ch.g.updateMatrixWorld(true); const seat = ch.g.localToWorld(V3(0, 0.02, 0.05)); const chq = new THREE.Quaternion(); ch.g.getWorldQuaternion(chq);
+    ch.g.updateMatrixWorld(true); const seat = ch.g.localToWorld(V3(0, 0.16, -0.1)); const chq = new THREE.Quaternion(); ch.g.getWorldQuaternion(chq);
     const maxExpr = k === "BUT" ? "worried" : k === "CHAIR" || k === "STREET" ? "tired" : k === "TODAY" ? "worried" : ["COULDNT", "CRACKS", "CAME", "SCREAM", "TOWARD", "TEN", "BEHIND", "SMOKE"].includes(k) ? "shocked" : ["EXCEPT", "CRUTCH", "LEAN", "HOOK"].includes(k) ? "grumpy" : "grin";
     const reach = f >= B0("CRUTCH") && f < B0("PULL") + 10; const armR: [number, number] = reach ? (f < B0("LEAN") ? [-2.2, 0.35] : [-0.85, -0.05]) : fly > 0.15 && fly < 0.85 ? [-2.7, 0.5] : ["FORTY", "TOWN"].includes(k) ? [-2.6, 0.4] : [-0.4, 0.25];
     const armL: [number, number] = fly > 0.15 && fly < 0.85 ? [-2.7, -0.5] : ["FORTY", "TOWN"].includes(k) ? [-2.6, -0.4] : k === "NOSE" ? [-0.6, -0.2] : [-0.4, -0.25];
-    show(max, { x: seat.x, z: seat.z, y: seat.y - 0.8, ry: 0, sit: true, expr: maxExpr as any, lean, shR: armR, shL: armL }); max.root.quaternion.copy(chq);
+    show(max, { x: seat.x, z: seat.z, y: seat.y, ry: 0, sit: true, expr: maxExpr as any, lean, shR: armR, shL: armL }); max.root.quaternion.copy(chq);
     X.cast.visible = true; X.crutch.visible = reach || (f >= B0("ROLL") - 0 && f < B0("CRUTCH") && false);
     // ---------------- NPCs on the hill (they jumped onto things)
     const spots: [string, number, number, number, number][] = [["n0", MAXS + 9, -1.6, 2.0, 0], ["n1", -32, -4.95, 0, 1], ["n2", -40, 4.95, 0, 1], ["n3", -8, -1.6, 2.0, 0], ["n4", 12, -1.6, 2.0, 0], ["n5", 8, 4.95, 0, 1], ["n6", 48, -4.95, 0, 1]];
@@ -290,22 +293,22 @@ const stage = (c: Ctx): St => {
     if (crowdV && f < B0("TOWN")) spots.forEach(([r, x, z, y, lamp], q) => { if (r === "n7" && f >= B0("STROLLER") - 20) return; const j = Math.max(0, Math.min(1, jumpT * 1.3 - q * 0.05));
       const ex = f >= B0("FORTY") && f < B0("SCREAM") ? "grin" : f >= B0("SCREAM") && f < B0("PULL") ? "shocked" : f >= B0("PULL") ? "grin" : jumpT > 0 && jumpT < 1 ? "grin" : "happy";
       const cheer = f >= B0("FORTY") && f < B0("SCREAM") || f >= B0("PULL"); const hug = lamp && j > 0.9;
-      showH(R[r], lerp(x + (q % 2 ? 1.5 : -1.5), x, j), lerp(0.22, lamp ? 1.4 : y, ease(j)) + Math.sin(j * Math.PI) * 0.9, lerp(z > 0 ? 4.2 : -4.2, z, j),
-        { ry: lamp ? (z > 0 ? Math.PI : 0) : (q % 2 ? 0.6 : -0.6), expr: ex as any, shR: cheer ? [-2.7, 0.3] : hug ? [-2.6, 0.2] : j > 0.1 && j < 0.95 ? [-2.6, 0.3] : [-0.3, 0.2], shL: cheer ? [-2.7, -0.3] : hug ? [-2.6, -0.2] : j > 0.1 && j < 0.95 ? [-2.6, -0.3] : [-0.3, -0.2] }); });
+      showH(R[r], lerp(x + (q % 2 ? 1.5 : -1.5), x, j), lerp(0.22, lamp ? 1.1 : y, ease(j)) + Math.sin(j * Math.PI) * 0.9, lerp(z > 0 ? 4.2 : -4.2, z, j),
+        { ry: lamp ? (z > 0 ? Math.PI : 0) : (q % 2 ? 0.6 : -0.6), expr: ex as any, shR: hug ? (cheer ? [-2.7, 0.3] : HOLD_R) : cheer ? [-2.7, 0.3] : j > 0.1 && j < 0.95 ? [-2.6, 0.3] : [-0.3, 0.2], shL: hug ? HOLD_L : cheer ? [-2.7, -0.3] : j > 0.1 && j < 0.95 ? [-2.6, -0.3] : [-0.3, -0.2] }, !!hug); });
     // mom (stuck on a lamp post, top of the bus stretch)
     const momX = 24, momOn = f >= B0("SCREAM") && f < B0("TOWN");
-    if (momOn) showH(R.mom, momX, 1.4, 4.95, { ry: Math.PI - 0.6, expr: f >= B0("PULL") ? "grin" : "worried", shR: [-2.7, 0.2], shL: f >= B0("STROLLER") && f < B0("PULL") ? [-2.0, -1.0 + 0.25 * Math.sin(f * 0.3)] : [-2.7, -0.2] });
+    if (momOn) showH(R.mom, momX, 1.1, 4.95, { ry: Math.PI, expr: f >= B0("PULL") ? "grin" : "worried", shR: f >= B0("STROLLER") && f < B0("PULL") ? [-1.9, 0.9 + 0.25 * Math.sin(f * 0.3)] : HOLD_R, shL: HOLD_L }, true);
     // ---------------- stroller
     let sx = 0, sy = 0.22, sz = 4.0, sOn = false, sSpin = 0, sry = Math.PI / 2; const SXE = GAP0 - 0.3;
-    const tipW = () => { max.root.updateMatrixWorld(true); const tc = X.crutch; tc.updateMatrixWorld(true); return tc.localToWorld(V3(0, -1.15, 0.12)); };
+    const tipW = () => { max.root.updateMatrixWorld(true); const tc = X.crutch; tc.updateMatrixWorld(true); return tc.localToWorld(V3(0, -1.35, 0.12)); };
     const nose = V3(cx + 0.1, ROOF + 0.65, cz + 0.95), rest = V3(cx + 1.7, ROOF, BUSZ + 0.2);
     if (f >= B0("SCREAM") && f < B0("HOOK")) { const q = UB(f, "SCREAM", "TEN"); sOn = true; sx = lerp(momX + 1.5, SXE, Math.pow(q, 1.6)); sSpin = -sx / 0.2; }
-    const hookP = () => { const tip = H.worldToLocal(tipW()); return V3(tip.x + 0.66, Math.max(0.22, tip.y - 1.3), tip.z); };
+    const hookP = () => { const tip = H.worldToLocal(tipW()); return V3(tip.x + 0.66, Math.max(0.22, tip.y - 1.45), tip.z); };
     if (f >= B0("HOOK") && f < B0("PULL")) { sOn = true; const hp = hookP(); const q = sm(B0("HOOK"), B0("HOOK") + 8, f); sx = lerp(SXE, hp.x, q); sy = lerp(0.22, hp.y, q); sz = lerp(4.0, hp.z, q); sSpin = -SXE / 0.2; }
     if (f >= B0("PULL") && f < B0("THREE")) { sOn = true; const q = ease(sm(0, 0.85, UB(f, "PULL", "PULL"))); const a = V3(SXE + 0.4, 0.3, 4.0); sx = lerp(a.x, nose.x, q); sz = lerp(a.z, nose.z, q); sy = lerp(a.y, nose.y, q) + Math.sin(q * Math.PI) * 1.4; sry = lerp(Math.PI / 2, Math.PI, q); }
     if (f >= B0("THREE")) { sOn = true; const q = ease(sm(B0("THREE"), B0("THREE") + 24, f)); sx = lerp(nose.x, rest.x, q); sy = lerp(nose.y, rest.y, q); sz = lerp(nose.z, rest.z, q); sry = lerp(Math.PI, Math.PI / 2, q); }
     if (sOn) { const s = X.stroller; s.g.visible = true; s.g.position.set(sx, sy, sz); s.g.rotation.set(0, sry, 0); s.wheels.forEach((w) => (w.g.rotation.x = sSpin));
-      s.g.updateMatrixWorld(true); const bp = s.g.localToWorld(V3(0, 0.55, 0.05)); const sq = new THREE.Quaternion(); s.g.getWorldQuaternion(sq);
+      s.g.updateMatrixWorld(true); const bp = s.g.localToWorld(V3(0, 0.22, 0.05)); const sq = new THREE.Quaternion(); s.g.getWorldQuaternion(sq);
       const laugh = k === "LAUGH" || k === "NOSE" || f >= B0("TOWN"); const grab = k === "NOSE";
       show(R.baby, { x: bp.x, z: bp.z, y: bp.y + 0.05, ry: 0, sit: true, sc: 0.45, expr: laugh ? "grin" : "happy", shR: grab ? [-1.6, 0.0] : f >= B0("NOW") && f < B0("GRANDMA") ? [-2.0, 0.5] : laugh ? [-2.6 + 0.3 * Math.sin(f * 0.5), 0.3] : [-0.5, 0.2], shL: laugh ? [-2.6 - 0.3 * Math.sin(f * 0.5), -0.3] : [-0.5, -0.2] }); R.baby.root.quaternion.copy(sq);
       if (k === "NOSE") { max.root.updateMatrixWorld(true); R.baby.root.updateMatrixWorld(true); const mh = max.neck.localToWorld(V3(0, 0.35, 0.1)), bh = R.baby.neck.localToWorld(V3(0, 0.35, 0));
@@ -332,23 +335,23 @@ const stage = (c: Ctx): St => {
     const mW = toW(cx, cy + 1.6, cz); const head = V3(max.neck.position.x, 0, 0); void head;
     const hd = (() => { max.root.updateMatrixWorld(true); return max.neck.localToWorld(V3(0, 0.35, 0.1)); })();
     if (k === "BUT") cam = { p: hd.clone().add(V3(2.6, 0.1, 0.4)), l: hd.clone(), fov: 40 };
-    else if (k === "CHAIR") cam = CL(CH(cx + 4.2, 1.6, cz + 2.4, cx, 0.9, cz, 46), CH(cx + 3.6, 1.4, cz + 1.8, cx, 0.8, cz, 46), ease(u));
-    else if (k === "TODAY") cam = CL(CH(cx + 6.5, 1.4, 0.6, cx, 1.4, cz, 44), CH(cx + 5.5, 1.5, 0.5, cx, 1.4, cz, 44), ease(u));
+    else if (k === "CHAIR") cam = CL(CH(cx + 4.2, 2.3, cz + 2.4, cx, 1.6, cz, 46), CH(cx + 3.6, 2.1, cz + 1.8, cx, 1.5, cz, 46), ease(u));
+    else if (k === "TODAY") cam = CL(CH(cx + 6.5, 2.0, 0.6, cx, 2.0, cz, 44), CH(cx + 5.5, 2.1, 0.5, cx, 2.0, cz, 44), ease(u));
     else if (k === "STREET") cam = CL(CH(cx + 8, 9, 3.5, cx, 0.5, cz, 52), CH(cx + 6, 12, 2.5, cx, 0.5, cz, 52), ease(u));
     else if (k === "SIREN2") { shake = 0.05; const o = wpos(X.beacon[1]); cam = { p: toW(MAXS + 8, 1.2, -1.0), l: o.clone().add(V3(0, -0.5, 0)), fov: 54 }; }
     else if (k === "JUMPED") cam = CH(cx - 6, 3.0, 1.2, cx + 6, 1.2, -0.5, 60);
     else if (k === "COULDNT") cam = { p: hd.clone().add(toW(1, 0, 0).sub(toW(0, 0, 0)).multiplyScalar(2.3)).add(V3(0, 0.05, 0.4)), l: hd.clone(), fov: 40 };
     else if (k === "CRACKS") cam = CL(CH(cx + 5, 3.2, 2.6, cx - 5, 0.0, -0.4, 50), CH(cx + 4.5, 3.0, 2.4, cx - 5.5, 0.0, -0.4, 48), ease(u));
-    else if (k === "CAME") cam = CL(CH(cx + 4.5, 1.3, 2.5, cx - 2, 0.9, 0, 54), CH(cx + 5.2, 1.6, 2.8, cx - 2, 0.9, 0, 56), ease(u));
-    else if (k === "ROLL") cam = CH(cx + 4.4, 1.2, cz + 0.8, cx - 1, 1.1, cz, 54);
-    else if (k === "FASTER") cam = CH(cx + 0.5, 1.6, cz + 5.6, cx + 0.3, 1.1, cz, 56);
+    else if (k === "CAME") cam = CL(CH(cx + 4.5, 1.8, 2.5, cx - 2, 1.3, 0, 54), CH(cx + 5.2, 2.1, 2.8, cx - 2, 1.3, 0, 56), ease(u));
+    else if (k === "ROLL") cam = CH(cx + 4.4, 1.7, cz + 0.8, cx - 1, 1.7, cz, 54);
+    else if (k === "FASTER") cam = CH(cx + 0.5, 2.1, cz + 5.6, cx + 0.3, 1.7, cz, 56);
     else if (k === "BAKERY") cam = CH(cx + 5, 2.0, cz + 4.5, cx - 3, 1.8, -8, 58);
     else if (k === "FOUNTAIN") cam = CH(cx + 5, 2.2, cz + 4.5, cx - 2, 1.0, -5, 58);
-    else if (k === "BEHIND") cam = CH(cx + 3.6, 0.8, cz + 1.4, cx - 2.5, 1.0, cz, 58);
-    else if (k === "SMOKE") cam = CH(cx + 3.5, 1.4, cz - 3.0, cx - 0.5, 0.8, cz, 52);
+    else if (k === "BEHIND") cam = CH(cx + 3.6, 1.2, cz + 1.4, cx - 2.5, 1.5, cz, 58);
+    else if (k === "SMOKE") cam = CH(cx + 3.5, 1.9, cz - 3.0, cx - 0.5, 1.4, cz, 52);
     else if (k === "BUMP") cam = CH(BMX + 4, 3.0, 15, BMX + 4.5, 2.6, BUSZ, 56);
-    else if (k === "BUS") cam = CL(CH(BUSX - 2.6 + 3.6, ROOF + 2.4, BUSZ + 4.2, BUSX - 2.6, ROOF + 1.2, BUSZ, 52), CH(BUSX - 2.6 + 3.0, ROOF + 2.2, BUSZ + 3.6, BUSX - 2.6, ROOF + 1.3, BUSZ, 50), ease(u));
-    else if (k === "FORTY") cam = CH(cx + 1.5, ROOF + 1.2, BUSZ + 4.4, cx, ROOF + 1.6, cz, 50);
+    else if (k === "BUS") cam = CL(CH(BUSX - 2.6 + 3.6, ROOF + 3.0, BUSZ + 4.2, BUSX - 2.6, ROOF + 1.9, BUSZ, 52), CH(BUSX - 2.6 + 3.0, ROOF + 2.8, BUSZ + 3.6, BUSX - 2.6, ROOF + 2.0, BUSZ, 50), ease(u));
+    else if (k === "FORTY") cam = CH(cx + 1.5, ROOF + 1.8, BUSZ + 4.4, cx, ROOF + 2.2, cz, 50);
     else if (k === "SCREAM") cam = CH(BUSX - 2, ROOF + 2.4, BUSZ - 1.2, momX, 2.0, 4.6, 30);
     else if (k === "STROLLER") cam = CH(sx + 4.5, 1.4, 1.0, sx, 0.8, sz, 50);
     else if (k === "TOWARD") cam = CH(sx + 3.5, 1.8, 2.2, sx, 0.7, sz, 50);
@@ -357,7 +360,7 @@ const stage = (c: Ctx): St => {
     else if (k === "NOBODY") cam = CH(BUSX + 6, 6.5, -3.5, BUSX - 3, 0.8, 3.0, 56);
     else if (k === "EXCEPT") cam = { p: hd.clone().add(V3(-0.4, 0.1, 2.4)), l: hd.clone(), fov: 40 };
     else if (k === "CRUTCH") cam = { p: hd.clone().add(V3(2.4, -0.4, 2.6)), l: hd.clone().add(V3(0.2, 0.3, 0.4)), fov: 54 };
-    else if (k === "LEAN" || k === "TEN") cam = k === "LEAN" ? CH(cx + 3.6, 1.2, 6.8, cx + 0.3, 1.9, 3.6, 50) : CH(sx + 3.2, 2.2, sz + 3.4, sx - 0.6, 1.6, sz - 0.8, 50);
+    else if (k === "LEAN" || k === "TEN") cam = k === "LEAN" ? CH(cx + 4.6, 2.0, 8.0, cx + 0.3, 2.5, 3.4, 52) : CH(sx + 3.2, 2.2, sz + 3.4, sx - 0.6, 1.6, sz - 0.8, 50);
     else if (k === "HOOK") cam = CL(CH(sx + 2.8, 1.6, sz + 2.6, sx - 0.4, 1.3, sz, 46), CH(sx + 2.4, 1.6, sz + 2.2, sx - 0.4, 1.4, sz, 44), ease(u));
     else if (k === "TOUCH") cam = CH(sx + 0.9, 0.4, sz + 2.4, sx + 0.6, 0.35, sz, 44);
     else if (k === "PULL") cam = CH(cx + 4.5, ROOF + 1.6, 7.6, cx + 0.8, ROOF + 0.4, 3.0, 50);
