@@ -206,3 +206,4 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
   - Starke Einstellung: „Hey. It's me.“ aus Sicht des Hauses (Kamera an der Tür, Leo schaut hinein).
   - **Wackeln (shake) nur als weicher Sinus** (`S.shake*0.5*sin(f*0.62)`, `sin(f*0.83+1.3)`), NIE Zufalls-Jitter pro 1–2 Frames: framecheck meldet das als „Sprung“ und es wirkt wie Ruckeln. Betroffene Bereiche nachrendern und per trim/concat einsetzen.
   - Vor dem Rendern alte Part-Dateien im scratchpad prüfen: das Skript überspringt vorhandene Teile → eindeutiges Präfix pro Folge (`hspart_`).
+  - Lange Renders immer mit `setsid nohup bash skript.sh > log 2>&1 < /dev/null &` starten: als Hintergrund-Task des Bash-Tools wird der Render nach dem Zeitlimit still abgebrochen (House Teil 2 starb bei 295/800, ohne Fehlermeldung).
