@@ -12,7 +12,7 @@ import type { Mood, Post, Cam } from "./Look2";
 // "The night my house ran away" — rig v2 (elbows, knees, chest twist, hair spring, ground lock) + walking houses, Look v2 night.
 
 // ---------------------------------------------------------------- rig v2
-export type Look2 = { skin: string; hair: string; shirt: string; pants: string; shoe: string; iris: string; bolt?: string; curls?: boolean; lamp?: boolean; shorts?: boolean; style?: "curly" | "short" | "bun" | "none"; beard?: boolean };
+export type Look2 = { skin: string; hair: string; shirt: string; pants: string; shoe: string; iris: string; bolt?: string; curls?: boolean; lamp?: boolean; shorts?: boolean; style?: "curly" | "short" | "bun" | "none"; beard?: boolean; pat?: "hoodie" | "stripe" | "plaid" | "plain" };
 export type Rig2 = { root: THREE.Group; body: THREE.Group; chest: THREE.Group; hip: THREE.Group[]; knee: THREE.Group[]; sh: THREE.Group[]; el: THREE.Group[]; hand: THREE.Group[]; foot: THREE.Object3D[];
   neck: THREE.Group; face: THREE.Mesh; hair: THREE.Group; curls: THREE.Group; beam?: THREE.Mesh; spot?: THREE.SpotLight; lens?: THREE.MeshBasicMaterial; look: Look2; shadow?: THREE.Mesh };
 const SPH = new THREE.SphereGeometry(1, 12, 9);
@@ -24,7 +24,7 @@ const hoodieFront = (c: string, bolt: string) => once("hf" + c + bolt, () => new
 export const makeRig2 = (L: Look2): Rig2 => {
   const root = new THREE.Group(), body = new THREE.Group(), chest = new THREE.Group(); root.add(body); body.add(chest); root.rotation.order = "YXZ";
   const G = (p: THREE.Object3D, x: number, y: number, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
-  const skin = M(L.skin, 0.42), pm = pantsMat(L.pants), shoe = M(L.shoe, 0.35), sole = M("#F4F1EA", 0.6), sleeve = clothMat(L.shirt, "hoodie", "s"), cuff = M(shade(L.shirt, -0.12), 0.8);
+  const PT = L.pat ?? "hoodie"; const skin = M(L.skin, 0.42), pm = pantsMat(L.pants), shoe = M(L.shoe, 0.35), sole = M("#F4F1EA", 0.6), sleeve = clothMat(L.shirt, PT, "s"), cuff = M(shade(L.shirt, -0.12), 0.8);
   const hip: THREE.Group[] = [], knee: THREE.Group[] = [], foot: THREE.Object3D[] = [];
   [-1, 1].forEach((sd) => { const h = G(body, sd * 0.23, 0.9); hip.push(h);
     part(h, rb(L.shorts ? 0.5 : 0.45, 0.46, 0.5, 0.06), pm, 0, -0.2, 0); if (L.shorts) part(h, rb(0.1, 0.18, 0.24, 0.03), M(shade(L.pants, -0.1), 0.8), sd * 0.27, -0.24, 0);
@@ -33,8 +33,8 @@ export const makeRig2 = (L: Look2): Rig2 => {
     if (L.shorts) part(k, rb(0.39, 0.09, 0.39, 0.03), M("#F4F4F4", 0.7), 0, -0.31, 0);
     part(k, rb(0.47, 0.17, 0.58, 0.06), shoe, 0, -0.39, 0.05); part(k, rb(0.49, 0.06, 0.6, 0.02), sole, 0, -0.455, 0.05);
     const fm = G(k, 0, -0.48, 0.05); foot.push(fm); });
-  { const sd = clothMat(L.shirt, "hoodie", "s"); part(chest, rb(0.94, 0.98, 0.5, 0.08), [sd, sd, sd, sd, L.bolt ? hoodieFront(L.shirt, L.bolt) : clothMat(L.shirt, "hoodie"), clothMat(L.shirt, "hoodie", "b")] as any, 0, 1.37, 0);
-    part(chest, rb(0.8, 0.26, 0.22, 0.1), M(shade(L.shirt, -0.06), 0.8), 0, 1.86, -0.24); }
+  { const sd = clothMat(L.shirt, PT, "s"); part(chest, rb(0.94, 0.98, 0.5, 0.08), [sd, sd, sd, sd, L.bolt ? hoodieFront(L.shirt, L.bolt) : clothMat(L.shirt, PT), clothMat(L.shirt, PT, "b")] as any, 0, 1.37, 0);
+    if (PT === "hoodie") part(chest, rb(0.8, 0.26, 0.22, 0.1), M(shade(L.shirt, -0.06), 0.8), 0, 1.86, -0.24); }
   const sh: THREE.Group[] = [], el: THREE.Group[] = [], hand: THREE.Group[] = [];
   [-1, 1].forEach((sd) => { const s = G(chest, sd * 0.69, 1.78); sh.push(s); part(s, rb(0.42, 0.46, 0.44, 0.07), sleeve, 0, -0.2, 0);
     const e = G(s, 0, -0.4); el.push(e); part(e, rb(0.4, 0.28, 0.42, 0.06), sleeve, 0, -0.12, 0); part(e, rb(0.42, 0.07, 0.44, 0.02), cuff, 0, -0.28, 0);
@@ -67,7 +67,7 @@ export const makeRig2 = (L: Look2): Rig2 => {
   return R;
 };
 // pose: angles in radians. arm [shoulderX, shoulderZ, elbowX], leg [hipX, kneeX]. +x hip = leg back, -x shoulder = arm forward, -x elbow = forearm forward, +x knee = shin back.
-export type P2 = { x: number; z: number; y?: number; ry: number; lean?: number; roll?: number; twist?: number; bob?: number; nod?: number; turn?: number; tilt?: number;
+export type P2 = { x: number; z: number; y?: number; ry: number; rx?: number; rz?: number; lean?: number; roll?: number; twist?: number; bob?: number; nod?: number; turn?: number; tilt?: number;
   aL?: [number, number, number]; aR?: [number, number, number]; lL?: [number, number]; lR?: [number, number]; expr?: Expr; ground?: boolean; hairV?: number; hairX?: number; lamp?: number; sq?: number };
 export const runP = (ph: number, A = 1, sprint = 1): Partial<P2> => { const s = Math.sin(ph), c = Math.cos(ph);
   const leg = (p: number): [number, number] => { const sp = Math.sin(p); return [-0.95 * A * sprint * sp, A * (0.25 + 1.15 * sm(-0.2, 1, Math.sin(p - 1.1)))]; };
@@ -78,7 +78,7 @@ export const walkP = (ph: number, A = 1): Partial<P2> => { const s = Math.sin(ph
   return { lean: 0.05 * A, twist: 0.08 * A * s, bob: 0.05 * A * Math.abs(Math.cos(ph)), lL: leg(ph), lR: leg(ph + Math.PI), aL: [0.5 * A * s, -0.08, -0.35], aR: [-0.5 * A * s, 0.08, -0.35], hairV: 0.5 * A * Math.sin(2 * ph - 0.9) }; };
 const TMPV = new THREE.Vector3();
 export const pose2 = (r: Rig2, p: P2) => {
-  r.root.visible = true; r.root.position.set(p.x, 0, p.z); r.root.rotation.set(0, p.ry, 0);
+  r.root.visible = true; r.root.position.set(p.x, 0, p.z); r.root.rotation.set(p.rx ?? 0, p.ry, p.rz ?? 0);
   const sd = (r.root.id * 37) % 100, idle = !p.lL && !p.aL;
   r.body.rotation.set(p.lean ?? 0, 0, p.roll ?? 0); r.chest.rotation.set(0, p.twist ?? 0, 0);
   // never fully idle: breathing + weight shift
@@ -121,12 +121,13 @@ export const makeWalker = (o: { w: number; d: number; col: string; roof: string;
     box(body, ww + 0.22, wh + 0.22, 0.1, x, ey, fz, trim, false);
     const gm = new THREE.Mesh(new THREE.PlaneGeometry(ww, wh), glass); gm.position.set(x, ey, fz + 0.06); body.add(gm);
     const pu = new THREE.Mesh(new THREE.CircleGeometry(0.24, 20), new THREE.MeshBasicMaterial({ color: "#2A1A2E" })); pu.position.set(x, ey - 0.1, fz + 0.07); body.add(pu); pupils.push(pu);
-    const lid = new THREE.Group(); lid.position.set(x, ey + wh / 2, fz + 0.09); body.add(lid); const lb = box(lid, ww + 0.02, wh, 0.05, 0, -wh / 2, 0, shade(o.col, -0.12), false); lb.castShadow = false; lid.scale.y = 0.18; lids.push(lid);
+    const lid = new THREE.Group(); lid.position.set(x, ey + wh / 2, fz + 0.09); body.add(lid); const lb = box(lid, ww + 0.02, wh, 0.05, 0, -wh / 2, 0, shade(o.col, -0.22), false); lb.castShadow = false; box(lid, ww + 0.06, 0.09, 0.07, 0, -wh + 0.04, 0.01, "#2A1A2E", false); lid.scale.y = 0.18; lids.push(lid);
     box(body, ww + 0.5, 0.12, 0.3, x, ey - wh / 2 - 0.14, fz + 0.1, trim, false); });
+  [-1, 1].forEach((sd) => { const sx = sd * (w / 2 + 0.03); box(body, 0.1, 1.2, 1.3, sx, 0.36 + h - 1.3, 0, trim, false); const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.95), glass); sg.position.set(sx + sd * 0.06, 0.36 + h - 1.3, 0); sg.rotation.y = sd * Math.PI / 2; body.add(sg); });
   const door = new THREE.Group(); door.position.set(-0.45, 0.36, fz + 0.05); body.add(door);
   box(door, 0.9, 1.75, 0.1, 0.45, 0.875, 0, o.door); box(door, 0.1, 0.1, 0.08, 0.78, 0.9, 0.07, "#F4D35E", false);
   box(body, 1.15, 0.12, 0.25, 0, 0.36 + 1.82, fz + 0.08, trim, false);
-  if (o.sign) { const sg = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.7, w * 0.2), o.sign); sg.position.set(0, 0.36 + h + 0.25, fz + 0.12); body.add(sg); }
+  if (o.sign) { const sg = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.7, w * 0.2), o.sign); sg.position.set(0, 0.36 + h + 0.32, d / 2 + 0.47); body.add(sg); }
   // roof + chimney
   const rh = 1.4 + w * 0.12, rm = new THREE.Mesh(prism(w + 0.8, rh, d + 0.8), roofM(o.roof)); rm.position.y = 0.36 + h; rm.castShadow = true; body.add(rm);
   const chx = w * 0.26, chy = 0.36 + h + rh * 0.55; const ch = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.5, 0.7), brickM()); ch.position.set(chx, chy, -d * 0.1); ch.castShadow = true; body.add(ch);
@@ -186,8 +187,7 @@ export const buildNight = () => {
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), seaM()); sea.rotation.x = -Math.PI / 2; sea.position.set(CLIFF + 450, -16, 0); R.add(sea);
   const glit = new THREE.Mesh(new THREE.PlaneGeometry(26, 420), new THREE.MeshBasicMaterial({ map: once("glit", () => tex(64, 512, (g) => { for (let i = 0; i < 260; i++) { const y = random("gy" + i) * 512, a = 1 - Math.abs(y / 512 - 0.5) * 0.3; g.fillStyle = `rgba(255,240,210,${(0.25 + random("ga" + i) * 0.6) * a})`; const w = 6 + random("gw" + i) * 30 * (y / 512); g.fillRect(32 - w / 2 + (random("gx" + i) - 0.5) * 40 * (y / 512), y, w, 2 + y / 300); } })),
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false, color: new THREE.Color(1.4, 1.35, 1.2) })); glit.rotation.x = -Math.PI / 2; glit.rotation.z = Math.PI / 2; glit.position.set(CLIFF + 230, -15.9, 0); R.add(glit);
-  for (let z = -3; z <= 3; z += 1.5) box(R, 0.12, 0.9, 0.12, CLIFF - 1.2, 0.45, z, "#E9E3D6");
-  box(R, 0.08, 0.1, 7, CLIFF - 1.2, 0.75, 0, "#E9E3D6", false); box(R, 0.08, 0.1, 7, CLIFF - 1.2, 0.4, 0, "#E9E3D6", false);
+  [-1, 1].forEach((sd) => { for (let z = 6; z <= 22; z += 1.6) box(R, 0.12, 0.9, 0.12, CLIFF - 1.2, 0.45, sd * z, "#E9E3D6"); [0.75, 0.4].forEach((yy) => box(R, 0.08, 0.1, 16, CLIFF - 1.2, yy, sd * 14, "#E9E3D6", false)); });
   // trees, bushes along the street
   for (let x = -110; x < CLIFF - 10; x += 11) [-1, 1].forEach((sd) => { if (random("tr" + x + sd) > 0.55) tree(R, x + 4, sd * 15.5, "nt" + x + sd, 0.9 + random("ts" + x + sd) * 0.4); else bush(R, x + 3, sd * 7.4, 0.8, "nb" + x + sd); });
   // lamp posts
@@ -209,7 +209,7 @@ export const buildNight = () => {
   for (let i = 0; i < 14; i++) { const c = HCOL[i % HCOL.length], r = (k: string) => random("w" + i + k);
     const H = makeWalker({ w: 4.6 + r("w") * 1.4, d: 4.2 + r("d") * 0.8, col: c[0], roof: c[1], door: c[2], seed: "w" + i, floors: r("f") > 0.75 ? 2 : 1 }); R.add(H.g); R.add(H.blob); walkers.push(H); }
   const leoH = makeWalker({ w: 5.4, d: 4.8, col: "#8FD3FF", roof: "#E63946", door: "#FFD166", seed: "leo" }); R.add(leoH.g); R.add(leoH.blob);
-  return { R, walkers, leoH, moon, stars, pl, lampMs, posts, homes };
+  return { R, ground, walkers, leoH, moon, stars, pl, lampMs, posts, homes };
 };
 
 // ---------------------------------------------------------------- looks

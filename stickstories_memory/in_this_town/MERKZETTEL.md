@@ -194,3 +194,13 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Laufendes Haus (makeWalker/poseWalker): Holzbeine mit Knie + Brettfuß, Fenster = Augen (Lider + Pupillen), Tür wackelt (langsam, kein Strobo). Beine per legs=0..1 ein-/ausfahren.
 - Nacht: Wiese mit #8E96CC tönen, sonst zu grün. Mond fest über dem Meer (CLIFF+330, 62), damit der Glitzerstreifen darunter liegt.
 - Vergleichsbilder v1: `house/vergleich_v1.jpg`.
+- 18.12. Nutzer: „Ja“ zu den Vergleichsbildern → vertont: F1 speed 1.05, alle 10 Takes beim 1. Mal sauber (large-v3). Mit Standard-Kette (apad 0.3, squeeze 0.22) nur 86,5 s → **apad 0.55 + squeeze -40 0.45** → 92,5 s (Ziel 90–130 s). Lehre: kurze Skripte (~1500 Zeichen) brauchen weniger Pausen-Kürzung.
+- HouseEp.tsx (51 Beats), HouseWords.ts, `house/house_sfx.py`. Stills-QA-Lehren:
+  - Liegende Figur (rx −π/2): root = Füße, Kopf zeigt nach −z → root ans FUSSENDE des Betts setzen (z ≈ Bett-z + 1,4), y ≈ 1.0. Sonst steckt die Figur hinter dem Kopfteil.
+  - Hochformat: horizontales Sichtfeld nur ~±13° → Objekte neben der Blickachse fallen raus. Kamera HINTER das Objekt mit Ziel davor, nicht seitlich.
+  - Laternen (x = −104 + 16k, z ±5,4) stehen sonst vor Hausfronten → Hausplätze zwischen die Laternen legen.
+  - Kamera-z nicht auf Baum-/Hauslinien (Bäume z ±15,5, Häuser-Crowd ≥ 22) → sonst Bild komplett grün.
+  - faceMat-Ausdruck "none" gibt leeres Gesicht → nie verwenden.
+  - Schilder an Häusern vor den Dachüberstand setzen (z = d/2 + 0,47), sonst im Dach versteckt.
+  - Additive Glitzer-Sprites nah an der Kamera = weiße Kugeln → weglassen oder winzig.
+  - Starke Einstellung: „Hey. It's me.“ aus Sicht des Hauses (Kamera an der Tür, Leo schaut hinein).

@@ -13,6 +13,7 @@ import { HussEp, HussCover, HUSS_T } from "./Huss";
 import { DragonEp, DragonCover, DRAGON_T } from "./Dragon";
 import { LavaEp, LavaCover, LAVA_T } from "./Lava";
 import { HouseTest } from "./House";
+import { HouseEp, HouseCover, HOUSE_T } from "./HouseEp";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { TownTest, TownCover, TOWN_T } from "./Town";
 export const Root: React.FC = () => (<>
@@ -43,5 +44,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Lava" component={LavaEp} durationInFrames={LAVA_T} fps={30} width={1080} height={1920} />
   <Composition id="LavaCover" component={LavaCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HouseTest" component={HouseTest} durationInFrames={3} fps={30} width={1080} height={1920} />
+  <Composition id="House" component={HouseEp} durationInFrames={HOUSE_T} fps={30} width={1080} height={1920} />
+  <Composition id="HouseCover" component={HouseCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HussCover" component={HussCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);
