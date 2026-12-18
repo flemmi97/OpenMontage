@@ -1,0 +1,71 @@
+HOUSES MADE OF LIKES 3 – "That's me" – Skript v1
+(Follow-up zu Likes 2, Erzähler: Max – Stimme F1, speed 1.1, Look v2)
+
+[HOOK]
+In this town, every follower gets a house. The more likes your comment gets, the bigger your house.
+Last night, three new comments came in.
+And one of them… was him.
+
+[CADEN]
+The first one was Caden.
+He wrote one word. "Mee."
+I said: "You're in!"
+He said: "Yayy."
+Two likes. So Caden got a small house.
+But every time somebody knocks on his door…
+the whole house jumps and yells: "YAYY!"
+The neighbors stopped knocking. Caden doesn't care.
+
+[MELODY]
+The second one was melody..powell.
+She wrote: "Can I have a mansion pleaseee."
+And I said: "I can arrange that!!"
+Big mistake. Because the rule is the rule.
+Two likes. Two likes don't get you a mansion.
+So I built her a mansion… the size of a dog house.
+Golden gate. Tiny fountain. A chandelier the size of a cookie.
+But then something weird happened.
+She wrote "pleaseee" with three e's.
+And every "e" built one more floor.
+Now it's the tallest tiny mansion in the world.
+She has to crawl in. She loves it.
+
+[DAS GEHEIMNIS]
+And then… the third comment.
+No name. No picture. Nothing.
+Just four words: "Hey, that's me."
+Remember the guy on the empty lot? The one who only watched?
+The one nobody ever liked?
+Luka's spotlight swung around. And found him.
+For the first time… he was holding a comment.
+
+[WENDUNG]
+Two likes.
+His first likes. Ever.
+The ground shook. And on the empty lot, a house popped up.
+Small. Grey. No windows.
+But when he walked in… the lights turned on.
+One by one.
+RIP_WE1RD's door started waving again.
+And for the first time, we saw his face.
+He wasn't scary.
+He was just shy.
+
+[ENDE]
+There's only one problem.
+His mailbox is still empty. Because he still has no name.
+So you decide.
+Write a name for him down there.
+The most liked name… is his.
+And maybe your house is next.
+
+---
+Wörter gesprochen: ca. 330 → bei speed 1.1 ca. 105–115 s.
+
+Visuelle Notizen (kurz):
+- Komplett im neuen Look v2 (LookTest.tsx: Bloom/DOF/Grade, Licht-Stimmungen pro Szene, Holzschilder statt Pills, Comic-Wörter, Neon).
+- Kommentare als Holzschilder im Garten: nur Name + Text + Herz-Zähler. KEINE Profilbilder. „Caden“ ohne Schnörkel-Zeichen. Der dritte Kommentar als Schild ohne Namen (nur „?“-Platzhalter).
+- Caden: kleines Haus, das beim Klopfen hochhüpft (Squash & Stretch) + Comic-Wort „YAYY!“.
+- melody..powell: Mini-Villa (Säulen, goldenes Tor, Mini-Brunnen, Keks-Kronleuchter), wächst 3× um je ein Stockwerk („e“ – „e“ – „e“ als Comic-Wörter), sie krabbelt hinein.
+- Der Beobachter (graue Figur aus Likes 2): Lukas Scheinwerfer findet ihn, er hält ein Schild „Hey, that's me.“, Haus ploppt auf dem leeren Grundstück, Fenster gehen nacheinander warm an, erst dann sieht man sein Gesicht (schüchternes Lächeln).
+- Ende: leerer Briefkasten mit leerem Namensschild, Nacht, Neon-Fragezeichen.

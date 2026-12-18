@@ -190,3 +190,4 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - Getragene Objekte an die Weltposition der Hände hängen (hL/hR.getWorldPosition, vorher root.updateMatrixWorld(true)). Kiste oberhalb der Hände + etwas nach vorn, sonst verdeckt Arm/Kopf sie. Koffer an die Hand auf der Kameraseite.
 - Comic-Wörter (BOOM!/BOING!) weg vom Gesicht platzieren. Winkender Arm darf das Schild nicht verdecken: Figur seitlich versetzen.
 - Kamera frontal auf Schild + Figur, nicht schräg (Verandapfosten verdeckt sonst den Schriftzug).
+- 18.12. funny-meitner: Nutzer findet Look v2 „Perfekt!“ → **Look v2 ist ab jetzt Standard** (Vorlage: phone_src/LookTest.tsx). Follow-up „Likes 3“: neue Kommentare auf Likes 2 – Caden „Mee“ (2♥, Antwort „Youre in!“ → „Yayy“), melody..powell „can i have a mansion pleaseee“ (2♥, Antwort „I can arrange that!!“), ohne Namen „Hey thats me“ (2♥). Skript v1 → `likes_3/likes3_skript_v1.txt` | wartet auf Freigabe
