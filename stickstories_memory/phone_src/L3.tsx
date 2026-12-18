@@ -322,7 +322,7 @@ const SH: [string, number][] = [["AERIAL", 0], ["DROP", 33], ["MORE", 61], ["BIG
 const CUTS = SH.map((x) => x[1]).filter((x) => x > 0);
 const shotAt = (f: number) => { let i = 0; for (let q = 0; q < SH.length; q++) if (f >= SH[q][1]) i = q; const s = SH[i][1], e = i + 1 < SH.length ? SH[i + 1][1] : L3_T;
   return { k: SH[i][0], s, e, t: f - s, u: Math.min(1, (f - s) / Math.max(1, e - s)) }; };
-const LAND = 48, GROW = [118, 126, 134], SIGNUP = [186, 194, 202], CLAND = 455, CJUMP = 566, MPOP = 1012, EE = [1318, 1336, 1354], GPOP = 2100, WINS = [2252, 2270, 2288];
+const LAND = 48, GROW = [118, 126, 134], SIGNUP = [181, 190, 200], CLAND = 455, CJUMP = 566, MPOP = 1012, EE = [1318, 1336, 1354], GPOP = 2100, WINS = [2252, 2270, 2288];
 const eT = (k: number) => once("eT" + k, () => tex(512, 300, (g) => { g.fillStyle = "#F7EBD2"; g.beginPath(); g.roundRect(14, 14, 484, 272, 22); g.fill(); g.strokeStyle = "#7A4A22"; g.lineWidth = 10; g.stroke();
   g.fillStyle = "#8A6A4A"; g.font = `400 44px ${CAPF}`; g.fillText("melody..powell", 44, 78); g.fillStyle = "#2A1A10"; g.font = `400 58px ${CAPF}`; g.fillText("can i have a", 44, 140);
   let x = 44; const parts = ["mansion pleas", "e", "e", "e"]; parts.forEach((p, i) => { const lit = i > 0 && i <= k; g.fillStyle = lit ? "#FF2E7E" : "#2A1A10"; g.font = `400 ${lit ? 72 : 58}px ${CAPF}`; g.fillText(p, x, 204); x += g.measureText(p).width + (i > 0 ? 2 : 0); });
@@ -418,7 +418,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
     shake = GROW.reduce((a, g0) => a + (f >= g0 ? 0.16 * Math.exp(-(f - g0) / 3) : 0), 0); post = { ...post, focus: 11, ap: 0.0008, maxb: 0.003 }; GROW.forEach((g0, gi) => dust(g0, 0, -10, 3.6, 8, gi * 8)); }
   if (k === "DUSK") { const q = sm(0, 1, u); mood = q < 0.5 ? mixMood(GOLD, SUNSET, q * 2) : mixMood(SUNSET, NIGHT, (q - 0.5) * 2); spotOn = sm(0.7, 1, u);
     cam = lc(C([-30, 3.0, 1.6], [14, 3.0, -4.5], 48), C([-27, 3.2, 1.6], [14, 3.4, -4.5], 48), u); post = { ...post, focus: 30, ap: 0.0006, maxb: 0.003 }; }
-  if (k === "SIGNS") { mood = NIGHT; spotOn = 1; cam = lc(C([7.5, 2.6, -2.2], [40, 1.3, -7.4], 46), C([8.5, 2.5, -2.4], [40, 1.3, -7.4], 44), u); post = { ...post, focus: 9, ap: 0.0012, maxb: 0.004 };
+  if (k === "SIGNS") { mood = NIGHT; spotOn = 1; const xs = [WX + 2.4, CX + 2.4, MX + 2.9]; const sx = xs[0] + (xs[1] - xs[0]) * ez(sm(185, 189, f)) + (xs[2] - xs[1]) * ez(sm(195, 199, f)); cam = { p: V3(sx - 0.9, 2.1, -0.6), l: V3(sx, 1.5, -6.6), fov: 50 }; post = { ...post, focus: 6.0, ap: 0.002, maxb: 0.006 };
     SIGNUP.forEach((s0, i) => dust(s0, [WX + 2.4, CX + 2.4, MX + 2.9][i], -6.6, 0.6, 8, i * 8, 0.7)); }
   if (k === "HIM1") { mood = NIGHT; spotOn = 1; spot = V3(lerp(28, 14, u), 0, -7.2); cam = lc(C([8.6, 0.6, -6.6], [TX, 9, 10], 64), C([8.9, 0.6, -6.4], [TX, 10, 10], 64), u); post = { ...post, focus: 18, ap: 0.0005, maxb: 0.002 }; }
   if (k === "HIM2") { mood = NIGHT; spotOn = 1; spot = V3(WX, 0, -8.6); cam = lc(C([WX + 0.6, 1.7, -1.8], [WX, 1.8, -8.6], 40), C([WX + 0.4, 1.9, -4.4], [WX, 2.0, -8.6], 34), ez(u));
@@ -426,8 +426,8 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   // ---------------- Caden (morning)
   if (k === "C_IN") { const x = lerp(CX - 3.4, CX - 0.6, sm(0, 0.75, u)); const walk = u < 0.75; cam = lc(C([CX + 0.6, 1.9, -1.6], [CX - 0.8, 1.6, -7.4], 46), C([CX + 0.3, 1.9, -2.2], [CX - 0.6, 1.7, -7.4], 44), ez(u));
     P("caden", { x, z: -7.0, ry: walk ? Math.PI / 2 : 0.2, A: walk ? 0.55 : 0, ph: f * 0.45, expr: "grin", shR: walk ? undefined : [-0.2, 2.4 + 0.4 * Math.sin(f * 0.5)] }); post = { ...post, focus: cam.p.distanceTo(V3(x, 1.6, -7)), ap: 0.002, maxb: 0.006 }; }
-  if (k === "C_SIGN" || k === "C_LIKES") { const sx = CX + 2.4; cam = k === "C_SIGN" ? lc(C([sx - 0.6, 2.0, 0.2], [sx - 0.8, 1.6, -6.6], 50), C([sx - 0.6, 1.95, -0.6], [sx - 0.8, 1.6, -6.6], 50), ez(u)) : lc(C([sx, 1.8, -0.9], [sx, 1.74, -6.6], 50), C([sx, 1.78, -1.6], [sx, 1.74, -6.6], 47), ez(u)); post = { ...post, focus: cam.p.distanceTo(V3(sx, 1.75, -6.6)), ap: 0.004, maxb: 0.009 };
-    if (k === "C_SIGN") P("caden", { x: CX + 0.6, z: -6.5, ry: 0.5, expr: "grin", A: 0, shR: [-0.4, 0.4], shL: [-2.6, -0.3] });
+  if (k === "C_SIGN" || k === "C_LIKES") { const sx = CX + 2.4; cam = k === "C_SIGN" ? lc(C([sx - 0.6, 2.0, 1.4], [sx - 0.65, 1.6, -6.6], 50), C([sx - 0.6, 1.95, 0.8], [sx - 0.65, 1.6, -6.6], 50), ez(u)) : lc(C([sx, 1.8, -0.1], [sx, 1.74, -6.6], 50), C([sx, 1.78, -0.5], [sx, 1.74, -6.6], 47), ez(u)); post = { ...post, focus: cam.p.distanceTo(V3(sx, 1.75, -6.6)), ap: 0.004, maxb: 0.009 };
+    if (k === "C_SIGN") P("caden", { x: CX + 0.3, z: -6.5, ry: 0.5, expr: "grin", A: 0, shR: [-0.3, 1.35], shL: [-2.6, -0.3] });
     else { P("caden", { x: CX + 0.6, z: -6.5, ry: 0.5, expr: "happy", A: 0, shL: [-2.9, -0.4], shR: [-2.9, 0.4] }); [420, 430].forEach((h0, q) => { const tt = f - h0; if (tt >= 0 && tt < 16) fxP(W.hearts, q, V3(sx - 0.95 + tt * 0.02, 1.25 + tt * 0.06, -6.45), 0.25 + 0.2 * Math.sin(Math.min(1, tt / 4) * Math.PI / 2), 1 - sm(10, 16, tt)); sparkle(h0, V3(sx - 0.95, 1.25, -6.5), 0.15, 8, q * 8, 12); }); } }
   if (k === "C_MAX") { cam = lc(C([CX - 1.1, 2.15, -1.5], [CX - 1.6, 2.1, -4.3], 44), C([CX - 1.2, 2.15, -2.0], [CX - 1.6, 2.1, -4.3], 40), ez(u));
     P("max", { x: CX - 1.6, z: -4.3, ry: 0.15, expr: "grin", A: 0, shR: [-1.7 - 0.2 * Math.sin(t * 0.3), 0.5], nod: 0.05 * Math.sin(f * 0.25) }); post = { ...post, focus: cam.p.distanceTo(V3(CX - 1.6, 2.1, -4.3)), ap: 0.005, maxb: 0.01 }; }
@@ -453,10 +453,10 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   if (k.startsWith("M_")) mood = PINK;
   if (k === "M_IN") { const x = lerp(MX - 3.4, MX - 0.7, sm(0, 0.7, u)); const walk = u < 0.7; cam = lc(C([MX + 1.0, 1.9, -1.8], [MX - 0.8, 1.6, -7.4], 46), C([MX + 0.7, 1.9, -2.3], [MX - 0.6, 1.7, -7.4], 44), ez(u));
     P("mel", { x, z: -7.0, ry: walk ? Math.PI / 2 : 0.25, A: walk ? 0.5 : 0, ph: f * 0.45, expr: "happy", shR: walk ? undefined : [-0.3, 2.3 + 0.3 * Math.sin(f * 0.5)] }); post = { ...post, focus: cam.p.distanceTo(V3(x, 1.6, -7)), ap: 0.002, maxb: 0.006 }; }
-  if (k === "M_SIGN" || k === "M_TWO" || k === "M_EEE") { const sx = MX + 2.9; const close = k !== "M_SIGN"; cam = close ? lc(C([sx, 1.8, -0.4], [sx, 1.74, -6.6], 50), C([sx, 1.78, -1.0], [sx, 1.74, -6.6], 48), ez(u))
+  if (k === "M_SIGN" || k === "M_TWO" || k === "M_EEE") { const sx = MX + 2.9; const close = k !== "M_SIGN"; cam = close ? lc(C([sx, 1.8, 0.6], [sx, 1.74, -6.6], 50), C([sx, 1.78, 0.15], [sx, 1.74, -6.6], 48), ez(u))
       : lc(C([sx - 0.8, 2.0, 0.8], [sx - 0.9, 1.6, -6.6], 50), C([sx - 0.8, 1.95, 0.0], [sx - 0.9, 1.6, -6.6], 50), ez(u));
     post = { ...post, focus: cam.p.distanceTo(V3(sx, 1.75, -6.6)), ap: 0.004, maxb: 0.009 };
-    if (k === "M_SIGN") P("mel", { x: MX + 0.55, z: -6.3, ry: 0.45, expr: "happy", A: 0, shL: [-1.25, -0.42], shR: [-1.25, 0.42], nod: -0.08 + 0.06 * Math.sin(f * 0.3), y: Math.abs(Math.sin(f * 0.25)) * 0.08 });
+    if (k === "M_SIGN") P("mel", { x: MX + 0.55, z: -6.3, ry: 0.45, expr: "happy", A: 0, shL: [-2.6, -0.3 + 0.15 * Math.sin(f * 0.4)], shR: [-0.15, 0.12], nod: -0.08 + 0.06 * Math.sin(f * 0.3), y: Math.abs(Math.sin(f * 0.25)) * 0.08 });
     if (k === "M_TWO") { [0, 1].forEach((q) => { const tt = t - 6 - q * 8; if (tt >= 0 && tt < 30) fxP(W.hearts, q, V3(sx - 1.05 + q * 0.4, 1.3 + tt * 0.03, -6.4), 0.35, 1 - sm(22, 30, tt)); }); }
     if (k === "M_EEE") [1262, 1276, 1290].forEach((e0, q) => sparkle(e0, V3(sx + 0.55 + q * 0.17, 1.9, -6.5), 0.1, 8, q * 8, 14)); }
   if (k === "M_MAX") { cam = lc(C([MX - 0.9, 2.15, -1.4], [MX - 1.4, 2.1, -4.3], 44), C([MX - 1.0, 2.15, -1.9], [MX - 1.4, 2.1, -4.3], 40), ez(u));
@@ -487,13 +487,13 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
     cam = love ? lc(C([MX - 3.8, 1.7, -3.4], [MX - 0.2, 1.6, -8.8], 52), C([MX - 3.6, 1.7, -3.8], [MX - 0.2, 1.7, -8.8], 50), u) : lc(C([MX - 4.0, 1.25, -6.9], [MX - 0.6, 0.9, -7.7], 66), C([MX - 4.0, 1.25, -7.5], [MX - 0.6, 0.9, -8.3], 66), u);
     P("mel", { x: MX - 0.6, z: zr, y: 0.9, ry: Math.PI, A: 0, expr: "grin", nod: -1.1, shL: [-Math.PI / 2 + 0.35 * Math.sin(ph), -0.05], shR: [-Math.PI / 2 - 0.35 * Math.sin(ph), 0.05] }); R.mel.root.rotation.x = Math.PI / 2;
     R.mel.hipL.rotation.x = -Math.PI / 2 - (love ? 0.6 : 0.3) * Math.sin(ph); R.mel.hipR.rotation.x = -Math.PI / 2 + (love ? 0.6 : 0.3) * Math.sin(ph); rb2.mel.position.set(MX - 0.6, 0.04, zr - 1.2); rb2.mel.scale.set(1.4, 2.6, 1);
-    if (love) for (let q = 0; q < 8; q++) { const a = t - q * 3; if (a < 0) continue; fxP(W.hearts, q, V3(MX + (random("lh" + q) - 0.5) * 1.6, 2.0 + a * 0.05, -9.2), 0.28, Math.min(1, a / 3) * (1 - sm(18, 26, a))); }
+    if (love) for (let q = 0; q < 8; q++) { const a = t - q * 3; if (a < 0) continue; fxP(W.hearts, q, V3(MX - 0.4 + (random("lh" + q) - 0.5) * 1.4, 1.0 + a * 0.05, -8.3), 0.3, Math.min(1, a / 3) * (1 - sm(18, 26, a))); }
     post = { ...post, focus: cam.p.distanceTo(V3(MX - 0.6, 0.8, zr - 1)), ap: 0.003, maxb: 0.008 }; }
   // ---------------- the watcher (night)
   if (isW) { mood = NIGHT; spotOn = 1; }
   if (k === "W_DARK") { cam = lc(C([WX + 6.5, 2.3, -0.8], [WX + 1.2, 1.4, -7.6], 50), C([WX + 5.0, 2.1, -1.8], [WX + 1.2, 1.4, -7.6], 50), u); post = { ...post, focus: cam.p.distanceTo(V3(WX + 2.4, 1.6, -6.6)), ap: 0.002, maxb: 0.006 }; }
   if (k === "W_NONAME") { const sx = WX + 2.4; cam = lc(C([sx - 0.4, 2.1, -3.2], [sx - 0.6, 2.05, -6.6], 50), C([sx - 0.45, 2.1, -3.7], [sx - 0.6, 2.05, -6.6], 48), ez(u)); post = { ...post, focus: cam.p.distanceTo(V3(sx - 0.3, 2.05, -6.6)), ap: 0.006, maxb: 0.012 }; }
-  if (k === "W_NOTH") { cam = lc(C([WX + 0.6, 3.0, -0.6], [WX, 0.7, -9.2], 50), C([WX + 0.4, 2.8, -1.4], [WX, 0.7, -9.2], 50), u); post = { ...post, focus: 9, ap: 0.0015, maxb: 0.004 };
+  if (k === "W_NOTH") { cam = lc(C([WX + 0.6, 3.0, -0.6], [WX + 0.9, 0.7, -9.2], 50), C([WX + 0.4, 2.8, -1.4], [WX + 0.9, 0.7, -9.2], 50), u); post = { ...post, focus: 9, ap: 0.0015, maxb: 0.004 };
     for (let q = 0; q < 6; q++) { const tt = (t + q * 9) % 50; fxP(W.puffs, q, V3(WX - 3 + tt * 0.14 + q * 0.6, 0.2 + 0.1 * Math.sin(tt * 0.2), -9 + q * 0.5), 0.6, 0.25 * Math.sin((tt / 50) * Math.PI)); } }
   if (k === "W_HEY") { const sx = WX + 2.4; cam = lc(C([sx, 1.8, -0.6], [sx, 1.74, -6.6], 50), C([sx, 1.78, -1.2], [sx, 1.74, -6.6], 48), ez(u)); post = { ...post, focus: cam.p.distanceTo(V3(sx, 1.7, -6.6)), ap: 0.005, maxb: 0.01 }; }
   if (k === "W_GUY") { spot = V3(lerp(26, 20, u), 0, -6.8); cam = lc(C([WX + 0.8, 1.8, -1.2], [WX, 1.6, -8.6], 40), C([WX + 0.6, 1.8, -2.6], [WX, 1.7, -8.6], 38), u);
@@ -505,10 +505,10 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   if (k === "W_SPOT") { cam = lc(C([TX - 7, 1.0, -4.5], [TX - 1, 11, 6], 60), C([TX - 6.5, 1.0, -4.8], [TX - 2, 9, 4], 62), ez(u)); post = { ...post, focus: 16, ap: 0.0005, maxb: 0.002 };
     P("wat", { x: WX, z: -8.6, ry: 0, expr: "none", A: 0 }); }
   if (k === "W_FOUND") { cam = lc(C([WX + 1.8, 1.5, -3.4], [WX, 1.7, -8.6], 48), C([WX + 1.5, 1.5, -3.9], [WX, 1.75, -8.6], 46), ez(u)); const fl = sm(1876, 1882, f);
-    P("wat", { x: WX, z: -8.6, ry: 0.1, expr: "none", A: 0, lean: -0.12 * fl, shR: [lerp(-0.1, -2.4, fl), lerp(0.07, 0.9, fl)], nod: -0.1 * fl }); shake = 0.05 * (1 - u); post = { ...post, focus: cam.p.distanceTo(V3(WX, 1.7, -8.6)), ap: 0.003, maxb: 0.008 }; }
+    P("wat", { x: WX, z: -8.6, ry: 0.1, expr: "none", A: 0, lean: -0.12 * fl, shL: [lerp(-0.1, -0.5, fl), lerp(-0.07, -0.6, fl)], shR: [lerp(-0.1, -0.5, fl), lerp(0.07, 0.6, fl)], nod: -0.1 * fl }); shake = 0.05 * (1 - u); post = { ...post, focus: cam.p.distanceTo(V3(WX, 1.7, -8.6)), ap: 0.003, maxb: 0.008 }; }
   if (k === "W_HOLD" || k === "X_HEARTS" || k === "X_EVER") { const up = k === "W_HOLD" ? ez(sm(1908, 1926, f)) : 1;
-    cam = k === "W_HOLD" ? lc(C([WX + 0.4, 1.9, -4.3], [WX, 1.85, -8.6], 46), C([WX + 0.3, 1.9, -5.0], [WX, 1.85, -8.6], 42), ez(u))
-      : k === "X_HEARTS" ? lc(C([WX + 1.8, 1.9, -4.6], [WX, 1.8, -8.6], 44), C([WX + 1.6, 1.9, -5.0], [WX, 1.8, -8.6], 42), u) : lc(C([WX + 0.22, 1.75, -4.4], [WX - 0.03, 1.65, -8.4], 44), C([WX + 0.22, 1.75, -4.7], [WX - 0.03, 1.65, -8.4], 43), u);
+    cam = k === "W_HOLD" ? lc(C([WX + 0.4, 1.7, -4.3], [WX, 1.4, -8.6], 46), C([WX + 0.3, 1.7, -5.0], [WX, 1.4, -8.6], 44), ez(u))
+      : k === "X_HEARTS" ? lc(C([WX + 0.1, 1.7, -4.3], [WX - 0.05, 1.4, -8.6], 46), C([WX + 0.1, 1.7, -4.5], [WX - 0.05, 1.4, -8.6], 46), u) : lc(C([WX + 0.22, 1.7, -4.4], [WX - 0.03, 1.42, -8.4], 44), C([WX + 0.22, 1.7, -4.7], [WX - 0.03, 1.42, -8.4], 43), u);
     P("wat", { x: WX, z: -8.6, ry: 0, expr: "none", A: 0, shL: [lerp(-0.1, -1.25, up), lerp(-0.07, -0.35, up)], shR: [lerp(-0.1, -1.25, up), lerp(0.07, 0.35, up)], nod: 0.12 });
     if (up > 0.05) handSign("wat", 0.22, 0.02); post = { ...post, focus: cam.p.distanceTo(V3(WX, 1.6, -8.0)), ap: 0.004, maxb: 0.009 };
     if (k === "X_HEARTS") [1985, 2000].forEach((h0, q) => { heartFly(h0, V3(WX + 3.5, 3.2, -3.5), W.hSign.position.clone().add(V3(-0.42, -0.2, 0.08)), q); sparkle(h0 + 7, W.hSign.position.clone().add(V3(-0.42, -0.2, 0.08)), 0.1, 8, q * 8, 12); });
@@ -520,15 +520,15 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
     P("wat", { x: WX + 1.9, z: -6.5, ry: tp < 4 ? 0.3 : lerp(0.3, Math.PI - 0.5, sm(4, 14, tp)), expr: "none", A: 0, lean: tp >= 0 && tp < 8 ? -0.15 : 0, shL: tp > 0 ? [-1.0, -0.6] : [-0.2, -0.1], shR: tp > 0 ? [-1.0, 0.6] : [-0.2, 0.1] });
     dust(GPOP, WX, -10, 2.4, 20, 0); post = { ...post, focus: cam.p.distanceTo(V3(WX, 1.6, -9)), ap: 0.0015, maxb: 0.005 }; }
   if (k === "X_SMALL") { cam = lc(C([WX, 1.6, -3.6], [WX, 1.5, -10], 52), C([WX, 1.6, -4.1], [WX, 1.5, -10], 50), u); P("wat", { x: WX + 1.9, z: -6.5, ry: Math.PI - 0.5, expr: "none", A: 0 }); post = { ...post, focus: 6, ap: 0.002, maxb: 0.006 }; }
-  if (k === "X_NOWIN") { cam = lc(C([WX + 4.8, 1.5, -6.4], [WX, 1.5, -10], 46), C([WX + 4.6, 1.5, -6.9], [WX, 1.5, -10], 46), u); post = { ...post, focus: 5.5, ap: 0.002, maxb: 0.006 }; }
+  if (k === "X_NOWIN") { cam = lc(C([WX - 3.2, 2.0, -3.0], [WX, 1.5, -10], 50), C([WX - 2.8, 2.0, -3.4], [WX, 1.5, -10], 50), u); post = { ...post, focus: 7.5, ap: 0.002, maxb: 0.006 }; }
   if (k === "X_WALK") { const wk = sm(0, 28, t); const x = lerp(WX + 1.9, WX, wk), z = lerp(-6.5, -8.15, wk); cam = lc(C([WX + 1.3, 1.9, -3.4], [WX, 1.4, -8.3], 46), C([WX + 1.1, 1.9, -3.8], [WX, 1.4, -8.3], 46), u);
     if (f < 2240) P("wat", { x, z, ry: Math.PI - 0.5 * (1 - wk), A: wk < 1 ? 0.5 : 0, ph: f * 0.42, expr: "none" }); post = { ...post, focus: cam.p.distanceTo(V3(WX, 1.4, -8.3)), ap: 0.002, maxb: 0.006 }; }
   if (k === "X_LIGHT") { cam = lc(C([WX, 1.7, -3.4], [WX, 1.8, -10], 52), C([WX, 1.8, -2.4], [WX, 1.8, -10], 54), u); WINS.forEach((w0, q) => sparkle(w0, V3(WX + [-1.05, 1.05, 0][q], [1.75, 1.75, 2.45][q], -8.25), 0.45, 10, q * 10, 18));
     post = { ...post, focus: cam.p.distanceTo(V3(WX, 1.6, -8.3)), ap: 0.002, maxb: 0.006 }; }
   if (k === "X_RIP") { cam = lc(C([RX - 0.4, 1.6, -3.4], [RX - 0.9, 1.5, -7.8], 50), C([RX - 0.5, 1.6, -4.0], [RX - 0.9, 1.5, -7.8], 46), ez(u)); post = { ...post, focus: cam.p.distanceTo(V3(RX - 0.9, 1.4, -7.8)), ap: 0.003, maxb: 0.008 }; }
   if (k === "X_FACE" || k === "X_SCARY" || k === "X_SHY" || k === "E_YOU" || k === "E_DOWN") { const z = -7.75; const up = k === "X_FACE" ? sm(2384, 2396, f) : 1;
-    cam = k === "X_FACE" ? lc(C([WX + 0.4, 2.2, -5.4], [WX, 2.15, z], 40), C([WX + 0.3, 2.2, -5.9], [WX, 2.2, z], 34), ez(u)) : k === "X_SCARY" ? lc(C([WX + 1.0, 1.8, -4.4], [WX, 1.75, z], 46), C([WX + 0.9, 1.8, -4.7], [WX, 1.75, z], 44), u)
-      : k === "X_SHY" ? lc(C([WX + 0.25, 2.2, -5.9], [WX, 2.2, z], 38), C([WX + 0.2, 2.2, -6.1], [WX, 2.2, z], 36), u) : k === "E_YOU" ? lc(C([WX + 0.2, 2.15, -5.2], [WX, 2.15, z], 42), C([WX + 0.15, 2.15, -5.6], [WX, 2.15, z], 38), ez(u))
+    cam = k === "X_FACE" ? lc(C([WX + 0.4, 2.2, -5.4], [WX, 1.95, z], 40), C([WX + 0.3, 2.2, -5.9], [WX, 2.0, z], 34), ez(u)) : k === "X_SCARY" ? lc(C([WX + 1.0, 1.8, -4.4], [WX, 1.75, z], 46), C([WX + 0.9, 1.8, -4.7], [WX, 1.75, z], 44), u)
+      : k === "X_SHY" ? lc(C([WX + 0.15, 2.2, -5.6], [WX - 0.05, 1.95, z], 46), C([WX + 0.12, 2.2, -5.8], [WX - 0.05, 1.95, z], 44), u) : k === "E_YOU" ? lc(C([WX + 0.2, 2.15, -5.2], [WX, 2.15, z], 42), C([WX + 0.15, 2.15, -5.6], [WX, 2.15, z], 38), ez(u))
       : lc(C([WX + 0.7, 2.4, -4.7], [WX, 1.7, z], 48), C([WX + 0.6, 2.3, -5.0], [WX, 1.7, z], 46), u);
     const ex = k === "X_FACE" && up < 0.5 ? "none" : "happy";
     const pp: Pose = { x: WX, z, ry: 0, expr: ex as any, A: 0, nod: k === "X_FACE" ? lerp(0.45, 0.08, up) : k === "X_SHY" ? 0.32 + 0.04 * Math.sin(f * 0.2) : 0.04, turnHead: k === "X_SHY" ? 0.28 : 0 };
@@ -554,7 +554,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   { const T0 = W.tw; const on = spotOn > 0.01 && spot !== null; T0.beam.visible = on; T0.disc.visible = on; T0.spot.intensity = on ? 3 * spotOn : 0; T0.lensM.color.setScalar(on ? 3 : 0.6);
     if (on && spot) { const head = V3(TX, 14.2, 10); T0.head.lookAt(spot); T0.spot.target.position.copy(spot); T0.spot.target.updateMatrixWorld(); const d = head.distanceTo(spot); T0.beam.position.copy(head);
       T0.beam.scale.set(d * 0.075, d, d * 0.075); T0.beam.quaternion.setFromUnitVectors(V3(0, -1, 0), spot.clone().sub(head).normalize()); T0.disc.position.set(spot.x, 0.06, spot.z); const ax = spot.clone().sub(head).normalize(), cp = cam.p.clone().sub(head), al = cp.dot(ax), dd = cp.clone().sub(ax.clone().multiplyScalar(al)).length(), rad = Math.max(0.3, al * 0.075);
-      (T0.beam.material as THREE.MeshBasicMaterial).opacity = 0.11 * spotOn * sm(rad * 1.3, rad * 3, dd); T0.beam.visible = dd > rad * 1.3; } else T0.head.lookAt(V3(TX, 0, -6)); }
+      (T0.beam.material as THREE.MeshBasicMaterial).opacity = 0.11 * spotOn * sm(rad * 1.3, rad * 3, dd); T0.beam.visible = dd > rad * 1.3 && k !== "X_POP"; } else T0.head.lookAt(V3(TX, 0, -6)); }
   (W.ripSign.material as THREE.MeshBasicMaterial).opacity = 1; W.ripSign.visible = mood === NIGHT; (W.ripSign.material as THREE.MeshBasicMaterial).color.setScalar(1.5);
   SKY.top.value.set(mood.top); SKY.hor.value.set(mood.hor); SKY.bot.value.set(mood.bot);
   const sd = V3(...mood.sunDir).normalize(); const night = mood.stars > 0.6;
@@ -593,7 +593,7 @@ const Burst: React.FC<{ f: number; a: number; txt: string; x: number; y: number;
   const pts = Array.from({ length: 24 }, (_, k) => { const ang = (k / 24) * Math.PI * 2, r = k % 2 ? 150 + 20 * random(txt + k) : 240 + 30 * random(txt + "o" + k); return `${300 + Math.cos(ang) * r * 1.25},${220 + Math.sin(ang) * r * 0.85}`; }).join(" ");
   return (<div style={{ position: "absolute", left: x - 300, top: y - 220, width: 600, height: 440, opacity: o, transform: `scale(${sc}) rotate(${rot}deg)` }}>
     <svg width="600" height="440" style={{ position: "absolute", inset: 0 }}><polygon points={pts} fill={bg} stroke="#121018" strokeWidth="12" strokeLinejoin="round" /></svg>
-    <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: CAPF, fontSize: txt.length > 5 ? 120 : 150, color: col, WebkitTextStroke: "14px #121018", paintOrder: "stroke fill", textShadow: "0 8px 0 #121018" }}>{txt}</div></div>);
+    <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: CAPF, fontSize: txt.length > 8 ? 104 : txt.length > 5 ? 120 : 150, whiteSpace: "nowrap", color: col, WebkitTextStroke: "14px #121018", paintOrder: "stroke fill", textShadow: "0 8px 0 #121018" }}>{txt}</div></div>);
 };
 const BURSTS: { a: number; txt: string; x: number; y: number; rot: number; col: string; bg: string; s?: number }[] = [
   { a: LAND, txt: "BOOM!", x: 560, y: 330, rot: -8, col: "#FFE14D", bg: "#FF4D3D" }, { a: GROW[0], txt: "BOING!", x: 600, y: 330, rot: 7, col: "#FFFFFF", bg: "#3DB7FF" },
@@ -604,17 +604,19 @@ const BURSTS: { a: number; txt: string; x: number; y: number; rot: number; col: 
   { a: EE[0], txt: "E!", x: 300, y: 330, rot: -8, col: "#FFFFFF", bg: "#FF2E7E", s: 0.8 }, { a: EE[1], txt: "E!", x: 760, y: 300, rot: 8, col: "#FFFFFF", bg: "#FF2E7E", s: 0.9 }, { a: EE[2], txt: "E!", x: 540, y: 260, rot: -4, col: "#FFFFFF", bg: "#FF2E7E", s: 1.0 },
   { a: GPOP, txt: "BOOM!", x: 560, y: 320, rot: -6, col: "#FFE14D", bg: "#FF4D3D" }];
 const Arrow: React.FC<{ f: number }> = ({ f }) => { if (f < 2658 || f >= 2693) return null; const t = f - 2658, o = sm(0, 4, t), y = 1500 + 30 * Math.sin(t * 0.45);
-  return (<div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", opacity: o, fontFamily: CAPF, fontSize: 190, color: "#FFE6F7", textShadow: "0 0 18px #FF4FD8, 0 0 40px #FF4FD8, 0 0 70px #FF4FD8" }}>↓</div>); };
-export const L3Ep: React.FC<{ still?: number }> = ({ still }) => {
+  return (<div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", opacity: o, filter: "drop-shadow(0 0 14px #FF4FD8) drop-shadow(0 0 34px #FF4FD8)" }}><svg width="180" height="230" viewBox="0 0 180 230"><path d="M70 10 H110 V140 H160 L90 220 L20 140 H70 Z" fill="#FFE6F7" stroke="#FF4FD8" strokeWidth="8" strokeLinejoin="round" /></svg></div>); };
+export const L3Ep: React.FC<{ still?: number; cover?: boolean }> = ({ still, cover }) => {
   const ok = useFredoka(); const fr = useCurrentFrame(), f = still ?? fr;
   const cut = CUTS.some((c) => f >= c && f < c + 2); const endO = sm(2838, 2864, f);
   return (<AbsoluteFill style={{ background: "#000" }}>
     {ok ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 50, near: 0.1, far: 900 }} gl={{ antialias: false }}><Scene f={f} /></ThreeCanvas> : null}
-    {BURSTS.map((b, i) => <Burst key={i} f={f} {...b} />)}
-    <Arrow f={f} />
-    {ok ? <Word f={f} /> : null}
+    {!cover ? BURSTS.map((b, i) => <Burst key={i} f={f} {...b} />) : null}
+    {!cover ? <Arrow f={f} /> : null}
+    {ok && !cover ? <Word f={f} /> : null}
+    {cover ? <Burst f={f} a={f - 10} txt="NAME HIM?" x={540} y={300} rot={-6} col="#FFE14D" bg="#FF4FD8" s={1.5} /> : null}
     {cut ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.10)" }} /> : null}
     {f >= 2838 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
 export const L3: React.FC = () => <L3Ep />;
+export const L3Cover: React.FC<{ fr?: number }> = ({ fr }) => <L3Ep still={fr ?? 2475} cover />;
