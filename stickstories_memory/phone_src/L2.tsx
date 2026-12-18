@@ -369,7 +369,7 @@ const EpScene: React.FC<{ f: number }> = ({ f }) => {
   const st = stage(ctx); const { cam, env } = st;
   // spotlight from Luka's tower
   { const on = st.spot !== null && st.spotOn > 0.01; X.beam.visible = on; X.disc.visible = on; X.spot.intensity = on ? 5 * st.spotOn : 0; X.lamp.emissiveIntensity = st.spotOn * 3.0 * (env.night ? 1 : 0);
-    if (on && st.spot) { const tg = st.spot.clone(); if (st.lampJit > 0) { tg.x += st.lampJit * 0.9 * Math.sin(f * 2.1); tg.z += st.lampJit * 0.7 * Math.cos(f * 2.7); }
+    if (on && st.spot) { const tg = st.spot.clone(); if (st.lampJit > 0) { tg.x += st.lampJit * 0.45 * Math.sin(f * 0.5); tg.z += st.lampJit * 0.35 * Math.cos(f * 0.37); }
       X.H.luka.g.updateMatrixWorld(true); const o = new THREE.Vector3(); X.lampHead.getWorldPosition(o); X.lampHead.lookAt(tg); X.lampHead.updateMatrixWorld(true);
       const d = tg.clone().sub(o); const L = d.length(); d.normalize(); const rr = 2.1;
       X.beam.position.copy(o); X.beam.quaternion.setFromUnitVectors(V3(0, -1, 0), d); X.beam.scale.set(rr, L, rr); (X.beam.material as THREE.MeshBasicMaterial).opacity = 0.2 * st.spotOn;
@@ -441,6 +441,7 @@ export const L2Ep: React.FC<{ still?: number; cover?: boolean }> = ({ still, cov
       <Card f={f} a={S("WHO") + 2} b={S("FOUR") - 3} nm="Luka the Great 4" txt="Who is that?" n="4" />
       <Card f={f} a={S("NOLIKE") + 2} b={S("DEAL") - 3} nm="???" txt="(no comment)" n="0" dark />
     </> : null}
+    {cover ? <AbsoluteFill style={{ transform: "translateY(70px) scale(1.9)", transformOrigin: "50% 0%" }}><Chip f={f} a={f - 30} b={f + 30} txt="WHO IS THAT?" red /></AbsoluteFill> : null}
     {!cover ? <DownArrow f={f} a={W(285)} b={W(290) - 3} /> : null}
     {flash(W(158), "#FFFFFF", 6, 0.35)}{flash(W(174), "#FFFFFF", 5, 0.25)}{flash(W(241), "#FF3B3B", 8, 0.35)}{flash(W(84), "#FFE08A", 8, 0.3)}
     {ok && !cover ? <Word f={f} k={k} /> : null}
@@ -448,4 +449,4 @@ export const L2Ep: React.FC<{ still?: number; cover?: boolean }> = ({ still, cov
     {f >= END0 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
-export const L2Cover: React.FC = () => <L2Ep still={1600} cover />;
+export const L2Cover: React.FC<{ fr?: number }> = ({ fr }) => <L2Ep still={fr ?? 2652} cover />;
