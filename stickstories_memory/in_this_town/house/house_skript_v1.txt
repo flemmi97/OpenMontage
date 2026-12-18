@@ -1,0 +1,12 @@
+The night my house ran away – Skript v1 (freigegeben 18.12., Held: Leo)
+[0] In this town, the houses run away at night. For real. Every night at midnight, they stand up on big wooden legs… and go for a walk. In the morning, everybody just goes looking for their house. The bakery is usually by the lake. The school always hides behind the hill. And the mayor's house? It sleeps on the bridge. Every. Single. Night.
+[1] My name is Leo. I'm the only kid in town who has never slept through midnight. Because I always hold on.
+[2] Tonight, my house woke up… and it was nervous. Its windows blinked. Its door was shaking. And then it ran. Not walked. Ran.
+[3] I grabbed my flashlight and jumped out of the window. Right onto the roof of the neighbor's house. Which was also running. Okay. New plan.
+[4] I jumped from roof to roof. Past the bakery. Over the school. The whole town was running in the dark. And my house was running straight toward the cliff at the end of town.
+[5] Houses can't swim. Houses can't fly. And my mom and dad were still asleep inside. Sixty seconds until the cliff.
+[6] So I did the only thing I could. I grabbed a garden hose… spun it like a rope… and threw it. It caught the chimney. And my house pulled me through the air like a kite.
+[7] I climbed down to the front door, and I knocked. Three times. Softly. And I said: "Hey. It's me. You don't have to run."
+[8] My house stopped. One wooden foot over the cliff. The windows blinked… and it sat down. It just wanted to see the sea. Now we watch it together every night. Mom and Dad still think we live on Maple Street.
+[9] Where would your house run at night? Write it down there.
+Look: Look v2 Nacht (blau-lila), Leo: große Locken (Feder-Wackeln), grüner Hoodie mit Blitz, Stirnlampe, Cargo-Shorts, rote Sneaker. Neues Rig mit Ellbogen/Knien (House.tsx).

@@ -187,3 +187,10 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
     - Cover v2 = Frame 2300 (Max + Baby auf dem Bus, Lava sichtbar). Lava v2 geliefert 18.12., 2923 Frames, 33,3 MB, Ausreißer-Scan 0.
   - **Look v2 ist Standard ab der nächsten Folge** (Nutzer: „Perfekt!“ im Chat funny-meitner): Vorlage `phone_src/LookTest.tsx` + MERKZETTEL-Abschnitt „Look v2“ auf Branch claude/funny-meitner-971rjq (Commit 3a5d56a) – vor der nächsten Folge holen (nur die Datei, nicht `checkout FETCH_HEAD -- stickstories_memory`).
   - 18.12.: Referenz-TikToks des Nutzers ausgewertet → `REFERENZ_TIKTOKS.md` (Bewegung: Ellbogen/Knie, Fäuste-Rennen, Haar-Feder, nie stillstehen; Licht = Look v2). Vor der nächsten Folge umsetzen.
+
+## House („The night my house ran away“, Held Leo) – in Arbeit
+- Skript v1 freigegeben 18.12. → `house/house_skript_v1.txt`. Code: phone_src/House.tsx (Rig v2 + laufende Häuser + Nacht-Welt), phone_src/Look2.tsx (Look-v2-Bausatz aus LookTest: Texturen, Himmel, Moods, PostFX).
+- Rig v2 (makeRig2/pose2): Ellbogen + Knie, chest-Twist gegen Hüfte, Kopf gleicht Lean aus, Haar-Feder (curls skaliert/versetzt über hairV), Bodenhaftung über Fuß-Marker (keine Schwebe-/Einsinkfehler mehr). runP(ph) = Sprint-Pose aus REFERENZ_TIKTOKS.
+- Laufendes Haus (makeWalker/poseWalker): Holzbeine mit Knie + Brettfuß, Fenster = Augen (Lider + Pupillen), Tür wackelt (langsam, kein Strobo). Beine per legs=0..1 ein-/ausfahren.
+- Nacht: Wiese mit #8E96CC tönen, sonst zu grün. Mond fest über dem Meer (CLIFF+330, 62), damit der Glitzerstreifen darunter liegt.
+- Vergleichsbilder v1: `house/vergleich_v1.jpg`.
