@@ -605,7 +605,7 @@ const BURSTS: { a: number; txt: string; x: number; y: number; rot: number; col: 
   { a: GPOP, txt: "BOOM!", x: 560, y: 320, rot: -6, col: "#FFE14D", bg: "#FF4D3D" }];
 const Arrow: React.FC<{ f: number }> = ({ f }) => { if (f < 2658 || f >= 2693) return null; const t = f - 2658, o = sm(0, 4, t), y = 1500 + 30 * Math.sin(t * 0.45);
   return (<div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", opacity: o, filter: "drop-shadow(0 0 14px #FF4FD8) drop-shadow(0 0 34px #FF4FD8)" }}><svg width="180" height="230" viewBox="0 0 180 230"><path d="M70 10 H110 V140 H160 L90 220 L20 140 H70 Z" fill="#FFE6F7" stroke="#FF4FD8" strokeWidth="8" strokeLinejoin="round" /></svg></div>); };
-export const L3Ep: React.FC<{ still?: number; cover?: boolean }> = ({ still, cover }) => {
+export const L3Ep: React.FC<{ still?: number; cover?: boolean; noTag?: boolean }> = ({ still, cover, noTag }) => {
   const ok = useFredoka(); const fr = useCurrentFrame(), f = still ?? fr;
   const cut = CUTS.some((c) => f >= c && f < c + 2); const endO = sm(2838, 2864, f);
   return (<AbsoluteFill style={{ background: "#000" }}>
@@ -613,10 +613,10 @@ export const L3Ep: React.FC<{ still?: number; cover?: boolean }> = ({ still, cov
     {!cover ? BURSTS.map((b, i) => <Burst key={i} f={f} {...b} />) : null}
     {!cover ? <Arrow f={f} /> : null}
     {ok && !cover ? <Word f={f} /> : null}
-    {cover ? <Burst f={f} a={f - 10} txt="NAME HIM?" x={540} y={300} rot={-6} col="#FFE14D" bg="#FF4FD8" s={1.5} /> : null}
+    {cover && !noTag ? <Burst f={f} a={f - 10} txt="NAME HIM?" x={540} y={300} rot={-6} col="#FFE14D" bg="#FF4FD8" s={1.5} /> : null}
     {cut ? <AbsoluteFill style={{ background: "rgba(255,255,255,0.10)" }} /> : null}
     {f >= 2838 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
 export const L3: React.FC = () => <L3Ep />;
-export const L3Cover: React.FC<{ fr?: number }> = ({ fr }) => <L3Ep still={fr ?? 2475} cover />;
+export const L3Cover: React.FC<{ fr?: number; noTag?: boolean }> = ({ fr, noTag }) => <L3Ep still={fr ?? 2475} cover noTag={noTag} />;
