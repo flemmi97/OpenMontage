@@ -76,6 +76,7 @@ Aktuellster Stand liegt auf Branch **`claude/funny-meitner-971rjq`** (Repo `flem
 | **Why do we huss?** (blissful-cerf) | Huss.tsx, HussWords.ts (`phone_src/`); `ausgabe/huss/why_do_we_huss_FINAL_mit_musik.mp4` (gitignored), Cover/Texte in `huss/` | **fertig geliefert** 17.12. (F1 speed 1.05) |
 | **Everyone has a dragon… except me** (blissful-cerf) | Dragon.tsx, DragonWords.ts (`phone_src/`); `ausgabe/dragon/everyone_has_a_dragon_FINAL_mit_musik.mp4` (gitignored), Cover/Texte/SFX in `dragon/` | **fertig geliefert** 17.12. (F1 speed 1.05) |
 | **The floor is lava… for real** (blissful-cerf) | Lava.tsx, LavaWords.ts (`phone_src/`); `ausgabe/lava/the_floor_is_lava_FINAL_mit_musik.mp4` (gitignored, 97,4 s, 2923 Frames, 33,3 MB), Cover (Frame 2300)/Texte/SFX in `lava/` | **v2 geliefert** 18.12. nach Nutzer-Feedback (Rollstuhl-Sitzhöhe, Laternen, Kronleuchter, Lava-Glitch, Baby) – komplett neu gerendert; Lehren im MERKZETTEL |
+| **The night my house ran away** (blissful-cerf, Held Leo, erste Folge mit Rig v2 + Look v2) | House.tsx, HouseEp.tsx, HouseWords.ts, Look2.tsx (`phone_src/`); `ausgabe/house/the_night_my_house_ran_away_FINAL_mit_musik.mp4` (gitignored, 93,8 s, 2815 Frames, 32,3 MB), Cover (Frame 1270)/Texte/SFX/Audio in `house/` | **fertig geliefert** 18.12. (F1 speed 1.05); Ausreißer-Scan 0, Transkript = Untertitel |
 | TikTok-Story-Bild | `stickstories_memory/kanal/stories/` | „2 NEW VIDEOS“ (Monster + Price Tag) geliefert |
 
 - **Skript Monster v2:** `monster_3am_skript_v2.txt`.

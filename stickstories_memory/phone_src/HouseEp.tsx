@@ -237,14 +237,15 @@ const stage = (c: Ctx): St => {
     showW(c, X.mayor, { x: x - 22, z: 10, ry: Math.PI / 2, ph: f * PHS + 2, A: 1, run: 1, lit: 2.6 }); runLeoH(x + 22); runNB(x + 2);
     cam = lc(C([x - 40, 26, 36], [x, 2, 0], 48), C([x - 30, 30, 30], [x + 8, 2, 0], 48), u); post = { ...post, maxb: 0.002, focus: 50 }; }
   if (k === "CLIFF") { const x = lerp(CLIFF - 50, CLIFF - 34, u); runLeoH(x); crowd(c, x - 30, [NB]); showP(c, "leo", { x: -999, z: 0, ry: 0 });
-    cam = v === 0 ? C([x - 13, 5, -0.5], [x + 22, 2.5, -1.8], 46) : lc(C([CLIFF + 2, 4, 9], [x, 3.5, -1.8], 42), C([CLIFF + 1, 4.5, 8], [x, 3.5, -1.8], 40), su); foc(V3(x, 3, -1.8), 0.001, 0.004); }
+    const bp = LH.body.getWorldPosition(V3(0, 0, 0)); // camera rides with the house body: ground-lock step bumps no longer jolt the frame
+    cam = v === 0 ? C([bp.x - 13, bp.y + 3.2, bp.z + 1.3], [bp.x + 22, bp.y + 0.7, bp.z], 46) : lc(C([CLIFF + 2, 4, 9], [x, 3.5, -1.8], 42), C([CLIFF + 1, 4.5, 8], [x, 3.5, -1.8], 40), su); foc(V3(x, 3, -1.8), 0.001, 0.004); }
   if (k === "SWIM") { dream = 1; const H = X.walkers[1]; const bob = Math.sin(t * 0.25); showW(c, H, { x: CLIFF + 30, z: 0, ry: Math.PI / 2 + 0.4, ph: t * 0.6, A: 1, run: 1, lit: 0.3, blink: 0, lookY: 0.8, ground: false, y: -16 - 2.4 - t * 0.06 + 0.3 * bob, roll: 0.2 * bob });
     cam = C([CLIFF + 43, -11.5, 13], [CLIFF + 30, -14.5, 0], 44); foc(V3(CLIFF + 30, -14, 0)); }
   if (k === "FLY") { dream = 1; const H = X.walkers[3]; const fall = sm(0.35, 1, u); showW(c, H, { x: CLIFF + 2 + u * 10, z: 0, ry: Math.PI / 2, ph: t * 0.9, A: 1, run: 1, lit: 0.3, lookY: -0.8, ground: false, y: 1 + Math.sin(Math.PI * Math.min(1, u * 1.6)) * 3 - fall * fall * 22, roll: 0.5 * Math.sin(t * 0.6) * fall });
     cam = C([CLIFF - 8, 3, 14], [CLIFF + 6, -2, 0], 50); foc(V3(CLIFF + 6, 0, 0)); }
-  if (k === "MOMDAD") { const R0 = X.parRoom.position; const sw = Math.sin(t * 0.2); X.parRoom.rotation.z = 0.08 * sw; X.parRoom.updateMatrixWorld(true);
-    showP(c, "mom", { x: R0.x + 0.9, z: R0.z - 0.4, y: 1.0, rx: -Math.PI / 2, ry: 0, rz: 0.08 * sw, ground: false, expr: "tired", turn: 0.3 });
-    showP(c, "dad", { x: R0.x + 2.1, z: R0.z - 0.4, y: 1.0, rx: -Math.PI / 2, ry: 0, rz: 0.08 * sw, ground: false, expr: "tired", turn: -0.2, aL: [-2.9, -0.2, -1.2] });
+  if (k === "MOMDAD") { const R0 = X.parRoom.position; const sw = Math.sin(t * 0.2); X.parRoom.rotation.z = 0; X.parRoom.updateMatrixWorld(true); // no room tilt: blanket would slide over faces
+    showP(c, "mom", { x: R0.x + 0.9, z: R0.z - 0.4, y: 1.0, rx: -Math.PI / 2, ry: 0, rz: 0, ground: false, expr: "tired", turn: 0.3 });
+    showP(c, "dad", { x: R0.x + 2.1, z: R0.z - 0.4, y: 1.0, rx: -Math.PI / 2, ry: 0, rz: 0, ground: false, expr: "tired", turn: -0.2, aL: [-2.9, -0.2, -1.2] });
     zzz(c, V3(R0.x + 2.7, 1.9, R0.z - 3.0), 0.8); X.roomProps.forEach((b2, q) => { b2.rotation.z = 0.15 * Math.sin(t * 0.2 + q); });
     cam = lc(C([R0.x + 1.6, 4.4, R0.z + 1.8], [R0.x + 1.5, 1.2, R0.z - 2.6], 46), C([R0.x + 1.6, 4.0, R0.z + 0.9], [R0.x + 1.5, 1.2, R0.z - 2.7], 42), ez(u)); roll = -0.06 * sw; foc(V3(R0.x + 1.6, 1.4, R0.z - 2.2)); }
   if (k === "SIXTY") { const x = lerp(CLIFF - 34, CLIFF - 28, u); runLeoH(x); crowd(c, x - 40, [NB]);
@@ -310,7 +311,7 @@ const stage = (c: Ctx): St => {
     cam = lc(C([STOPX - 12, 2.4, 9], [STOPX - 3, 2.3, 2.5], 44), C([STOPX - 11, 2.4, 8], [STOPX - 3.2, 2.3, 2.8], 42), u); foc(V3(STOPX - 3, 2, 3)); }
   if (k === "WHERE" || k === "WRITE") { showW(c, LH, stopPose({ legs: 0.02, lookY: 0.3, lookX: 0.6, lit: 2.8, blink: (t % 70) < 4 ? 1 : 0 })); const q = roofPos(LH, 1.0);
     L({ x: q.x, z: q.z - 0.6, y: q.y - 0.6, ry: Math.PI / 2 - 1.2, ground: false, lL: [-1.5, 1.5], lR: [-1.5, 1.4], aL: [0.2, -0.2, -0.3], aR: [-2.5, 0.4 + 0.25 * Math.sin(t * 0.3), -0.4], expr: "grin", lamp: 0 });
-    cam = lc(C([STOPX + 0.5, q.y + 1.5, 9], [q.x, q.y + 0.2, q.z], 42), C([STOPX + 2, q.y + 2.2, 12], [q.x, q.y, q.z], 46), ease(u)); foc(q); }
+    cam = lc(C([STOPX + 0.5, q.y + 1.5, 9], [q.x, q.y + 0.2, q.z], 42), C([STOPX + 2, q.y + 2.2, 12], [q.x, q.y, q.z], 46), ease(Math.min(1, (f - B0("WHERE")) / (END0 - B0("WHERE"))))); foc(q); } // one continuous move over WHERE+WRITE
   return { cam, mood, post, shake, roll, dream, speed };
 };
 const UBx = (f: number, a: string, b: string) => Math.max(0, Math.min(1, (f - B0(a)) / Math.max(1, BE(b) - B0(a))));
@@ -377,7 +378,7 @@ const cdAt = (f: number) => { if (f < CD[0][0]) return 60; for (let i = 0; i < C
 const Timer: React.FC<{ f: number }> = ({ f }) => { const a = W(181), b = W(255); if (f < a || f >= b) return null; const n = cdAt(f), safe = f >= W(247); const o = sm(a, a + 4, f) * (1 - sm(b - 6, b, f));
   const pop = safe ? lerp(1.4, 1, sm(W(247), W(247) + 10, f)) : 1; const hot = n <= 10 && !safe;
   return <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", opacity: o }}>
-    <span style={{ display: "inline-block", transform: `scale(${pop})`, fontFamily: CAPF, fontSize: hot ? 110 : 88, color: safe ? "#FFFFFF" : hot ? "#FFFFFF" : "#FFD23A", background: safe ? "#2E9B4F" : hot ? "#D62828" : "rgba(14,16,28,0.86)", border: "6px solid #FFFFFF", padding: "4px 36px", borderRadius: 60, letterSpacing: 2 }}>{safe ? "SAFE!" : `0:${String(n).padStart(2, "0")}`}</span></div>; };
+    <span style={{ display: "inline-block", transform: `scale(${pop})`, fontFamily: CAPF, fontSize: hot ? 110 : 88, color: safe ? "#FFFFFF" : hot ? "#FFFFFF" : "#FFD23A", background: safe ? "#2E9B4F" : hot ? "#D62828" : "rgba(14,16,28,0.86)", border: "6px solid #FFFFFF", padding: "4px 36px", borderRadius: 60, letterSpacing: 2 }}>{safe ? "SAFE!" : (n >= 60 ? "1:00" : `0:${String(n).padStart(2, "0")}`)}</span></div>; };
 const Ask: React.FC<{ f: number; a: number; b: number }> = ({ f, a, b }) => { if (f < a || f >= b) return null; const o = sm(a, a + 4, f) * (1 - sm(b - 4, b, f)), sc = lerp(0.6, 1, ease(sm(a, a + 8, f)));
   return <div style={{ position: "absolute", top: 150, left: 60, right: 60, textAlign: "center", opacity: o, transform: `scale(${sc})` }}>
     <span style={{ display: "inline-block", fontFamily: CAPF, fontSize: 80, lineHeight: 1.1, color: "#14141C", background: "#FFD23A", border: "8px solid #14141C", padding: "18px 40px", borderRadius: 50, boxShadow: "0 10px 0 rgba(0,0,0,0.35)" }}>WHERE WOULD<br />YOUR HOUSE RUN?</span></div>; };
@@ -422,4 +423,4 @@ export const HouseEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, 
     {f >= END0 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
-export const HouseCover: React.FC = () => <HouseEp still={1990} cover />;
+export const HouseCover: React.FC = () => <HouseEp still={1270} cover />;
