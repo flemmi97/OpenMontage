@@ -37,7 +37,7 @@ const RB = 230, GR = 262; // bakery room, granny's living room (far away)
 const HZ = 170, HY = 7, SL = 0.1; // the hill street: own group, tilted (down toward +x)
 const MAXS = -45, BUSX = 40, BMX = BUSX - 9.5, BUSZ = 1.6, ROOF = 2.55, GAP0 = BUSX + 2.5, GAP1 = BUSX + 9; // gap in the right sidewalk = lava pool
 const SIRX = 2.2, SIRZ = -5.6; // siren pole on the main street
-const HOLD_R: [number, number] = [-3.6, 0.15], HOLD_L: [number, number] = [-3.6, -0.15]; // back to a lamp post, hands on the pole above the head
+const HOLD_R: [number, number] = [-3.1, 0.0], HOLD_L: [number, number] = [-2.5, -0.35]; // beside a lamp post (pole at local x +0.62), right hand on the pole under the lamp head
 const CARS: [number, number, string][] = [[-9, -1.6, "#E63946"], [-3, -1.4, "#2F7DE1"], [3.2, -1.7, "#FFC93C"], [9.5, -1.5, "#3FB27F"], [-15, 1.6, "#8E5BD6"], [15, 1.5, "#F28C28"]];
 
 // ---------------------------------------------------------------- textures
@@ -233,12 +233,12 @@ const stage = (c: Ctx): St => {
   X.beacon.forEach((b) => { b.rotation.y = f * 0.35; }); if (sirenOn) X.beamM.opacity = 0.35;
   // ---------------- main street NPC positions (on things during lava)
   const onCar = (i: number, dx = 0) => { const [x, z] = CARS[i]; return { x: x + dx, z, y: 2.0 }; };
-  const crowdMain = (jump: number, look: string) => { const S: [string, number, number, number, number][] = [["n0", -24, -4.95, 1.1, 0], ["n1", ...Object.values(onCar(1)) as [number, number, number], -0.2],
+  const crowdMain = (jump: number, look: string) => { const S: [string, number, number, number, number][] = [["n0", -24.62, -5.2, 1.1, 0], ["n1", ...Object.values(onCar(1)) as [number, number, number], -0.2],
       ["n2", ...Object.values(onCar(3, 0.4)) as [number, number, number], 0.4], ["n3", 10, 3.4, 1.0, 0], ["n4", -6, -6.1, 0.8, 0.1], ["n5", ...Object.values(onCar(4)) as [number, number, number], 2.8], ["n6", ...Object.values(onCar(5)) as [number, number, number], 3.0]];
     S.forEach(([r, x, z, y, ry], q) => { const j = Math.max(0, Math.min(1, jump * 1.4 - q * 0.06)); const pole = r === "n0" && j > 0.9; const yy = lerp(0.22, y, ease(j)) + Math.sin(j * Math.PI) * 0.9; const x0 = x + (q % 2 ? 1.2 : -1.2) * (1 - j), z0 = lerp(q < 3 ? -4.2 : z, z, j);
       show(R[r], { x: x0, z: z0, y: yy, ry, expr: look === "shock" ? "shocked" : "grin", shR: pole ? HOLD_R : j > 0.2 && j < 0.95 ? [-2.6, 0.3] : [-0.3, 0.15], shL: pole ? HOLD_L : j > 0.2 && j < 0.95 ? [-2.6, -0.3] : [-0.3, -0.15] }); }); };
   // ================= act 1: the town
-  if (k === "OPEN") { crowdMain(1, "grin"); show(R.mailman, { x: 24, z: -4.95, y: 1.1, ry: 0, sit: false, shR: HOLD_R, shL: HOLD_L, expr: "grin" });
+  if (k === "OPEN") { crowdMain(1, "grin"); show(R.mailman, { x: 23.38, z: -5.2, y: 1.1, ry: 0, sit: false, shR: HOLD_R, shL: HOLD_L, expr: "grin" });
     lavaFx(c, V3(-2, 0, 1), 0.3, 8, 14, 18); cam = CL(C(-26, 15, 6, 0, 0, -2, 56), C(-15, 8.5, 5.8, 2, 0.6, -2, 56), ease(u)); }
   else if (k === "REAL") { lavaFx(c, V3(2, 0, 1.6), 0.3, 1.6, 10, 20); { const m = X.bubbles[c.bu.i++]; const a = sm(0, 0.7, u); m.visible = a < 1; m.position.set(2, 0.3, 1.2); m.scale.set(0.15 + a * 0.4, (0.15 + a * 0.4) * 0.85, 0.15 + a * 0.4); }
     burst(c, V3(2, 0.9, 1.2), B0("REAL") + 16, 1.2, "#FFB23A"); cam = CL(C(7, 3.2, 7.5, 2, 0.5, 1.2, 44), C(6.4, 3.0, 7.0, 2, 0.5, 1.2, 42), ease(u)); }
@@ -252,8 +252,8 @@ const stage = (c: Ctx): St => {
   else if (k === "KNOWS") { crowdMain(1, "grin"); lavaFx(c, V3(-2, 0, 0), 0.3, 6, 10, 14); cam = CL(C(-5, 3.6, 5.8, -3, 2.0, -1.4, 50), C(-1, 3.4, 5.8, 1, 2.0, -1.4, 50), ease(u)); }
   else if (k === "BAKER") { env = ROOM; X.lavaR[0].visible = true; const j = sm(0, 0.35, u); show(R.baker, { x: RB - 0.4, z: lerp(0.8, -1.2, ease(j)), y: lerp(0, X.counterTop, ease(j)) + Math.sin(j * Math.PI) * 1.0, ry: 0.15, expr: "grin", shR: j < 0.99 ? [-2.6, 0.3] : [-2.2, 0.5], shL: j < 0.99 ? [-2.6, -0.3] : [-0.4, -0.2] });
     lavaFx(c, V3(RB, 0, 1.2), 0.1, 4.5, 8, 12); cam = CL(C(RB + 1.6, 2.4, 6.8, RB - 0.2, 1.8, -1.0, 52), C(RB + 1.2, 2.6, 6.0, RB - 0.2, 2.2, -1.2, 50), ease(u)); }
-  else if (k === "MAIL") { crowdMain(1, "grin"); const cl = sm(0, 0.7, u); show(R.mailman, { x: 24, z: -4.95, y: lerp(0.22, 1.1, ease(cl)), ry: 0, shR: [HOLD_R[0] + 0.25 * Math.sin(f * 0.4) * (1 - cl), HOLD_R[1]], shL: [HOLD_L[0] - 0.25 * Math.sin(f * 0.4) * (1 - cl), HOLD_L[1]], expr: "grin" });
-    lavaFx(c, V3(24, 0, -2), 0.3, 4, 8, 12); cam = CL(C(27.5, 1.8, 0.2, 24, 2.4, -5.3, 50), C(27, 2.6, -0.6, 24, 3.2, -5.3, 48), ease(u)); }
+  else if (k === "MAIL") { crowdMain(1, "grin"); const cl = sm(0, 0.7, u); show(R.mailman, { x: 23.38, z: -5.2, y: lerp(0.22, 1.1, ease(cl)), ry: 0, shR: [HOLD_R[0] + 0.25 * Math.sin(f * 0.4) * (1 - cl), HOLD_R[1]], shL: [HOLD_L[0] - 0.25 * Math.sin(f * 0.4) * (1 - cl), HOLD_L[1]], expr: "grin" });
+    lavaFx(c, V3(24, 0, -2), 0.3, 4, 8, 12); cam = CL(C(28.5, 3.4, 1.4, 24, 2.6, -5.3, 54), C(28, 3.8, 0.8, 24, 3.0, -5.3, 52), ease(u)); }
   else if (k === "GRANNY" || k === "NINETY") { env = ROOM; X.lavaR[1].visible = true; const sw = 0.42 * Math.sin((f - B0("GRANNY")) * 0.09); X.chand.rotation.z = sw;
     const hand = V3(GR, 7.9, -0.5).add(V3(Math.sin(sw) * 2.0, -Math.cos(sw) * 2.0, 0)); show(R.granny, { x: hand.x, z: hand.z, y: hand.y - 3.45, ry: 0, expr: "grin", shR: [-3.05, 0.12], shL: [-3.05, -0.12] });
     R.granny.root.rotation.z = sw; R.granny.root.position.copy(hand.clone().add(V3(Math.sin(sw) * 3.45, -Math.cos(sw) * 3.45, 0))); R.granny.hipL.rotation.set(-0.5 + 0.3 * Math.sin(f * 0.2), 0, 0); R.granny.hipR.rotation.set(-0.3 - 0.3 * Math.sin(f * 0.2), 0, 0);
@@ -288,7 +288,7 @@ const stage = (c: Ctx): St => {
     show(max, { x: seat.x, z: seat.z, y: seat.y, ry: 0, sit: true, expr: maxExpr as any, lean, shR: armR, shL: armL }); max.root.quaternion.copy(chq);
     X.cast.visible = true; X.crutch.visible = reach || (f >= B0("ROLL") - 0 && f < B0("CRUTCH") && false);
     // ---------------- NPCs on the hill (they jumped onto things)
-    const spots: [string, number, number, number, number][] = [["n0", MAXS + 9, -1.6, 2.0, 0], ["n1", -32, -4.95, 0, 1], ["n2", -40, 4.95, 0, 1], ["n3", -8, -1.6, 2.0, 0], ["n4", 12, -1.6, 2.0, 0], ["n5", 8, 4.95, 0, 1], ["n6", 48, -4.95, 0, 1]];
+    const spots: [string, number, number, number, number][] = [["n0", MAXS + 9, -1.6, 2.0, 0], ["n1", -32.62, -5.2, 0, 1], ["n2", -39.38, 5.2, 0, 1], ["n3", -8, -1.6, 2.0, 0], ["n4", 12, -1.6, 2.0, 0], ["n5", 8.62, 5.2, 0, 1], ["n6", 47.38, -5.2, 0, 1]];
     const jumpT = k === "JUMPED" ? sm(0, 0.7, u) : f >= B0("COULDNT") ? 1 : 0; const crowdV = !["CHAIR", "BUT"].includes(k) || true;
     if (crowdV && f < B0("TOWN")) spots.forEach(([r, x, z, y, lamp], q) => { if (r === "n7" && f >= B0("STROLLER") - 20) return; const j = Math.max(0, Math.min(1, jumpT * 1.3 - q * 0.05));
       const ex = f >= B0("FORTY") && f < B0("SCREAM") ? "grin" : f >= B0("SCREAM") && f < B0("PULL") ? "shocked" : f >= B0("PULL") ? "grin" : jumpT > 0 && jumpT < 1 ? "grin" : "happy";
@@ -297,7 +297,7 @@ const stage = (c: Ctx): St => {
         { ry: lamp ? (z > 0 ? Math.PI : 0) : (q % 2 ? 0.6 : -0.6), expr: ex as any, shR: hug ? (cheer ? [-2.7, 0.3] : HOLD_R) : cheer ? [-2.7, 0.3] : j > 0.1 && j < 0.95 ? [-2.6, 0.3] : [-0.3, 0.2], shL: hug ? HOLD_L : cheer ? [-2.7, -0.3] : j > 0.1 && j < 0.95 ? [-2.6, -0.3] : [-0.3, -0.2] }, !!hug); });
     // mom (stuck on a lamp post, top of the bus stretch)
     const momX = 24, momOn = f >= B0("SCREAM") && f < B0("TOWN");
-    if (momOn) showH(R.mom, momX, 1.1, 4.95, { ry: Math.PI, expr: f >= B0("PULL") ? "grin" : "worried", shR: f >= B0("STROLLER") && f < B0("PULL") ? [-1.9, 0.9 + 0.25 * Math.sin(f * 0.3)] : HOLD_R, shL: HOLD_L }, true);
+    if (momOn) showH(R.mom, momX + 0.62, 1.1, 5.2, { ry: Math.PI, expr: f >= B0("PULL") ? "grin" : "worried", shR: HOLD_R, shL: f >= B0("STROLLER") && f < B0("PULL") ? [-1.9, -0.9 - 0.25 * Math.sin(f * 0.3)] : HOLD_L }, true);
     // ---------------- stroller
     let sx = 0, sy = 0.22, sz = 4.0, sOn = false, sSpin = 0, sry = Math.PI / 2; const SXE = GAP0 - 0.3;
     const tipW = () => { max.root.updateMatrixWorld(true); const tc = X.crutch; tc.updateMatrixWorld(true); return tc.localToWorld(V3(0, -1.35, 0.12)); };
@@ -355,7 +355,7 @@ const stage = (c: Ctx): St => {
     else if (k === "SCREAM") cam = CH(BUSX - 2, ROOF + 2.4, BUSZ - 1.2, momX, 2.0, 4.6, 30);
     else if (k === "STROLLER") cam = CH(sx + 4.5, 1.4, 1.0, sx, 0.8, sz, 50);
     else if (k === "TOWARD") cam = CH(sx + 3.5, 1.8, 2.2, sx, 0.7, sz, 50);
-    else if (k === "MOM") cam = CH(momX + 3.5, 3.0, 0.8, momX, 2.6, 4.95, 46);
+    else if (k === "MOM") cam = CH(momX + 4.2, 4.0, 0.2, momX, 2.7, 5.1, 54);
     else if (k === "LAUGH") { const bp = R.baby.root.position.clone(); cam = { p: bp.clone().add(toW(1, 0, 0).sub(toW(0, 0, 0)).multiplyScalar(2.6)).add(V3(0, 1.3, 0)), l: bp.clone().add(V3(0, 0.8, 0)), fov: 42 }; }
     else if (k === "NOBODY") cam = CH(BUSX + 6, 6.5, -3.5, BUSX - 3, 0.8, 3.0, 56);
     else if (k === "EXCEPT") cam = { p: hd.clone().add(V3(-0.4, 0.1, 2.4)), l: hd.clone(), fov: 40 };
@@ -475,4 +475,4 @@ export const LavaEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, c
     {f >= END0 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
-export const LavaCover: React.FC = () => <LavaEp still={2090} cover />;
+export const LavaCover: React.FC = () => <LavaEp still={2300} cover />;

@@ -183,3 +183,6 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
     4. *Lava „glitcht durch den Boden“*: Lava-Ebene NIE durch Straße/Gehweg hoch- oder runterschieben (z-Fighting). Feste Höhe, Ein-/Ausblenden per `opacity` (transparent, depthWrite false).
     5. *Baby schaute zu weit aus dem Kinderwagen*: Wanne höher (0,66) und Baby tiefer, nur Kopf + Arme sichtbar.
     - Folge: Kameras auf Max-Höhe angepasst, Krücke 1,3 lang + lean 0,95, Griff des Wagens bei 1,45 (hookP tip.y−1,45).
+    - Laternen-Kletterer final: Figur **seitlich neben** den Mast (Mast bei lokal x +0,62, gleiche z), rechte Hand `[-3.1, 0]` greift unter den Laternenkopf, Füße ~1,1. Direkt davor (Rücken am Mast) verdeckt der Körper den Mast → sieht aus wie „auf einem Stock stehen“.
+    - Cover v2 = Frame 2300 (Max + Baby auf dem Bus, Lava sichtbar). Lava v2 geliefert 18.12., 2923 Frames, 33,3 MB, Ausreißer-Scan 0.
+  - **Look v2 ist Standard ab der nächsten Folge** (Nutzer: „Perfekt!“ im Chat funny-meitner): Vorlage `phone_src/LookTest.tsx` + MERKZETTEL-Abschnitt „Look v2“ auf Branch claude/funny-meitner-971rjq (Commit 3a5d56a) – vor der nächsten Folge holen (nur die Datei, nicht `checkout FETCH_HEAD -- stickstories_memory`).
