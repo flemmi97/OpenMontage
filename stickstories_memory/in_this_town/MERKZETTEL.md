@@ -216,3 +216,15 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
 - 19.12. Idee 2 gewählt, Nutzer: „Kein Mädchen, ein neuer Junge“ → Finn (rote Haare, blau gestreiftes Shirt, gelbe Schuhe), Nachbar Mr. Grimble (weißer Bart, Karohemd). Skript v1: `moon/moon_skript_v1.txt` (NAME = Finn). Code: phone_src/MoonTest.tsx (makeMoonBall, FINN, GRIMBLE).
 - `tree()` aus Town ist eine Tanne → Eiche selbst bauen (Stamm + Ikosaeder-Kronen, flatShading).
 - Leuchtender Mond nah an der Kamera: emissive 0.95, Halo-Opacity 0.32, PointLight 25 – mehr wird eine weiße Fläche.
+
+## Look v3 – Referenz-Analyse (19.12., TikTok vom Nutzer, Kanal neyroblox23, Krimi-Short 91 s)
+Nutzer findet Kamerafahrten/Animation/Grafik dort „so schön“ → Ziel Look v3. Nur Techniken übernehmen, keine Figuren/Story 1:1.
+Was den Look ausmacht (aus Frames analysiert):
+- **Kamera lebt immer:** jede Einstellung hat eine langsame Push-in-/Dolly-Fahrt plus leichte Handkamera-Mikrobewegung; nie statisch. Viele Low-Angle-Nahaufnahmen auf Gesichter, schnelle Push-ins auf Pointen.
+- **Whip-Pan-Übergänge:** statt harter Schnitte ~4–6 Frames schneller Schwenk mit starker Richtungs-Bewegungsunschärfe, neue Einstellung „rastet ein“. Drohnen-Flüge über die Stadt als Establishing Shot.
+- **Namensschilder:** Schild über dem Kopf an kurzer Stange („PATRICK GRAY / DETECTIVE“), schwingt leicht, gelb/blau umrandet, Untertitel-Zeile klein → ersetzt unseren Chip oben.
+- **Gesichter:** große Augen mit Glanzpunkt, kräftige Augenbrauen, Schweißtropfen, Grinsen mit Zähnen, schnelle Ausdruckswechsel.
+- **Grafik:** dichte Stadt (viele Häuser mit hell erleuchteten Fenstern, fahrende Autos, Herbstbäume orange/rot, Low-Poly-Berge), detaillierte Innenräume (Bücherregale, Teppichmuster, Kamin), Makro-Props mit starker Tiefenunschärfe.
+- **Licht/Grade:** starke Farbstimmung pro Szene (rot für Bösewicht, warmes Gold-Gegenlicht), Blaulicht-Wechsel rot/blau, schwebende Funken/Partikel, Rim-Light, viel DOF.
+- **Untertitel:** kleiner als unsere (ca. 60–70 px), gelb mit schwarzer Kontur, ein Wort, mittig ~y 1100; wirken ruhiger.
+- **Tempo:** ~14 harte Szenenwechsel in 91 s, dazwischen viele Whip-Pans; Hologramm-Rekonstruktionen (durchsichtige farbige Figuren).
