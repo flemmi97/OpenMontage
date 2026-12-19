@@ -211,3 +211,8 @@ Arbeitsteilung: **Monster-Folge (und Part 2) macht der andere Chat** – hier ni
   - Teile mit Remotion (yuvj420p, pc) und eigene ffmpeg-Teile (yuv420p, tv) NIE per `-c copy` concat mischen: Farbbereich springt, und der 2-Pass-Encode stürzt ab („Incomplete MB-tree stats“). Immer per concat-Filter mit `scale=out_range=tv,format=yuv420p` zu einem Master neu kodieren, dann 2-Pass mit eigenem `-passlogfile`.
   - Ausreißer-Scan (Einzelbild-Sprung: d(i−1,i) und d(i,i+1) > 8, d(i−1,i+1) klein) auf 64×114-Graustufen läuft in Sekunden, immer machen. Whisper large-v3 halluziniert unter Musik am Schluss gern Wörter („on the cliff“) → verdächtige Stelle ohne Musik bzw. als Ausschnitt gegenprüfen.
   - Cover: Frame 1270 (Leo springt über laufende Häuser). Frame 1990 (Kite) war schwach, Leo angeschnitten.
+
+## Moon („The moon is on a rope“, Held Finn) – in Arbeit
+- 19.12. Idee 2 gewählt, Nutzer: „Kein Mädchen, ein neuer Junge“ → Finn (rote Haare, blau gestreiftes Shirt, gelbe Schuhe), Nachbar Mr. Grimble (weißer Bart, Karohemd). Skript v1: `moon/moon_skript_v1.txt` (NAME = Finn). Code: phone_src/MoonTest.tsx (makeMoonBall, FINN, GRIMBLE).
+- `tree()` aus Town ist eine Tanne → Eiche selbst bauen (Stamm + Ikosaeder-Kronen, flatShading).
+- Leuchtender Mond nah an der Kamera: emissive 0.95, Halo-Opacity 0.32, PointLight 25 – mehr wird eine weiße Fläche.
