@@ -1,6 +1,6 @@
-The moon is on a rope – Skript v1 (Entwurf 19.12., Name der Hauptfigur offen: NAME)
+The moon is on a rope – Skript v1 (Entwurf 19.12., Held: Finn, freigegeben 19.12.)
 [0] In this town, the moon hangs on a rope. For real. Every night at sunset, old Mr. Grimble climbs the hill and pulls it up. Two hundred pulls. Then he ties the rope to the big oak tree… and the whole town can sleep.
-[1] My name is NAME. I live next door to Mr. Grimble. And tonight, he sneezed so hard… he threw out his back.
+[1] My name is Finn. I live next door to Mr. Grimble. And tonight, he sneezed so hard… he threw out his back.
 [2] So he looked at me and said: "You. Pull." Two hundred pulls. My arms were noodles at fifty. But I did it. The moon went up. Everybody cheered.
 [3] Then I tied the knot. My first knot. Ever.
 [4] At midnight… the rope snapped. The moon dropped onto the hill. Bounced once. And started rolling. Straight into town.
