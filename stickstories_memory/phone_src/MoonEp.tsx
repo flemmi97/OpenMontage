@@ -45,8 +45,9 @@ const LAKE = { x: 58, z: 24, r: 8 };
 const PATH = [[-30, -37.2], [-30, -28], [-30, -20.5], [-30, -8], [-25, 0], [-6, 0], [10, 5.5], [20, 9.5], [30, 9.5], [38, 8], [46, 2], [55.5, 1.2], [57.2, LAKE.z - LAKE.r - 2.7]].map(([x, z]) => V3(x, 0, z));
 const PL: number[] = [0]; for (let i = 1; i < PATH.length; i++) PL.push(PL[i - 1] + PATH[i].distanceTo(PATH[i - 1]));
 const PLEN = PL[PL.length - 1];
-const atS = (s: number) => { s = Math.max(0, Math.min(PLEN, s)); let i = 1; while (i < PL.length - 1 && PL[i] < s) i++; const t = (s - PL[i - 1]) / Math.max(1e-6, PL[i] - PL[i - 1]);
-  const p = PATH[i - 1].clone().lerp(PATH[i], t); p.y = gY(p.x, p.z); const d = PATH[i].clone().sub(PATH[i - 1]).normalize(); return { p, d }; };
+const rawP = (s: number) => { s = Math.max(0, Math.min(PLEN, s)); let i = 1; while (i < PL.length - 1 && PL[i] < s) i++; const t = (s - PL[i - 1]) / Math.max(1e-6, PL[i] - PL[i - 1]); return PATH[i - 1].clone().lerp(PATH[i], t); };
+// direction smoothed over ±3 units so cameras/poses don't jump at path corners
+const atS = (s: number) => { const p = rawP(s); p.y = gY(p.x, p.z); let d = rawP(s + 2.5).sub(rawP(s - 2.5)); d.y = 0; if (d.lengthSq() < 1e-6) d = PATH[1].clone().sub(PATH[0]); return { p, d: d.normalize() }; };
 const sAt = (x: number, z: number) => { let best = 0, bd = 1e9; for (let s = 0; s <= PLEN; s += 0.25) { const q = atS(s).p; const dd = (q.x - x) ** 2 + (q.z - z) ** 2; if (dd < bd) { bd = dd; best = s; } } return best; };
 const S_ST = sAt(-25, 0);
 const RM = 2.4; // rolling moon radius
@@ -141,8 +142,8 @@ const stage = (c: Ctx): St => {
   const dusk = () => { mood = SUNSET; post = { ...SPOST }; };
   const F = (p: P2) => showP(c, "finn", p), G = (p: P2) => showP(c, "grim", p);
   const M0 = X.mb; const bright = (e: number, h: number) => { (M0.ball.material as THREE.MeshStandardMaterial).emissiveIntensity = e; (M0.halo.material as THREE.SpriteMaterial).opacity = h; };
-  const moonSky = (h: number, sc = 2) => { bright(0.95, 0.32); const p = skyPos(h); M0.g.visible = true; M0.g.position.copy(p); M0.g.scale.setScalar(sc); M0.light.intensity = 0; M0.ball.rotation.set(0, 0, 0); c.rope = skyRope(p, RM * sc); return p; };
-  const moonRoll = (s: number) => { const { p, d } = atS(s); const pos = p.clone().add(V3(0, RM, 0)); bright(0.55, 0.1); M0.g.visible = true; M0.g.position.copy(pos); M0.g.scale.setScalar(1); M0.light.intensity = 22 * (1 - 0.75 * sm(PLEN - 14, PLEN - 4, s));
+  const moonSky = (h: number, sc = 2) => { bright(0.95, 0.32); const p = skyPos(h); M0.light.position.set(0, 0, 0); M0.g.visible = true; M0.g.position.copy(p); M0.g.scale.setScalar(sc); M0.light.intensity = 0; M0.ball.rotation.set(0, 0, 0); c.rope = skyRope(p, RM * sc); return p; };
+  const moonRoll = (s: number) => { const { p, d } = atS(s); const pos = p.clone().add(V3(0, RM, 0)); bright(0.55, 0.1); M0.light.position.set(0, 0, 0); M0.g.visible = true; M0.g.position.copy(pos); M0.g.scale.setScalar(1); M0.light.intensity = 22 * (1 - 0.75 * sm(PLEN - 14, PLEN - 4, s));
     const ax = V3(d.z, 0, -d.x); M0.ball.quaternion.setFromAxisAngle(ax.normalize(), s / RM); return { pos, d }; };
   // rope trailing behind the rolling moon, lying on the ground; optional holder hand at the end
   const trail = (s: number, len: number, hand?: THREE.Vector3) => { const pts: THREE.Vector3[] = []; const { pos } = moonRoll(s); pts.push(pos.clone().add(V3(0, -RM * 0.55, 0)));
@@ -208,9 +209,9 @@ const stage = (c: Ctx): St => {
     bright(0.6, 0.12); M0.g.visible = true; M0.g.position.copy(pos); M0.light.intensity = 22; c.rope = [pos.clone().add(V3(0, -RM * 0.6, 0)), V3(pos.x + 1, gY(pos.x + 1, pos.z + 2) + 0.1, pos.z + 2.5), V3(-29.4, gY(-29.4, -40.5) + 0.1, -40.5), KNOT.clone().add(V3(0.2, -0.4, 0.2))]; c.knot = 2;
     cam = C([-21, gY(-21, -26) + 3, -26], [-30, top.y + (k === "DROP" ? 3 : 1.5), -37.5], 46); foc(top, 0.0008, 0.003); }
   if (k === "ROLL") { homes(c, 0.3); const s = moonS(f); trail(s, 9);
-    const p = M0.g.position; cam = v === 0 ? C([-14, 8, -26], [p.x, p.y, p.z], 38) : C([-10, 3.4, 4.6], [p.x, p.y, p.z], 42); foc(p, 0.0012, 0.005); shake = 0.03; }
+    const p = M0.g.position; cam = v === 0 ? C([-14, 8, -26], [p.x, p.y, p.z], 38) : C([-24, 3.2, 8], [p.x, p.y, p.z], 42); foc(p, 0.0012, 0.005); shake = 0.03; }
   if (k === "PARK" || k === "SWINGS" || k === "CATS" || k === "LAUNDRY") { homes(c, 0.3); const s = moonS(f); trail(s, 9); const p = M0.g.position.clone();
-    if (k === "PARK") { cam = v === 0 ? C([p.x - 24, 4.5, p.z - 3], [p.x, 2.2, p.z], 36) : C([p.x + 19, 4.5, p.z + 9], [p.x, 2.0, p.z], 40); foc(p); }
+    if (k === "PARK") { cam = v === 0 ? C([p.x - 24, 4.5, p.z - 3], [p.x, 2.2, p.z], 36) : C([p.x + 18, 7.5, p.z + 2], [p.x, 2.0, p.z], 40); foc(p); }
     if (k === "SWINGS") { cam = C([15.4, 2.4, 22], [16, 2.0, 12], 40); foc(V3(16, 1.6, 13)); }
     if (k === "CATS") { cam = C([24.5, 2.0, 19.0], [24.5, 1.2, 13.2], 34); foc(V3(24.5, 1.2, 13.2), 0.002, 0.007); }
     if (k === "LAUNDRY") { cam = C([33.4, 2.3, 21.5], [33, 1.9, 12.5], 40); foc(V3(33, 2, 13.5)); } }
@@ -243,8 +244,8 @@ const stage = (c: Ctx): St => {
     const fa = atS(s - 7); cam = v === 0 ? C([66, 15, 3], [50, 0.5, 4.5], 44) : C([fa.p.x + fa.d.x * 4.2 + fa.d.z * 3.2, 2.3, fa.p.z + fa.d.z * 4.2 - fa.d.x * 3.2], [fa.p.x, 1.7, fa.p.z], 38); foc(v === 0 ? V3(mid.x, 1.5, mid.z) : V3(fa.p.x, 1.8, fa.p.z), 0.0008, 0.004); }
   if (k === "STOP") { homes(c, 0.8); const q = tug(PLEN, 0.4); cam = C([q.pos.x + q.d.x * 15 + 1.5, 2.0, q.pos.z + q.d.z * 15], [q.pos.x - q.d.x * 4, 1.6, q.pos.z - q.d.z * 4], 40); foc(q.pos); }
   if (k === "FACE") { homes(c, 0.8); const q = tug(PLEN, 0.2); const fp = handW(c.R.finn, 1); void fp;
-    const a = atS(PLEN - 3.7); F({ x: a.p.x, z: a.p.z, ry: Math.atan2(-a.d.x, -a.d.z), nod: -0.1, tilt: 0.12, aR: [-0.4, 0.3, -0.4], aL: [-0.4, -0.3, -0.4], expr: "grin" }); M0.light.intensity = 6; c.rope = null;
-    const cpos = V3(a.p.x - a.d.x * 3.2 + a.d.z * 0.5, 2.05, a.p.z - a.d.z * 3.2 - a.d.x * 0.5); cam = C([cpos.x, cpos.y, cpos.z], [a.p.x, 2.15, a.p.z], 36); foc(V3(a.p.x, 2.1, a.p.z)); post = { ...post, bloom: 0.8 }; }
+    const a = atS(PLEN - 3.7); F({ x: a.p.x, z: a.p.z, ry: Math.atan2(-a.d.x, -a.d.z), nod: -0.1, tilt: 0.12, aR: [-0.4, 0.3, -0.4], aL: [-0.4, -0.3, -0.4], expr: "grin" }); c.rope = null;
+    const cpos = V3(a.p.x - a.d.x * 3.2 + a.d.z * 0.5, 2.05, a.p.z - a.d.z * 3.2 - a.d.x * 0.5); cam = C([cpos.x, cpos.y, cpos.z], [a.p.x, 2.15, a.p.z], 36); M0.light.position.copy(cpos).sub(M0.g.position).add(V3(0, 0.6, 0)); M0.light.intensity = 5; foc(V3(a.p.x, 2.1, a.p.z)); post = { ...post, bloom: 0.8 }; }
   if (k === "UPHILL") { dusk(); homes(c, 0.4); const s = lerp(S_ST * 0.6, 4, ez(u)); const q = tug(s, 1); const mid = atS(s - 10).p;
     cam = v === 0 ? C([-23, 12, -7], [-30, mid.y + 1, mid.z - 2], 40) : C([q.pos.x + 4.5, q.pos.y + 0.6, q.pos.z + 3], [mid.x, mid.y + 1.6, mid.z], 40); foc(V3(mid.x, mid.y + 1.5, mid.z), 0.0008, 0.003); }
   if (k === "UP") { dusk(); homes(c, 0.5); const mp = moonSky(lerp(0.15, 1, ez(u)), 2); ["finn", "kid", "baker", "mayor", "n0", "n1", "n2", "n3"].forEach((n, i) => { const x = -29.9 + i * 0.95, z = -33 - (i % 2) * 1.3; showP(c, n, { x, z, y: onHill(x, z), ry: Math.PI + 0.2, ...cheerP(f * 0.35 + i), expr: "grin" }); });
