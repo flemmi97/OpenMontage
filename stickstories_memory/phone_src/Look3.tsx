@@ -1,5 +1,5 @@
 import React from "react";
-import { random } from "remotion";
+import { random, getInputProps } from "remotion";
 import { useThree, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -175,4 +175,30 @@ export const Cap3: React.FC<{ txt: string; t: number; col?: string; top?: number
   const sc = t < 3 ? lerp(0.85, 1.04, t / 3) : t < 6 ? lerp(1.04, 1, (t - 3) / 3) : 1;
   return (<div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", transform: `scale(${sc})` }}>
     <span style={{ fontFamily: CAPF, fontSize: txt.length > 9 ? 70 : 82, color: col, WebkitTextStroke: "10px #000000", paintOrder: "stroke fill", textShadow: "0 4px 0 rgba(0,0,0,0.45)", letterSpacing: 1.5 }}>{txt.toUpperCase()}</span></div>);
+};
+
+// ---------------------------------------------------------------- automatic staging check (runs only with inputProps {qa:true}; logs "DBG QA {...}")
+// items: things to check. main = must be fully in frame + not occluded. obst = solid objects nobody may stand in. groundY = terrain height for sink check.
+export type QAItem = { name: string; obj: THREE.Object3D; head?: THREE.Object3D; feet?: THREE.Object3D[]; main?: boolean };
+const shown = (o: THREE.Object3D | null): boolean => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+const solid = (h: THREE.Intersection) => { const o = h.object as any; if (o.isPoints || o.isSprite || o.isLine || !shown(o)) return false; const m = o.material as THREE.Material & { opacity?: number };
+  if (!m || Array.isArray(m)) return true; if (m.blending === THREE.AdditiveBlending) return false; if (m.transparent && (m.opacity ?? 1) < 0.5) return false; if ((m as any).side === THREE.BackSide) return false; return true; };
+const inside = (o: THREE.Object3D, root: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === root) return true; return false; };
+export const qaProbe = (f: number, cam: THREE.PerspectiveCamera, scene: THREE.Object3D, items: QAItem[], obst: THREE.Object3D[] = [], groundY?: (x: number, z: number) => number) => {
+  if (!(getInputProps() as any).qa) return; cam.updateMatrixWorld(); scene.updateMatrixWorld(true);
+  const out: any = { f, it: [] as any[] }; const ray = new THREE.Raycaster(); const fw = new THREE.Vector3(); cam.getWorldDirection(fw);
+  ray.set(cam.position, fw); ray.far = 0.7; const bh = ray.intersectObject(scene, true).filter(solid)[0]; if (bh) out.blocked = bh.object.name || bh.object.type;
+  const ob = obst.filter(shown).map((o) => new THREE.Box3().setFromObject(o).expandByScalar(-0.15));
+  for (const it of items) { if (!shown(it.obj)) continue; const r: any = { n: it.name };
+    const b = new THREE.Box3().setFromObject(it.obj); const c = [b.min, b.max]; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = false;
+    for (let k = 0; k < 8; k++) { const v = V3(c[k & 1].x, c[(k >> 1) & 1].y, c[(k >> 2) & 1].z).project(cam); if (v.z > 1) behind = true; x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    r.box = [x0, y0, x1, y1].map((v) => +v.toFixed(3)); if (behind) r.behind = 1;
+    if (it.head) { const hp = it.head.localToWorld(V3(0, 0.34, 0)), hv = hp.clone().project(cam); r.h = [+hv.x.toFixed(3), +hv.y.toFixed(3)];
+      const d = hp.clone().sub(cam.position), L = d.length(); ray.set(cam.position, d.normalize()); ray.far = L - 0.45; const oc = ray.intersectObject(scene, true).filter((h) => solid(h) && !inside(h.object, it.obj))[0];
+      if (oc) r.occ = (oc.object.name || oc.object.type) + "@" + oc.distance.toFixed(1); }
+    if (it.main) r.main = 1;
+    const ib = b.clone().expandByScalar(-0.1); ob.forEach((o, q) => { if (o.intersectsBox(ib)) r.hit = (r.hit ?? "") + "obst" + q + " "; });
+    if (groundY && it.feet) { const fy = Math.min(...it.feet.map((ft) => ft.getWorldPosition(V3(0, 0, 0)).y)), p = it.obj.getWorldPosition(V3(0, 0, 0)); const g = groundY(p.x, p.z); if (fy < g - 0.12) r.sink = +(g - fy).toFixed(2); if (fy > g + 0.25 && !(it as any).air) r.float = +(fy - g).toFixed(2); }
+    out.it.push(r); }
+  console.log("DBG QA " + JSON.stringify(out));
 };

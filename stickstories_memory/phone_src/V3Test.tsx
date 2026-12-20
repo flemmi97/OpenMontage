@@ -10,7 +10,7 @@ import type { Post } from "./Look2";
 import { makeRig2, pose2, poseWalker, buildNight } from "./House";
 import type { Rig2 } from "./House";
 import { FINN, GRIMBLE } from "./MoonTest";
-import { live, whip, applyCam, PostFX3, G3, face3, makeSign, poseSign, makeMotes, poseMotes, makeCar, poseCar, tree3, Cap3 } from "./Look3";
+import { qaProbe, live, whip, applyCam, PostFX3, G3, face3, makeSign, poseSign, makeMotes, poseMotes, makeCar, poseCar, tree3, Cap3 } from "./Look3";
 import type { Expr3 } from "./Look3";
 
 // v2 ↔ v3 comparison: same three shots (drone establishing, two-shot, close-up), toggled by `v3`.
@@ -73,6 +73,8 @@ const Scene: React.FC<{ f: number; v3: boolean }> = ({ f, v3 }) => {
   { const near = X.posts.map((p) => ({ p, d: p.distanceTo(c3.l) })).sort((a, b) => a.d - b.d).slice(0, 4); X.pl.forEach((l, q) => { l.position.copy(near[q].p); l.intensity = near[q].d < 40 ? 4 : 0; }); }
   (X.stars.material as THREE.PointsMaterial).opacity = 0.9; gl.toneMappingExposure = mood.exp; scene.fog = new THREE.Fog(new THREE.Color(mood.fog), 50, 320);
   applyCam(camera as THREE.PerspectiveCamera, c3, w.yaw);
+  qaProbe(f, camera as THREE.PerspectiveCamera, X.R, [{ name: "finn", obj: finn.root, head: finn.neck, feet: finn.foot, main: shot > 0 }, { name: "grim", obj: grim.root, head: grim.neck, feet: grim.foot, main: shot === 1 },
+    { name: "signF", obj: sign.g, main: true }, { name: "signG", obj: signG.g, main: true }], [...X.walkers.map((H) => H.g), ...cars.map((c) => c.g)], () => 0);
   const fd = c3.p.distanceTo(foc);
   const post = v3 ? { ...G3.night, focus: fd, maxb: shot === 0 ? 0.004 : 0.011, blur: w.blur } : { ...NPOST, focus: fd, ap: 0.0015 };
   return (<>
