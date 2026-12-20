@@ -57,3 +57,12 @@ Nutzer 20.12.: „Die Animationen an sich müssen auch besser sein und viel weni
 - Keine Durchdringung: Figuren nicht in Boden/Hügel/Häusern/anderen Figuren; Kamera nicht in Geometrie.
 - Keine Sprünge: Gelenkwinkel/Positionen ändern sich innerhalb einer Einstellung nicht ruckartig.
 - Erst wenn die Prüfung leer ist, Stills ansehen, dann rendern.
+
+## 7. Referenz 20.12. (neyroblox23, „In this town, every video you post pays you“, 42 s)
+Achtung: derselbe Kanal macht ebenfalls „In this town…“-Shorts → Format-Nähe, daher **keine** Figuren, Sets (z. B. sein Neon-Studio mit Logo), Titel oder Gags übernehmen; nur Technik.
+- **Look Tag:** sehr helle Bonbonfarben, Himmel als Verlauf rosa/lila → hellblau, Low-Poly-Berge mit Wasserturm, sattgrünes Gras, weiße Gehwege, weiche, helle Schatten, wenig Kontrast. Wirkt sauber und „teuer“.
+- **Tempo:** erste 9 s längere Einstellung, danach **Schnitt alle ~1,1–1,3 s** (27 Schnitte in 42 s) – pro Satz ein neuer Ort (Montage).
+- **Kamera:** Held läuft auf die Kamera zu, Kamera fährt rückwärts mit (frontal, leichte Untersicht); Drohnenflug über große Stadt mit Hochhaus-Skyline; schwebende Insel; Push-ins im Innenraum.
+- **3D-Grafik im Bild:** riesige 3D-Zahl („$1,000“) mit Geld-Regen, Handy in der Hand mit eigener App-Oberfläche, eingeblendete Karten mit Aufrufzahlen, Eingabezeilen-Chip (Textleiste mit Play-Knopf) über der Szene, Konfetti.
+- **Figur:** abgerundete Blockfigur, große Augen mit Glanzpunkten, keine dicken Lidstriche, Wimpern nur angedeutet, Stachelhaar modelliert; Gesten mit Handy, Arme hoch.
+- **Untertitel:** ein Wort, **hellgelb mit dunkler Kontur**, eher klein, **auf Brusthöhe der Figur** (~60–65 % Bildhöhe).

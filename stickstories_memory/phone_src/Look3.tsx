@@ -27,12 +27,13 @@ export const live = (c: Cam, st: number, su: number, seed = 1, push = 0.14, hand
   return { p, l, fov: c.fov, roll: hand * 0.006 * n1(st, seed + 5) };
 };
 // whip pan around a cut: yaw offset (radians) + screen-space blur vector. side alternates per cut.
-export const WHIP_N = 5;
+export const WHIP_N = 4;
 export const whip = (f: number, cuts: number[], strength = 1) => {
-  for (let i = 0; i < cuts.length; i++) { const c = cuts[i], t = f - c; if (t < -WHIP_N || t >= WHIP_N) continue; const sd = i % 2 ? -1 : 1;
-    const out = t < 0, x = out ? (t + WHIP_N) / WHIP_N : 1 - t / WHIP_N; const e = x * x; // ease in to the cut, ease out after
-    const yaw = sd * strength * (out ? 0.55 * e : -0.55 * e); const blur = strength * 0.11 * Math.sin(Math.PI * Math.min(1, 0.15 + 0.85 * x) ) ;
-    return { yaw, blur: [sd * blur, 0] as [number, number], on: true }; }
+  for (let i = 0; i < cuts.length; i++) { const c = cuts[i], t = f - c + 0.5; if (Math.abs(t) > WHIP_N) continue; const sd = i % 2 ? -1 : 1;
+    const x = 1 - Math.abs(t) / WHIP_N; // 0 far from the cut .. 1 at the cut
+    const yaw = (t < 0 ? 1 : -1) * sd * strength * 0.2 * x * x; // out of shot A to one side, into shot B from the other side
+    const blur = sd * strength * 0.26 * Math.pow(x, 1.6);
+    return { yaw, blur: [blur, 0] as [number, number], on: true }; }
   return { yaw: 0, blur: [0, 0] as [number, number], on: false };
 };
 export const applyCam = (cm: THREE.PerspectiveCamera, c: Cam & { roll?: number }, yaw = 0) => {
@@ -42,7 +43,7 @@ export const applyCam = (cm: THREE.PerspectiveCamera, c: Cam & { roll?: number }
 const MBlurShader = { uniforms: { tDiffuse: { value: null }, dir: { value: new THREE.Vector2() } },
   vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
   fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 dir; varying vec2 vUv;
-  void main(){ vec4 c=vec4(0.0); float w=0.0; for(int i=0;i<24;i++){ float t=float(i)/23.0-0.5; float k=1.0-abs(t); c+=texture2D(tDiffuse, vUv+dir*t)*k; w+=k; } gl_FragColor=c/w; }` };
+  void main(){ vec4 c=vec4(0.0); float w=0.0; for(int i=0;i<40;i++){ float t=float(i)/39.0-0.5; float k=1.0-abs(t); c+=texture2D(tDiffuse, vUv+dir*t)*k; w+=k; } gl_FragColor=c/w; }` };
 export type Post3 = Post & { blur?: [number, number] };
 export const PostFX3: React.FC<{ p: Post3; f: number }> = ({ p, f }) => {
   const { gl, scene, camera, size } = useThree();

@@ -60,7 +60,7 @@ const Scene: React.FC<{ f: number; v3: boolean }> = ({ f, v3 }) => {
     poseSign(sign, finn, c3.p, f, shot === 1 ? CUTS[0] + 8 : 1e9); if (shot === 1) poseSign(signG, grim, c3.p, f, CUTS[0] + 14);
     poseMotes(motes, V3(0, 0.2, -6), [18, 6, 12], f, "fm", 0.003); poseMotes(dustM, V3(-8, 0, -2), [50, 14, 30], f, "dm", 0.002);
     // cars: two lanes, looping along x
-    cars.forEach((c, i) => { const dir = i % 2 ? -1 : 1, sp = 0.32 + 0.05 * i; const x = [-16, 10, -4, 20][i] + dir * sp * (f - 30); poseCar(c, x, dir > 0 ? 1.55 : -1.55, dir > 0 ? Math.PI / 2 : -Math.PI / 2, f * sp, f); });
+    if (shot === 0) cars.forEach((c, i) => { const dir = i % 2 ? -1 : 1, sp = 0.32 + 0.05 * i; const x = [-16, 10, -4, 20][i] + dir * sp * (f - 30); poseCar(c, x, dir > 0 ? 1.55 : -1.55, dir > 0 ? Math.PI / 2 : -Math.PI / 2, f * sp, f); });
   }
   // light / mood (night)
   const mood = NIGHT; SKY.top.value.set(mood.top); SKY.hor.value.set(mood.hor); SKY.bot.value.set(mood.bot);

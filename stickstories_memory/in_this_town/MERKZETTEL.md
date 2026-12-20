@@ -249,3 +249,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Fenster in v3: lit 2.6 für alle Häuser.
 - **Nutzer 20.12.: „Keine Eyeliner bitte“** → in faceMat3 kein dicker Lidstrich, keine Wimpern-Striche; nur dünne weiche Kontur (1.6 px, rgba 60,40,50,0.55).
 - **Nutzer 20.12.: „Die Animationen an sich müssen auch besser sein und viel weniger Fehler“** → v3 umfasst auch Rig/Bewegung + automatische Fehlerprüfung VOR dem Rendern (siehe Plan unten). Fehler, die der Nutzer selbst findet, gelten als QA-Versagen.
+- **Lehre Whip-Pan 20.12.:** großer Yaw (0.55) zeigt 2–3 Frames leere Wand/Himmel → jetzt Yaw nur 0.2, Unschärfe 0.26 am Schnitt (40 Taps), ±4 Frames. Sieht sauber aus.
+- **Lehre Autos:** Kamera auf der Straße + fahrende Autos = Auto fährt durch die Kamera (graue Frames). Autos nur zeigen, wo die Kamera nicht auf der Fahrbahn steht → Prüfung „Kamera in Geometrie“ gehört in den automatischen Check.
