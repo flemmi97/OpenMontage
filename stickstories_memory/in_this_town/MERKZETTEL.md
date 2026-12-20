@@ -236,3 +236,14 @@ Was den Look ausmacht (aus Frames analysiert):
 - **Licht/Grade:** starke Farbstimmung pro Szene (rot für Bösewicht, warmes Gold-Gegenlicht), Blaulicht-Wechsel rot/blau, schwebende Funken/Partikel, Rim-Light, viel DOF.
 - **Untertitel:** kleiner als unsere (ca. 60–70 px), gelb mit schwarzer Kontur, ein Wort, mittig ~y 1100; wirken ruhiger.
 - **Tempo:** ~14 harte Szenenwechsel in 91 s, dazwischen viele Whip-Pans; Hologramm-Rekonstruktionen (durchsichtige farbige Figuren).
+
+## Look v3 – Bausteine gebaut (20.12.)
+Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V3Look“ / „V2Look“, 180 Frames).
+- `live(cam, st, su, seed, push, hand)`: Push-in (Anteil der Distanz über die Einstellung) + deterministisches Handkamera-Wackeln (max 0.06) + leichter Roll. `applyCam(cm, c, yaw)`.
+- `whip(f, cuts)`: ±5 Frames um jeden Schnitt Schwenk (Yaw ±0.55) + Richtungsunschärfe über `PostFX3` (`blur`-Vektor). Seite wechselt pro Schnitt.
+- `G3.night/warm/drama/mystery`: stärkere Grades + mehr DOF. Night: bloom 0.6 / thr 1.25 – mehr (0.85/1.05) brennt Fenster und Schild aus.
+- `faceMat3` / `face3(r, expr, f, sweat)`: große Augen mit 2 Glanzpunkten, Wimpern, dicke Brauen, Ausdrücke happy/grin/smug/angry/shocked/worried/sad/tired, Schweißtropfen. Nach `pose2` aufrufen (überschreibt Gesicht).
+- `makeSign(name, role, farbe)` + `poseSign(sign, rig, camPos, f, a, b)`: Schild an Stange über dem Kopf, zur Kamera gedreht, Pop-in + Pendeln. **Nicht in Nahaufnahmen** (unscharfe weiße Fläche füllt das Bild) – nur halbnah/Zwei-Personen-Einstellung. emissive 0.1.
+- `makeMotes/poseMotes`: schwebende Glühpartikel. `makeCar/poseCar`: Spielzeugautos mit Scheinwerfer-Kegel. `tree3`: Herbstbaum.
+- `Cap3`: Untertitel 82 px (statt 122), Kontur 10 px, Standard top 1480 (nicht 1180 – sonst liegt er auf dem Gesicht).
+- Fenster in v3: lit 2.6 für alle Häuser.
