@@ -186,7 +186,7 @@ const solid = (h: THREE.Intersection) => { const o = h.object as any; if (o.isPo
 const inside = (o: THREE.Object3D, root: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === root) return true; return false; };
 export const qaProbe = (f: number, cam: THREE.PerspectiveCamera, scene: THREE.Object3D, items: QAItem[], obst: THREE.Object3D[] = [], groundY?: (x: number, z: number) => number) => {
   if (!(getInputProps() as any).qa) return; cam.updateMatrixWorld(); scene.updateMatrixWorld(true);
-  const out: any = { f, it: [] as any[] }; const ray = new THREE.Raycaster(); const fw = new THREE.Vector3(); cam.getWorldDirection(fw);
+  const out: any = { f, it: [] as any[] }; const ray = new THREE.Raycaster(); ray.camera = cam; const fw = new THREE.Vector3(); cam.getWorldDirection(fw);
   ray.set(cam.position, fw); ray.far = 0.7; const bh = ray.intersectObject(scene, true).filter(solid)[0]; if (bh) out.blocked = bh.object.name || bh.object.type;
   const ob = obst.filter(shown).map((o) => new THREE.Box3().setFromObject(o).expandByScalar(-0.15));
   for (const it of items) { if (!shown(it.obj)) continue; const r: any = { n: it.name };

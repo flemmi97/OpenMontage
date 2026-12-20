@@ -253,3 +253,12 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Lehre Autos:** Kamera auf der Straße + fahrende Autos = Auto fährt durch die Kamera (graue Frames). Autos nur zeigen, wo die Kamera nicht auf der Fahrbahn steht → Prüfung „Kamera in Geometrie“ gehört in den automatischen Check.
 - **Nutzer 20.12.: Namensschilder sahen „komisch“ aus** – Stange lief VOR dem Schild durch die Schrift, Drähte + Ring hingen an nichts, Schilder zu groß/zu hoch, am Bildrand abgeschnitten. Neu: Stangenschild (Stange 0.035 komplett HINTER dem Schild, z −0.12), Schild 1.25 breit sitzt oben auf der Stange, Basis direkt auf dem Kopf (neck 0.72), wippt von unten. Regel: Schild muss ganz im Bild sein (Bildrand-Check).
 - **Nutzer 20.12.: keine neuen Test-Clips bauen** – Prüfungen nur über Standbilder; Nutzer vertraut, dass ich weiß, was zu tun ist (nicht nachfragen, machen).
+
+## Dino („The fence“, Held Milo) – Vorschau 20.12.
+- Skript v1 vom Nutzer freigegeben (`dino/dino_skript_v1.txt`, 307 Wörter). **Noch keine Stimme** (Nutzer: Kontingent reicht gerade nicht) → nur Vorschau-Stills `dino/dino_preview.jpg`. Code: phone_src/DinoPrev.tsx (Composition „DinoPrev“, Frame = Szene 0–3).
+- Eigene Dinos: makeTRex/makeRaptor (runde Spielzeugform). Augen MÜSSEN nach vorn schauen (Iris vorn, nicht seitlich – sonst Frosch-Look), Augen tief + vorn am Kopf, Brauen direkt auf den Augen. Maul innen dunkelrot, sonst flache rote Fläche.
+- Tag-Look: Bloom 0.35 / thr 1.6 (sonst brennen Ball, Schild, weiße Augen aus). Bei Weiß-Augen in Drama/Mystery thr 1.5.
+- Stills: nie mitten im Blinzeln → `faceMat3(iris, expr, false, sweat)` direkt setzen.
+- Automatische Prüfung (`tools/qa_probe.mjs` + `tools/qa_check.py probe.jsonl cuts.csv`) hat echte Fehler gefunden: Raptor-Kopf außerhalb des Bildes, Raptor-Kopf hinter Milo bzw. hinter anderem Raptor, Ball unten angeschnitten. Alles, was wichtig ist (Ball, Schild), als `main`-Item mitprüfen.
+- Hochformat: bei ~6 Einheiten Bildbreite in 15 m Abstand passen 3 Raptoren + Milo nur mit mehr Kamera-Abstand (fov 44).
+- Nächste Schritte, wenn Kontingent da ist: F1-TTS (freigegeben), Wörter-Timing, volle Folge in Look v3 mit Kamerafahrten/Whip-Pans, Prüfung über alle Frames, dann Render.
