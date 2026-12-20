@@ -86,9 +86,7 @@ export const faceMat3 = (iris: string, e: Expr3, blink = false, sweat = false) =
         g.fillStyle = "#FFFFFF"; g.beginPath(); g.ellipse(ix - 8, iy - 11, 8, 9, -0.4, 0, 7); g.fill(); g.beginPath(); g.arc(ix + 7, iy + 9, 3.6, 0, 7); g.fill();
         if (lid) { g.fillStyle = "#00000000"; g.globalCompositeOperation = "destination-out"; const ly = cy - ry + 2 * ry * Math.abs(lid); g.beginPath(); g.moveTo(cx - rx - 2, cy - ry - 4);
           g.lineTo(cx + rx + 2, cy - ry - 4); g.lineTo(cx + rx + 2, lid < 0 ? ly + dir * 10 : ly); g.lineTo(cx - rx - 2, lid < 0 ? ly - dir * 10 : ly); g.closePath(); g.fill(); g.globalCompositeOperation = "source-over"; }
-        g.restore(); g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.ellipse(cx, cy, rx + 0.5, ry + 0.5, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
-        g.lineWidth = 2.2; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.stroke();
-        g.lineWidth = 4; g.beginPath(); g.moveTo(cx + dir * -rx * 0.95, cy - ry * 0.45); g.lineTo(cx + dir * -(rx + 7), cy - ry * 0.75); g.stroke(); }
+        g.restore(); g.strokeStyle = "rgba(60,40,50,0.55)"; g.lineWidth = 1.6; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.stroke(); }
       else { g.lineWidth = 6.5; g.beginPath(); g.arc(cx, 112, 20, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); } };
     eye(78, 1); eye(178, -1);
     const B: Record<Expr3, number[][]> = { happy: [[56, 80, 104, 74, 12], [200, 80, 152, 74, 12]], grin: [[54, 78, 104, 78, 13], [202, 68, 152, 80, 13]], smug: [[56, 84, 104, 84, 12], [200, 66, 152, 76, 12]],

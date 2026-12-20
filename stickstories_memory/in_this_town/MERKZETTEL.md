@@ -247,3 +247,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - `makeMotes/poseMotes`: schwebende Glühpartikel. `makeCar/poseCar`: Spielzeugautos mit Scheinwerfer-Kegel. `tree3`: Herbstbaum.
 - `Cap3`: Untertitel 82 px (statt 122), Kontur 10 px, Standard top 1480 (nicht 1180 – sonst liegt er auf dem Gesicht).
 - Fenster in v3: lit 2.6 für alle Häuser.
+- **Nutzer 20.12.: „Keine Eyeliner bitte“** → in faceMat3 kein dicker Lidstrich, keine Wimpern-Striche; nur dünne weiche Kontur (1.6 px, rgba 60,40,50,0.55).
+- **Nutzer 20.12.: „Die Animationen an sich müssen auch besser sein und viel weniger Fehler“** → v3 umfasst auch Rig/Bewegung + automatische Fehlerprüfung VOR dem Rendern (siehe Plan unten). Fehler, die der Nutzer selbst findet, gelten als QA-Versagen.
