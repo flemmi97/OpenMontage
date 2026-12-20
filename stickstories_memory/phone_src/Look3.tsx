@@ -122,20 +122,18 @@ export const makeSign = (name: string, role: string, acc = "#FFD23A") => {
     x.fillStyle = "#15131C"; rr(6, 6, W - 12, H - 12, r); x.fill(); x.fillStyle = acc; rr(22, 22, W - 44, H - 44, r - 14); x.fill(); x.fillStyle = "#FFFFFF"; rr(40, 40, W - 80, H - 80, r - 24); x.fill();
     x.fillStyle = "#15131C"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `400 ${name.length > 9 ? 120 : 150}px ${CAPF}`; x.fillText(name.toUpperCase(), W / 2, role ? 150 : H / 2 + 6);
     if (role) { x.fillStyle = shade(acc, -0.25); x.font = `400 72px ${CAPF}`; x.fillText(role.toUpperCase(), W / 2, 262); } });
-  t.anisotropy = 8; const bw = 1.7, bh = (bw * H) / W;
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, emissive: new THREE.Color("#FFFFFF"), emissiveMap: t, emissiveIntensity: 0.1, side: THREE.DoubleSide, transparent: true }));
-  board.add(pl); pl.position.y = -bh / 2 - 0.02;
-  const back = new THREE.Mesh(rb(bw * 0.98, bh * 0.98, 0.05, 0.02), M("#15131C", 0.6)); back.position.set(0, -bh / 2 - 0.02, -0.035); board.add(back);
-  [-0.5, 0.5].forEach((sx) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.32, 6), M("#2A2A30", 0.5)); s.position.set(sx * bw * 0.7, 0.14, 0); s.rotation.z = -sx * 0.5; board.add(s); });
-  const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.0, 8), M("#8A5A34", 0.7)); stick.position.y = -0.5; g.add(stick);
-  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.015, 6, 12), M("#2A2A30", 0.4)); hook.position.y = 0.3; board.add(hook);
+  t.anisotropy = 8; const bw = 1.25, bh = (bw * H) / W, base = 0.42; // board sits on top of a short post (post fully behind the board)
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, emissive: new THREE.Color("#FFFFFF"), emissiveMap: t, emissiveIntensity: 0.1, transparent: true }));
+  pl.position.set(0, base + bh / 2, 0.001); board.add(pl);
+  const back = new THREE.Mesh(rb(bw * 0.985, bh * 0.985, 0.07, 0.03), M("#15131C", 0.6)); back.position.set(0, base + bh / 2, -0.04); board.add(back);
+  const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, base + bh * 0.5, 8), M("#8A5A34", 0.7)); stick.position.set(0, (base + bh * 0.5) / 2, -0.12); board.add(stick);
   return { g, board } as Sign;
 };
 // place sign over the rig's head, face the camera (yaw only), pop in at frame a, pendulum swing
 export const poseSign = (s: Sign, r: Rig2, cam: THREE.Vector3, f: number, a: number, b = 1e9) => {
-  const t = f - a; s.g.visible = t >= 0 && f < b; if (!s.g.visible) return; const top = r.neck.localToWorld(V3(0, 0.66, 0)); s.g.position.copy(top).add(V3(0, 0.95, 0));
-  s.g.rotation.set(0, Math.atan2(cam.x - top.x, cam.z - top.z), 0); const pop = t < 6 ? lerp(0.2, 1.12, t / 6) : t < 10 ? lerp(1.12, 1, (t - 6) / 4) : 1; const ko = 1 - sm(b - 5, b, f);
-  s.g.scale.setScalar(pop * ko); s.board.rotation.z = 0.22 * Math.exp(-t / 22) * Math.sin(t * 0.32) + 0.035 * Math.sin(f * 0.09); s.board.position.y = 0.3 * 0; };
+  const t = f - a; s.g.visible = t >= 0 && f < b; if (!s.g.visible) return; const top = r.neck.localToWorld(V3(0, 0.72, 0)); s.g.position.copy(top);
+  s.g.rotation.set(0, Math.atan2(cam.x - top.x, cam.z - top.z), 0); const pop = t < 6 ? lerp(0.2, 1.1, t / 6) : t < 10 ? lerp(1.1, 1, (t - 6) / 4) : 1; const ko = 1 - sm(b - 5, b, f);
+  s.g.scale.setScalar(pop * ko); s.board.rotation.z = 0.12 * Math.exp(-t / 18) * Math.sin(t * 0.35) + 0.025 * Math.sin(f * 0.08); };
 
 // ---------------------------------------------------------------- floating particles (fireflies / dust / sparks)
 export const makeMotes = (n: number, col = "#FFE6A8", size = 0.12) => { const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
