@@ -41,3 +41,19 @@ Download: `yt-dlp` geht, Hosts `vm.tiktok.com`, `www.tiktok.com`, `v16-/v19-weba
 5. Idle überall: Atmen + Gewichtsverlagerung + Kopfneigen (haben wir teils – verstärken).
 6. Kamera: mehr extreme Nahaufnahmen + Untersicht, Speed-Streaks, DOF aus Look v2.
 7. Vorher Vergleichs-Stills (alt vs. neu) dem Nutzer zeigen.
+
+## 6. Look/Anim v3 = ALLE Nutzer-Referenzen zusammen (Nutzer 20.12.: „Orientiere dich daran“)
+Quellen: negu.story (3×), profskellyy (Huss-Rennen), fruiiityvids (Frage-Stadt, `TOWN_LEARNINGS.md`), Zay (@zaylento.yt), neyroblox23 (Krimi-Short, MERKZETTEL „Look v3“).
+Nutzer 20.12.: „Die Animationen an sich müssen auch besser sein und viel weniger Fehler“.
+**Bewegung (Rig v3):**
+- Antizipation vor jeder großen Aktion (ausholen 4–6 Frames), Überschwingen + Einfedern danach; Posen nie linear interpoliert, immer mit Ease + Overshoot.
+- Kopf führt (Kopf dreht 3–5 Frames vor dem Körper), Augen wandern/blinzeln, Figuren schauen sich an.
+- Füße kleben am Boden (kein Rutschen beim Drehen/Stehen), Gewicht verlagern, Atmen.
+- Mund bewegt sich, wenn die Figur spricht (Mundformen im Takt der Stimme).
+- Viele Posen-Typen: sitzen, knien, zusammensacken, abstützen, Fäuste pumpen, auf die Kamera zu rennen.
+- Haare/Kleidung schwingen nach.
+**Weniger Fehler (automatische Prüfung VOR dem Rendern, pro Einstellung):**
+- Figur im Bild und nicht vom Rand abgeschnitten (Kopf ganz sichtbar), Hauptfigur nicht verdeckt (Strahl Kamera→Kopf).
+- Keine Durchdringung: Figuren nicht in Boden/Hügel/Häusern/anderen Figuren; Kamera nicht in Geometrie.
+- Keine Sprünge: Gelenkwinkel/Positionen ändern sich innerhalb einer Einstellung nicht ruckartig.
+- Erst wenn die Prüfung leer ist, Stills ansehen, dann rendern.
