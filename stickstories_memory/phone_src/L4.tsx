@@ -663,9 +663,9 @@ export const L4Ep: React.FC<{ still?: number; cover?: boolean; noTag?: boolean }
     {dreamO > 0 ? <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, rgba(255,255,255,0) 40%, rgba(255,210,240,1) 100%)", opacity: dreamO * 4 }} /> : null}
     {!cover ? BURSTS.map((b, i) => <Burst key={i} f={f} {...b} />) : null}
     {ok && !cover ? <Word f={f} /> : null}
-    {cover && !noTag ? <Burst f={f} a={f - 10} txt="PIZZA PARTY?" x={540} y={300} rot={-6} col="#FFE14D" bg="#FF4FD8" s={1.3} /> : null}
+    {cover && !noTag ? <div style={{ position: "absolute", left: 0, right: 0, top: 1440, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 158, whiteSpace: "nowrap", color: "#FFE14D", WebkitTextStroke: "26px #121018", paintOrder: "stroke fill", textShadow: "0 10px 0 #FF4FD8" }}>PIZZA PARTY?</div> : null}
     {f >= 2984 ? <AbsoluteFill style={{ background: "#000", opacity: endO }} /> : null}
   </AbsoluteFill>);
 };
 export const L4: React.FC = () => <L4Ep />;
-export const L4Cover: React.FC<{ fr?: number; noTag?: boolean }> = ({ fr, noTag }) => <L4Ep still={fr ?? 2880} cover noTag={noTag} />;
+export const L4Cover: React.FC<{ fr?: number; noTag?: boolean }> = ({ fr, noTag }) => <L4Ep still={fr ?? 2868} cover noTag={noTag} />;

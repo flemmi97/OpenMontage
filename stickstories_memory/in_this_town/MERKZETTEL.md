@@ -239,3 +239,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Pointe muss im Bild sein: beim Winken die Hand, beim Klopfen die ganze Figur, bei „ten e's“ alle zehn e.
   - Nachbar-Objekte (Bäume, Schilder) verdecken Kommentarschilder: vor jeder Schild-Einstellung prüfen, sonst ausblenden.
   - qa_probe-Treffer „hit obst“ am eigenen Haus/Balkon sind meist gewollt; „head out“, „occ“ und „float“ ernst nehmen.
+  - **Untertitel-Timing:** `words.py` setzt das erste Wort nach einer Satzpause an den Anfang der Pause. In Likes 4 erscheinen einige Untertitel (und Schnitte) dadurch bis ca. 0,4 s vor dem Wort (gemessen an Every, A, Scott, So, Fairs, Frankie). Nächste Folge: Wortstart per Lautstärke auf den echten Einsatz schieben, BEVOR Schnitte daran gebaut werden.
+  - **Cover:** Text nie über Kopf/Hut legen; Text unten (ca. y 1440-1640) auf freier Fläche, Bild vor Lieferung in voller Größe ansehen.
+  - Render dauerte ca. 1,5 h für 3010 Bilder: Rahmung vorher komplett an Stills (Anfang UND Ende jeder Einstellung) klären.
