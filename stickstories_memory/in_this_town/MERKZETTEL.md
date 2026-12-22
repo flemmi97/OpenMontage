@@ -255,6 +255,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Nutzer 20.12.: keine neuen Test-Clips bauen** – Prüfungen nur über Standbilder; Nutzer vertraut, dass ich weiß, was zu tun ist (nicht nachfragen, machen).
 
 ## Dino („The fence“, Held Milo) – GELIEFERT 22.12.
+- **Nutzer 22.12. nach Lieferung: „viele Fehler“ → Look v4 + Animation v4 nötig.** Eigene Nachprüfung bestätigt:
+  - Langhals im Nebel (JUNGLE, ~Frame 150): nur Röhre + Klotz, keine Augen, keine Beine.
+  - Liane: Blätter sind flache grüne Rechtecke, die neben der Liane schweben (VINE/JUMP 1890–1920).
+  - Fetch-Szenen: Rex wirkt wie Klötze ohne Gelenke, Ball klebt unter dem Kiefer, Milo am Bildrand angeschnitten.
+  - Bewegungen unnatürlich: starre Glieder drehen nur an einem Punkt, keine Biegung, kein Gewicht.
+- **Nutzer-Regel ab 22.12.: ALLE Figuren mit funktionierenden 3D-Skeletten** (SkinnedMesh + Bones: Hüfte→Wirbel→Hals→Kopf, Schulter→Ellbogen→Hand→Finger, Hüfte→Knie→Knöchel→Fuß, Schwanzkette). Auch Hintergrundfiguren: immer Augen + Gliedmaßen.
+- QA-Lehre: Ausreißer-Scan + „sieht ok aus“ reicht nicht. Jede Einstellung gegen Checkliste prüfen: Hat jede Figur Augen/Gliedmaßen? Schweben Teile lose? Ist die Hauptfigur ganz im Bild? Wirkt die Bewegung natürlich?
 - Skript v1 vom Nutzer freigegeben (`dino/dino_skript_v1.txt`, 307 Wörter). **Noch keine Stimme** (Nutzer: Kontingent reicht gerade nicht) → nur Vorschau-Stills `dino/dino_preview.jpg`. Code: phone_src/DinoPrev.tsx (Composition „DinoPrev“, Frame = Szene 0–3).
 - **Nutzer 22.12.: „Der Dino hat keine Hände“** → Arme waren nur Klötze im Bauch. Jetzt `dinoArm()` (Oberarm, Unterarm, Hand, Finger + Krallen; T-Rex 2 Finger, Raptor 3). Bei JEDER Kreatur mit Armen Hände sichtbar bauen und in Stills prüfen.
 - Folge „The fence“ läuft (22.12.): F1-TTS fertig (18 Absätze, alle Whisper-large-v3-Ähnlichkeit 1.00, 1603 Zeichen, vo.wav 92,3 s, `dino/audio_f1/`), DinoWords.ts, DinoEp.tsx (51 Einstellungen). Erste Still-Runde: Farne/Bäume vor/in der Kamera, Rex in Fetch-Szenen zu nah, Lauf-Positionen nicht synchron zu den Einstellungen → wird behoben (automatisches Freiräumen der Vegetation pro Einstellung, Wegstrecke aus Wortzeiten).
