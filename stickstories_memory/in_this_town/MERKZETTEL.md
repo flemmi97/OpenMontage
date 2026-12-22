@@ -261,6 +261,12 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Fetch-Szenen: Rex wirkt wie Klötze ohne Gelenke, Ball klebt unter dem Kiefer, Milo am Bildrand angeschnitten.
   - Bewegungen unnatürlich: starre Glieder drehen nur an einem Punkt, keine Biegung, kein Gewicht.
 - **Nutzer-Regel ab 22.12.: ALLE Figuren mit funktionierenden 3D-Skeletten** (SkinnedMesh + Bones: Hüfte→Wirbel→Hals→Kopf, Schulter→Ellbogen→Hand→Finger, Hüfte→Knie→Knöchel→Fuß, Schwanzkette). Auch Hintergrundfiguren: immer Augen + Gliedmaßen.
+- **Look/Animation v4 (22.12., `phone_src/Skel4.tsx`):**
+  - `skinTube(root, nodes, mat, opt)`: durchgehende SkinnedMesh entlang einer Gelenkkette (Catmull-Rom-Pfad, Superellipsen-Querschnitt `sq` 2=rund…5=kastig, runde Kappen, weiche Gewichte an Gelenken `blend`, Materialbänder `bands`, Vertexfarben für Bauch/Rücken `color`). Jedes Object3D taugt als Knochen (Skeleton liest nur matrixWorld) → bestehende Group-Rigs bleiben, Hülle verformt sich.
+  - `makeRig4(L)`: Rig v2 (Kopf/Torso/Hände/Schuhe) + gehäutete Arme/Beine → Ellbogen/Knie biegen weich; API = Rig2, `pose2` unverändert.
+  - `makeTRex4/makeRaptor4/makeLongneck4`: Körper = EIN Schlauch Schwanzspitze→Hüfte→Brust→Hals→Kopf, Beine Hüfte→Knie→Knöchel→Zehe, Arme mit Hand + Fingern, Augen immer. `poseDino4` mit Bein-IK (Fuß steht im Stand fest, Schwung mit Anheben + Zehe runter), Kopf stabilisiert, Hals-Biegung verteilt, Schwanz mit Nachschwingen. Schrittweite `stride` = halbe Zykluslänge → Phase aus Weg.
+  - Kopf-Anker: `head.localToWorld(...)`, nicht `neck.children[1]`.
+  - Hintergrund-Kreaturen: als `main` in die Freiräum-Ziele, sonst steht ein Baum davor.
 - QA-Lehre: Ausreißer-Scan + „sieht ok aus“ reicht nicht. Jede Einstellung gegen Checkliste prüfen: Hat jede Figur Augen/Gliedmaßen? Schweben Teile lose? Ist die Hauptfigur ganz im Bild? Wirkt die Bewegung natürlich?
 - Skript v1 vom Nutzer freigegeben (`dino/dino_skript_v1.txt`, 307 Wörter). **Noch keine Stimme** (Nutzer: Kontingent reicht gerade nicht) → nur Vorschau-Stills `dino/dino_preview.jpg`. Code: phone_src/DinoPrev.tsx (Composition „DinoPrev“, Frame = Szene 0–3).
 - **Nutzer 22.12.: „Der Dino hat keine Hände“** → Arme waren nur Klötze im Bauch. Jetzt `dinoArm()` (Oberarm, Unterarm, Hand, Finger + Krallen; T-Rex 2 Finger, Raptor 3). Bei JEDER Kreatur mit Armen Hände sichtbar bauen und in Stills prüfen.
