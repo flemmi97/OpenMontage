@@ -285,3 +285,15 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Automatische Prüfung (`tools/qa_probe.mjs` + `tools/qa_check.py probe.jsonl cuts.csv`) hat echte Fehler gefunden: Raptor-Kopf außerhalb des Bildes, Raptor-Kopf hinter Milo bzw. hinter anderem Raptor, Ball unten angeschnitten. Alles, was wichtig ist (Ball, Schild), als `main`-Item mitprüfen.
 - Hochformat: bei ~6 Einheiten Bildbreite in 15 m Abstand passen 3 Raptoren + Milo nur mit mehr Kamera-Abstand (fov 44).
 - Nächste Schritte, wenn Kontingent da ist: F1-TTS (freigegeben), Wörter-Timing, volle Folge in Look v3 mit Kamerafahrten/Whip-Pans, Prüfung über alle Frames, dann Render.
+
+## Knock („Don't open after 9 PM“, Held Theo, Hund Biscuit) – fertig 22.12.
+
+- **Render 4× schneller:** `tools/render_chunks.sh` – einmal bundeln, dann 4 Frame-Bereiche als eigene Prozesse mit `--concurrency=1`. Ein einzelner Render hängt mit swangle am einen GPU-Prozess (1 Kern): 2 h statt ca. 30 min. Danach `ffmpeg -f concat -c copy`.
+- **Patch-Skripte prüfen:** Ein Ersetzungs-Skript brach still ab, die Kamera-Korrekturen fehlten in der nächsten Bildrunde. Nach jedem Skript: Datei wirklich geändert? Ausgabe ohne Traceback? Suchmuster für `cam:` nicht bis `))` laufen lassen.
+- **Hinweis „kein Schatten“:** castShadow der Figur aus; in den Schatten-Einstellungen Umgebungslicht senken (hemi 0,3 / fill 0,35), sonst sieht man die Schatten der anderen kaum. Zimmerlicht höher und näher (Lampe: y 5,6, Decke aus), sonst fällt der Schatten aus dem Bild.
+- **Posen nie per `u > x ?` umschalten**, wenn die Kamera gleich bleibt: Arme/Drehung springen. `mixA(a, b, ease(sm(..)))` nehmen, auch über den Wechsel zweier Beats mit gleicher Kamera.
+- **Gesichter:** nur ähnliche Ausdrücke abwechseln (sad/worried). angry/worried im 5-Frame-Takt flackert.
+- **Reihenfolge der Handlung:** erst Tür zu, dann klopfen.
+- **Schnittbild-Einstellungen (`cut()`):** Nachbarhaus, Bäume, Laterne, Busch und Pfütze ausblenden, sonst stehen sie vor der Kamera.
+- **Hund:** Skelett mit IK-Beinen in KnockSet.tsx (`makeDog4`/`poseDog4`); Marke am Halsband befestigen (y 0,15 / z 0,25), sonst schwebt sie.
+- **Tipps aus dem Nachbar-Chat (funny-meitner):** Untertitel liegen bei ca. 1480 px, Schilder darüber enden lassen; Namensschild mindestens 0,8 s ab Schnitt; Wortstart auf den echten Lautbeginn legen.
