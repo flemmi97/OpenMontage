@@ -203,7 +203,7 @@ const stage = (c: Cast, f: number): S => {
       const rx = rexX(f); rexP(rx, CZ, Math.PI / 2, { walk: RPH(rx), A: 1 }); st = { ...st, cam: C([LOGX + 4.5, 2.2, CZ + 11], [LOGX, 2.8, CZ], 42), push: 0.05, mood: DANG, main: ["milo"] }; break; }
     case "RIVER": { const mx = milX(f); const on = sm(RIVX - 2.6, RIVX - 2, mx) * (1 - sm(RIVX + 2, RIVX + 2.6, mx)); const hop = Math.abs(Math.sin((mx - RIVX + 2.4) * 1.95)) * 0.9 * on;
       M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 0.8, 1), y: 0.45 * on + hop, ground: on < 0.01, aR: [-2.2, 1.0, -0.3], aL: [0.2, -0.25, -1.4] }, "worried", true); ballHand(0);
-      st = { ...st, cam: C([RIVX + 4, 1.9, CZ + 8.5], [RIVX, 1.8, CZ], 44), push: 0.08, mood: DANG, main: ["milo"], air: on > 0.01 }; break; }
+      st = { ...st, cam: C([mx + 3.2, 1.9, CZ + 8.5], [mx - 0.4, 1.9, CZ], 44), push: 0.08, mood: DANG, main: ["milo"], air: on > 0.01 }; break; }
     case "BEHIND": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 1, 1) }, "shocked", true); ballHand(0); const rx = rexX(f); rexP(rx, CZ, Math.PI / 2, { walk: RPH(rx), A: 1, jaw: 0.45, neck: 0.2 });
       st = { ...st, cam: C([mx + 14, 4.5, CZ + 9], [mx - 6, 5.5, CZ], 46), push: 0.04, mood: DANG, main: ["milo", "rex"], speed: 0.3 }; break; }
     case "STEP": { const rx = rexX(f), ph = RPH(rx); rexP(rx, CZ, Math.PI / 2, { walk: ph, A: 1 }); const down = Math.abs(Math.sin(ph)) > 0.97; const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 1, 1) }, "shocked", true); ballHand(0);

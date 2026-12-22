@@ -254,7 +254,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Nutzer 20.12.: Namensschilder sahen „komisch“ aus** – Stange lief VOR dem Schild durch die Schrift, Drähte + Ring hingen an nichts, Schilder zu groß/zu hoch, am Bildrand abgeschnitten. Neu: Stangenschild (Stange 0.035 komplett HINTER dem Schild, z −0.12), Schild 1.25 breit sitzt oben auf der Stange, Basis direkt auf dem Kopf (neck 0.72), wippt von unten. Regel: Schild muss ganz im Bild sein (Bildrand-Check).
 - **Nutzer 20.12.: keine neuen Test-Clips bauen** – Prüfungen nur über Standbilder; Nutzer vertraut, dass ich weiß, was zu tun ist (nicht nachfragen, machen).
 
-## Dino („The fence“, Held Milo) – Vorschau 20.12.
+## Dino („The fence“, Held Milo) – GELIEFERT 22.12.
 - Skript v1 vom Nutzer freigegeben (`dino/dino_skript_v1.txt`, 307 Wörter). **Noch keine Stimme** (Nutzer: Kontingent reicht gerade nicht) → nur Vorschau-Stills `dino/dino_preview.jpg`. Code: phone_src/DinoPrev.tsx (Composition „DinoPrev“, Frame = Szene 0–3).
 - **Nutzer 22.12.: „Der Dino hat keine Hände“** → Arme waren nur Klötze im Bauch. Jetzt `dinoArm()` (Oberarm, Unterarm, Hand, Finger + Krallen; T-Rex 2 Finger, Raptor 3). Bei JEDER Kreatur mit Armen Hände sichtbar bauen und in Stills prüfen.
 - Folge „The fence“ läuft (22.12.): F1-TTS fertig (18 Absätze, alle Whisper-large-v3-Ähnlichkeit 1.00, 1603 Zeichen, vo.wav 92,3 s, `dino/audio_f1/`), DinoWords.ts, DinoEp.tsx (51 Einstellungen). Erste Still-Runde: Farne/Bäume vor/in der Kamera, Rex in Fetch-Szenen zu nah, Lauf-Positionen nicht synchron zu den Einstellungen → wird behoben (automatisches Freiräumen der Vegetation pro Einstellung, Wegstrecke aus Wortzeiten).
@@ -264,6 +264,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Riesen-Figuren (Rex ~13 m): Über-die-Schulter hinter dem Kind mit ≥ 20 m Abstand zu Rex; Kind ≥ 15 m vor Rex stellen, sonst füllt Rumpf/Kopf das Bild.
   - Ball in erhobener Hand verdeckt das Gesicht → unter den Arm klemmen.
   - Große Figuren laufen nicht durch Requisiten: Kollisionen in qa_check („steckt in obstN“) ernst nehmen (hier: Rex kickt den Stamm weg).
+  - Kamera bei Lauf-Einstellungen an der Figur mitführen (Ziel = milX(f)), nicht fest auf Requisite: sonst läuft das Kind aus dem Bild und die halbe Einstellung ist leer (Fluss-Szene, im Kontaktbogen gefunden). Einzelne Einstellung nachrendern (`--frames=a-b`) und per ffmpeg-trim/concat ins fertige Video einsetzen, statt alles neu zu rendern.
   - Schnellere QA: `tools/qa_probe2.mjs` (renderFrames, everyNthFrame) statt Einzel-Stills; ~0,5 Frames/s.
 - Eigene Dinos: makeTRex/makeRaptor (runde Spielzeugform). Augen MÜSSEN nach vorn schauen (Iris vorn, nicht seitlich – sonst Frosch-Look), Augen tief + vorn am Kopf, Brauen direkt auf den Augen. Maul innen dunkelrot, sonst flache rote Fläche.
 - Tag-Look: Bloom 0.35 / thr 1.6 (sonst brennen Ball, Schild, weiße Augen aus). Bei Weiß-Augen in Drama/Mystery thr 1.5.
