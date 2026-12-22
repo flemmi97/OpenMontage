@@ -1,0 +1,58 @@
+HOUSES MADE OF LIKES 4 – YOUTUBE-VERSION – "His name is Gray" – Skript v1 (WARTET AUF FREIGABE)
+(Follow-up zu Likes 3 auf YouTube, Erzähler: Max – Stimme F1, speed 1.05, LOOK V3)
+
+[HOOK]
+In this town, every follower gets a house. The more likes your comment gets, the bigger your house.
+Last time, the shy guy from the empty lot had no name.
+So I asked you.
+And it got complicated.
+
+[NAME]
+Verity got one like. Grag got one like.
+Mike got two.
+Then Cedric got three.
+Huss Huss Grey got three.
+And Gray… also got three.
+A tie. The whole town held its breath.
+But wait. Grey… and Gray?
+That's the same name!
+Three plus three. Six likes.
+His mailbox lit up. G. R. A. Y.
+He read it. He looked at his grey house. He looked at his grey hands.
+And for the first time ever… Gray laughed.
+
+[PIA]
+But what about Cedric?
+Pia had written: "I am Cedric."
+And then she wrote: "Mee."
+Two comments. Three likes each.
+So the town built two houses. One for Pia. One for Cedric.
+Cedric always waves from the left window. Pia always waves from the right one.
+But nobody has ever seen them at the same time.
+
+[FRED]
+And then came Fred.
+Fred wrote: "Can I have a house that is on the water?"
+Easy. One lake. One tiny house. One duck.
+We named the duck Grag.
+But Fred also wrote: "Guys, don't make my house so big!"
+And that's when I understood.
+Every like makes the house bigger. And every like makes it heavier.
+Fred has two likes.
+The water is already at the door.
+
+[ENDE]
+Gray moved in across the lake. He finally has a name, and a neighbor.
+Every night, he checks if Fred is still floating.
+So please. Whatever you do…
+do not like Fred's comment.
+But write your own. Maybe your house is next.
+
+---
+Echte YouTube-Kommentare (Stand Screenshot 22.12., Likes 3): "Mike" 2, "HUSS HUSS GREY" 3, "Verity" 1, "Iam Cedric" (PiaRavonu) 3, "Grag" 1, FredPlayz "Hello can it be me and also can i have a house that is on the water / GUYS DONT MAKE MY HOUSE SO BIG" 2, "Mee" (PiaRavonu) 3, "Gray is the name" 3 (Herz von uns).
+
+Hinweise:
+- Schilder: nur Anzeigenamen "Pia" und "Fred" + Text + Zähler. Keine Profilbilder. Handles der Namensvorschläge nicht zeigen.
+- TikTok = Scott, YouTube = Gray: Fassungen nicht auf der jeweils anderen Plattform posten.
+- Aus L4.tsx wiederverwendbar: Stadt, Hook, Abstimmungstafel, Briefkasten, graue Figur. Neu: Doppelhaus-Gag, See, schwimmendes Haus, Ente, Ende.
+- Untertitel-Timing vor dem Schneiden per Lautstärke korrigieren (siehe Merkzettel).
