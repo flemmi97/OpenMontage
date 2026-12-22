@@ -231,3 +231,11 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 
 
 - 22.12. funny-meitner: **Look v3 übernommen** (Look2/Look3/House/MoonTest/V3Test + qa_probe.mjs aus blissful-cerf, Compositions V3Look/V2Look in Root). Test-Stills ok. **Ab der nächsten Folge Look v3 statt LookTest (v2) als Standard**, inkl. qaProbe vor dem Render. Hinweis: Whip-Pan-Frames sind absichtlich unscharf → Framecheck-Flag „flach/Unschärfe“ an Schnitten ist dort gewollt.
+
+- 22.12. funny-meitner, **Lehren Likes 4 (Look v3)**:
+  - **`--public-dir` ist `/home/user/OpenMontage/projects/phone/public`** (NICHT `remotion-composer/projects/phone/public`, den Ordner gibt es nicht). Falscher Pfad = Schriften fehlen, Render läuft trotzdem durch und alle Schilder/Untertitel sind in Arial. `useFredoka` verschluckt den Fehler. Neu: `useFonts4` in L4.tsx bricht den Render ab, wenn die Schrift fehlt → für alle neuen Folgen nehmen.
+  - Stills (qa_frames.mjs) und Voll-Render nutzen getrennte Pfade: Stills ok heißt nicht Render ok. Nach ca. 100 Frames ein Bild aus dem Voll-Render prüfen.
+  - `live()` schiebt die Kamera um 14 % der Distanz vor: Rahmung immer am ENDE der Einstellung prüfen (Schilder, Tafeln und Köpfe liefen sonst aus dem Bild).
+  - Pointe muss im Bild sein: beim Winken die Hand, beim Klopfen die ganze Figur, bei „ten e's“ alle zehn e.
+  - Nachbar-Objekte (Bäume, Schilder) verdecken Kommentarschilder: vor jeder Schild-Einstellung prüfen, sonst ausblenden.
+  - qa_probe-Treffer „hit obst“ am eigenen Haus/Balkon sind meist gewollt; „head out“, „occ“ und „float“ ernst nehmen.

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, random, Audio, staticFile, interpolate } from "remotion";
+import { AbsoluteFill, useCurrentFrame, random, Audio, staticFile, interpolate, delayRender, continueRender, cancelRender } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -218,7 +218,7 @@ const buildAll = () => {
     const H = house2({ w: 5.6 + r("w") * 1.6, floors: 1 + Math.floor(r("f") * 2.2), col: c[0], roof: c[1], door: c[2], shut: c[3], seed: `h${side}${i}`, fence: Math.abs(x) < 50 });
     H.g.position.set(x, 0, side * 10); H.g.rotation.y = side > 0 ? Math.PI : 0; R.add(H.g); glassAll.push(H.glass); lamps.push(H.lamp);
     if (Math.abs(x) < 60) tree(R, x + 5.5, side * 7.2, `t${side}${i}`, 0.85 + r("ts") * 0.3); }
-  [CX, MX, FRX].forEach((x, k) => tree(R, x + 5.5, -7.2, "tl" + k, 0.9));
+  [CX, FRX].forEach((x, k) => tree(R, x + 5.5, -7.2, "tl" + k, 0.9));
   const max = house2({ w: 6.2, floors: 1, max: 4, col: "#7DD3FC", roof: "#E63946", door: "#FFD166", shut: "#1D3557", seed: "max" }); max.g.position.set(0, 0, -10); R.add(max.g); glassAll.push(max.glass); lamps.push(max.lamp);
   const rip = house2({ w: 4.2, d: 4.4, floors: 1, col: "#FFD84D", roof: "#2A9D8F", door: "#2A9D8F", shut: "#2A9D8F", seed: "rip", chimney: false, face: true }); rip.g.position.set(RX, 0, -10); R.add(rip.g); glassAll.push(rip.glass); lamps.push(rip.lamp);
   const cad = house2({ w: 4.0, d: 4.4, floors: 1, max: 11, col: "#FF9A52", roof: "#3D5A80", door: "#FFD166", shut: "#3D5A80", seed: "cad", chimney: true }); cad.g.position.set(CX, 0, -10); R.add(cad.g); glassAll.push(cad.glass); lamps.push(cad.lamp);
@@ -387,8 +387,9 @@ const plate2T = (txt: string) => once("p2" + txt, () => tex(256, 96, (g) => { g.
   for (let i = 0; i < full.length; i++) { const lit = i < txt.length; g.fillStyle = lit ? "#E0264F" : "rgba(106,96,88,0.25)"; if (lit) { g.shadowColor = "#FF6B9A"; g.shadowBlur = 14; } g.fillText(full[i], x, 52); g.shadowBlur = 0; x += g.measureText(full[i]).width; } }));
 const cadT = (k: number) => once("cadT" + k, () => tex(512, 300, (g) => { g.fillStyle = "#F7EBD2"; g.beginPath(); g.roundRect(14, 14, 484, 272, 22); g.fill(); g.strokeStyle = "#7A4A22"; g.lineWidth = 10; g.stroke();
   g.fillStyle = "#8A6A4A"; g.font = `400 44px ${CAPF}`; g.fillText("Caden", 44, 78); g.fillStyle = "#2A1A10"; g.font = `400 52px ${CAPF}`; g.fillText("I would like a big", 44, 138);
-  let x = 44; g.font = `400 52px ${CAPF}`; g.fillText("cottage pleas", x, 200); x += g.measureText("cottage pleas").width;
-  for (let i = 0; i < 10; i++) { const lit = i < k; g.fillStyle = lit ? "#FF2E7E" : "#2A1A10"; g.font = `400 ${lit ? 46 : 40}px ${CAPF}`; g.fillText("e", x, 200); x += g.measureText("e").width - 1; }
+  let x = 44; g.font = `400 46px ${CAPF}`; g.fillText("cottage pleas", x, 200); x += g.measureText("cottage pleas").width;
+  const ew = g.measureText("e").width, es = Math.min(46, (46 * (468 - x)) / (10 * ew)); g.font = `400 ${es}px ${CAPF}`;
+  for (let i = 0; i < 10; i++) { g.fillStyle = i < k ? "#FF2E7E" : "#2A1A10"; g.fillText("e", x, 200); x += (ew * es) / 46; }
   g.save(); g.translate(76, 244); g.scale(0.5, 0.5); g.fillStyle = "#FF3B6B"; g.beginPath(); g.moveTo(0, 46); g.bezierCurveTo(-68, 0, -46, -55, 0, -24); g.bezierCurveTo(46, -55, 68, 0, 0, 46); g.fill(); g.restore();
   g.fillStyle = "#E0264F"; g.font = `400 62px ${CAPF}`; g.fillText("1", 118, 266); }));
 const setMap = (m: THREE.MeshStandardMaterial, t: THREE.Texture) => { if (m.map !== t) { m.map = t; m.needsUpdate = true; } };
@@ -474,20 +475,20 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   if (k === "SHY") { cam = lc(C([WX + 1.2, 2.3, -2.6], [WX + 0.1, 1.35, -8.0], 36), C([WX + 1.0, 2.25, -3.1], [WX + 0.1, 1.35, -8.0], 36), ez(u)); foc = V3(WX, 1.4, -7.75);
     P("sco", { x: WX, z: -7.75, ry: 0.1, ...SIT, y: -0.42, lean: 0.18, nod: 0.25, aL: [-0.55, 0.12, -0.7], aR: [-0.55, -0.12, -0.7] }, "sad"); }
   if (k === "NONAME") { cam = C([WX - 1.95, 1.5, -4.6], [WX - 2.3, 1.3, -7.2], 30); foc = V3(WX - 2.3, 1.28, -6.85); push = 0.16; }
-  if (k === "ASKED") { cam = lc(C([WX + 1.6, 2.0, -0.4], [WX + 1.6, 1.9, -6.4], 54), C([WX + 1.6, 2.0, -1.2], [WX + 1.6, 1.9, -6.4], 54), ez(u)); foc = V3(WX + 0.9, 2, -5.0);
-    P("max", { x: WX + 0.9, z: -5.0, ry: 0.25, aR: [-1.55, 0.12, -0.1], aL: [0.15, -0.5, -1.6] }, "grin"); }
+  if (k === "ASKED") { cam = lc(C([WX + 3.0, 2.0, 2.0], [WX + 3.0, 1.9, -6.4], 64), C([WX + 3.0, 2.0, 1.4], [WX + 3.0, 1.9, -6.4], 64), ez(u)); foc = V3(WX + 1.7, 2, -5.0);
+    P("max", { x: WX + 1.7, z: -5.0, ry: 0.25, aR: [-1.55, 0.12, -0.1], aL: [0.15, -0.5, -1.6] }, "grin"); }
   if (k === "ANSW" || k === "VOTE1" || k === "VOTE2") { const vx = WX + 3.4;
-    cam = k === "ANSW" ? lc(C([vx, 1.9, 0.6], [vx, 1.8, -6.5], 50), C([vx, 1.9, -0.4], [vx, 1.8, -6.5], 50), ez(u)) : k === "VOTE1" ? lc(C([vx, 1.85, -0.6], [vx, 1.75, -6.5], 50), C([vx, 1.85, -1.2], [vx, 1.75, -6.5], 50), ez(u)) : C([vx, 1.8, -1.6], [vx, 1.7, -6.5], 50);
-    foc = V3(vx, 1.75, -6.5); push = k === "VOTE2" ? 0.12 : 0.06;
+    cam = k === "ANSW" ? lc(C([vx, 1.9, 0.6], [vx, 1.8, -6.5], 50), C([vx, 1.9, -0.4], [vx, 1.8, -6.5], 50), ez(u)) : k === "VOTE1" ? lc(C([vx, 1.85, -0.6], [vx, 1.75, -6.5], 50), C([vx, 1.85, -1.2], [vx, 1.75, -6.5], 50), ez(u)) : C([vx, 1.8, 0.2], [vx, 1.7, -6.5], 50);
+    foc = V3(vx, 1.75, -6.5); push = k === "VOTE2" ? 0.05 : 0.06;
     if (k === "ANSW") for (let q = 0; q < 10; q++) heartFly(287 + q * 3, V3(vx - 3 + q * 0.6, 5.5, -3), V3(vx + (random("vh" + q) - 0.5) * 2.4, 1.8 + random("vy" + q), -6.3), q, 12);
     if (k === "VOTE2") { for (let q = 0; q < 6; q++) heartFly(442 + q * 5, V3(vx - 2.5 + q, 4.6, -3.5), V3(vx + 0.9, 0.95, -6.35), q, 10, 0.3); confetti(REVEAL, vx, -7.0, 3.6); sparkle(REVEAL, V3(vx, 0.95, -6.3), 0.8, 16, 0, 28); } }
   if (k === "MAIL") { cam = lc(C([WX - 2.05, 1.45, -4.2], [WX - 2.3, 1.29, -7.2], 30), C([WX - 2.15, 1.4, -4.9], [WX - 2.3, 1.29, -7.2], 30), ez(u)); foc = V3(WX - 2.3, 1.28, -6.83); push = 0.04;
     LET.forEach((l, q) => sparkle(l, V3(WX - 2.48 + q * 0.09, 1.28, -6.75), 0.06, 6, q * 6, 12, 0.22)); }
-  if (k === "READ1") { cam = lc(C([WX - 3.3, 1.65, -3.4], [WX - 2.05, 1.5, -6.8], 42), C([WX - 3.2, 1.65, -3.8], [WX - 2.05, 1.5, -6.8], 42), ez(u)); foc = V3(WX - 2.3, 1.3, -6.85);
+  if (k === "READ1") { cam = lc(C([WX - 3.3, 1.65, -3.4], [WX - 1.85, 1.6, -6.8], 48), C([WX - 3.2, 1.65, -3.6], [WX - 1.85, 1.6, -6.8], 48), ez(u)); foc = V3(WX - 2.3, 1.3, -6.85);
     P("sco", { x: WX - 1.45, z: -6.55, ry: -0.8, lean: 0.14, nod: 0.3, turn: -0.3 }, "shocked"); }
   if (k === "READ2") { cam = lc(C([WX - 3.0, 2.15, -3.0], [WX - 1.75, 1.95, -6.6], 42), C([WX - 2.8, 2.15, -3.6], [WX - 1.75, 1.95, -6.6], 42), ez(u)); foc = V3(WX - 1.45, 2.1, -6.55);
     const rub = f < 650; P("sco", { x: WX - 1.45, z: -6.55, ry: -0.8, lean: f > 650 ? 0.24 : 0.05, nod: f > 650 ? 0.32 : 0.1, turn: -0.3, aR: rub ? [-1.9, -0.45, -2.3 + 0.2 * Math.sin(f * 0.9)] : undefined }, f > 650 ? "shocked" : "tired"); }
-  if (k === "WAVE") { cam = lc(C([WX - 1.3, 2.15, -2.2], [WX - 1.45, 2.25, -6.55], 40), C([WX - 1.35, 2.2, -2.9], [WX - 1.45, 2.3, -6.55], 40), ez(u)); foc = V3(WX - 1.45, 2.2, -6.55);
+  if (k === "WAVE") { cam = lc(C([WX - 1.1, 2.15, -1.0], [WX - 1.2, 2.3, -6.55], 52), C([WX - 1.1, 2.2, -1.4], [WX - 1.2, 2.35, -6.55], 52), ez(u)); foc = V3(WX - 1.45, 2.2, -6.55);
     const tr = sm(675, 700, f); P("sco", { x: WX - 1.45, z: -6.55, ry: lerp(-0.8, 0, tr), aR: f >= 708 ? WV() : undefined, nod: f < 700 ? 0.15 : -0.05, tilt: f > 708 ? 0.12 : 0 }, f < 690 ? "shocked" : f < 708 ? "worried" : "happy"); }
   // ---- Tyty
   if (k === "T_SIGN") { cam = lc(C([TYX - 3.4, 1.85, -0.4], [TYX - 3.4, 1.75, -6.4], 50), C([TYX - 3.4, 1.85, -1.0], [TYX - 3.4, 1.75, -6.4], 50), ez(u)); foc = V3(TYX - 3.4, 1.75, -6.4); }
@@ -498,7 +499,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   if (k === "T_PROM") { cam = lc(C([TYX + 0.05, 2.2, 1.2], [TYX + 0.05, 2.0, -4.8], 48), C([TYX + 0.05, 2.2, 0.6], [TYX + 0.05, 2.05, -4.8], 48), ez(u)); foc = V3(TYX, 2, -4.8);
     P("max", { x: TYX - 0.9, z: -4.8, ry: 0.35, aR: [-0.95, 0.55, -1.9], nod: 0.12 * Math.sin(f * 0.2) }, "happy"); P("ty", { x: TYX + 1.0, z: -4.9, ry: -0.35, aL: XA, aR: XB, tilt: -0.08 }, "smug"); }
   if (k === "T_HEARTS" || k === "T_POP") { cam = k === "T_HEARTS" ? lc(C([TYX - 3.8, 2.6, 2.2], [TYX + 0.4, 2.6, -9], 52), C([TYX - 3.5, 2.5, 1.8], [TYX + 0.4, 2.7, -9], 52), ez(u)) : lc(C([TYX - 3.4, 1.8, 2.4], [TYX + 0.3, 3.6, -10], 58), C([TYX - 3.1, 1.7, 2.0], [TYX + 0.3, 3.8, -10], 58), ez(u));
-    foc = V3(TYX, 2, -9); P("max", { x: TYX - 1.5, z: -4.3, ry: Math.PI - 0.25, nod: -0.25 }, f >= TYP ? "shocked" : "happy"); P("ty", { x: TYX + 0.4, z: -4.5, ry: Math.PI + 0.1, nod: -0.3, aL: f >= TYP ? UPL : undefined, aR: f >= TYP ? UPR : undefined }, f >= TYP ? "grin" : "happy");
+    foc = V3(TYX, 2, -9); P("max", { x: TYX - 1.9, z: -4.3, ry: Math.PI - 0.25, nod: -0.25 }, f >= TYP ? "shocked" : "happy"); P("ty", { x: TYX - 0.1, z: -4.7, ry: Math.PI + 0.1, nod: -0.3, aL: f >= TYP ? UPL : undefined, aR: f >= TYP ? UPR : undefined }, f >= TYP ? "grin" : "happy");
     for (let q = 0; q < 4; q++) heartFly(926 + q * 5, V3(TYX - 6 + q * 2, 9, -4), V3(TYX + (q - 1.5) * 0.8, 1.2, -9.5), q, 16, 0.6);
     dust(TYP, TYX, -10, 3.4, 24, 0); confetti(TYP, TYX, -10); shake = f >= TYP ? 0.3 * Math.exp(-(f - TYP) / 4) : 0; }
   if (k === "T_TWO") { cam = lc(C([TYX + 2.6, 0.7, -2.6], [TYX + 0.2, 4.6, -10], 64), C([TYX + 2.4, 0.7, -3.2], [TYX + 0.2, 5.0, -10], 64), ez(u)); foc = V3(TYX, 3.5, -10); push = 0.04;
@@ -523,8 +524,8 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
     const sq2 = k === "D_TY" || k === "D_DB" ? 1 : 0;
     P("ty", { x: ty0.x, z: ty0.z, y: ty0.y, ground: false, ry: Math.PI / 2, aL: XA, aR: XB, lean: 0.05 * sq2 }, "angry"); P("dd", { x: dd0.x, z: dd0.z, y: dd0.y, ground: false, ry: -Math.PI / 2, aL: XA, aR: XB, lean: 0.05 * sq2 }, "angry");
     if (k === "D_STARE") { cam = lc(C([(TYX + DDX) / 2, 4.0, 1.4], [(TYX + DDX) / 2, 3.9, -9.8], 50), C([(TYX + DDX) / 2, 4.0, 0.8], [(TYX + DDX) / 2, 3.95, -9.8], 50), ez(u)); foc = V3((TYX + DDX) / 2, 4, -9.6); }
-    if (k === "D_TY") { cam = C([ty0.x + 2.2, 4.85, -8.0], [ty0.x, 4.95, ty0.z], 36); foc = ty0.clone().setY(5); push = 0.18; }
-    if (k === "D_DB") { cam = C([dd0.x - 2.2, 4.85, -8.0], [dd0.x, 4.95, dd0.z], 36); foc = dd0.clone().setY(5); push = 0.18; }
+    if (k === "D_TY") { cam = C([ty0.x + 2.2, 4.85, -8.0], [ty0.x + 0.25, 4.95, ty0.z], 40); foc = ty0.clone().setY(5); push = 0.12; }
+    if (k === "D_DB") { cam = C([dd0.x - 2.2, 4.85, -8.0], [dd0.x - 0.25, 4.95, dd0.z], 40); foc = dd0.clone().setY(5); push = 0.12; }
     if (k === "D_MORN") { cam = lc(C([(TYX + DDX) / 2, 4.6, 4.0], [(TYX + DDX) / 2, 4.2, -9.8], 46), C([(TYX + DDX) / 2, 4.3, 2.6], [(TYX + DDX) / 2, 4.0, -9.8], 46), ez(u)); foc = V3((TYX + DDX) / 2, 4, -9.6);
       const q = sm(0.0, 0.85, u); mood = q < 0.5 ? mixMood(NIGHT, SUNSET, q * 2) : mixMood(SUNSET, GOLD, (q - 0.5) * 2); post = q < 0.6 ? { ...DUSK } : { ...DAY }; } }
   // ---- Freya
@@ -533,38 +534,39 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
     P("fr", { x: FRX + 0.3, z: -5.6, ry: 0, aL: PL, aR: PR, tilt: 0.15 + 0.05 * Math.sin(f * 0.2), nod: -0.1 }, "worried"); }
   if (k === "F_ONE") { cam = lc(C([FRX - 1.0, 1.6, -1.6], [FRX + 0.3, 2.5, -8], 50), C([FRX - 0.9, 1.6, -2.2], [FRX + 0.3, 2.3, -8], 50), ez(u)); foc = V3(FRX + 0.6, 2, -6.6);
     heartFly(1566, V3(FRX - 1.5, 7.5, -6), V3(FRX, 0.6, -9.6), 0, 34, 0.55); P("fr", { x: FRX + 0.7, z: -6.6, ry: Math.PI - 0.3, nod: lerp(-0.45, 0.2, sm(1566, 1600, f)) }, "happy"); }
+  if (k === "F_TINY" || k === "F_GROW") W.fSign.g.visible = false;
   if (k === "F_TINY") { cam = lc(C([FRX + 0.8, 1.6, -3.4], [FRX + 0.8, 1.35, -9.2], 52), C([FRX + 0.8, 1.55, -3.8], [FRX + 0.8, 1.3, -9.2], 52), ez(u)); foc = V3(FRX + 0.6, 1.0, -9.0);
-    P("fr", { x: FRX + 1.0, z: -8.7, ry: -0.5, nod: 0.4, aL: f > 1628 ? [-0.6, 0.6, -1.9] : undefined, aR: f > 1628 ? [-0.6, -0.6, -1.9] : undefined }, f < FRP + 2 ? "happy" : "shocked"); dust(FRP, FRX, -10, 1.0, 10, 0, 0.5); }
+    P("fr", { x: FRX + 1.55, z: -8.9, ry: -0.5, nod: 0.4, aL: f > 1628 ? [-0.6, 0.6, -1.9] : undefined, aR: f > 1628 ? [-0.6, -0.6, -1.9] : undefined }, f < FRP + 2 ? "happy" : "shocked"); dust(FRP, FRX, -10, 1.0, 10, 0, 0.5); }
   if (k === "F_RULE") { cam = lc(C([FRX - 2.9, 1.85, -0.2], [FRX - 2.9, 1.75, -6.6], 50), C([FRX - 2.9, 1.85, -0.8], [FRX - 2.9, 1.75, -6.6], 50), ez(u)); foc = V3(FRX - 2.9, 1.75, -6.6); }
   if (k === "F_GROW") { const ly = lerp(1.2, 3.0, sm(1730, 1845, f)); cam = C([FRX + 0.3, 0.9, -3.4], [FRX + 0.3, ly, -10], 58); foc = V3(FRX, 2, -10); push = 0.05;
-    P("fr", { x: FRX + 1.4, z: -8.0, ry: -0.6, nod: -0.4, aL: f > 1833 ? UPL : undefined, aR: f > 1833 ? UPR : undefined }, f > 1833 ? "grin" : "shocked");
+    P("fr", { x: FRX + 1.2, z: -8.3, ry: -0.6, nod: -0.4, aL: f > 1833 ? UPL : undefined, aR: f > 1833 ? UPR : undefined }, f > 1833 ? "grin" : "shocked");
     FE.forEach((e0, q) => { dust(e0, FRX, -10, 1.0, 6, q * 6, 0.45); sparkle(e0, V3(FRX, 0.8 + (q + 1) * 0.81, -8.9), 0.45, 8, q * 8, 16); }); }
   if (k === "F_TOWER") { cam = lc(C([FRX - 0.3, 2.5, 1.4], [FRX + 0.6, 2.6, -9.4], 50), C([FRX - 0.2, 2.5, 0.8], [FRX + 0.6, 2.7, -9.4], 50), ez(u)); foc = V3(FRX + 1.1, 2.2, -5.4);
     P("fr", { x: FRX + 1.1, z: -5.4, ry: -0.3, aR: WV() }, "grin"); }
   // ---- Caden
   if (k === "C_BACK") { cam = lc(C([CX - 0.3, 2.15, -1.6], [CX - 0.3, 2.3, -6.3], 44), C([CX - 0.3, 2.15, -2.2], [CX - 0.3, 2.35, -6.3], 44), ez(u)); foc = V3(CX - 0.3, 2.2, -6.3);
-    const tj = f - 1900, jy = tj >= 0 && tj < 14 ? Math.sin((tj / 14) * Math.PI) * 1.1 : 0; P("cad", { x: CX - 0.3, z: -6.3, ry: 0, y: jy, aL: tj < 14 ? UPL : undefined, aR: tj < 14 ? UPR : WV() }, "grin"); }
-  if (k === "C_SIGN" || k === "C_TEN") { const sx = CX + 2.5; cam = k === "C_SIGN" ? lc(C([sx, 1.85, -0.2], [sx, 1.75, -6.6], 50), C([sx, 1.85, -0.8], [sx, 1.75, -6.6], 50), ez(u)) : lc(C([sx + 0.3, 1.6, -2.4], [sx + 0.3, 1.5, -6.6], 50), C([sx + 0.4, 1.55, -3.0], [sx + 0.4, 1.45, -6.6], 50), ez(u)); foc = V3(sx, 1.75, -6.6); }
+    const tj = f - 1900, jy = tj >= 0 && tj < 14 ? Math.sin((tj / 14) * Math.PI) * 0.5 : 0; P("cad", { x: CX - 0.3, z: -6.3, ry: 0, y: jy, aL: tj < 14 ? UPL : undefined, aR: tj < 14 ? UPR : WV() }, "grin"); }
+  if (k === "C_SIGN" || k === "C_TEN") { const sx = CX + 2.5; cam = k === "C_SIGN" ? lc(C([sx, 1.85, -0.2], [sx, 1.75, -6.6], 50), C([sx, 1.85, -0.8], [sx, 1.75, -6.6], 50), ez(u)) : lc(C([sx + 0.46, 1.6, -1.8], [sx + 0.46, 1.5, -6.6], 50), C([sx + 0.46, 1.55, -2.0], [sx + 0.46, 1.45, -6.6], 50), ez(u)); foc = V3(sx, 1.75, -6.6); }
   if (k === "C_SHAKE") { cam = lc(C([CX - 4.6, 2.4, 1.6], [CX - 0.6, 2.8, -10], 50), C([CX - 4.3, 2.3, 1.0], [CX - 0.6, 2.9, -10], 50), ez(u)); foc = V3(CX, 2.5, -9);
-    P("cad", { x: CX - 1.7, z: -4.9, ry: 0.9, y: f > 2121 ? Math.abs(Math.sin(f * 0.45)) * 0.25 : 0, aL: f > 2121 ? UPL : undefined, aR: f > 2121 ? UPR : undefined }, "grin"); shake = f > 2121 ? 0.05 : 0; dust(2125, CX, -10, 2.6, 10, 0, 0.8); }
+    const wob = 0.25 * Math.sin(f * 0.9); P("cad", { x: CX - 1.7, z: -4.9, ry: -0.25, y: f > 2121 ? Math.abs(Math.sin(f * 0.45)) * 0.25 : 0, aL: f > 2121 ? [0.1, -1.35 - wob, -0.3] : undefined, aR: f > 2121 ? [0.1, 1.35 + wob, -0.3] : undefined }, f > 2121 ? "shocked" : "grin"); shake = f > 2121 ? 0.05 : 0; dust(2125, CX, -10, 2.6, 10, 0, 0.8); }
   if (k === "C_GROW") { const top = 3 + cadFloors(f) * 2.7; cam = C([CX + 5.2, 1.0, -2.2], [CX, Math.min(top - 1.0, 22), -10], 66); foc = V3(CX, 8, -10); push = 0.02;
     CADK.forEach(([g0], q) => dust(g0, CX, -10, 2.6, 8, q * 8, 0.9)); shake = CADK.reduce((a, [g0]) => a + (f >= g0 ? 0.1 * Math.exp(-(f - g0) / 3) : 0), 0); }
   if (k === "C_TALL") { cam = lc(C([CX - 32, 7, 18], [CX, 15, -10], 46), C([CX - 28, 8, 15], [CX, 15.5, -10], 46), ez(u)); foc = V3(CX, 12, -10); push = 0.03; }
-  if (k === "C_KNOCK") { const dx = CX - 0.88; cam = lc(C([CX - 3.6, 2.1, -6.0], [dx, 1.75, -7.4], 46), C([CX - 3.4, 2.1, -6.1], [dx, 1.8, -7.4], 46), ez(u)); foc = V3(dx, 2, -7);
+  if (k === "C_KNOCK") { const dx = CX - 0.88; cam = lc(C([CX - 4.6, 2.3, -3.6], [dx - 0.1, 1.75, -7.1], 44), C([CX - 4.4, 2.3, -3.8], [dx - 0.1, 1.8, -7.1], 44), ez(u)); foc = V3(dx, 2, -7);
     const kp = f >= 2345 && f < 2362 ? Math.max(0, Math.sin((f - 2345) * 0.75)) : 0; P("max", { x: dx + 0.1, z: -6.75, ry: Math.PI, aR: f >= 2340 ? [-1.45, 0.1, -0.6 - 0.7 * kp] : undefined }, f > KNOCK + 2 ? "shocked" : "happy");
     shake = f >= KNOCK ? 0.22 * Math.exp(-(f - KNOCK) / 5) : 0; }
   if (k === "C_CARE") { cam = lc(C([CX - 3.4, 1.2, -2.4], [CX - 0.4, 7.5, -10], 62), C([CX - 3.1, 1.2, -2.8], [CX - 0.4, 8.0, -10], 62), ez(u)); foc = V3(CX - 0.9, 2, -7);
     const kp = f >= 2378 && f < 2390 ? Math.max(0, Math.sin((f - 2378) * 0.9)) : 0; P("max", { x: CX - 0.78, z: -6.75, ry: Math.PI, lean: 0.05, aR: [-1.5, 0.1, -0.3 - 0.3 * kp] }, "worried"); }
   // ---- pizza party
-  if (k === "P_SIGN") { cam = lc(C([CX - 1.1, 2.0, 1.6], [CX - 1.1, 1.9, -6.2], 64), C([CX - 1.1, 2.0, 1.0], [CX - 1.1, 1.95, -6.2], 64), ez(u)); foc = V3(CX - 0.4, 2, -4.9);
-    P("cad", { x: CX + 0.3, z: -4.9, ry: -0.25, aL: [-1.3, 0.25, -0.9], aR: [-1.3, -0.25, -0.9] }, "grin"); const r = R.cad; r.root.updateMatrixWorld(true); const a = r.hand[0].getWorldPosition(V3(0, 0, 0)), b = r.hand[1].getWorldPosition(V3(0, 0, 0));
+  if (k === "P_SIGN") { cam = lc(C([CX - 1.2, 2.0, 3.4], [CX - 1.2, 1.9, -6.2], 64), C([CX - 1.2, 2.0, 2.8], [CX - 1.2, 1.95, -6.2], 64), ez(u)); foc = V3(CX - 0.4, 2, -4.9);
+    P("cad", { x: CX + 0.3, z: -4.9, ry: -0.25, aL: [-0.75, 0.25, -1.0], aR: [-0.75, -0.25, -1.0] }, "grin"); const r = R.cad; r.root.updateMatrixWorld(true); const a = r.hand[0].getWorldPosition(V3(0, 0, 0)), b = r.hand[1].getWorldPosition(V3(0, 0, 0));
     W.pbox.visible = true; W.pbox.position.copy(a).add(b).multiplyScalar(0.5).add(V3(0, 0.12, 0.05)); W.pbox.rotation.set(0, r.root.rotation.y, 0); }
   if (k === "P_TEXT") { const sx = CX - 2.6; cam = lc(C([sx, 1.85, -0.4], [sx, 1.75, -6.4], 50), C([sx, 1.85, -1.1], [sx, 1.75, -6.4], 50), ez(u)); foc = V3(sx, 1.75, -6.4); }
   if (k === "P_ONE") { const hx = CX - 2.6 + 0.92; cam = C([hx + 0.1, 2.32, -4.2], [hx + 0.1, 2.27, -6.4], 40); foc = V3(hx, 2.27, -6.4); push = 0.2; }
   if (k === "P_SCOTT") { cam = lc(C([WX - 1.0, 2.3, -2.7], [WX - 0.1, 1.35, -8.0], 36), C([WX - 0.8, 2.25, -3.2], [WX - 0.1, 1.35, -8.0], 36), ez(u)); foc = V3(WX, 1.4, -7.75);
     P("sco", { x: WX, z: -7.75, ry: -0.1, ...SIT, y: -0.42, lean: 0.22, nod: 0.3, aL: [-0.55, 0.12, -0.7], aR: [-0.55, -0.12, -0.7] }, "sad"); }
-  if (k === "P_IF") { cam = lc(C([PX - 0.6, 2.4, -1.6], [PX, 1.7, -9], 50), C([PX - 0.4, 2.3, -2.4], [PX, 1.6, -9], 50), ez(u)); foc = V3(PX, 1.2, -9); }
-  if (k === "P_PIZZA") { cam = lc(C([PX - 0.2, 2.5, 0.6], [PX, 2.0, -8.6], 54), C([PX - 0.2, 2.5, 0.0], [PX, 2.05, -8.6], 54), ez(u)); foc = V3(PX, 2, -7.6);
+  if (k === "P_IF") { cam = lc(C([PX - 0.6, 3.5, -0.4], [PX, 1.8, -9], 50), C([PX - 0.4, 3.4, -0.9], [PX, 1.8, -9], 50), ez(u)); foc = V3(PX, 1.2, -9); }
+  if (k === "P_PIZZA") { cam = lc(C([PX - 0.2, 2.5, 0.6], [PX, 2.0, -8.6], 60), C([PX - 0.2, 2.5, 0.0], [PX, 2.05, -8.6], 60), ez(u)); foc = V3(PX, 2, -7.6);
     const dn = (q: number) => Math.abs(Math.sin(f * 0.35 + q)) * 0.25;
     P("sco", { x: PX, z: -7.2, ry: 0, y: dn(0), aL: UPL, aR: UPR }, "grin"); P("cad", { x: PX - 1.6, z: -7.5, ry: 0.35, y: dn(1), aR: UPR, aL: [-1.3, 0.25, -0.9] }, "grin"); P("max", { x: PX + 1.6, z: -7.5, ry: -0.35, y: dn(2), aL: UPL, aR: UPR }, "grin");
     P("ty", { x: PX - 2.9, z: -8.3, ry: 0.5, y: dn(3), aR: WV() }, "happy"); P("dd", { x: PX + 2.9, z: -8.3, ry: -0.5, y: dn(4), aL: UPL }, "happy"); P("fr", { x: PX + 0.9, z: -9.9, ry: 0, y: dn(5), aL: UPL, aR: UPR }, "grin");
@@ -621,7 +623,7 @@ const disp = (w: string) => { const c = clean(w); if (c === "pleeease") return "
 const Word: React.FC<{ f: number }> = ({ f }) => {
   let i = -1; for (let q = 0; q < MW.length; q++) if (f >= MW[q][1]) i = q; if (i < 0) return null;
   const [w, s] = MW[i], nxt = i + 1 < MW.length ? MW[i + 1][1] : L4_T; const end = Math.min(nxt, MW[i][2] + 12); if (f >= end || f < s) return null;
-  return <Cap3 txt={disp(w)} t={f - s} col={KEYW.has(clean(w)) ? "#FFE14D" : "#FFFFFF"} />;
+  return <Cap3 txt={disp(w)} t={f - s} top={f >= 2596 && f < 2671 ? 330 : 1480} col={KEYW.has(clean(w)) ? "#FFE14D" : "#FFFFFF"} />;
 };
 const Burst: React.FC<{ f: number; a: number; txt: string; x: number; y: number; rot: number; col: string; bg: string; s?: number }> = ({ f, a, txt, x, y, rot, col, bg, s = 1 }) => {
   const t = f - a; if (t < 0 || t > 18) return null; const sc = (t < 4 ? lerp(0.2, 1.25, ease(t / 4)) : t < 8 ? lerp(1.25, 1, (t - 4) / 4) : 1 + (t - 8) * 0.01) * s; const o = 1 - sm(14, 18, t);
@@ -637,12 +639,24 @@ const BURSTS: { a: number; txt: string; x: number; y: number; rot: number; col: 
   { a: 1360, txt: "?!", x: 300, y: 330, rot: -8, col: "#FFFFFF", bg: "#7B61FF", s: 0.8 }, { a: FRP, txt: "POP!", x: 560, y: 300, rot: -6, col: "#FFFFFF", bg: "#FF5FA2", s: 0.8 },
   { a: FE[0], txt: "E!", x: 300, y: 330, rot: -8, col: "#FFFFFF", bg: "#FF2E7E", s: 0.7 }, { a: FE[1], txt: "E!", x: 780, y: 300, rot: 8, col: "#FFFFFF", bg: "#FF2E7E", s: 0.8 },
   { a: FE[2], txt: "E!", x: 320, y: 280, rot: -4, col: "#FFFFFF", bg: "#FF2E7E", s: 0.9 }, { a: FE[3], txt: "E!", x: 760, y: 260, rot: 6, col: "#FFFFFF", bg: "#FF2E7E", s: 1.0 },
-  { a: 1901, txt: "MEEE!", x: 560, y: 290, rot: 5, col: "#FFFFFF", bg: "#FF8A3D", s: 0.9 },
+  { a: 1901, txt: "MEEE!", x: 560, y: 210, rot: 5, col: "#FFFFFF", bg: "#FF8A3D", s: 0.75 },
   { a: 2176, txt: "BOING!", x: 300, y: 330, rot: -7, col: "#FFFFFF", bg: "#3DB7FF", s: 0.7 }, { a: 2214, txt: "BOING!", x: 760, y: 320, rot: 7, col: "#FFFFFF", bg: "#3DB7FF", s: 0.85 },
   { a: KNOCK, txt: "KNOCK!", x: 330, y: 300, rot: -10, col: "#FFFFFF", bg: "#7A4A22", s: 0.75 },
   { a: 2572, txt: "PIZZA!", x: 560, y: 300, rot: -6, col: "#FFE14D", bg: "#E63946", s: 0.9 }, { a: 2822, txt: "PARTY!", x: 560, y: 300, rot: 6, col: "#FFFFFF", bg: "#FF4FD8" }];
+const useFonts4 = () => {
+  const [h] = React.useState(() => delayRender("fonts4", { timeoutInMilliseconds: 120000 }));
+  const [ok, setOk] = React.useState(false);
+  React.useEffect(() => {
+    const load = (fam: string, file: string, w: string) => new FontFace(fam, `url(${staticFile(file)})`, { weight: w }).load().then((x) => { (document.fonts as any).add(x); });
+    const go = (n: number): Promise<void> => Promise.all([load("Fredoka", "fredoka-latin-700-normal.woff2", "700"), load("Lilita One", "lilita-one-latin-400-normal.woff2", "400")])
+      .then(() => (document.fonts as any).load(`400 40px 'Lilita One'`)).then(() => { if (!(document.fonts as any).check(`400 40px 'Lilita One'`)) throw new Error("font"); })
+      .catch((e) => { if (n > 0) return new Promise<void>((r) => setTimeout(r, 1500)).then(() => go(n - 1)); throw e; });
+    go(20).then(() => { setOk(true); continueRender(h); }, (e) => cancelRender(e));
+  }, [h]);
+  return ok;
+};
 export const L4Ep: React.FC<{ still?: number; cover?: boolean; noTag?: boolean }> = ({ still, cover, noTag }) => {
-  const ok = useFredoka(); const fr = useCurrentFrame(), f = still ?? fr;
+  const ok = useFonts4(); const fr = useCurrentFrame(), f = still ?? fr;
   const endO = sm(2984, 3009, f); const dreamO = f >= 2817 && f < 2863 ? 0.18 * (1 - sm(2856, 2863, f)) * sm(2817, 2821, f) : 0;
   return (<AbsoluteFill style={{ background: "#000" }}>
     {ok ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 50, near: 0.1, far: 900 }} gl={{ antialias: false }}><Scene f={f} /></ThreeCanvas> : null}
