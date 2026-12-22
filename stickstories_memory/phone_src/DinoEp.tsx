@@ -30,6 +30,12 @@ const SH: Sh[] = BEATS.map(([k, wi], i) => ({ k, s: i === 0 ? 0 : W(wi) - 3, e: 
 export const DINO_CUTS = SH.slice(1).map((x) => x.s);
 const WCUTS = SH.filter((x) => WHIPK.includes(x.k)).map((x) => x.s);
 const B0 = (k: string) => SH.find((x) => x.k === k)!.s;
+// chase layout derived from the voice timing: Milo runs at constant speed, so log/river/canyon sit exactly where their shots are
+const CZ = -40, RUNV = 0.13, F_RUN = W(142) + 4, F_CAN = B0("CANYON") + 6;
+const milX = (f: number) => 1 + RUNV * (Math.max(F_RUN, Math.min(F_CAN, f)) - F_RUN);
+const midOf = (k: string) => { const h = SH.find((x) => x.k === k)!; return (h.s + h.e) / 2; };
+const LOGX = milX(midOf("TREE")), RIVX = milX(midOf("RIVER")), CAN0 = milX(F_CAN) + 1.2, CAN1 = CAN0 + 8, CANM = (CAN0 + CAN1) / 2;
+const VL = 9, VA = 0.55, VP = V3(CANM, 3.45 + VL * Math.cos(VA), CZ); // vine pivot + length + swing amplitude
 const shotAt = (f: number) => { let i = 0; for (let q = 0; q < SH.length; q++) if (f >= SH[q].s) i = q; const h = SH[i]; return { k: h.k, i, t: f - h.s, u: Math.min(1, (f - h.s) / Math.max(1, h.e - h.s)), len: h.e - h.s }; };
 
 // ---------------------------------------------------------------- looks
@@ -38,9 +44,7 @@ const KID2: Look2 = { skin: "#F2C6A0", hair: "#E8C15A", shirt: "#B388FF", pants:
 const NEIGH: Look2 = { skin: "#E7B38C", hair: "#6B4A2E", shirt: "#E9E3D6", pants: "#3B4A6A", shoe: "#3B2A1E", iris: "#4A5A7A", style: "short", beard: true, pat: "plain" };
 
 // ---------------------------------------------------------------- world: town (z>0), fence (z=0), jungle (z<0) with chase corridor along +x at z=-40, canyon x 40..52
-const CZ = -40, CAN0 = 40, CAN1 = 52, LOGX = 20, RIVX = 28;
-const VP = V3(46, 18, CZ), VL = 16.5; // vine pivot + length
-const corridor = (x: number, z: number) => (Math.abs(x) < 4.5 && z > -46 && z < 1) || (z > -47 && z < -33 && x > -34 && x < 80) || (x > CAN0 - 3 && x < CAN1 + 3) || (Math.abs(x) < 9 && z > -12 && z < 1);
+const corridor = (x: number, z: number) => (Math.abs(x) < 4.5 && z > -46 && z < 1) || (z > -47 && z < -33 && x > -34 && x < CAN1 + 30) || (x > CAN0 - 3 && x < CAN1 + 3) || (Math.abs(x) < 9 && z > -12 && z < 1);
 const groundY = (x: number, z: number) => (x > CAN0 && x < CAN1 && z < -10 ? -24 : 0);
 const buildWorld = () => { const R = new THREE.Group(); R.add(skyDome());
   const town = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), grassM()); town.rotation.x = -Math.PI / 2; town.position.z = 100; town.receiveShadow = true; R.add(town);
@@ -62,24 +66,25 @@ const buildWorld = () => { const R = new THREE.Group(); R.add(skyDome());
   { const fl = new THREE.Mesh(new THREE.PlaneGeometry(12, 140), new THREE.MeshStandardMaterial({ color: "#2B5A8A", roughness: 0.4, emissive: new THREE.Color("#12304A"), emissiveIntensity: 0.4 })); fl.rotation.x = -Math.PI / 2; fl.position.set((CAN0 + CAN1) / 2, -24, -80); R.add(fl); }
   for (let k = 0; k < 16; k++) { const z = -14 - k * 8; [CAN0 - 0.6, CAN1 + 0.6].forEach((x, q) => rock(R, x + (q ? 0.8 : -0.8) * random("cr" + k + q), z + random("cz" + k + q) * 4, 0.6 + random("cs" + k + q) * 0.9)); }
   const pathM = new THREE.MeshStandardMaterial({ color: "#8A6A44", roughness: 1 }); const dirt = (x: number, z: number, sx: number, sz: number) => { const p = new THREE.Mesh(new THREE.CircleGeometry(1, 12), pathM); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.03, z); p.scale.set(sx, sz, 1); p.receiveShadow = true; R.add(p); };
-  for (let z = -2; z > -40; z -= 4) dirt(Math.sin(z * 0.2) * 0.6, z, 3, 3.6); for (let x = -6; x < CAN0; x += 4) dirt(x, CZ + Math.sin(x) * 0.4, 3.8, 3); for (let x = CAN1 + 2; x < 76; x += 4) dirt(x, CZ, 3.8, 3);
-  for (let k = 0; k < 80; k++) { const x = -70 + random("tx" + k) * 160, z = -6 - random("tz" + k) * 110; if (corridor(x, z)) continue; jtree(R, x, z, 0.9 + random("ts" + k) * 0.6, "jt" + k); }
-  for (let k = 0; k < 260; k++) { const x = -60 + random("fx" + k) * 140, z = -3 - random("fz" + k) * 100; if (corridor(x, z)) continue; fern(R, x, z, 1.0 + random("fs" + k) * 1.4, "f" + k); }
+  for (let z = -2; z > -40; z -= 4) dirt(Math.sin(z * 0.2) * 0.6, z, 3, 3.6); for (let x = -6; x < CAN0; x += 4) dirt(x, CZ + Math.sin(x) * 0.4, 3.8, 3); for (let x = CAN1 + 2; x < CAN1 + 26; x += 4) dirt(x, CZ, 3.8, 3);
+  for (let k = 0; k < 80; k++) { const x = -70 + random("tx" + k) * 170, z = -6 - random("tz" + k) * 110; if (corridor(x, z)) continue; jtree(R, x, z, 0.9 + random("ts" + k) * 0.6, "jt" + k); }
+  for (let k = 0; k < 260; k++) { const x = -60 + random("fx" + k) * 150, z = -3 - random("fz" + k) * 100; if (corridor(x, z)) continue; fern(R, x, z, 1.0 + random("fs" + k) * 1.4, "f" + k); }
   [[-5.2, -16], [5.4, -19], [-5.6, -22], [5.6, -26], [-6, -36], [6.2, -31]].forEach(([x, z], k) => jtree(R, x, z, 1.3, "pt" + k));
   [[-3.6, -17, 4.2], [3.8, -20, 4.6], [-3.4, -24, 3.6], [5.0, -37, 2.4], [-4.0, -44, 2.6]].forEach(([x, z, s], k) => fern(R, x, z, s, "gf" + k, 11));
-  for (let x = 6; x < 17; x += 2.2) [CZ + 5.2, CZ - 5.2].forEach((z, q) => fern(R, x + q, z, 2.2, "cf" + x + q));
+  for (let x = 4; x < LOGX - 3; x += 2.2) [CZ + 5.2, CZ - 5.2].forEach((z, q) => fern(R, x + q, z, 2.2, "cf" + x + q));
   for (let k = 0; k < 18; k++) { const x = -60 + random("rx" + k) * 140, z = -8 - random("rz" + k) * 90; if (corridor(x, z)) continue; rock(R, x, z, 0.6 + random("rs" + k) * 1.4); }
-  const shake = fern(R, -4.8, -31, 2.6, "shake", 12);
+  const shake = fern(R, -3.4, -31.2, 1.7, "shake", 12); shake.userData.veg = 0;
   const ln = new THREE.Group(); ln.position.set(-34, 0, -95); R.add(ln); const lm = M("#5E8F7A", 0.8); part(ln, rb(10, 7, 16, 3), lm, 0, 8, 0); const lnN = new THREE.Group(); lnN.position.set(0, 10, 6); ln.add(lnN);
   const nk = part(lnN, rb(2.4, 18, 2.4, 1), lm, 0, 9, 0); nk.rotation.x = 0.35; part(lnN, rb(3, 2.2, 4, 1), lm, 0, 17, 4);
   rays(R, -4, -30, 5); rays(R, 20, -44, 4);
   // fallen log on stumps, river with stepping stones, vine tree
   const log = new THREE.Group(); R.add(log); { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 12, 12), M("#6B4C32", 0.95)); l.rotation.x = Math.PI / 2; l.position.set(LOGX, 4.0, CZ); l.castShadow = true; log.add(l);
-    [CZ - 4.6, CZ + 4.6].forEach((z) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.0, 3.6, 10), M("#5A3E28", 0.95)); s.position.set(LOGX, 1.8, z); s.castShadow = true; log.add(s); }); }
+    [CZ - 5.2, CZ + 5.2].forEach((z) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.0, 3.6, 10), M("#5A3E28", 0.95)); s.position.set(LOGX, 1.8, z); s.castShadow = true; log.add(s); }); }
   const water = new THREE.Mesh(new THREE.PlaneGeometry(5, 60), new THREE.MeshStandardMaterial({ color: "#3A8AD8", roughness: 0.3, metalness: 0.1, emissive: new THREE.Color("#1A4A8A"), emissiveIntensity: 0.3 })); water.rotation.x = -Math.PI / 2; water.position.set(RIVX, 0.06, CZ); R.add(water);
   [-1.6, 0, 1.6].forEach((dx, k) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.9, 0.5, 9), new THREE.MeshStandardMaterial({ color: "#8E9A8A", roughness: 0.6, flatShading: true })); s.position.set(RIVX + dx, 0.2, CZ + (k - 1) * 0.5); s.castShadow = true; R.add(s); });
-  { const tr = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.4, 24, 10), M("#7A5A3C", 0.95)); tr.position.set(57, 12, CZ - 5); tr.castShadow = true; R.add(tr);
-    const br = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.7, 13, 8), M("#7A5A3C", 0.95)); br.rotation.z = Math.PI / 2 - 0.08; br.position.set(51, 18.3, CZ - 2.6); br.rotation.y = 0.35; R.add(br); jtree(R, 57, CZ - 5, 1.4, "vt"); }
+  { const TX = CAN1 + 6, TZ = CZ - 11; const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.3, 16, 10), M("#7A5A3C", 0.95)); tr.position.set(TX, 8, TZ); tr.castShadow = true; R.add(tr);
+    const a = V3(TX, VP.y + 0.3, TZ), b = VP.clone().add(V3(-0.8, 0.3, 0)), L = a.distanceTo(b); const br = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.6, L, 8), M("#7A5A3C", 0.95));
+    br.position.copy(a).lerp(b, 0.5); br.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); br.castShadow = true; R.add(br); jtree(R, TX, TZ, 1.2, "vt"); }
   const vine = new THREE.Group(); vine.position.copy(VP); R.add(vine); { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, VL, 6), M("#3E7A2E", 0.9)); v.position.y = -VL / 2; vine.add(v);
     for (let k = 0; k < 7; k++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.9), new THREE.MeshStandardMaterial({ color: "#4DB352", side: THREE.DoubleSide })); l.position.set(0.25 * (k % 2 ? 1 : -1), -2 - k * 2, 0); l.rotation.z = (k % 2 ? -1 : 1) * 0.6; vine.add(l); } }
   // props
@@ -92,7 +97,8 @@ const buildWorld = () => { const R = new THREE.Group(); R.add(skyDome());
   const car = makeCar("#4CC9F0"); R.add(car.g); car.beam.visible = false;
   const drool = new THREE.Group(); R.add(drool); for (let k = 0; k < 9; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshStandardMaterial({ color: "#BFE8FF", roughness: 0.1, transparent: true, opacity: 0.8 })); d.scale.y = 1.8; drool.add(d); }
   const puffs = Array.from({ length: 24 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softT(), color: "#D8C6A6", transparent: true, depthWrite: false })); s.visible = false; R.add(s); return s; });
-  return { R, homes, ln, lnN, shake, log, vine, ball, print, car, drool, puffs, water };
+  const veg = R.children.filter((o) => o.userData.veg); const vegBox = veg.map((o) => new THREE.Box3().setFromObject(o));
+  return { R, homes, ln, lnN, shake, log, vine, ball, print, car, drool, puffs, water, veg, vegBox };
 };
 type World = ReturnType<typeof buildWorld>;
 
@@ -106,10 +112,9 @@ const climbP = (ph: number): Partial<P2> => { const s = Math.sin(ph); return { a
 const hangP = (sw: number): Partial<P2> => ({ aR: [-3.0, 0.12, -0.1], aL: [-3.0, -0.12, -0.1], lR: [-0.6 + 0.3 * sw, 0.7], lL: [-0.8 + 0.3 * sw, 0.9], lean: -0.1 });
 const cheerP = (ph: number): Partial<P2> => { const s = Math.sin(ph); return { aR: [-2.9 + 0.2 * s, 0.3, -0.3], aL: [-2.9 - 0.2 * s, -0.3, -0.3], bob: 0.12 * Math.abs(s), hairV: s }; };
 const arc = (a: THREE.Vector3, b: THREE.Vector3, h: number, u: number) => a.clone().lerp(b, u).add(V3(0, 4 * h * u * (1 - u), 0));
-// chase: Milo x over time (W142 → W180), T-Rex follows
-const milX = (f: number) => lerp(1.0, CAN0 - 1.2, sm(W(142) + 4, W(180) + 8, f) * 0.15 + 0.85 * Math.min(1, Math.max(0, (f - W(142) - 4) / (W(180) + 8 - W(142) - 4))));
 const rexX = (f: number) => milX(f) - lerp(16, 11, sm(W(161), W(167), f));
-const vineTh = (f: number) => { const a = W(199) - 2, b = W(204); return f < a ? -0.5 : f > b ? 0.5 : lerp(-0.5, 0.5, ease(sm(a, b, f))); };
+const vineTh = (f: number) => { const a = W(199) - 2, b = W(204); return f < a ? -VA : f > b ? VA : lerp(-VA, VA, ease(sm(a, b, f))); };
+const MPH = (x: number) => x / 0.24, RPH = (x: number) => x / 1.8; // distance-based gait phase → no foot sliding
 const vineEnd = (th: number) => V3(VP.x + VL * Math.sin(th), VP.y - VL * Math.cos(th), VP.z);
 
 // ---------------------------------------------------------------- moods
@@ -141,26 +146,25 @@ const stage = (c: Cast, f: number): S => {
   switch (k) {
     // ------------------------------------------------ town
     case "OPEN": { const z = lerp(16, 11, u); M0({ x: 0.6, z, ry: Math.PI, ...walkP(wph) }, "happy"); X.ball.position.set(0.9 + 0.2 * Math.sin(f * 0.3), 0.36 + Math.abs(Math.sin(f * 0.32)) * 0.5, z - 1.0);
-      st = { ...st, cam: C([16, 24, 46], [0, 3, -14], 44), push: 0.25, main: ["milo"] }; break; }
+      st = { ...st, cam: C([14, 22, 44], [1.2, 1.5, 2], 44), push: 0.25, main: ["milo"] }; break; }
     case "FENCE": M0({ x: 0.6, z: lerp(10.5, 8.5, u), ry: Math.PI, ...walkP(wph) }); X.ball.position.set(0.8, 0.36 + Math.abs(Math.sin(f * 0.32)) * 0.5, lerp(9.4, 7.4, u));
-      st = { ...st, cam: C([3.0, 1.4, 17], [0, 4.2, 0], 40), push: 0.3 }; break;
+      st = { ...st, cam: C([2.2, 2.2, 19], [-0.8, 3.4, 0], 40), push: 0.3 }; break;
     case "JUNGLE": st = { ...st, cam: lcm(C([1.5, 5.5, 7], [0, 6, -30], 44), C([1.5, 11, 3], [0, 7, -34], 44), ez3(u)), push: 0.05, mood: JUNG }; break;
     case "DINOS": c.X.lnN.rotation.x = 0.08 * Math.sin(f * 0.05); st = { ...st, cam: C([-12, 9, -24], [-33, 15, -92], 40), push: 0.12, mood: JUNG }; break;
     case "RULE": st = { ...st, cam: C([-1.8, 3.2, 5.2], [-2.6, 3.4, 0], 40), push: 0.25, main: [] }; break;
     case "MILO": M0({ x: 0.4, z: 4.2, ry: 0, turn: 0.08 * Math.sin(f * 0.06), aR: [-0.5, 0.35, -1.5], aL: [0.05, -0.1, -0.2] }, "grin"); ballHand(1); X.ball.position.add(V3(0.15, 0.3, 0.3));
       st = { ...st, cam: C([1.2, 2.0, 11.5], [0.3, 3.0, 4.0], 40), push: 0.16, main: ["milo", "signM"] }; break;
     case "KICK": { const hit = W(40) + 4 - B0("KICK"); M0({ x: 0.5, z: 8, ry: Math.PI, ...kickP(t, hit) }, t > hit ? "grin" : "smug");
-      const fb = milo.foot[1].getWorldPosition(V3(0, 0, 0)); if (t <= hit) X.ball.position.set(0.5 - 0.1, 0.36, 7.2); else X.ball.position.copy(arc(V3(0.4, 0.36, 7.2), V3(0, 0.36, CZ), 14, Math.min(1, (t - hit) / 70)));
-      void fb; st = { ...st, cam: C([6.5, 1.5, 6.5], [0.4, 2.0, 7.2], 40), push: 0.12, main: ["milo"] }; break; }
-    case "OVER": { const hit = W(40) + 4; const bu = Math.min(1, (f - hit) / 70); X.ball.position.copy(arc(V3(0.4, 0.36, 7.2), V3(0, 0.36, CZ), 14, bu)); X.ball.rotation.set(f * 0.4, f * 0.2, 0);
-      M0({ x: 0.5, z: 8, ry: Math.PI, nod: -0.4, aR: [-0.4, 0.2, -0.3], aL: [-0.4, -0.2, -0.3] }, "shocked");
-      st = { ...st, cam: C([2.6, 1.0, 3.2], [0.3, 8.5, -1.5], 50), push: 0.04, main: ["ball"] }; break; }
-    case "KIDS": { const talk = t % 8 < 4 ? "grin" : "smug"; M0({ x: -0.8, z: 3.6, ry: 1.25, turn: 0.1, nod: 0.1, aR: [0.1, 0.1, -0.2], aL: [0.1, -0.1, -0.2] }, "worried");
-      show(k1, { x: 2.3, z: 3.0, ry: -1.35, aR: [-0.6, 0.9, -1.2], aL: [-0.6, -0.9, -1.2], expr: "happy" }); show(k2, { x: 3.4, z: 4.6, ry: -1.6, turn: 0.15, tilt: 0.08 * Math.sin(f * 0.2), aR: [0.1, 0.1, -0.2], aL: [0.1, -0.1, -0.2] });
+      if (t <= hit) X.ball.position.set(0.4, 0.36, 7.2); else { const q = Math.min(1, (t - hit) / 30); X.ball.position.set(0.4, 0.36 + 9 * q * (2 - q) * 0.9, 7.2 - 9 * q); X.ball.rotation.set(f * 0.5, 0, 0); }
+      st = { ...st, cam: C([7.2, 1.7, 10.8], [0.4, 1.9, 7.4], 40), push: 0.12, main: ["milo"] }; break; }
+    case "OVER": { const q = Math.min(1, t / sh.len); X.ball.position.set(0.4 - 0.4 * q, 3.5 + 9 * Math.sin(q * 2.2), 1.5 - 12 * q); X.ball.rotation.set(f * 0.4, f * 0.2, 0);
+      st = { ...st, cam: C([2.6, 1.0, 3.2], [0.3, 9, 0], 50), push: 0.04, main: ["ball"] }; break; }
+    case "KIDS": { const talk = t % 8 < 4 ? "grin" : "smug"; M0({ x: -0.4, z: 3.6, ry: 0.9, turn: 0.1, nod: 0.1, aR: [0.1, 0.1, -0.2], aL: [0.1, -0.1, -0.2] }, "worried");
+      show(k1, { x: 1.9, z: 3.4, ry: -0.9, aR: [-0.6, 0.9, -1.2], aL: [-0.6, -0.9, -1.2], expr: "happy" }); show(k2, { x: 3.0, z: 4.6, ry: -1.0, turn: 0.15, tilt: 0.08 * Math.sin(f * 0.2), aR: [0.1, 0.1, -0.2], aL: [0.1, -0.1, -0.2] });
       face3(k1, t > 10 && t < 50 ? (talk as Expr3) : "smug", f); face3(k2, "smug", f + 13); X.ball.position.set(0, -5, 0);
-      st = { ...st, cam: C([1.4, 2.3, 12.5], [1.2, 2.6, 3.6], 40), push: 0.14, main: ["milo", "k1", "k2"] }; break; }
-    case "GRANDPA": M0({ x: -3, z: 2.4, ry: Math.PI + 0.55, nod: -0.15, aR: [0.05, 0.1, -0.2], aL: [0.05, -0.1, -0.2] }, "sad"); X.ball.position.set(0, -5, 0);
-      st = { ...st, cam: C([-1.3, 2.5, 6.4], [-3, 2.9, 2.4], 38), push: 0.2, main: ["milo"] }; break;
+      st = { ...st, cam: C([1.3, 2.4, 15.5], [1.3, 2.5, 3.8], 42), push: 0.05, main: ["milo", "k1", "k2"] }; break; }
+    case "GRANDPA": M0({ x: -2.4, z: 2.4, ry: 0.35, nod: 0.25, aR: [0.05, 0.1, -0.2], aL: [0.05, -0.1, -0.2] }, "sad"); X.ball.position.set(0, -5, 0);
+      st = { ...st, cam: C([-1.2, 2.6, 8.6], [-2.3, 2.9, 2.4], 38), push: 0.2, main: ["milo"] }; break;
     case "CLIMB": { const y = lerp(0, 4.4, ease(u)); M0({ x: 1, z: 0.62, ry: Math.PI, y, ground: false, ...climbP(f * 0.5) }, "angry"); X.ball.position.set(0, -5, 0);
       st = { ...st, cam: C([3.2, 2.2, 7.5], [1, 3.0 + y * 0.6, 0.5], 42), push: 0.15, main: ["milo"], air: true }; break; }
     case "ONCE": M0({ x: 1, z: 0.1, ry: 0.25, y: 5.5, ground: false, lL: [-1.5, 1.5], lR: [-1.5, 1.5], aR: [-0.2, 0.5, -0.3], aL: [0.3, -0.4, -0.3], turn: 0.1 }, "smug");
@@ -169,85 +173,86 @@ const stage = (c: Cast, f: number): S => {
     case "HUGE": M0({ x: 0.2, z: lerp(-8, -12, u), ry: Math.PI, ...walkP(wph) }); X.ball.position.set(0, -5, 0); st = { ...st, cam: C([5, 1.6, -2], [0, 9, -26], 52), push: 0.1, mood: JUNG, main: [] }; break;
     case "LEAVES": M0({ x: 0.1, z: lerp(-15, -18.5, u), ry: Math.PI, nod: -0.25, turn: 0.3 * Math.sin(f * 0.05), ...walkP(wph) }, "happy"); X.ball.position.set(0, -5, 0);
       st = { ...st, cam: C([1.4, 1.5, -25], [0, 3.0, -16], 46), push: 0.1, mood: JUNG, main: ["milo"] }; break;
-    case "FOG": M0({ x: 0, z: lerp(-20, -22.5, u), ry: Math.PI, ...walkP(wph) }, "worried"); X.ball.position.set(0, -5, 0); st = { ...st, cam: C([5, 2.6, -18.5], [0, 2.6, -24], 42), push: 0.12, mood: MIST, main: ["milo"] }; break;
+    case "FOG": M0({ x: 0, z: lerp(-20, -22.5, u), ry: Math.PI, ...walkP(wph) }, "worried"); X.ball.position.set(0, -5, 0); st = { ...st, cam: C([2.6, 2.6, -14.5], [0, 2.4, -21.5], 42), push: 0.12, mood: MIST, main: ["milo"] }; break;
     case "QUIET": M0({ x: 0, z: -24, ry: Math.PI, turn: 0.55 * Math.sin(t * 0.09), nod: 0.05 }, "worried"); X.ball.position.set(0, -5, 0); st = { ...st, cam: C([0.6, 2.7, -29.5], [0, 3.0, -24], 40), push: 0.18, mood: MIST, main: ["milo"] }; break;
-    case "BUSHES": X.shake.rotation.set(0.08 * Math.sin(f * 1.3), 0.1 * Math.sin(f * 0.9), 0.08 * Math.cos(f * 1.1)); X.ball.position.set(0, -5, 0); st = { ...st, cam: C([0.8, 2.3, -24.5], [-4.6, 1.6, -31], 40), push: 0.2, mood: MIST, shake: 0.03 }; break;
-    case "RAPTORS": rapP(0, -4.8, -31.5, 0.8, { tilt: 0.2 }); rapP(1, -1.0, -36.5, 0.25, { tilt: -0.3 }); rapP(2, 3.6, -33, -0.75, { tilt: 0.25 }); X.ball.position.set(0, -5, 0);
-      st = { ...st, cam: C([0.9, 2.1, -23.5], [-0.4, 2.3, -34], 46), push: 0.12, mood: MIST, main: ["rap0", "rap1", "rap2"] }; break;
-    case "TILT": { const tl = t < 14 ? 0 : 0.45 * Math.sin(Math.min(1, (t - 14) / 10) * 1.57) + 0.12 * Math.sin((t - 14) * 0.5) * sm(30, 40, t); rapP(1, -1.0, -36.5, 0.25, { tilt: tl, neck: 0.1 }); X.ball.position.set(0, -5, 0);
-      const h = rap[1].neck.localToWorld(V3(0, 1.1, 0.8)); st = { ...st, cam: C([h.x + 1.6, h.y + 0.3, h.z + 4.6], [h.x, h.y, h.z], 40), push: 0.15, mood: MIST, main: ["rap1"] }; break; }
+    case "BUSHES": X.shake.rotation.set(0.08 * Math.sin(f * 1.3), 0.1 * Math.sin(f * 0.9), 0.08 * Math.cos(f * 1.1)); X.ball.position.set(0, -5, 0); st = { ...st, cam: C([1.5, 2.4, -22], [-3.4, 1.6, -31.2], 42), push: 0.2, mood: MIST, shake: 0.03 }; break;
+    case "RAPTORS": rapP(0, -2.6, -32.6, 0.6, { tilt: 0.2 }); rapP(1, -0.2, -36.5, 0.15, { tilt: -0.3 }); rapP(2, 2.1, -33.6, -0.6, { tilt: 0.25 }); X.ball.position.set(0, -5, 0);
+      st = { ...st, cam: C([0.4, 2.3, -21], [-0.1, 2.4, -34], 46), push: 0.04, mood: MIST, main: ["rap0", "rap1", "rap2"] }; break;
+    case "TILT": { const tl = t < 14 ? 0 : 0.45 * Math.sin(Math.min(1, (t - 14) / 10) * 1.57) + 0.12 * Math.sin((t - 14) * 0.5) * sm(30, 40, t); rapP(1, -0.2, -36.5, 0.15, { tilt: tl, neck: 0.1 }); X.ball.position.set(0, -5, 0);
+      const h = rap[1].neck.localToWorld(V3(0, 1.1, 0.8)); st = { ...st, cam: C([h.x + 3.4, h.y + 0.2, h.z + 4.4], [h.x + 0.2, h.y - 0.3, h.z], 40), push: 0.15, mood: MIST, main: ["rap1"] }; break; }
     case "BREATHE": M0({ x: 0, z: -26.5, ry: 0, nod: 0.05, aR: [-0.6, 0.2, -1.9], aL: [-0.6, -0.2, -1.9], sq: 1 + 0.02 * sm(0, 8, t) }, "shocked", true); X.ball.position.set(0, -5, 0);
       st = { ...st, cam: C([0.35, 3.0, -22.6], [0, 3.05, -26.5], 40), push: 0.2, mood: MIST, main: ["milo"] }; break;
-    case "BALL": X.ball.position.set(0.3, 0.36, CZ + 0.4); X.print.visible = true; M0({ x: 0.5, z: lerp(-33, -36.5, Math.min(1, u * 1.4)), ry: Math.PI, ...(u < 0.7 ? walkP(wph) : {}), nod: 0.35 }, "happy");
+    case "BALL": X.ball.position.set(0.3, 0.36, CZ + 0.4); X.print.visible = true;
       st = { ...st, cam: lcm(C([0.3, 4.6, CZ + 3.2], [0.3, 0, CZ + 0.2], 44), C([0.6, 9.5, CZ + 7.5], [0.3, 0, CZ - 0.5], 44), ez3(u)), push: 0, mood: MIST, main: ["ball"] }; break;
     // ------------------------------------------------ T-Rex
     case "SHAKE": { X.print.visible = true; X.ball.position.set(0.3, 0.36 + 0.25 * Math.abs(Math.sin(f * 0.9)) * sm(0, 10, t), CZ + 0.4); M0({ x: 1.4, z: CZ + 2.0, ry: -1.9, turn: -0.3, aR: [-0.4, 0.3, -1.0], aL: [-0.4, -0.3, -1.0] }, "worried", true);
-      st = { ...st, cam: C([5.5, 1.8, CZ + 5], [0.5, 1.6, CZ + 0.5], 42), push: 0.1, mood: DANG, shake: 0.06, main: ["milo", "ball"] }; break; }
+      st = { ...st, cam: C([-3.5, 1.9, CZ + 6.5], [0.2, 1.7, CZ + 0.8], 42), push: 0.1, mood: DANG, shake: 0.06, main: ["milo", "ball"] }; break; }
     case "BOOM": { const p = Math.min(2, Math.floor(t / Math.max(1, (W(132) - W(129)) / 3))); const x = -18 + p * 2.2; const ph = Math.PI / 2 + p * Math.PI; rexP(x, CZ, Math.PI / 2, { walk: ph, A: 0.9, wag: 0.2 });
       const fp = rex.legs[p % 2 ? 0 : 1].localToWorld(V3(0, -6, 0.5)); const t0 = B0("BOOM") + p * Math.round((W(132) - W(129)) / 3) + 3; puffAt(c, fp, t0, f, 10, 1.4);
-      st = { ...st, cam: C([-8 + p * 2.2, 0.7, CZ + 4.5], [-14 + p * 2.2, 2.4, CZ - 0.5], 46), push: 0.05, mood: DANG, shake: f - t0 < 6 && f >= t0 ? 0.25 : 0.02, main: [] }; X.ball.position.set(0.3, 0.36, CZ + 0.4); X.print.visible = true; break; }
+      st = { ...st, cam: C([fp.x + 5, 1.0, fp.z + 6], [fp.x, 1.6, fp.z], 46), push: 0.05, mood: DANG, shake: f - t0 < 6 && f >= t0 ? 0.25 : 0.02, main: [] }; X.ball.position.set(0.3, 0.36, CZ + 0.4); X.print.visible = true; break; }
     case "REX": rexP(-11.5, CZ, Math.PI / 2, { pitch: 0.05, neck: 0.3, jaw: 0.6 * sm(8, 14, t) * (1 - sm(34, 44, t)) }); X.print.visible = true; X.ball.position.set(0.3, 0.36, CZ + 0.4);
       M0({ x: 1.2, z: CZ + 1.2, ry: -Math.PI / 2 - 0.15, lean: -0.1, aR: [-0.3, 0.3, -0.4], aL: [-0.3, -0.3, -0.4] }, "shocked", true);
       st = { ...st, cam: C([6.5, 1.1, CZ + 3.5], [-9, 8.5, CZ - 0.5], 48), push: 0.1, mood: DANG, shake: 0.05, main: ["rex"], foc: V3(-8, 10, CZ) }; break;
     case "LOOK": { rexP(-11.5, CZ, Math.PI / 2, { pitch: 0.12, neck: 0.5, tilt: 0.05 * Math.sin(f * 0.1) }); const h = rexHead(rex); X.print.visible = true; X.ball.position.set(0.3, 0.36, CZ + 0.4);
-      st = { ...st, cam: C([h.x + 6.2, h.y - 0.6, h.z + 1.6], [h.x, h.y + 0.3, h.z], 40), push: 0.25, mood: DANG, main: ["rex"] }; break; }
-    case "RUN": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...(t < 8 ? { lean: 0.5, aR: [-1.2, 0.2, -0.4] } : runP(rph, 1, 1)) }, "shocked", true); if (t < 6) X.ball.position.set(0.3, 0.36, CZ + 0.4); else ballHand(0);
-      rexP(rexX(f), CZ, Math.PI / 2, { walk: f * 0.22, A: 1, jaw: 0.3, neck: 0.25 }); st = { ...st, cam: C([mx + 7.5, 2.0, CZ + 0.8], [mx, 2.6, CZ], 44), push: 0.05, mood: DANG, speed: 0.4, main: ["milo"] }; break; }
-    case "FERNS": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(rph, 1, 1) }, "shocked", true); ballHand(0); rexP(rexX(f), CZ, Math.PI / 2, { walk: f * 0.22, A: 1, jaw: 0.3 });
-      st = { ...st, cam: C([mx + 1.5, 1.8, CZ + 7.5], [mx, 2.2, CZ], 42), push: 0.03, mood: DANG, speed: 0.5, main: ["milo"] }; break; }
-    case "TREE": { const mx = milX(f); const duck = sm(LOGX - 4, LOGX - 1.5, mx) * (1 - sm(LOGX + 1.5, LOGX + 4, mx)); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(rph, 1 - 0.4 * duck, 1), lean: 0.3 + 0.5 * duck, nod: 0.3 * duck, sq: 1 - 0.22 * duck }, "shocked", true); ballHand(0);
-      rexP(rexX(f), CZ, Math.PI / 2, { walk: f * 0.22, A: 1 }); st = { ...st, cam: C([LOGX + 5.5, 1.4, CZ + 4.5], [LOGX - 0.5, 2.4, CZ], 44), push: 0.05, mood: DANG, main: ["milo"] }; break; }
-    case "RIVER": { const mx = milX(f); const hop = Math.abs(Math.sin((mx - RIVX + 2.4) * 1.95)) * 0.9 * sm(RIVX - 3, RIVX - 2, mx) * (1 - sm(RIVX + 2, RIVX + 3, mx)); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(rph, 0.8, 1), y: 0.45 * sm(RIVX - 2.6, RIVX - 2, mx) * (1 - sm(RIVX + 2, RIVX + 2.6, mx)) + hop, aR: [-2.2, 1.0, -0.3], aL: [-2.2, -1.0, -0.3] }, "worried", true); ballHand(0);
-      st = { ...st, cam: C([RIVX + 4, 1.8, CZ + 6.5], [RIVX - 0.5, 1.6, CZ], 44), push: 0.08, mood: DANG, main: ["milo"] }; break; }
-    case "BEHIND": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(rph, 1, 1) }, "shocked", true); ballHand(0); rexP(rexX(f), CZ, Math.PI / 2, { walk: f * 0.22, A: 1, jaw: 0.45, neck: 0.2 });
-      st = { ...st, cam: C([mx + 13, 4.5, CZ + 6], [mx - 6, 5.5, CZ], 46), push: 0.04, mood: DANG, main: ["milo", "rex"], speed: 0.3 }; break; }
-    case "STEP": { const rx = rexX(f), ph = f * 0.22; rexP(rx, CZ, Math.PI / 2, { walk: ph, A: 1 }); const down = Math.cos(ph) > 0.92; M0({ x: milX(f), z: CZ, ry: Math.PI / 2, ...runP(rph, 1, 1) }, "shocked", true); ballHand(0);
-      st = { ...st, cam: C([rx + 3.5, 0.8, CZ + 5], [rx, 2.2, CZ], 44), push: 0.04, mood: DANG, shake: down ? 0.22 : 0.04, main: [] }; break; }
-    case "HEART": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(rph, 1, 1) }, "shocked", true); ballHand(0); rexP(rexX(f), CZ, Math.PI / 2, { walk: f * 0.22, A: 1, jaw: 0.3 });
-      st = { ...st, cam: C([mx + 3.6, 2.9, CZ + 0.7], [mx, 3.0, CZ], 40), push: 0.03, mood: DANG, main: ["milo"] }; break; }
+      st = { ...st, cam: C([h.x + 13, h.y - 1.2, h.z + 4.5], [h.x + 1.5, h.y, h.z], 38), push: 0.25, mood: DANG, main: ["rex"] }; break; }
+    case "RUN": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...(t < 8 ? { lean: 0.5, aR: [-1.2, 0.2, -0.4] } : runP(MPH(mx), 1, 1)) }, "shocked", true); if (t < 6) X.ball.position.set(0.3, 0.36, CZ + 0.4); else ballHand(0);
+      const rx = rexX(f); rexP(rx, CZ, Math.PI / 2, { walk: RPH(rx), A: 1, jaw: 0.3, neck: 0.25 }); st = { ...st, cam: C([mx + 8.5, 2.2, CZ + 1.2], [mx, 3.2, CZ], 46), push: 0.05, mood: DANG, speed: 0.4, main: ["milo"] }; break; }
+    case "FERNS": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 1, 1) }, "shocked", true); ballHand(0); const rx = rexX(f); rexP(rx, CZ, Math.PI / 2, { walk: RPH(rx), A: 1, jaw: 0.3 });
+      st = { ...st, cam: C([mx + 1.5, 1.9, CZ + 8.5], [mx, 2.2, CZ], 42), push: 0.03, mood: DANG, speed: 0.5, main: ["milo"] }; break; }
+    case "TREE": { const mx = milX(f); const duck = sm(LOGX - 4, LOGX - 1.5, mx) * (1 - sm(LOGX + 1.5, LOGX + 4, mx)); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 1 - 0.4 * duck, 1), lean: 0.3 + 0.5 * duck, nod: 0.3 * duck, sq: 1 - 0.22 * duck }, "shocked", true); ballHand(0);
+      const rx = rexX(f); rexP(rx, CZ, Math.PI / 2, { walk: RPH(rx), A: 1 }); st = { ...st, cam: C([LOGX + 4.5, 2.2, CZ + 11], [LOGX, 2.8, CZ], 42), push: 0.05, mood: DANG, main: ["milo"] }; break; }
+    case "RIVER": { const mx = milX(f); const on = sm(RIVX - 2.6, RIVX - 2, mx) * (1 - sm(RIVX + 2, RIVX + 2.6, mx)); const hop = Math.abs(Math.sin((mx - RIVX + 2.4) * 1.95)) * 0.9 * on;
+      M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 0.8, 1), y: 0.45 * on + hop, ground: on < 0.01, aR: [-2.2, 1.0, -0.3], aL: [-2.2, -1.0, -0.3] }, "worried", true); ballHand(0);
+      st = { ...st, cam: C([RIVX + 4, 1.9, CZ + 8.5], [RIVX, 1.8, CZ], 44), push: 0.08, mood: DANG, main: ["milo"], air: on > 0.01 }; break; }
+    case "BEHIND": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 1, 1) }, "shocked", true); ballHand(0); const rx = rexX(f); rexP(rx, CZ, Math.PI / 2, { walk: RPH(rx), A: 1, jaw: 0.45, neck: 0.2 });
+      st = { ...st, cam: C([mx + 14, 4.5, CZ + 9], [mx - 6, 5.5, CZ], 46), push: 0.04, mood: DANG, main: ["milo", "rex"], speed: 0.3 }; break; }
+    case "STEP": { const rx = rexX(f), ph = RPH(rx); rexP(rx, CZ, Math.PI / 2, { walk: ph, A: 1 }); const down = Math.abs(Math.sin(ph)) > 0.97; const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 1, 1) }, "shocked", true); ballHand(0);
+      st = { ...st, cam: C([rx + 2, 0.9, CZ + 11], [rx + 0.5, 2.6, CZ], 46), push: 0.04, mood: DANG, shake: down ? 0.22 : 0.04, main: ["rex"] }; break; }
+    case "HEART": { const mx = milX(f); M0({ x: mx, z: CZ, ry: Math.PI / 2, ...runP(MPH(mx), 1, 1) }, "shocked", true); ballHand(0); const rx = rexX(f); rexP(rx, CZ, Math.PI / 2, { walk: RPH(rx), A: 1, jaw: 0.3 });
+      st = { ...st, cam: C([mx + 4.2, 3.0, CZ + 1.6], [mx, 3.0, CZ], 40), push: 0.03, mood: DANG, main: ["milo"] }; break; }
     case "CANYON": { const stop = Math.min(1, t / 14); M0({ x: CAN0 - 1.3, z: CZ, ry: Math.PI / 2, lean: -0.25 * (1 - stop) - 0.05, aR: [-1.6 + 0.8 * Math.sin(f * 0.7), 1.3, -0.3], aL: [-1.6 - 0.8 * Math.sin(f * 0.7), -1.3, -0.3] }, "shocked", true); ballHand(0);
-      st = { ...st, cam: lcm(C([CAN0 - 5.5, 4.2, CZ + 3.5], [CAN0 + 4, -6, CZ - 1], 46), C([CAN0 - 5, 5.5, CZ + 4], [CAN0 + 6, -2, CZ - 1], 46), ez3(u)), push: 0.05, mood: DANG, main: ["milo"] }; break; }
-    case "VINE": { const e = vineEnd(-0.5); X.vine.rotation.z = -0.5; M0({ x: CAN0 - 1.3, z: CZ, ry: Math.PI / 2, aR: [lerp(-1.2, -3.0, sm(4, 14, t)), 0.15, -0.2], aL: [-0.3, -0.2, -0.3], turn: -0.3 }, "worried"); X.ball.position.set(0, -5, 0); void e;
-      st = { ...st, cam: C([CAN0 - 5.5, 2.4, CZ + 4.2], [CAN0 - 1.6, 3.2, CZ], 42), push: 0.1, mood: DANG, main: ["milo"] }; break; }
-    case "BREATH": { X.vine.rotation.z = -0.5; const e = vineEnd(-0.5); M0({ x: e.x + 0.1, z: CZ, ry: Math.PI / 2, y: e.y - 3.45, ground: false, ...hangP(0), lL: [0, 0.05], lR: [0, 0.05], sq: 1 + 0.03 * Math.sin(Math.min(1, t / 20) * 3.14) }, "angry");
-      st = { ...st, cam: C([e.x + 2.6, e.y - 0.4, CZ + 2.4], [e.x, e.y - 0.6, CZ], 40), push: 0.15, mood: DANG, main: ["milo"], air: true }; X.ball.position.set(0, -5, 0); break; }
+      st = { ...st, cam: lcm(C([CAN0 + 3, 3.2, CZ + 7], [CAN0 - 1.3, 1.8, CZ], 44), C([CAN0 + 3.6, 4.2, CZ + 8.5], [CAN0 - 0.6, 1.2, CZ], 44), ez3(u)), push: 0.05, mood: DANG, main: ["milo"] }; break; }
+    case "VINE": { X.vine.rotation.z = -VA; M0({ x: CAN0 - 1.0, z: CZ, ry: Math.PI / 2, aR: [lerp(-1.2, -3.0, sm(4, 14, t)), 0.15, -0.2], aL: [-0.3, -0.2, -0.3], turn: -0.3 }, "worried"); X.ball.position.set(0, -5, 0);
+      st = { ...st, cam: C([CAN0 + 3.5, 2.6, CZ + 9.5], [CAN0 - 0.9, 2.8, CZ], 42), push: 0.1, mood: DANG, main: ["milo"] }; break; }
+    case "BREATH": { X.vine.rotation.z = -VA; const e = vineEnd(-VA); M0({ x: e.x + 0.1, z: CZ, ry: Math.PI / 2, y: e.y - 3.45, ground: false, ...hangP(0), lL: [0, 0.05], lR: [0, 0.05], sq: 1 + 0.03 * Math.sin(Math.min(1, t / 20) * 3.14) }, "angry");
+      st = { ...st, cam: C([e.x + 3.6, e.y - 0.9, CZ + 4.2], [e.x, e.y - 1.0, CZ], 40), push: 0.15, mood: DANG, main: ["milo"], air: true }; X.ball.position.set(0, -5, 0); break; }
     case "JUMP": case "MADE": { const th = vineTh(f); X.vine.rotation.z = th; const e = vineEnd(th); const land = f >= W(204);
       if (!land) M0({ x: e.x + 0.1, z: CZ, ry: Math.PI / 2, y: e.y - 3.45, ground: false, ...hangP(Math.sin(th * 3)) }, k === "JUMP" ? "angry" : "shocked", true);
-      else { const lt = f - W(204); M0({ x: CAN1 + 1.9 + Math.min(1.5, lt * 0.08), z: CZ, ry: Math.PI / 2, lean: lt < 12 ? -0.35 * Math.sin(lt * 0.5) : 0.05, aR: [-1.6 + Math.sin(lt * 0.8), 1.2, -0.3], aL: [-1.6 - Math.sin(lt * 0.8), -1.2, -0.3] }, "worried", true); }
-      X.ball.position.set(0, -5, 0); st = { ...st, cam: k === "JUMP" ? C([46, 3.5, CZ + 19], [46, 6, CZ], 50) : C([CAN1 + 7, 2.2, CZ + 5.5], [CAN1 + 1.5, 3, CZ], 44), push: 0.06, mood: DANG, main: ["milo"], air: !land, speed: k === "JUMP" ? 0.3 : 0 }; break; }
+      else { const lt = f - W(204); M0({ x: CAN1 + 1.0 + Math.min(1.5, lt * 0.08), z: CZ, ry: Math.PI / 2, lean: lt < 12 ? -0.35 * Math.sin(lt * 0.5) : 0.05, aR: [-1.6 + Math.sin(lt * 0.8), 1.2, -0.3], aL: [-1.6 - Math.sin(lt * 0.8), -1.2, -0.3] }, "worried", true); }
+      X.ball.position.set(0, -5, 0); st = { ...st, cam: k === "JUMP" ? C([CANM, 2.8, CZ + 15], [CANM, 2.6, CZ], 48) : C([CAN1 + 8, 2.6, CZ + 7.5], [CAN1 + 1.5, 3, CZ], 44), push: 0.06, mood: DANG, main: ["milo"], air: !land, speed: k === "JUMP" ? 0.3 : 0 }; break; }
     case "STEPOVER": { const sx = lerp(CAN0 - 12, CAN1 + 4, ease(sm(4, 40, t))); const ph = lerp(0, Math.PI, sm(4, 40, t)); rexP(sx, CZ, Math.PI / 2, { walk: Math.PI / 2 + ph, A: 1.4 * Math.sin(ph) + 0.01, neck: 0.1 });
-      M0({ x: CAN1 + 4, z: CZ - 0.6, ry: -Math.PI / 2, lean: -0.15, aR: [-0.5, 0.4, -0.6], aL: [-0.5, -0.4, -0.6] }, "shocked", true); X.ball.position.set(0, -5, 0);
-      st = { ...st, cam: C([46, -4, CZ + 15], [46, 9, CZ], 52), push: 0.04, mood: DANG, main: ["rex"] }; break; }
+      M0({ x: CAN1 + 9, z: CZ - 0.6, ry: -Math.PI / 2, lean: -0.15, aR: [-0.5, 0.4, -0.6], aL: [-0.5, -0.4, -0.6] }, "shocked", true); X.ball.position.set(0, -5, 0);
+      st = { ...st, cam: C([sx + 1, 6, CZ + 40], [sx + 1, 6.5, CZ], 54), push: 0.04, mood: DANG, main: ["rex", "milo"] }; break; }
     // ------------------------------------------------ fetch
-    case "THINK": rexP(CAN1 + 4, CZ, Math.PI / 2, { neck: 0.45, jaw: 0.2 }); M0({ x: CAN1 + 13, z: CZ, ry: -Math.PI / 2, nod: -0.2, turn: 0.25 * Math.sin(t * 0.08), aR: [-2.0, 0.6, -2.2], aL: [0.1, -0.1, -0.2] }, "worried", true); ballHand(1);
-      st = { ...st, cam: C([CAN1 + 9.6, 3.0, CZ + 2.0], [CAN1 + 13, 3.0, CZ], 40), push: 0.15, mood: GOLDJ, main: ["milo"] }; break;
-    case "THROW": { const rel = W(227) + 4 - B0("THROW"); rexP(CAN1 + 4, CZ, Math.PI / 2, { neck: lerp(0.45, -0.2, sm(rel, rel + 20, t)), jaw: 0.2 }); M0({ x: CAN1 + 13, z: CZ, ry: -Math.PI / 2, ...throwP(t, rel) }, t > rel ? "grin" : "angry");
-      if (t < rel) ballHand(1); else X.ball.position.copy(arc(V3(CAN1 + 12.6, 3.6, CZ), V3(CAN1 + 6, 12.5, CZ), 3, Math.min(1, (t - rel) / 40)));
-      st = { ...st, cam: C([CAN1 + 19, 2.4, CZ + 3.0], [CAN1 + 7, 6.5, CZ], 46), push: 0.06, mood: GOLDJ, main: ["milo", "rex"] }; break; }
+    case "THINK": rexP(CAN1 + 4, CZ, Math.PI / 2, { neck: 0.45, jaw: 0.2 }); M0({ x: CAN1 + 19, z: CZ, ry: -Math.PI / 2, nod: -0.2, turn: 0.25 * Math.sin(t * 0.08), aR: [-2.0, 0.6, -2.2], aL: [0.1, -0.1, -0.2] }, "worried", true); ballHand(1);
+      st = { ...st, cam: C([CAN1 + 15.6, 3.0, CZ + 2.0], [CAN1 + 19, 3.0, CZ], 40), push: 0.15, mood: GOLDJ, main: ["milo"] }; break;
+    case "THROW": { const rel = W(227) + 4 - B0("THROW"); rexP(CAN1 + 4, CZ, Math.PI / 2, { neck: lerp(0.45, -0.2, sm(rel, rel + 20, t)), jaw: 0.2 }); M0({ x: CAN1 + 19, z: CZ, ry: -Math.PI / 2, ...throwP(t, rel) }, t > rel ? "grin" : "angry");
+      if (t < rel) ballHand(1); else X.ball.position.copy(arc(V3(CAN1 + 18.6, 3.6, CZ), V3(CAN1 + 10, 12.5, CZ), 3, Math.min(1, (t - rel) / 40)));
+      st = { ...st, cam: C([CAN1 + 28, 3, CZ + 6], [CAN1 + 9, 8, CZ], 50), push: 0.06, mood: GOLDJ, main: ["milo", "rex"] }; break; }
     case "CATCH": { const cu = sm(0, 12, t); rexP(CAN1 + 4, CZ, Math.PI / 2, { pitch: -0.35 * cu, neck: -0.25, jaw: 0.5 * (1 - sm(8, 12, t)), wag: 0.4 }); const h = rexHead(rex);
-      X.ball.position.copy(t < 10 ? arc(V3(CAN1 + 9, 11.6, CZ), h.clone().add(V3(0.3, -0.4, 0)), 0.6, t / 10) : h.clone().add(V3(0.3, -0.5, 0)));
-      st = { ...st, cam: C([CAN1 - 2, 2.4, CZ + 11], [CAN1 + 4.5, 10.5, CZ], 46), push: 0.06, mood: GOLDJ, main: ["rex", "ball"] }; break; }
-    case "WALKBACK": { const x = lerp(CAN1 + 4, CAN1 + 7, u); rexP(x, CZ, Math.PI / 2, { walk: f * 0.15, A: 0.5, neck: 0.3, jaw: 0, wag: 0.4 }); X.ball.position.copy(rexHead(rex)).add(V3(0.5, -0.9, 0));
-      M0({ x: CAN1 + 13, z: CZ, ry: -Math.PI / 2, lean: -0.1, aR: [-0.3, 0.3, -0.4], aL: [-0.3, -0.3, -0.4] }, "worried");
-      st = { ...st, cam: C([CAN1 + 16, 2.5, CZ + 9.5], [CAN1 + 8, 5, CZ], 44), push: 0.08, mood: GOLDJ, main: ["rex", "milo"] }; break; }
-    case "DROP": { const lo = sm(0, 18, t); rexP(CAN1 + 7, CZ, Math.PI / 2, { pitch: 0.42 * lo, neck: 0.55 * lo, jaw: 0.25 * sm(16, 22, t), wag: 0.5 }); const h = rexHead(rex);
-      const dropT = 22; X.ball.position.copy(t < dropT ? h.clone().add(V3(0.6, -0.9, 0)) : arc(h.clone().add(V3(0.6, -0.9, 0)), V3(CAN1 + 11.8, 0.36, CZ + 0.4), 0.3, Math.min(1, (t - dropT) / 10)));
-      M0({ x: CAN1 + 13, z: CZ, ry: -Math.PI / 2 + 0.5, turn: 0.2 }, t > dropT + 8 ? "grin" : "shocked");
-      st = { ...st, cam: C([CAN1 + 17.5, 2.6, CZ + 7], [CAN1 + 10, 4.0, CZ - 1], 46), push: 0.06, mood: GOLDJ, main: ["milo", "rex", "ball"] }; break; }
-    case "WAG": rexP(CAN1 + 7, CZ, Math.PI / 2, { pitch: 0.3, neck: 0.4, wag: 0.75 }); X.ball.position.set(CAN1 + 11.8, 0.36, CZ + 0.4); M0({ x: CAN1 + 13, z: CZ, ry: -Math.PI / 2 + 0.5 }, "happy");
-      st = { ...st, cam: C([CAN1 - 3, 3.5, CZ + 9], [CAN1 + 2, 4, CZ], 44), push: 0.08, mood: GOLDJ, main: ["rex"] }; break;
-    case "NOTEAT": rexP(CAN1 + 7, CZ, Math.PI / 2, { pitch: 0.3, neck: 0.35, tilt: 0.25, wag: 0.6 }); X.ball.position.set(CAN1 + 11.8, 0.36, CZ + 0.4); M0({ x: CAN1 + 13, z: CZ, ry: -Math.PI / 2 + 0.35, turn: 0.5 * sm(10, 25, t) }, "grin");
-      st = { ...st, cam: C([CAN1 + 19.5, 3.4, CZ + 2.5], [CAN1 + 7, 7, CZ], 44), push: 0.08, mood: GOLDJ, main: ["milo", "rex", "signR"] }; break;
-    case "FETCH": { const rel = 8; M0({ x: CAN1 + 13, z: CZ, ry: -Math.PI / 2, ...throwP(t, rel) }, "grin"); const run = sm(rel + 4, rel + 40, t);
-      rexP(lerp(CAN1 + 7, CAN1 - 18, run), CZ, -Math.PI / 2 * sm(rel, rel + 8, t) + Math.PI / 2 * (1 - sm(rel, rel + 8, t)), { walk: f * 0.3, A: run > 0 ? 1 : 0, wag: 0.7 });
-      if (t < rel) ballHand(1); else X.ball.position.copy(arc(V3(CAN1 + 12.6, 3.6, CZ), V3(CAN1 - 24, 0.36, CZ - 3), 9, Math.min(1, (t - rel) / 50)));
-      st = { ...st, cam: C([CAN1 + 22, 6, CZ + 10], [CAN1 + 2, 4, CZ], 48), push: 0.05, mood: GOLDJ, main: ["milo"] }; break; }
+      X.ball.position.copy(t < 10 ? arc(V3(CAN1 + 10.5, 11.8, CZ), h.clone().add(V3(0.3, -0.4, 0)), 0.6, t / 10) : h.clone().add(V3(0.3, -0.5, 0)));
+      st = { ...st, cam: C([h.x + 4, h.y - 3, h.z + 17], [h.x, h.y - 0.5, h.z], 40), push: 0.06, mood: GOLDJ, main: ["rex", "ball"] }; break; }
+    case "WALKBACK": { const x = lerp(CAN1 + 4, CAN1 + 10, ease(u)); rexP(x, CZ, Math.PI / 2, { walk: RPH(x), A: 0.6, neck: 0.3, jaw: 0, wag: 0.4 }); X.ball.position.copy(rexHead(rex)).add(V3(0.5, -0.9, 0));
+      M0({ x: CAN1 + 19, z: CZ, ry: -Math.PI / 2, lean: -0.1, aR: [-0.3, 0.3, -0.4], aL: [-0.3, -0.3, -0.4] }, "worried");
+      st = { ...st, cam: C([CAN1 + 30, 3.5, CZ - 8], [CAN1 + 10, 7, CZ], 50), push: 0.08, mood: GOLDJ, main: ["rex", "milo"] }; break; }
+    case "DROP": { const lo = sm(0, 18, t); rexP(CAN1 + 10, CZ, Math.PI / 2, { pitch: 0.42 * lo, neck: 0.55 * lo, jaw: 0.25 * sm(16, 22, t), wag: 0.5 }); const h = rexHead(rex);
+      const dropT = 22; X.ball.position.copy(t < dropT ? h.clone().add(V3(0.6, -0.9, 0)) : arc(h.clone().add(V3(0.6, -0.9, 0)), V3(CAN1 + 17.8, 0.36, CZ + 0.4), 0.3, Math.min(1, (t - dropT) / 10)));
+      M0({ x: CAN1 + 19, z: CZ, ry: -Math.PI / 2 + 0.5, turn: 0.2 }, t > dropT + 8 ? "grin" : "shocked");
+      st = { ...st, cam: C([CAN1 + 24, 3, CZ + 15], [CAN1 + 17, 4.5, CZ], 44), push: 0.06, mood: GOLDJ, main: ["milo", "ball"] }; break; }
+    case "WAG": rexP(CAN1 + 10, CZ, Math.PI / 2, { pitch: 0.3, neck: 0.4, wag: 0.75 }); X.ball.position.set(CAN1 + 17.8, 0.36, CZ + 0.4); M0({ x: CAN1 + 19, z: CZ, ry: -Math.PI / 2 + 0.5 }, "happy");
+      st = { ...st, cam: C([CAN1 + 30, 2.6, CZ + 9], [CAN1 + 10, 7.5, CZ], 50), push: 0.08, mood: GOLDJ, main: ["rex", "milo"] }; break;
+    case "NOTEAT": rexP(CAN1 + 10, CZ, Math.PI / 2, { pitch: 0.3, neck: 0.35, tilt: 0.25, wag: 0.6 }); X.ball.position.set(CAN1 + 17.8, 0.36, CZ + 0.4); M0({ x: CAN1 + 19, z: CZ, ry: -Math.PI / 2 + 0.35, turn: 0.5 * sm(10, 25, t) }, "grin");
+      st = { ...st, cam: C([CAN1 + 28, 3.5, CZ - 6], [CAN1 + 10, 8.5, CZ], 50), push: 0.08, mood: GOLDJ, main: ["milo", "rex", "signR"] }; break;
+    case "FETCH": { const rel = 8; M0({ x: CAN1 + 19, z: CZ, ry: -Math.PI / 2, ...throwP(t, rel) }, "grin"); const run = sm(rel + 4, rel + 40, t); const rx = lerp(CAN1 + 10, CAN1 - 18, run);
+      rexP(rx, CZ, -Math.PI / 2 * sm(rel, rel + 8, t) + Math.PI / 2 * (1 - sm(rel, rel + 8, t)), { walk: RPH(rx), A: run > 0 ? 1 : 0, wag: 0.7 });
+      if (t < rel) ballHand(1); else X.ball.position.copy(arc(V3(CAN1 + 18.6, 3.6, CZ), V3(CAN1 - 24, 0.36, CZ - 3), 9, Math.min(1, (t - rel) / 50)));
+      st = { ...st, cam: C([CAN1 + 29, 3.2, CZ + 5], [lerp(CAN1 + 10, CAN1 - 2, run), 6, CZ], 50), push: 0.05, mood: GOLDJ, main: ["milo"] }; break; }
     // ------------------------------------------------ morning at the fence
     case "MORNING": { rexP(0.5, -7.5, 0, { pitch: 0.12, neck: 0.3, wag: 0.6, tilt: 0.1 * Math.sin(f * 0.08) }); M0({ x: 0.8, z: lerp(13, 6.5, u), ry: Math.PI, ...walkP(wph) }, "grin"); ballHand(1);
       st = { ...st, cam: C([4.5, 2.6, 19], [0.5, 6.5, -2], 44), push: 0.12, mood: TOWN, main: ["milo", "rex"] }; break; }
     case "THROW2": { const rel = 10; rexP(0.5, -7.5, 0, { pitch: 0.12, neck: lerp(0.3, -0.1, sm(rel, rel + 14, t)), jaw: 0.4 * sm(rel + 8, rel + 14, t) * (1 - sm(rel + 20, rel + 26, t)), wag: 0.6 }); M0({ x: 0.8, z: 5.5, ry: Math.PI, ...throwP(t, rel) }, "grin");
       if (t < rel) ballHand(1); else { const h = rexHead(rex); X.ball.position.copy(t < rel + 16 ? arc(V3(0.9, 3.6, 5.2), h.clone().add(V3(0, -0.5, 0.4)), 2, (t - rel) / 16) : h.clone().add(V3(0, -0.6, 0.4))); }
-      st = { ...st, cam: C([10.5, 3.2, 6.5], [0.5, 6, -1], 44), push: 0.08, mood: TOWN, main: ["milo", "rex"] }; break; }
+      st = { ...st, cam: C([9, 4, 17], [0.5, 6, -2], 46), push: 0.08, mood: TOWN, main: ["milo", "rex"] }; break; }
     case "CAR": { rexP(0.5, -7.5, 0, { pitch: 0.12, neck: 0.25, jaw: 0.35, wag: 0.7 }); X.car.g.visible = true; X.ball.position.set(0, -5, 0);
       const jw = rex.jaw.localToWorld(V3(0, 0.6, 3.0)); X.car.g.position.copy(jw).add(V3(0, -0.9, 0)); X.car.g.rotation.set(0.15, Math.PI / 2, 0.08 * Math.sin(f * 0.3)); X.car.g.scale.setScalar(0.62);
       M0({ x: 1.6, z: 5.0, ry: Math.PI + 0.3, nod: -0.45, aR: [-0.4, 0.3, -0.4], aL: [-0.4, -0.3, -0.4] }, "shocked");
@@ -265,6 +270,24 @@ const lcm = (a: Cam, b: Cam, t: number): Cam => ({ p: a.p.clone().lerp(b.p, t), 
 const ez3 = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 // ---------------------------------------------------------------- scene
+const resetCast = (c: Cast) => { const { X } = c; [c.milo, c.k1, c.k2, c.nb].forEach((r) => { r.root.visible = false; ((r as any).sb as THREE.Mesh).visible = false; }); c.rex.g.visible = false; c.rap.forEach((r) => (r.g.visible = false));
+  X.print.visible = false; X.car.g.visible = false; X.drool.visible = false; X.puffs.forEach((p) => (p.visible = false)); X.shake.rotation.set(0, 0, 0); X.vine.rotation.z = -VA; X.car.g.scale.setScalar(1);
+  [c.sM, c.sR, c.sN].forEach((s) => (s.g.visible = false)); c.motes.visible = false; };
+// Auto-clear: per shot, hide every plant/rock that the camera sits in or that stands between camera and the main subjects (union over the whole shot → nothing pops)
+const CLEAR = new Map<number, Set<THREE.Object3D>>();
+const targetsOf = (c: Cast, S: S, look: THREE.Vector3) => { const o: THREE.Vector3[] = [look.clone()]; const rig: Record<string, Rig2> = { milo: c.milo, k1: c.k1, k2: c.k2, nb: c.nb };
+  S.main.forEach((n) => { if (rig[n]) { o.push(rig[n].neck.localToWorld(V3(0, 0.34, 0))); o.push(rig[n].root.getWorldPosition(V3(0, 0, 0)).add(V3(0, 1.2, 0))); }
+    else if (n === "rex") { o.push(rexHead(c.rex)); o.push(c.rex.body.getWorldPosition(V3(0, 0, 0))); } else if (n === "ball") o.push(c.X.ball.position.clone());
+    else if (n.startsWith("rap")) o.push(c.rap[+n.slice(3)].neck.localToWorld(V3(0, 1.1, 0.5))); });
+  if (c.milo.root.visible && !S.main.includes("milo")) o.push(c.milo.neck.localToWorld(V3(0, 0.34, 0))); return o; };
+const clearFor = (c: Cast, si: number) => { const got = CLEAR.get(si); if (got) return got; const h = SH[si], set = new Set<THREE.Object3D>(); const X = c.X; X.veg.forEach((v) => (v.visible = true));
+  const ray = new THREE.Raycaster(); const L = h.e - h.s;
+  for (const q of [0, 0.25, 0.5, 0.75, 1]) { const fq = Math.min(h.e - 1, Math.round(h.s + q * L)); resetCast(c); const S = stage(c, fq); const c3 = live(S.cam, fq - h.s, q, si * 1.7 + 1, S.push, 1);
+    X.R.updateMatrixWorld(true); X.vegBox.forEach((b, i) => { if (b.clone().expandByScalar(1.4).containsPoint(c3.p)) set.add(X.veg[i]); });
+    for (const tp of targetsOf(c, S, c3.l)) { const d = tp.clone().sub(c3.p), len = d.length(); ray.set(c3.p, d.normalize()); ray.far = Math.max(0.1, len - 0.3);
+      for (let it = 0; it < 6; it++) { const hit = ray.intersectObjects(X.veg.filter((v) => !set.has(v)), true)[0]; if (!hit) break; let o: THREE.Object3D | null = hit.object; while (o && !o.userData.veg) o = o.parent; if (!o) break; set.add(o); } } }
+  CLEAR.set(si, set); return set; };
+
 const EpScene: React.FC<{ f: number }> = ({ f }) => {
   const { scene, camera, gl } = useThree();
   React.useMemo(() => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -281,10 +304,8 @@ const EpScene: React.FC<{ f: number }> = ({ f }) => {
     const cast: Cast = { X, ...R, rex, rap, rexTop, sM, sR, sN, motes };
     return { cast, sun, hemi, rim }; }, []);
   const { cast, sun, hemi, rim } = B; const { X, milo, k1, k2, nb, rex, rap, sM, sR, sN, motes } = cast;
-  [milo, k1, k2, nb].forEach((r) => { r.root.visible = false; ((r as any).sb as THREE.Mesh).visible = false; }); rex.g.visible = false; rap.forEach((r) => (r.g.visible = false));
-  X.print.visible = false; X.car.g.visible = false; X.drool.visible = false; X.puffs.forEach((p) => (p.visible = false)); X.shake.rotation.set(0, 0, 0); X.vine.rotation.z = -0.5; X.car.g.scale.setScalar(1);
-  [sM, sR, sN].forEach((s) => (s.g.visible = false)); motes.visible = false;
-  const S = stage(cast, f); const sh = shotAt(f);
+  const sh = shotAt(f); const hide = clearFor(cast, sh.i); X.veg.forEach((v) => (v.visible = !hide.has(v)));
+  resetCast(cast); const S = stage(cast, f);
   if (milo.root.visible) face3(milo, S.ex ?? "happy", f, S.sweat);
   const c3 = live(S.cam, sh.t, sh.u, sh.i * 1.7 + 1, S.push, 1); const w = whip(f, WCUTS);
   if (S.shake) { const a = S.shake; c3.p.add(V3(a * Math.sin(f * 2.1), a * Math.sin(f * 2.7 + 1), 0)); c3.l.add(V3(a * 0.6 * Math.sin(f * 2.3), a * 0.6 * Math.sin(f * 2.9), 0)); }
