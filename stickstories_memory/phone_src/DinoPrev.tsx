@@ -15,17 +15,17 @@ import type { Expr3, Post3 } from "./Look3";
 export const MILO: Look2 = { skin: "#D9A27A", hair: "#3A2418", shirt: "#FF8A3D", pants: "#C9B27A", shoe: "#E63946", iris: "#6A4524", style: "short", pat: "plain", shorts: true };
 
 // ---------------------------------------------------------------- jungle props
-const leafM = (c: string) => once("leaf" + c, () => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, alphaTest: 0.5, roughness: 0.7, map: tex(128, 256, (g) => {
+export const leafM = (c: string) => once("leaf" + c, () => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, alphaTest: 0.5, roughness: 0.7, map: tex(128, 256, (g) => {
   const gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, c); gr.addColorStop(1, `#${new THREE.Color(c).offsetHSL(0.02, 0.05, 0.12).getHexString()}`); g.fillStyle = gr;
   g.beginPath(); g.moveTo(64, 256); g.bezierCurveTo(-10, 190, 6, 60, 64, 0); g.bezierCurveTo(122, 60, 138, 190, 64, 256); g.fill();
   g.strokeStyle = "rgba(255,255,220,0.45)"; g.lineWidth = 4; g.beginPath(); g.moveTo(64, 256); g.lineTo(64, 12); g.stroke(); g.lineWidth = 2;
   for (let y = 40; y < 240; y += 22) { g.beginPath(); g.moveTo(64, y + 14); g.lineTo(26, y); g.moveTo(64, y + 14); g.lineTo(102, y); g.stroke(); } }) }));
-const LEAFG = new THREE.PlaneGeometry(1, 2); LEAFG.translate(0, 1, 0);
-const LC = ["#2E8B3E", "#3FA34D", "#24753A", "#4DB352"];
-const fern = (p: THREE.Object3D, x: number, z: number, s: number, seed: string, n = 9) => { const g = new THREE.Group(); g.position.set(x, 0, z); p.add(g);
+export const LEAFG = new THREE.PlaneGeometry(1, 2); LEAFG.translate(0, 1, 0);
+export const LC = ["#2E8B3E", "#3FA34D", "#24753A", "#4DB352"];
+export const fern = (p: THREE.Object3D, x: number, z: number, s: number, seed: string, n = 9) => { const g = new THREE.Group(); g.position.set(x, 0, z); p.add(g);
   for (let k = 0; k < n; k++) { const l = new THREE.Mesh(LEAFG, leafM(LC[k % 4])); const a = (k / n) * 6.28 + random(seed + k); l.rotation.set(0, a, 0); l.rotateX(0.55 + random(seed + "t" + k) * 0.5);
     l.scale.setScalar(s * (0.8 + random(seed + "s" + k) * 0.5)); l.castShadow = true; g.add(l); } return g; };
-const jtree = (p: THREE.Object3D, x: number, z: number, s: number, seed: string) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); p.add(g);
+export const jtree = (p: THREE.Object3D, x: number, z: number, s: number, seed: string) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); p.add(g);
   const h = 11 + random(seed) * 5; const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.8, h, 8), M("#7A5A3C", 0.95)); tr.position.y = h / 2; tr.castShadow = true; g.add(tr);
   for (let k = 0; k < 4; k++) { const r = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.4, 5), M("#6B4C32", 0.95)); const a = (k / 4) * 6.28; r.position.set(Math.cos(a) * 0.8, 0.8, Math.sin(a) * 0.8); r.rotation.set(Math.sin(a) * 0.7, 0, -Math.cos(a) * 0.7); g.add(r); }
   for (let k = 0; k < 5; k++) { const c = new THREE.Mesh(ICO1, new THREE.MeshStandardMaterial({ color: LC[(k + 1) % 4], roughness: 0.85, flatShading: true })); const a = (k / 5) * 6.28;
@@ -33,23 +33,35 @@ const jtree = (p: THREE.Object3D, x: number, z: number, s: number, seed: string)
   for (let k = 0; k < 10; k++) { const l = new THREE.Mesh(LEAFG, leafM(LC[k % 4])); l.position.y = h + 0.6; l.rotation.set(0, (k / 10) * 6.28, 0); l.rotateX(1.9); l.scale.setScalar(2.6); g.add(l); }
   for (let k = 0; k < 3; k++) { const len = 4 + random(seed + "v" + k) * 5, a = random(seed + "va" + k) * 6.28; const v = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, len, 5), M("#3E7A2E", 0.9)); v.position.set(Math.cos(a) * 3, h - len / 2, Math.sin(a) * 3); g.add(v); }
   return g; };
-const rock = (p: THREE.Object3D, x: number, z: number, s: number) => { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: "#7D8A78", roughness: 1, flatShading: true })); r.scale.set(s * 1.4, s, s); r.position.set(x, s * 0.5, z); r.castShadow = true; r.receiveShadow = true; p.add(r); };
-const rays = (p: THREE.Object3D, x: number, z: number, n: number) => { for (let k = 0; k < n; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 2.6, 30, 12, 1, true), new THREE.MeshBasicMaterial({ map: once("rayT", () => tex(16, 128, (g) => { const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(255,245,200,0.9)"); gr.addColorStop(1, "rgba(255,245,200,0)"); g.fillStyle = gr; g.fillRect(0, 0, 16, 128); })),
+export const rock = (p: THREE.Object3D, x: number, z: number, s: number) => { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: "#7D8A78", roughness: 1, flatShading: true })); r.scale.set(s * 1.4, s, s); r.position.set(x, s * 0.5, z); r.castShadow = true; r.receiveShadow = true; p.add(r); };
+export const rays = (p: THREE.Object3D, x: number, z: number, n: number) => { for (let k = 0; k < n; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 2.6, 30, 12, 1, true), new THREE.MeshBasicMaterial({ map: once("rayT", () => tex(16, 128, (g) => { const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(255,245,200,0.9)"); gr.addColorStop(1, "rgba(255,245,200,0)"); g.fillStyle = gr; g.fillRect(0, 0, 16, 128); })),
   transparent: true, opacity: 0.08, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false })); m.position.set(x + (k - n / 2) * 6, 13, z + random("rz" + k) * 10); m.rotation.set(0.35, 0, 0.25); p.add(m); } };
 
 // ---------------------------------------------------------------- dinosaurs (own rounded toy design)
-const eyeBall = (p: THREE.Object3D, x: number, y: number, z: number, r: number, iris: string, side: number) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g);
+export const eyeBall = (p: THREE.Object3D, x: number, y: number, z: number, r: number, iris: string, side: number) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g);
   part(g, new THREE.SphereGeometry(r, 20, 14), M("#FFFFFF", 0.25), 0, 0, 0); const ir = part(g, new THREE.SphereGeometry(r * 0.62, 16, 12), M(iris, 0.3), side * r * 0.12, 0, r * 0.52);
   const pu = part(g, new THREE.SphereGeometry(r * 0.36, 14, 10), M("#111015", 0.2), side * r * 0.16, 0, r * 0.82); part(g, new THREE.SphereGeometry(r * 0.15, 10, 8), new THREE.MeshBasicMaterial({ color: "#FFFFFF" }), side * r * 0.05 - r * 0.2, r * 0.28, r * 0.93);
   return { g, ir, pu }; };
-type Dino = { g: THREE.Group; body: THREE.Group; neck: THREE.Group; jaw: THREE.Group; tail: THREE.Group[]; legs: THREE.Group[] };
-const makeTRex = (): Dino => { const g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.position.y = 6.2;
+export type Dino = { g: THREE.Group; body: THREE.Group; neck: THREE.Group; jaw: THREE.Group; tail: THREE.Group[]; legs: THREE.Group[] };
+// Dino arm with visible hand + claws (user 22.12.: "Der Dino hat keine Hände" → always build upper arm, forearm, hand, fingers)
+export const dinoArm = (body: THREE.Object3D, sd: number, k: number, x: number, y: number, z: number, skin: THREE.Material, fingers = 2) => {
+  const sh = new THREE.Group(); sh.position.set(sd * x, y, z); sh.rotation.set(0.5, 0, sd * 0.15); body.add(sh);
+  part(sh, rb(0.55 * k, 1.1 * k, 0.55 * k, 0.24 * k), skin, 0, -0.45 * k, 0);
+  const el = new THREE.Group(); el.position.set(0, -0.95 * k, 0); el.rotation.x = -1.2; sh.add(el);
+  part(el, rb(0.45 * k, 1.0 * k, 0.45 * k, 0.2 * k), skin, 0, -0.42 * k, 0);
+  const hd = new THREE.Group(); hd.position.set(0, -0.92 * k, 0); hd.rotation.x = 0.35; el.add(hd);
+  part(hd, rb(0.62 * k, 0.4 * k, 0.5 * k, 0.18 * k), skin, 0, -0.12 * k, 0);
+  const cm = M("#F4EBD8", 0.4);
+  for (let q = 0; q < fingers; q++) { const fx = (q - (fingers - 1) / 2) * 0.24 * k; part(hd, rb(0.17 * k, 0.42 * k, 0.17 * k, 0.07 * k), skin, fx, -0.45 * k, 0.04 * k);
+    const c = part(hd, new THREE.ConeGeometry(0.08 * k, 0.32 * k, 6), cm, fx, -0.78 * k, 0.1 * k); c.rotation.x = Math.PI + 0.35; }
+  return sh; };
+export const makeTRex = (): Dino => { const g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.position.y = 6.2;
   const skin = new THREE.MeshStandardMaterial({ color: "#3FAE6A", roughness: 0.6 }), belly = M("#F3E3A1", 0.7), spike = M("#FF8A3D", 0.6), dark = M("#2C7A4B", 0.7);
   part(body, rb(4.6, 4.4, 7.2, 1.4), skin, 0, 0.6, 0); part(body, rb(3.4, 3.0, 5.0, 1.2), belly, 0, -0.2, 1.4);
   const legs: THREE.Group[] = []; [-1, 1].forEach((sd) => { const l = new THREE.Group(); l.position.set(sd * 1.9, 0, -0.6); body.add(l); legs.push(l);
     part(l, rb(1.9, 3.6, 2.8, 0.8), skin, 0, -1.6, 0); part(l, rb(1.4, 2.8, 1.5, 0.6), skin, 0, -4.4, -0.5); part(l, rb(1.9, 0.9, 3.0, 0.4), dark, 0, -5.8, 0.5);
     [-0.6, 0, 0.6].forEach((cx) => { const c = part(l, new THREE.ConeGeometry(0.18, 0.5, 6), M("#F4EBD8", 0.4), cx, -5.9, 2.05); c.rotation.x = Math.PI / 2; }); });
-  [-1, 1].forEach((sd) => { const a = part(body, rb(0.5, 1.4, 0.5, 0.2), skin, sd * 1.6, 0.2, 3.4); a.rotation.x = -0.8; });
+  [-1, 1].forEach((sd) => dinoArm(body, sd, 1.3, 1.75, 0.9, 3.3, skin, 2));
   const neck = new THREE.Group(); neck.position.set(0, 1.8, 3.2); body.add(neck); part(neck, rb(2.8, 2.6, 2.4, 1.0), skin, 0, 0.6, 0.3);
   const head = new THREE.Group(); head.position.set(0, 2.0, 1.2); neck.add(head);
   part(head, rb(3.4, 2.4, 4.2, 1.0), skin, 0, 0.3, 1.2); part(head, rb(3.0, 1.4, 2.2, 0.6), skin, 0, -0.1, 3.6);
@@ -63,7 +75,7 @@ const makeTRex = (): Dino => { const g = new THREE.Group(), body = new THREE.Gro
     part(t, rb(w, w * 0.85, 2.0, w * 0.3), skin, 0, -0.1 * k, -0.9); const s = part(t, new THREE.ConeGeometry(0.3 * (1 - k * 0.1), 0.8, 5), spike, 0, w * 0.45, -0.9); s.rotation.x = -0.3; par = t; z = -1.8; }
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return { g, body, neck, jaw, tail, legs }; };
-const makeRaptor = (col: string): Dino => { const g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.position.y = 1.9;
+export const makeRaptor = (col: string): Dino => { const g = new THREE.Group(), body = new THREE.Group(); g.add(body); body.position.y = 1.9;
   const skin = M(col, 0.55), belly = M("#FFE9C2", 0.7), stripe = M(new THREE.Color(col).offsetHSL(0, 0, -0.22).getStyle(), 0.6);
   part(body, rb(1.3, 1.3, 2.6, 0.5), skin, 0, 0, 0); part(body, rb(1.0, 0.8, 1.8, 0.35), belly, 0, -0.35, 0.3);
   [-0.6, 0, 0.6].forEach((sz) => part(body, rb(1.34, 0.22, 0.3, 0.1), stripe, 0, 0.5, sz));
@@ -72,19 +84,19 @@ const makeRaptor = (col: string): Dino => { const g = new THREE.Group(), body = 
   const head = new THREE.Group(); head.position.set(0, 1.0, 0.2); neck.add(head); part(head, rb(1.0, 0.85, 1.5, 0.35), skin, 0, 0.1, 0.5); part(head, rb(0.8, 0.5, 0.9, 0.2), skin, 0, -0.05, 1.4);
   [-1, 1].forEach((sd) => eyeBall(head, sd * 0.42, 0.4, 0.75, 0.32, "#F2B134", sd));
   const jaw = new THREE.Group(); jaw.position.set(0, -0.3, 0.4); head.add(jaw); part(jaw, rb(0.75, 0.25, 1.4, 0.1), skin, 0, -0.05, 0.6);
-  [-1, 1].forEach((sd) => { const a = part(body, rb(0.22, 0.7, 0.22, 0.08), skin, sd * 0.55, 0.1, 1.2); a.rotation.x = -0.9; });
+  [-1, 1].forEach((sd) => dinoArm(body, sd, 0.5, 0.62, 0.05, 1.15, skin, 3));
   const tail: THREE.Group[] = []; let par: THREE.Object3D = body; let z = -1.2;
   for (let k = 0; k < 5; k++) { const t = new THREE.Group(); t.position.set(0, 0, z); par.add(t); tail.push(t); const w = 0.9 * (1 - k * 0.16); part(t, rb(w, w * 0.9, 1.0, w * 0.3), k % 2 ? stripe : skin, 0, 0, -0.5); par = t; z = -0.9; }
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; } });
   return { g, body, neck, jaw, tail, legs }; };
-const poseDino = (d: Dino, x: number, z: number, ry: number, o: { pitch?: number; neck?: number; tilt?: number; jaw?: number; wag?: number; f: number }) => {
+export const poseDino = (d: Dino, x: number, z: number, ry: number, o: { pitch?: number; neck?: number; tilt?: number; jaw?: number; wag?: number; f: number }) => {
   d.g.position.set(x, 0, z); d.g.rotation.set(0, ry, 0); d.body.rotation.x = o.pitch ?? 0; d.neck.rotation.set(o.neck ?? 0, 0, o.tilt ?? 0); d.jaw.rotation.x = o.jaw ?? 0;
   d.tail.forEach((t, k) => { t.rotation.set(0.05, (o.wag ?? 0.15) * Math.sin(o.f * 0.35 - k * 0.6), 0); }); };
 
 // ---------------------------------------------------------------- fence + town
-const fenceT = () => once("fenceT", () => { const t = tex(128, 128, (g) => { g.clearRect(0, 0, 128, 128); g.strokeStyle = "#C9CED8"; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(128, 128); g.moveTo(128, 0); g.lineTo(0, 128); g.stroke(); });
+export const fenceT = () => once("fenceT", () => { const t = tex(128, 128, (g) => { g.clearRect(0, 0, 128, 128); g.strokeStyle = "#C9CED8"; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(128, 128); g.moveTo(128, 0); g.lineTo(0, 128); g.stroke(); });
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(110, 8); return t; });
-const signT = () => once("dsign", () => tex(512, 320, (g) => { g.fillStyle = "#15131C"; g.fillRect(0, 0, 512, 320); g.fillStyle = "#FFD23A"; g.fillRect(14, 14, 484, 292);
+export const signT = () => once("dsign", () => tex(512, 320, (g) => { g.fillStyle = "#15131C"; g.fillRect(0, 0, 512, 320); g.fillStyle = "#FFD23A"; g.fillRect(14, 14, 484, 292);
   for (let x = -40; x < 520; x += 56) { g.fillStyle = "#15131C"; g.beginPath(); g.moveTo(x, 14); g.lineTo(x + 28, 14); g.lineTo(x + 8, 50); g.lineTo(x - 20, 50); g.fill(); }
   g.fillStyle = "#15131C"; g.textAlign = "center"; g.font = `400 86px ${CAPF}`; g.fillText("DANGER", 256, 140); g.font = `400 54px ${CAPF}`; g.fillText("DINOSAURS", 256, 205); g.fillStyle = "#D7263D"; g.fillText("DO NOT CROSS", 256, 270); }));
 

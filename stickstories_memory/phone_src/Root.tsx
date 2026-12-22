@@ -17,6 +17,7 @@ import { MoonTest } from "./MoonTest";
 import { MoonEp, MoonCover, MOON_T } from "./MoonEp";
 import { V3Test, V3TestV2, V3_T } from "./V3Test";
 import { DinoPrev } from "./DinoPrev";
+import { DinoEp, DinoCover, DINO_T } from "./DinoEp";
 import { HouseEp, HouseCover, HOUSE_T } from "./HouseEp";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { TownTest, TownCover, TOWN_T } from "./Town";
@@ -53,6 +54,8 @@ export const Root: React.FC = () => (<>
   <Composition id="V3Look" component={V3Test} durationInFrames={V3_T} fps={30} width={1080} height={1920} />
   <Composition id="V2Look" component={V3TestV2} durationInFrames={V3_T} fps={30} width={1080} height={1920} />
   <Composition id="DinoPrev" component={DinoPrev} durationInFrames={4} fps={30} width={1080} height={1920} />
+  <Composition id="DinoEp" component={DinoEp} durationInFrames={DINO_T} fps={30} width={1080} height={1920} />
+  <Composition id="DinoCover" component={DinoCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="MoonCover" component={MoonCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="House" component={HouseEp} durationInFrames={HOUSE_T} fps={30} width={1080} height={1920} />
   <Composition id="HouseCover" component={HouseCover} durationInFrames={1} fps={30} width={1080} height={1920} />
