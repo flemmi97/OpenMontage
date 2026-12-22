@@ -249,4 +249,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - ElevenLabs erlaubt höchstens 5 gleichzeitige Anfragen (429) → TTS in Gruppen von höchstens 4.
   - Tonkette als Skript: `audio_f1/vo_kette.sh`.
   - Tafel/Schild im Hochformat: ganze Breite passt nur, wenn Abstand × 0,41 (fov 40) bzw. × 0,52 (fov 50) größer als die Schildbreite ist, der Push kommt noch dazu.
+  - **Im Vollrender gefunden (Standbilder hatten es nicht gezeigt), vor dem Render prüfen:** (1) Untertitel liegt auf Höhe ~1480 px: Tafelzeilen müssen am ENDE des Pushs darüber enden, sonst liest man „GRAY TWO“. (2) Namensschild mind. 0,8 s sichtbar, nicht erst nach dem Hereinlaufen starten. (3) Schilder, die per `rise()` hochkommen, erst AM Schnitt starten, sonst sieht man sie 3–4 Bilder zu früh in der alten Szene. (4) Comic-Text nie über dem Namensschild; Schrift nie in der Konturfarbe (schwarzes „QUACK!“ war unlesbar). (5) Comic-Text endet jetzt automatisch am Schnitt. (6) Hände nicht vor Schildtext.
+  - QA-Standbilder daher mit 5 Bildern je Szene, plus die letzten 5 und ersten 5 Bilder um jeden Schnitt.
+  - **Einzelne Abschnitte nachrendern** statt alles: `remotion bundle` einmal, dann `render <bundle> LY --frames=a-b` je Abschnitt, danach mit ffmpeg an den Bildnummern ersetzen.
 

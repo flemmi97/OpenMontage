@@ -303,9 +303,9 @@ const buildAll = () => {
   // Grag the duck
   const duck = new THREE.Group(), dIn = new THREE.Group(); R.add(duck); duck.add(dIn); { const y = M("#FFD23F", 0.55), sg = new THREE.SphereGeometry(1, 24, 18); const sp = (m: THREE.Material, x: number, yy: number, z: number, a: number, b: number, c: number) => { const o = new THREE.Mesh(sg, m); o.position.set(x, yy, z); o.scale.set(a, b, c); o.castShadow = true; dIn.add(o); return o; };
     sp(y, 0, 0.14, 0, 0.3, 0.24, 0.42); sp(y, 0, 0.3, -0.36, 0.14, 0.1, 0.16).rotation.x = 0.6; sp(y, 0, 0.55, 0.26, 0.23, 0.23, 0.23); [-1, 1].forEach((sd) => { sp(M("#F2B822", 0.6), sd * 0.27, 0.2, -0.04, 0.07, 0.15, 0.26); sp(M("#1A1416", 0.2), sd * 0.1, 0.61, 0.45, 0.045, 0.06, 0.03); sp(M("#FFFFFF", 0.2), sd * 0.1 + 0.015, 0.635, 0.474, 0.016, 0.018, 0.01); });
-    sp(M("#FF8A1F", 0.5), 0, 0.51, 0.5, 0.12, 0.045, 0.12); box(dIn, 0.035, 0.6, 0.035, 0, 0.55, -0.16, "#8A5A34", false);
+    sp(M("#FF8A1F", 0.5), 0, 0.51, 0.5, 0.12, 0.045, 0.12); const dPole = box(dIn, 0.035, 0.6, 0.035, 0, 0.55, -0.16, "#8A5A34", false);
     const pm = new THREE.MeshStandardMaterial({ map: tex(512, 220, (g) => { g.fillStyle = "#F7EBD2"; g.fillRect(0, 0, 512, 220); g.strokeStyle = "#7A4A22"; g.lineWidth = 16; g.strokeRect(8, 8, 496, 204); g.fillStyle = "#C2185B"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `400 150px ${CAPF}`; g.fillText("GRAG", 256, 118); }), roughness: 0.7 });
-    const pb = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.32, 0.04), [woodM(), woodM(), woodM(), woodM(), pm, woodM()]); pb.position.set(0, 1.0, -0.16); pb.castShadow = true; dIn.add(pb); (duck as any).plate = pb; }
+    const pb = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.32, 0.04), [woodM(), woodM(), woodM(), woodM(), pm, woodM()]); pb.position.set(0, 1.0, -0.16); pb.castShadow = true; dIn.add(pb); (duck as any).plate = pb; (duck as any).pole = dPole; }
   return { R, opp, ced, pia, s1, s2, vote, fSign, lake, wTex, shTex, shineM, fr, raft, foam, rings, duck, max, rip, cad, mini, grey, tw, rDoor, glove, glassAll, lamps, lampMs, posts, puffs, hearts, stars, flies, drops, confetti, maxSign, cSign, mSign, wSign, rule, next, hSign, mail, flagM, plateM, ripSign, sun, moon, starsBg, clouds, pl, warm };
 };
 // ---------------------------------------------------------------- moods
@@ -454,7 +454,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   W.mail.visible = !moved || f >= 2469; W.mail.position.set(moved ? GHX - 2.5 : WX - 2.3, 0, moved ? -34.1 : -7.2); setMap(W.plateM, plate2T(LET.filter((l) => f >= l).length));
   { const cnt = VT.filter((v) => f >= v).length, hl = f < 394 ? -1 : f < 428 ? 0 : f < 479 ? 1 : f < 509 ? 2 : f < 550 ? 3 : f < 604 ? 4 : f < 659 ? 5 : f < 739 ? 8 : f < MERGED ? 9 : -1; const n = f < 336 ? 0 : Math.min(6, 1 + Math.floor((f - 340) / 5)); const mg = Math.round(10 * ez(sm(838, 862, f)));
     setMap(W.vote.mat, voteT(Math.max(0, n), hl, cnt, mg, f >= MERGED ? 1 : 0)); W.vote.g.visible = f >= 286 && f < 1019; }
-  rise(W.s1, 1239); rise(W.s2, 1365); if (f >= 1438) { W.s1.g.visible = false; W.s2.g.visible = false; }
+  rise(W.s1, 1243); rise(W.s2, 1369); if (f >= 1438) { W.s1.g.visible = false; W.s2.g.visible = false; }
   drop(W.ced as any, HPOP); drop(W.pia as any, HPOP2);
   // lake, raft house, duck
   { const a = f - LKP; W.lake.visible = a >= 0; W.lake.scale.set(Math.max(0.001, Math.min(1.08, el(a, 3.2, 0.55))), 1, Math.max(0.001, Math.min(1.08, el(a, 3.2, 0.55)))); W.wTex.offset.set(f * 0.0009, 0.03 * Math.sin(f * 0.02)); W.shTex.offset.set(-f * 0.0014, 0.05 * Math.sin(f * 0.025)); W.shineM.opacity = k === "E_NIGHT" || k === "E_FLOAT" ? 0.25 : 0.5; }
@@ -464,7 +464,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
     W.foam.visible = f >= TNP; W.foam.position.set(FX, WY + 0.02, FZ + 0.4 * FS.s); W.foam.scale.set(13 * FS.s, 14 * FS.s, 1); }
   const deck = (lx: number, lz: number) => ({ x: FX + lx * FS.s, y: FY + 0.3 * FS.s, z: FZ + lz * FS.s });
   const setDuck = (x: number, z: number, ry: number, sc = 1, y = 0) => { W.duck.visible = true; W.duck.position.set(x, WY + 0.02 + y + 0.03 * Math.sin(f * 0.13), z); W.duck.rotation.set(0.05 * Math.sin(f * 0.11), ry, 0.06 * Math.sin(f * 0.16)); W.duck.scale.setScalar(sc); };
-  if (f >= DKP) { const a = f * 0.012; setDuck(FX + 6.2 + 2.0 * Math.cos(a), FZ + 5.2 + 1.2 * Math.sin(a), Math.atan2(-2.0 * Math.sin(a), 1.2 * Math.cos(a)), 1.2); } else W.duck.visible = false; (W.duck as any).plate.visible = f >= 2017;
+  if (f >= DKP) { const a = f * 0.012; setDuck(FX + 6.2 + 2.0 * Math.cos(a), FZ + 5.2 + 1.2 * Math.sin(a), Math.atan2(-2.0 * Math.sin(a), 1.2 * Math.cos(a)), 1.2); } else W.duck.visible = false; (W.duck as any).plate.visible = f >= 2017; (W.duck as any).pole.visible = f >= 2017;
   setMap(W.fSign.mat, f < 2050 ? fredT() : commentT("Fred", F_L2, 2, "f2")); W.fSign.g.visible = false; W.fSign.g.position.set(LX + 5, 0, -7.0); W.fSign.g.scale.set(1, 1, 1); W.next.g.visible = f >= 2423;
   W.opp.forEach((o) => (o.visible = k !== "C_BUILD"));
   W.tw.beam.visible = false; W.tw.disc.visible = false; W.tw.spot.intensity = 0;
@@ -492,8 +492,8 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   if (k === "COMPL") { cam = lc(C([VX - 0.7, 2.3, 2.6], [VX - 0.75, 2.5, -6.4], 58), C([VX - 0.7, 2.3, 2.3], [VX - 0.75, 2.55, -6.4], 58), ez(u)); push = 0.03; foc = V3(VX - 1.4, 2.2, -5.4);
     const sc = -1.9; P("max", { x: VX - 2.35, z: -5.2, ry: 0.35, tilt: 0.14, aR: [sc - 0.35, 0.05, -2.0 + 0.2 * Math.sin(f * 0.8)], aL: [0.1, -0.5, -1.5] }, "worried"); }
   if (k === "V1" || k === "V2" || k === "V3" || k === "TIE" || k === "GREYS" || k === "MERGE") { const by = (r: number) => 2.6 + 2.05 - ((200 + r * 106) / 820) * 4.1;
-    cam = k === "V1" ? lc(C([VX, 2.6, 1.5], [VX, 2.7, -6.5], 50), C([VX, 2.7, 0.4], [VX, 2.85, -6.5], 50), ez(u)) : k === "V2" ? lc(C([VX - 2.6, 2.2, 1.0], [VX, by(3.0), -6.5], 50), C([VX - 1.4, 2.1, 1.0], [VX, by(3.2), -6.5], 50), ez(u))
-      : k === "V3" ? lc(C([VX - 0.7, 1.6, 2.4], [VX - 0.75, 2.45, -6.4], 58), C([VX - 0.7, 1.6, 2.0], [VX - 0.75, 2.5, -6.4], 58), ez(u)) : k === "TIE" ? C([VX, by(4), 3.0], [VX, by(3.6), -6.5], 42) : k === "GREYS" ? lc(C([VX + 0.45, by(4) + 0.1, -0.6], [VX + 0.42, by(4) - 0.1, -6.5], 42), C([VX - 0.35, by(5) + 0.1, -0.6], [VX - 0.4, by(5), -6.5], 42), ez(sm(776, 787, f))) : lc(C([VX, 1.9, 2.4], [VX, by(3.6), -6.5], 42), C([VX, 2.4, 1.6], [VX, 2.7, -6.5], 52), ez(sm(0.25, 0.7, u)));
+    cam = k === "V1" ? lc(C([VX, 2.5, 1.9], [VX, 2.2, -6.5], 50), C([VX, 2.5, 1.2], [VX, 2.2, -6.5], 50), ez(u)) : k === "V2" ? lc(C([VX - 2.6, 2.2, 1.0], [VX, by(3.0), -6.5], 50), C([VX - 1.4, 2.1, 1.0], [VX, by(3.2), -6.5], 50), ez(u))
+      : k === "V3" ? lc(C([VX - 0.7, 1.6, 2.4], [VX - 0.75, 2.45, -6.4], 58), C([VX - 0.7, 1.6, 2.0], [VX - 0.75, 2.5, -6.4], 58), ez(u)) : k === "TIE" ? C([VX, by(4), 3.0], [VX, by(3.6), -6.5], 42) : k === "GREYS" ? lc(C([VX + 0.12, by(4) + 0.1, 2.0], [VX, by(4) - 0.25, -6.5], 42), C([VX - 0.12, by(5) + 0.1, 1.6], [VX, by(5) - 0.2, -6.5], 42), ez(sm(776, 787, f))) : lc(C([VX, 1.9, 2.4], [VX, by(3.6), -6.5], 42), C([VX, 2.4, 1.6], [VX, 2.45, -6.5], 52), ez(sm(0.25, 0.7, u)));
     foc = V3(VX, 2, -6.4); push = k === "TIE" ? 0.08 : 0.03;
     VT.forEach((v, r) => { const c = VR[r][1]; for (let q = 0; q < c; q++) heartFly(v - 12 + q * 3, V3(VX - 1.5 + q * 1.2, by(r) + 2.6, -4), V3(VX + 0.78, by(r) + 0.05, -6.38), r * 3 + q, 10, 0.3); });
     if (k === "V3") P("sco", { x: VX - 2.35, z: -5.2, ry: lerp(0.2, 1.0, sm(606, 616, f)) * (1 - sm(634, 642, f)) + 0.15, nod: -0.1, tilt: 0.08, aL: f > 640 ? [-0.9, -0.2, -1.9] : undefined }, f < 640 ? "worried" : "shocked");
@@ -504,9 +504,9 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
     P("max", { x: VX - 0.9, z: -4.6, ry: 0.05, y: h, aR: [-0.5, 2.55, -0.2], aL: s ? UPL : [0.1, -0.5, -1.5], lean: s ? -0.06 : 0.05 }, s ? "grin" : "shocked"); }
   if (k === "MAIL") { cam = lc(C([WX - 2.05, 1.45, -4.2], [WX - 2.3, 1.29, -7.2], 30), C([WX - 2.15, 1.4, -4.9], [WX - 2.3, 1.29, -7.2], 30), ez(u)); foc = V3(WX - 2.3, 1.28, -6.83); push = 0.04;
     LET.forEach((l, q) => sparkle(l, V3(WX - 2.48 + q * 0.09, 1.28, -6.75), 0.06, 6, q * 6, 12, 0.22)); }
-  if (k === "READ1") { cam = lc(C([WX - 3.3, 1.65, -3.4], [WX - 1.85, 1.6, -6.8], 48), C([WX - 3.2, 1.65, -3.6], [WX - 1.85, 1.6, -6.8], 48), ez(u)); foc = V3(WX - 2.3, 1.3, -6.85);
-    P("sco", { x: WX - 1.45, z: -6.55, ry: -0.8, lean: 0.14, nod: 0.3, turn: -0.3 }, "shocked"); }
-  if (k === "HOUSE") { cam = lc(C([WX - 3.3, 2.5, -0.9], [WX + 0.1, 1.75, -9], 50), C([WX - 3.2, 2.5, -1.3], [WX + 0.1, 1.8, -9], 50), ez(u)); push = 0.04; foc = V3(WX - 1.4, 2.1, -6.6);
+  if (k === "READ1") { cam = lc(C([WX - 3.3, 1.65, -2.9], [WX - 1.9, 1.6, -6.8], 48), C([WX - 3.2, 1.65, -3.1], [WX - 1.9, 1.6, -6.8], 48), ez(u)); foc = V3(WX - 2.3, 1.3, -6.85);
+    P("sco", { x: WX - 1.2, z: -6.55, ry: -0.8, aL: [0.1, -0.05, -0.2], lean: 0.14, nod: 0.3, turn: -0.3 }, "shocked"); }
+  if (k === "HOUSE") { cam = lc(C([WX - 3.3, 2.5, -0.5], [WX - 0.35, 1.75, -9], 50), C([WX - 3.2, 2.5, -0.8], [WX - 0.35, 1.8, -9], 50), ez(u)); push = 0.04; foc = V3(WX - 1.4, 2.1, -6.6);
     P("sco", { x: WX - 1.45, z: -6.55, ry: lerp(0.6, 2.2, ez(sm(1019, 1034, f))), turn: 0.25, nod: -0.05 }, "shocked"); }
   if (k === "HANDS") { cam = lc(C([WX - 1.25, 2.9, -2.2], [WX - 1.45, 1.9, -6.4], 46), C([WX - 1.3, 2.9, -2.7], [WX - 1.45, 1.9, -6.4], 46), ez(u)); foc = V3(WX - 1.45, 1.9, -6.0); const up = sm(1067, 1076, f), fl = 0.25 * Math.sin(f * 0.22);
     P("sco", { x: WX - 1.45, z: -6.55, ry: 0, nod: 0.32 * up, turn: 0.22 * Math.sin((f - 1070) * 0.13), aL: [-0.95 * up, 0.28, -1.0 * up + fl * 0.4], aR: [-0.95 * up, -0.28, -1.0 * up - fl * 0.4] }, "worried"); }
@@ -528,9 +528,9 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   if (k === "C_GAP") { cam = lc(C([GX, 2.6, 5.7], [GX, 2.2, -7], 60), C([GX, 2.5, 5.4], [GX, 2.2, -7], 60), ez(u)); push = 0.04; foc = V3(GX, 2, -7);
     if (f < 1728) inBay("ced", CEX + BAY, ease(sm(1718, 1726, f)), "happy", f < 1719); else if (f < 1748) P("ced", { x: lerp(CEX + 2.0, PIX - 2.0, (f - 1728) / 20), z: -9.0, ry: Math.PI / 2, ...runP(f * 0.95, 1, 1) }, "worried"); else inBay("pia", PIX - BAY, 1 - ease(sm(1748, 1755, f)), "happy", f > 1754); }
   // ---- Fred
-  if (k === "F_IN") { const x = lerp(LX - 3.1, LX + 0.2, Math.min(1, t / 40)), go = t < 40; cam = lc(C([LX + 0.2, 2.1, 0.4], [LX - 0.6, 2.15, -5.2], 52), C([LX + 0.2, 2.1, -0.3], [LX + 0.2, 2.3, -5.2], 52), ez(u)); foc = V3(x, 2, -5.2);
-    P("fr", { x, z: -5.2, ry: go ? Math.PI / 2 - 0.35 * sm(28, 40, t) : lerp(Math.PI / 2 - 0.35, 0.05, sm(40, 47, t)), ...(go ? { ...walkP(f * 0.34, 1), aL: HR, aR: HL } : { aL: HR, aR: f > 1812 ? WV() : HL }) }, "grin"); }
-  if (k === "F_SIGN") { const x = LX + 5; W.fSign.g.visible = true; rise(W.fSign, 1818); cam = lc(C([x - 0.95, 2.0, 2.3], [x - 1.0, 1.95, -7], 56), C([x - 0.95, 1.95, 1.9], [x - 1.0, 1.9, -7], 56), ez(u)); push = 0.03; foc = V3(x, 1.75, -6.9); P("fr", { x: x - 2.65, z: -6.8, ry: 0.35, aL: HR, aR: HL }, "happy"); }
+  if (k === "F_IN") { const x = lerp(LX - 3.1, LX + 0.2, Math.min(1, t / 27)), go = t < 27; cam = lc(C([LX + 0.2, 2.1, 0.4], [LX - 0.6, 2.15, -5.2], 52), C([LX + 0.2, 2.1, -0.3], [LX + 0.2, 2.3, -5.2], 52), ez(sm(0, 0.6, u))); foc = V3(x, 2, -5.2);
+    P("fr", { x, z: -5.2, ry: go ? Math.PI / 2 - 0.35 * sm(18, 27, t) : lerp(Math.PI / 2 - 0.35, 0.05, sm(27, 34, t)), ...(go ? { ...walkP(f * 0.48, 1), aL: HR, aR: HL } : { aL: HR, aR: f > 1798 ? WV() : HL }) }, "grin"); }
+  if (k === "F_SIGN") { const x = LX + 5; W.fSign.g.visible = true; rise(W.fSign, 1818); cam = lc(C([x - 0.95, 2.0, 2.3], [x - 1.0, 1.95, -7], 56), C([x - 0.95, 1.95, 1.9], [x - 1.0, 1.9, -7], 56), ez(u)); push = 0.03; foc = V3(x, 1.75, -6.9); P("fr", { x: x - 2.72, z: -6.8, ry: 0.35, aL: HR, aR: [-0.5, 0.1, -1.0] }, "happy"); }
   if (k === "F_LAKE") { cam = lc(C([LX - 1, 9, 5], [LX, 0.4, -19], 56), C([LX - 1, 9.4, 4.4], [LX, 0.4, -19], 56), ez(u)); foc = V3(LX, 0, -17); push = 0.03; P("max", { x: LX - 3.4, z: -6.6, ry: Math.PI - 0.3, aR: f < LKP ? [-1.4, 0.1, -0.3] : UPR, aL: f < LKP ? undefined : UPL }, "grin"); P("fr", { x: LX - 1.2, z: -6.4, ry: Math.PI, aL: f < LKP ? HR : UPL, aR: f < LKP ? HL : UPR }, "grin");
     [[-4, 0], [5, -3], [0, 4]].forEach(([a, b], q) => { if (q < 2) splash(LKP + 1 + q * 2, LX + a, LZ + b, 2.6); }); shake = f >= LKP ? 0.35 * Math.exp(-(f - LKP) / 5) : 0; }
   if (k === "F_TINY") { cam = lc(C([FX + 1.0, 2.6, -8.4], [FX, 1.5, FZ], 50), C([FX + 0.8, 2.4, -9.2], [FX, 1.5, FZ], 50), ez(u)); foc = V3(FX, 1, FZ + 1); splash(TNP, FX, FZ + 0.3, 2.4); shake = f >= TNP ? 0.15 * Math.exp(-(f - TNP) / 5) : 0; }
@@ -563,7 +563,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => {
   // faces v3 + accessories
   Object.entries(EX).forEach(([n, e]) => { const r = R[n]; const blink = (f + ((r.root.id * 37) % 100) * 7) % 96 < 3 && e !== "tired" && e !== "shocked"; r.face.material = faceMat3(r.look.iris, e, blink, (k === "F_TWO" || k === "F_BUT") && n === "fr"); });
   // name signs (only in the intro shot of each character)
-  const NS: [string, string, number, number][] = [["sco", "LAUGH", 1170, 1203], ["ced", "C_WHAT", 1208, 1243], ["pia", "C_S1", 1300, 1301], ["fr", "F_IN", 1812, 1822]];
+  const NS: [string, string, number, number][] = [["sco", "LAUGH", 1170, 1203], ["ced", "C_WHAT", 1208, 1250], ["pia", "C_S1", 1300, 1301], ["fr", "F_IN", 1797, 1830]];
   NS.forEach(([n, sk, a, b]) => { if (k === sk) poseSign(S[n], R[n], c3.p, f, a, b); });
   // ---------------------------------------------------- lights + mood
   const lampOn = (m: Mood) => { W.glassAll.forEach((g, q) => { const th = 0.15 + random("wo" + q) * 0.8; g.emissiveIntensity = m.win * sm(th - 0.05, th + 0.05, m.win / 3.2); g.color.set(m.win > 1 ? "#FFE2B0" : "#A9DDF7"); });
@@ -604,7 +604,7 @@ const Word: React.FC<{ f: number }> = ({ f }) => {
   return <Cap3 txt={disp(w)} t={f - s} top={1480} col={KEYW.has(clean(w)) ? "#FFE14D" : "#FFFFFF"} />;
 };
 const Burst: React.FC<{ f: number; a: number; txt: string; x: number; y: number; rot: number; col: string; bg: string; s?: number }> = ({ f, a, txt, x, y, rot, col, bg, s = 1 }) => {
-  const t = f - a; if (t < 0 || t > 18) return null; const sc = (t < 4 ? lerp(0.2, 1.25, ease(t / 4)) : t < 8 ? lerp(1.25, 1, (t - 4) / 4) : 1 + (t - 8) * 0.01) * s; const o = 1 - sm(14, 18, t);
+  const t = f - a; if (t < 0 || t > 18 || shotAt(f).k !== shotAt(a).k) return null; const sc = (t < 4 ? lerp(0.2, 1.25, ease(t / 4)) : t < 8 ? lerp(1.25, 1, (t - 4) / 4) : 1 + (t - 8) * 0.01) * s; const o = 1 - sm(14, 18, t);
   const pts = Array.from({ length: 24 }, (_, k) => { const ang = (k / 24) * Math.PI * 2, r = k % 2 ? 150 + 20 * random(txt + k) : 240 + 30 * random(txt + "o" + k); return `${300 + Math.cos(ang) * r * 1.25},${220 + Math.sin(ang) * r * 0.85}`; }).join(" ");
   return (<div style={{ position: "absolute", left: x - 300, top: y - 220, width: 600, height: 440, opacity: o, transform: `scale(${sc}) rotate(${rot}deg)` }}>
     <svg width="600" height="440" style={{ position: "absolute", inset: 0 }}><polygon points={pts} fill={bg} stroke="#121018" strokeWidth="12" strokeLinejoin="round" /></svg>
@@ -612,10 +612,10 @@ const Burst: React.FC<{ f: number; a: number; txt: string; x: number; y: number;
 };
 const BURSTS: { a: number; txt: string; x: number; y: number; rot: number; col: string; bg: string; s?: number }[] = [
   { a: GROWF, txt: "BOING!", x: 600, y: 300, rot: 7, col: "#FFFFFF", bg: "#3DB7FF", s: 0.8 },
-  { a: 812, txt: "SAME!", x: 560, y: 300, rot: -6, col: "#FFE14D", bg: "#FF4FD8", s: 0.9 }, { a: 1174, txt: "HA HA!", x: 800, y: 420, rot: 8, col: "#FFFFFF", bg: "#4FA8FF", s: 0.7 },
+  { a: 812, txt: "SAME!", x: 560, y: 300, rot: -6, col: "#FFE14D", bg: "#FF4FD8", s: 0.9 }, { a: 1174, txt: "HA HA!", x: 850, y: 720, rot: 8, col: "#FFFFFF", bg: "#4FA8FF", s: 0.7 },
   { a: 1349, txt: "MEE!", x: 300, y: 330, rot: -8, col: "#FFFFFF", bg: "#FF5FA2", s: 0.8 }, { a: HPOP, txt: "BOOM!", x: 300, y: 330, rot: -8, col: "#FFE14D", bg: "#FF4D3D", s: 0.8 }, { a: HPOP2, txt: "BOOM!", x: 780, y: 300, rot: 7, col: "#FFE14D", bg: "#7B61FF", s: 0.8 },
   { a: 1730, txt: "ZOOM!", x: 540, y: 300, rot: 5, col: "#FFFFFF", bg: "#FF8A3D", s: 0.8 },
-  { a: LKP, txt: "SPLASH!", x: 540, y: 300, rot: -5, col: "#FFFFFF", bg: "#2FA8E0", s: 0.95 }, { a: TNP, txt: "PLOP!", x: 700, y: 310, rot: 7, col: "#FFFFFF", bg: "#2FA8E0", s: 0.8 }, { a: DKP, txt: "QUACK!", x: 330, y: 330, rot: -8, col: "#121018", bg: "#FFD23F", s: 0.75 },
+  { a: LKP, txt: "SPLASH!", x: 540, y: 300, rot: -5, col: "#FFFFFF", bg: "#2FA8E0", s: 0.95 }, { a: TNP, txt: "PLOP!", x: 700, y: 310, rot: 7, col: "#FFFFFF", bg: "#2FA8E0", s: 0.8 }, { a: DKP, txt: "QUACK!", x: 330, y: 330, rot: -8, col: "#FFFFFF", bg: "#FF8A3D", s: 0.75 },
   { a: GB, txt: "BOING!", x: 300, y: 330, rot: -7, col: "#FFFFFF", bg: "#FF3B6B", s: 0.8 }, { a: HV + 4, txt: "BLUB!", x: 800, y: 330, rot: 7, col: "#FFFFFF", bg: "#2FA8E0", s: 0.85 }, { a: GHP, txt: "BOOM!", x: 780, y: 330, rot: 7, col: "#FFE14D", bg: "#6E737C", s: 0.8 }];
 const useFonts4 = () => {
   const [h] = React.useState(() => delayRender("fonts4", { timeoutInMilliseconds: 120000 }));
