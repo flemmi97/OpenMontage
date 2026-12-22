@@ -254,7 +254,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Nutzer 20.12.: Namensschilder sahen „komisch“ aus** – Stange lief VOR dem Schild durch die Schrift, Drähte + Ring hingen an nichts, Schilder zu groß/zu hoch, am Bildrand abgeschnitten. Neu: Stangenschild (Stange 0.035 komplett HINTER dem Schild, z −0.12), Schild 1.25 breit sitzt oben auf der Stange, Basis direkt auf dem Kopf (neck 0.72), wippt von unten. Regel: Schild muss ganz im Bild sein (Bildrand-Check).
 - **Nutzer 20.12.: keine neuen Test-Clips bauen** – Prüfungen nur über Standbilder; Nutzer vertraut, dass ich weiß, was zu tun ist (nicht nachfragen, machen).
 
-## Dino („The fence“, Held Milo) – GELIEFERT 22.12.
+## Dino („The fence“, Held Milo) – v4 GELIEFERT 22.12. (erste Folge mit Skelett-Figuren)
 - **Nutzer 22.12. nach Lieferung: „viele Fehler“ → Look v4 + Animation v4 nötig.** Eigene Nachprüfung bestätigt:
   - Langhals im Nebel (JUNGLE, ~Frame 150): nur Röhre + Klotz, keine Augen, keine Beine.
   - Liane: Blätter sind flache grüne Rechtecke, die neben der Liane schweben (VINE/JUMP 1890–1920).
