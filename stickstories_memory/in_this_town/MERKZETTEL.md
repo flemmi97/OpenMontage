@@ -242,3 +242,11 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Untertitel-Timing:** `words.py` setzt das erste Wort nach einer Satzpause an den Anfang der Pause. In Likes 4 erscheinen einige Untertitel (und Schnitte) dadurch bis ca. 0,4 s vor dem Wort (gemessen an Every, A, Scott, So, Fairs, Frankie). Nächste Folge: Wortstart per Lautstärke auf den echten Einsatz schieben, BEVOR Schnitte daran gebaut werden.
   - **Cover:** Text nie über Kopf/Hut legen; Text unten (ca. y 1440-1640) auf freier Fläche, Bild vor Lieferung in voller Größe ansehen.
   - Render dauerte ca. 1,5 h für 3010 Bilder: Rahmung vorher komplett an Stills (Anfang UND Ende jeder Einstellung) klären.
+- 22.12. funny-meitner, **Likes 4 YouTube-Fassung „His name is Gray“** (LY.tsx, `likes_4_youtube/`):
+  - **TikTok und YouTube haben eigene Kommentare → eigene Fassung.** TikTok = Scott, YouTube = Gray. Nie auf der anderen Plattform posten; bei der nächsten Folge beide Welten getrennt weiterführen (YouTube: Gray wohnt am See, Fred im schwimmenden Haus, Pia/Cedric mit Zwillingshäusern; Tyty, Dd_boss und Freya gibt es dort nicht).
+  - **Untertitel-Timing behoben:** `words.py` schiebt Wortanfänge auf den echten Tonbeginn (56 Korrekturen), danach `spread.py` (Mindestdauer je Wort). Buchstabierte Wörter (G. R. A. Y.) von Hand setzen. Schnitte erst danach festlegen.
+  - **`remotion-composer/qa_multi.mjs`**: bündelt einmal, rendert Standbilder mit 4 Browsern parallel (27 Bilder in ca. 1,5 min). Nie mehrere qa_frames.mjs gleichzeitig starten: der gemeinsame Webpack-Cache geht kaputt.
+  - ElevenLabs erlaubt höchstens 5 gleichzeitige Anfragen (429) → TTS in Gruppen von höchstens 4.
+  - Tonkette als Skript: `audio_f1/vo_kette.sh`.
+  - Tafel/Schild im Hochformat: ganze Breite passt nur, wenn Abstand × 0,41 (fov 40) bzw. × 0,52 (fov 50) größer als die Schildbreite ist, der Push kommt noch dazu.
+

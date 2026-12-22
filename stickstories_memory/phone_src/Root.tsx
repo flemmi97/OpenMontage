@@ -16,6 +16,7 @@ import { LookTest, LT_T } from "./LookTest";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { V3Test, V3TestV2, V3_T } from "./V3Test";
 import { L4, L4Cover, L4_T } from "./L4";
+import { LY, LYCover, LY_T } from "./LY";
 import { TownTest, TownCover, TOWN_T } from "./Town";
 export const Root: React.FC = () => (<>
   <Composition id="Battle3D" component={Battle3D} durationInFrames={BATTLE_T} fps={30} width={1080} height={1920} />
@@ -50,4 +51,6 @@ export const Root: React.FC = () => (<>
   <Composition id="V2Look" component={V3TestV2} durationInFrames={V3_T} fps={30} width={1080} height={1920} />
   <Composition id="L4" component={L4} durationInFrames={L4_T} fps={30} width={1080} height={1920} />
   <Composition id="L4Cover" component={L4Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="LYCover" component={LYCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="LY" component={LY} durationInFrames={LY_T} fps={30} width={1080} height={1920} />
 </>);
