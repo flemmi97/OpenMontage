@@ -11,8 +11,9 @@ import { makeRig2, pose2, runP, walkP, makeWalker, poseWalker } from "./House";
 import type { Rig2, Look2, P2 } from "./House";
 import { live, whip, applyCam, PostFX3, G3, face3, faceMat3, makeSign, poseSign, makeMotes, poseMotes, makeCar, Cap3, qaProbe } from "./Look3";
 import type { Expr3, Post3, QAItem } from "./Look3";
-import { MILO, fern, jtree, rock, rays, makeTRex, makeRaptor, poseDino, fenceT, signT } from "./DinoPrev";
-import type { Dino } from "./DinoPrev";
+import { MILO, fern, jtree, rock, rays, fenceT, signT } from "./DinoPrev";
+import { makeRig4, makeTRex4, makeRaptor4, makeLongneck4, poseDino4, vineLeaves } from "./Skel4";
+import type { Dino4 as Dino } from "./Skel4";
 import { DW } from "./DinoWords";
 
 // "The fence" – episode (hero Milo, own toy T-Rex + raptors). Look v3: living camera, whip pans, name signs, faces v3, grades, auto staging QA.
@@ -74,8 +75,7 @@ const buildWorld = () => { const R = new THREE.Group(); R.add(skyDome());
   for (let x = 4; x < LOGX - 3; x += 2.2) [CZ + 5.2, CZ - 5.2].forEach((z, q) => fern(R, x + q, z, 2.2, "cf" + x + q));
   for (let k = 0; k < 18; k++) { const x = -60 + random("rx" + k) * 140, z = -8 - random("rz" + k) * 90; if (corridor(x, z)) continue; rock(R, x, z, 0.6 + random("rs" + k) * 1.4); }
   const shake = fern(R, -3.4, -31.2, 1.7, "shake", 12); shake.userData.veg = 0;
-  const ln = new THREE.Group(); ln.position.set(-34, 0, -95); R.add(ln); const lm = M("#5E8F7A", 0.8); part(ln, rb(10, 7, 16, 3), lm, 0, 8, 0); const lnN = new THREE.Group(); lnN.position.set(0, 10, 6); ln.add(lnN);
-  const nk = part(lnN, rb(2.4, 18, 2.4, 1), lm, 0, 9, 0); nk.rotation.x = 0.35; part(lnN, rb(3, 2.2, 4, 1), lm, 0, 17, 4);
+  const LN = makeLongneck4(); const ln = LN.g; ln.position.set(-30, 0, -72); ln.rotation.y = 0.5; R.add(ln); const lnN = LN.neck;
   rays(R, -4, -30, 5); rays(R, 20, -44, 4);
   // fallen log on stumps, river with stepping stones, vine tree
   const log = new THREE.Group(); R.add(log); { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 12, 12), M("#6B4C32", 0.95)); l.rotation.x = Math.PI / 2; l.position.set(LOGX, 4.0, CZ); l.castShadow = true; log.add(l);
@@ -86,7 +86,7 @@ const buildWorld = () => { const R = new THREE.Group(); R.add(skyDome());
     const a = V3(TX, VP.y + 0.3, TZ), b = VP.clone().add(V3(-0.8, 0.3, 0)), L = a.distanceTo(b); const br = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.6, L, 8), M("#7A5A3C", 0.95));
     br.position.copy(a).lerp(b, 0.5); br.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); br.castShadow = true; R.add(br); jtree(R, TX, TZ, 1.2, "vt"); }
   const vine = new THREE.Group(); vine.position.copy(VP); R.add(vine); { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, VL, 6), M("#3E7A2E", 0.9)); v.position.y = -VL / 2; vine.add(v);
-    for (let k = 0; k < 7; k++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.9), new THREE.MeshStandardMaterial({ color: "#4DB352", side: THREE.DoubleSide })); l.position.set(0.25 * (k % 2 ? 1 : -1), -2 - k * 2, 0); l.rotation.z = (k % 2 ? -1 : 1) * 0.6; vine.add(l); } }
+    vineLeaves(vine, VL); }
   // props
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 16), new THREE.MeshStandardMaterial({ roughness: 0.4, map: tex(256, 128, (g) => { g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, 256, 128); g.fillStyle = "#15131C";
     for (let k = 0; k < 12; k++) { const x = (k % 6) * 44 + (k > 5 ? 22 : 0) + 10, y = k > 5 ? 92 : 36; g.beginPath(); for (let q = 0; q < 5; q++) { const a = (q / 5) * 6.28 - 1.57; g.lineTo(x + Math.cos(a) * 13, y + Math.sin(a) * 13); } g.fill(); } }) }));
@@ -98,12 +98,11 @@ const buildWorld = () => { const R = new THREE.Group(); R.add(skyDome());
   const drool = new THREE.Group(); R.add(drool); for (let k = 0; k < 9; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshStandardMaterial({ color: "#BFE8FF", roughness: 0.1, transparent: true, opacity: 0.8 })); d.scale.y = 1.8; drool.add(d); }
   const puffs = Array.from({ length: 24 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softT(), color: "#D8C6A6", transparent: true, depthWrite: false })); s.visible = false; R.add(s); return s; });
   const veg = R.children.filter((o) => o.userData.veg); const vegBox = veg.map((o) => new THREE.Box3().setFromObject(o));
-  return { R, homes, ln, lnN, shake, log, vine, ball, print, car, drool, puffs, water, veg, vegBox };
+  return { R, homes, ln, lnN, lnD: LN, shake, log, vine, ball, print, car, drool, puffs, water, veg, vegBox };
 };
 type World = ReturnType<typeof buildWorld>;
 
 // ---------------------------------------------------------------- helpers
-const dwalk = (d: Dino, ph: number, A: number, by: number) => { d.legs[0].rotation.x = 0.5 * A * Math.sin(ph); d.legs[1].rotation.x = -0.5 * A * Math.sin(ph); d.body.position.y = by + 0.3 * A * Math.abs(Math.cos(ph)); };
 const kickP = (t: number, hit: number): Partial<P2> => { const a = sm(hit - 14, hit - 2, t), b = sm(hit - 2, hit + 3, t), c = sm(hit + 6, hit + 20, t); const leg = lerp(lerp(0, 1.0, a), -1.4, b) * (1 - c * 0.85);
   return { lR: [leg, lerp(0.15, 1.1, a) * (1 - b) + 0.1], lL: [0.15, 0.1], aL: [-0.7 * a + 0.9 * b, -0.5, -0.4], aR: [0.6 * a - 0.8 * b, 0.5, -0.4], lean: -0.08 * a + 0.18 * b, twist: -0.25 * a + 0.3 * b }; };
 const throwP = (t: number, rel: number): Partial<P2> => { const a = sm(rel - 14, rel - 2, t), b = sm(rel - 2, rel + 3, t); return { aR: [lerp(lerp(-0.2, 2.6, a), -2.3, b), 0.3, lerp(-0.3, -1.6, a) * (1 - b) - 0.1], aL: [lerp(-0.4, -1.2, a) * (1 - b) + 0.4 * b, -0.3, -0.5],
@@ -130,7 +129,7 @@ const GOLDJ: Mood = { sky: ["#5AA8FF", "#FFC8A0", "#7FB069"], fog: "#FFD9A8", fn
 type S = { cam: Cam; mood: Mood; push: number; shake: number; main: string[]; air?: boolean; foc?: THREE.Vector3; ex?: Expr3; sweat?: boolean; speed?: number };
 type Cast = { X: World; milo: Rig2; k1: Rig2; k2: Rig2; nb: Rig2; rex: Dino; rap: Dino[]; rexTop: THREE.Object3D; sM: any; sR: any; sN: any; motes: THREE.Points };
 const show = (r: Rig2, p: P2) => { pose2(r, p); const b = (r as any).sb as THREE.Mesh; b.visible = true; b.position.set(p.x, 0.05 + Math.max(0, groundY(p.x, p.z)), p.z); };
-const rexHead = (rex: Dino) => rex.neck.localToWorld(V3(0, 2.3, 2.6));
+const rexHead = (rex: Dino) => rex.head.localToWorld(V3(0, 0.3, 1.4));
 const handW = (r: Rig2, i: number) => r.hand[i].getWorldPosition(V3(0, 0, 0)).add(V3(0, -0.18, 0));
 const puffAt = (c: Cast, pos: THREE.Vector3, t0: number, f: number, n = 10, rad = 1.8, base = 0) => { const t = f - t0; if (t < 0 || t > 26) return; for (let q = 0; q < n; q++) { const sp = c.X.puffs[(q + base) % c.X.puffs.length]; sp.visible = true;
   const a = (q / n) * 6.28, r = rad + t * 0.16; sp.position.set(pos.x + Math.cos(a) * r, 0.5 + t * 0.03, pos.z + Math.sin(a) * r); sp.scale.setScalar(1.2 + t * 0.07); (sp.material as THREE.SpriteMaterial).opacity = 0.55 * (1 - t / 26); } };
@@ -140,8 +139,8 @@ const stage = (c: Cast, f: number): S => {
   let st: S = { cam: C([0, 2, 10], [0, 2, 0], 42), mood: TOWN, push: 0.12, shake: 0, main: [] };
   const M0 = (p: P2, ex: Expr3 = "happy", sweat = false) => { show(milo, p); st.ex = ex; st.sweat = sweat; };
   const ballHand = (i = 1) => X.ball.position.copy(handW(milo, i)).add(V3(0, -0.1, 0));
-  const rexP = (x: number, z: number, ry: number, o: { pitch?: number; neck?: number; tilt?: number; jaw?: number; wag?: number; walk?: number; A?: number }) => { rex.g.visible = true; poseDino(rex, x, z, ry, { ...o, f }); dwalk(rex, o.walk ?? 0, o.A ?? 0, 6.2); };
-  const rapP = (q: number, x: number, z: number, ry: number, o: { tilt?: number; neck?: number; jaw?: number }) => { rap[q].g.visible = true; poseDino(rap[q], x, z, ry, { ...o, wag: 0.12, f: f + q * 9 }); dwalk(rap[q], 0, 0, 1.9); };
+  const rexP = (x: number, z: number, ry: number, o: { pitch?: number; neck?: number; tilt?: number; jaw?: number; wag?: number; walk?: number; A?: number }) => { rex.g.visible = true; poseDino4(rex, x, z, ry, { ...o, f }); };
+  const rapP = (q: number, x: number, z: number, ry: number, o: { tilt?: number; neck?: number; jaw?: number }) => { rap[q].g.visible = true; poseDino4(rap[q], x, z, ry, { ...o, wag: 0.12, f: f + q * 9 }); };
   const wph = f * 0.32, rph = f * 0.45;
   switch (k) {
     // ------------------------------------------------ town
@@ -150,7 +149,7 @@ const stage = (c: Cast, f: number): S => {
     case "FENCE": M0({ x: 0.6, z: lerp(10.5, 8.5, u), ry: Math.PI, ...walkP(wph) }); X.ball.position.set(0.8, 0.36 + Math.abs(Math.sin(f * 0.32)) * 0.5, lerp(9.4, 7.4, u));
       st = { ...st, cam: C([2.2, 2.2, 19], [-0.8, 3.4, 0], 40), push: 0.3 }; break;
     case "JUNGLE": st = { ...st, cam: lcm(C([1.5, 5.5, 7], [0, 6, -30], 44), C([1.5, 11, 3], [0, 7, -34], 44), ez3(u)), push: 0.05, mood: JUNG }; break;
-    case "DINOS": c.X.lnN.rotation.x = 0.08 * Math.sin(f * 0.05); st = { ...st, cam: C([-12, 9, -24], [-33, 15, -92], 40), push: 0.12, mood: JUNG }; break;
+    case "DINOS": { const dd = 0.05 * t, hd = 1.15; poseDino4(c.X.lnD, -32 + Math.sin(hd) * dd, -74 + Math.cos(hd) * dd, hd, { walk: dd / 1.91, A: 0.6, neck: 0.12 * Math.sin(f * 0.05), turn: 0.15 * Math.sin(f * 0.03), wag: 0.1, f }); } st = { ...st, main: ["ln"], cam: C([-11, 7, -22], [-30, 11.5, -72], 46), push: 0.12, mood: JUNG }; break;
     case "RULE": st = { ...st, cam: C([-1.8, 3.2, 5.2], [-2.6, 3.4, 0], 40), push: 0.25, main: [] }; break;
     case "MILO": M0({ x: 0.4, z: 4.2, ry: 0, turn: 0.08 * Math.sin(f * 0.06), aR: [-0.5, 0.35, -1.5], aL: [0.05, -0.1, -0.2] }, "grin"); ballHand(1); X.ball.position.add(V3(0.15, 0.3, 0.3));
       st = { ...st, cam: C([1.2, 2.0, 11.5], [0.3, 3.0, 4.0], 40), push: 0.16, main: ["milo", "signM"] }; break;
@@ -179,7 +178,7 @@ const stage = (c: Cast, f: number): S => {
     case "RAPTORS": rapP(0, -2.6, -32.6, 0.6, { tilt: 0.2 }); rapP(1, -0.2, -36.5, 0.15, { tilt: -0.3 }); rapP(2, 2.1, -33.6, -0.6, { tilt: 0.25 }); X.ball.position.set(0, -5, 0);
       st = { ...st, cam: C([0.4, 2.3, -21], [-0.1, 2.4, -34], 46), push: 0.04, mood: MIST, main: ["rap0", "rap1", "rap2"] }; break;
     case "TILT": { const tl = t < 14 ? 0 : 0.45 * Math.sin(Math.min(1, (t - 14) / 10) * 1.57) + 0.12 * Math.sin((t - 14) * 0.5) * sm(30, 40, t); rapP(1, -0.2, -36.5, 0.15, { tilt: tl, neck: 0.1 }); X.ball.position.set(0, -5, 0);
-      const h = rap[1].neck.localToWorld(V3(0, 1.1, 0.8)); st = { ...st, cam: C([h.x + 3.4, h.y + 0.2, h.z + 4.4], [h.x + 0.2, h.y - 0.3, h.z], 40), push: 0.15, mood: MIST, main: ["rap1"] }; break; }
+      const h = rap[1].head.localToWorld(V3(0, 0.1, 0.6)); st = { ...st, cam: C([h.x + 3.4, h.y + 0.2, h.z + 4.4], [h.x + 0.2, h.y - 0.3, h.z], 40), push: 0.15, mood: MIST, main: ["rap1"] }; break; }
     case "BREATHE": M0({ x: 0, z: -26.5, ry: 0, nod: 0.05, aR: [-0.6, 0.2, -1.9], aL: [-0.6, -0.2, -1.9], sq: 1 + 0.02 * sm(0, 8, t) }, "shocked", true); X.ball.position.set(0, -5, 0);
       st = { ...st, cam: C([0.35, 3.0, -22.6], [0, 3.05, -26.5], 40), push: 0.2, mood: MIST, main: ["milo"] }; break;
     case "BALL": X.ball.position.set(0.3, 0.36, CZ + 0.4); X.print.visible = true;
@@ -188,7 +187,7 @@ const stage = (c: Cast, f: number): S => {
     case "SHAKE": { X.print.visible = true; X.ball.position.set(0.3, 0.36 + 0.25 * Math.abs(Math.sin(f * 0.9)) * sm(0, 10, t), CZ + 0.4); M0({ x: 1.4, z: CZ + 2.0, ry: -1.9, turn: -0.3, aR: [-0.4, 0.3, -1.0], aL: [-0.4, -0.3, -1.0] }, "worried", true);
       st = { ...st, cam: C([-4.5, 2.0, CZ + 8.5], [0.7, 1.8, CZ + 1.2], 46), push: 0.1, mood: DANG, shake: 0.06, main: ["milo", "ball"] }; break; }
     case "BOOM": { const p = Math.min(2, Math.floor(t / Math.max(1, (W(132) - W(129)) / 3))); const x = -18 + p * 2.2; const ph = Math.PI / 2 + p * Math.PI; rexP(x, CZ, Math.PI / 2, { walk: ph, A: 0.9, wag: 0.2 });
-      const fp = rex.legs[p % 2 ? 0 : 1].localToWorld(V3(0, -6, 0.5)); const t0 = B0("BOOM") + p * Math.round((W(132) - W(129)) / 3) + 3; puffAt(c, fp, t0, f, 10, 1.4);
+      const fp = rex.feet[p % 2 ? 0 : 1].localToWorld(V3(0, -0.5, 0.5)); const t0 = B0("BOOM") + p * Math.round((W(132) - W(129)) / 3) + 3; puffAt(c, fp, t0, f, 10, 1.4);
       st = { ...st, cam: C([fp.x + 5, 1.0, fp.z + 6], [fp.x, 1.6, fp.z], 46), push: 0.05, mood: DANG, shake: f - t0 < 6 && f >= t0 ? 0.25 : 0.02, main: [] }; X.ball.position.set(0.3, 0.36, CZ + 0.4); X.print.visible = true; break; }
     case "REX": rexP(-11.5, CZ, Math.PI / 2, { pitch: 0.05, neck: 0.3, jaw: 0.6 * sm(8, 14, t) * (1 - sm(34, 44, t)) }); X.print.visible = true; X.ball.position.set(0.3, 0.36, CZ + 0.4);
       M0({ x: 1.2, z: CZ + 1.2, ry: -Math.PI / 2 - 0.15, lean: -0.1, aR: [-0.3, 0.3, -0.4], aL: [-0.3, -0.3, -0.4] }, "shocked", true);
@@ -279,7 +278,8 @@ const CLEAR = new Map<number, Set<THREE.Object3D>>();
 const targetsOf = (c: Cast, S: S, look: THREE.Vector3) => { const o: THREE.Vector3[] = [look.clone()]; const rig: Record<string, Rig2> = { milo: c.milo, k1: c.k1, k2: c.k2, nb: c.nb };
   S.main.forEach((n) => { if (rig[n]) { o.push(rig[n].neck.localToWorld(V3(0, 0.34, 0))); o.push(rig[n].root.getWorldPosition(V3(0, 0, 0)).add(V3(0, 1.2, 0))); }
     else if (n === "rex") { o.push(rexHead(c.rex)); o.push(c.rex.body.getWorldPosition(V3(0, 0, 0))); } else if (n === "ball") o.push(c.X.ball.position.clone());
-    else if (n.startsWith("rap")) o.push(c.rap[+n.slice(3)].neck.localToWorld(V3(0, 1.1, 0.5))); });
+    else if (n.startsWith("rap")) o.push(c.rap[+n.slice(3)].head.localToWorld(V3(0, 0.1, 0.3)));
+    else if (n === "ln") { const d = c.X.lnD; o.push(d.head.getWorldPosition(V3(0, 0, 0)), d.body.getWorldPosition(V3(0, 0, 0)), d.neck.getWorldPosition(V3(0, 0, 0)), d.feet[0].getWorldPosition(V3(0, 0, 0))); } });
   if (c.milo.root.visible && !S.main.includes("milo")) o.push(c.milo.neck.localToWorld(V3(0, 0.34, 0))); return o; };
 const clearFor = (c: Cast, si: number) => { const got = CLEAR.get(si); if (got) return got; const h = SH[si], set = new Set<THREE.Object3D>(); const X = c.X; X.veg.forEach((v) => (v.visible = true));
   const ray = new THREE.Raycaster(); const L = h.e - h.s;
@@ -294,10 +294,10 @@ const EpScene: React.FC<{ f: number }> = ({ f }) => {
   React.useMemo(() => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
     const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; (scene as any).environmentIntensity = 0.4; }, [gl, scene]);
   GF.f = f;
-  const B = React.useMemo(() => { const X = buildWorld(); const R = { milo: makeRig2(MILO), k1: makeRig2(KID1), k2: makeRig2(KID2), nb: makeRig2(NEIGH) };
+  const B = React.useMemo(() => { const X = buildWorld(); const R = { milo: makeRig4(MILO), k1: makeRig4(KID1), k2: makeRig4(KID2), nb: makeRig4(NEIGH) };
     Object.values(R).forEach((r) => { X.R.add(r.root); (r as any).sb = blob(X.R, 0, 0, 1.6, 1.3, 0.8); });
-    const rex = makeTRex(); X.R.add(rex.g); const rap = ["#E8742A", "#7A5BD8", "#2A9D8F"].map((c) => { const r = makeRaptor(c); X.R.add(r.g); return r; });
-    const rexTop = new THREE.Object3D(); rexTop.position.set(0, 3.4, 1.6); rex.neck.children[1]?.add(rexTop);
+    const rex = makeTRex4(); X.R.add(rex.g); const rap = ["#E8742A", "#7A5BD8", "#2A9D8F"].map((c) => { const r = makeRaptor4(c); X.R.add(r.g); return r; });
+    const rexTop = new THREE.Object3D(); rexTop.position.set(0, 3.4, 1.6); rex.head.add(rexTop);
     const sM = makeSign("Milo", "ball kicker", "#FF8A3D"), sR = makeSign("Rex", "good boy", "#4DB352"), sN = makeSign("Neighbor", "car owner", "#7FC8FF"); [sM, sR, sN].forEach((s) => X.R.add(s.g));
     const motes = makeMotes(160, "#FFF2B0", 0.13); X.R.add(motes);
     const sun = new THREE.DirectionalLight("#FFE2B8", 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera as THREE.OrthographicCamera; sc.left = -34; sc.right = 34; sc.top = 34; sc.bottom = -34; sc.near = 1; sc.far = 220;
@@ -320,7 +320,7 @@ const EpScene: React.FC<{ f: number }> = ({ f }) => {
   gl.toneMappingExposure = md.exp;
   applyCam(camera as THREE.PerspectiveCamera, c3, w.yaw);
   const items: QAItem[] = [{ name: "milo", obj: milo.root, head: milo.neck, feet: milo.foot }, { name: "k1", obj: k1.root, head: k1.neck }, { name: "k2", obj: k2.root, head: k2.neck }, { name: "nb", obj: nb.root, head: nb.neck },
-    { name: "rex", obj: rex.g, head: cast.rexTop }, ...rap.map((r, q) => ({ name: "rap" + q, obj: r.g, head: r.neck })), { name: "ball", obj: X.ball }, { name: "signM", obj: sM.g }, { name: "signR", obj: sR.g }, { name: "signN", obj: sN.g }];
+    { name: "rex", obj: rex.g, head: cast.rexTop }, ...rap.map((r, q) => ({ name: "rap" + q, obj: r.g, head: r.head })), { name: "ball", obj: X.ball }, { name: "signM", obj: sM.g }, { name: "signR", obj: sR.g }, { name: "signN", obj: sN.g }];
   items.forEach((it) => { it.main = S.main.includes(it.name); if (it.name === "milo" && S.air) (it as any).air = true; });
   qaProbe(f, camera as THREE.PerspectiveCamera, X.R, items, [...X.homes, X.log], groundY);
   const foc = S.foc ?? (S.main.includes("milo") ? milo.neck.getWorldPosition(V3(0, 0, 0)) : S.main.includes("rex") ? rexHead(rex) : c3.l);
