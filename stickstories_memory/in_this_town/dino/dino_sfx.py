@@ -101,7 +101,9 @@ for f in range(cut['RUN'], cut['CANYON'] + 6):
     if pm is not None and km != pm and f > cut['RUN'] + 8: stomp(f, 0.05)
     pr, pm = kr, km
 for kk in ['RUN', 'FERNS', 'TREE', 'RIVER', 'BEHIND', 'STEP', 'HEART', 'CANYON']: whoosh(cut[kk] - 3, 0.35, 0.1)
-rustle(cut['FERNS'], D('FERNS') / 30, 0.09); whoosh(cut['TREE'] + D('TREE') // 2 - 4, 0.4, 0.12, 300, 2500)
+rustle(cut['FERNS'], D('FERNS') / 30, 0.09);
+midT = (cut['TREE'] + nxt['TREE']) / 2; LOGX = milX(midT); fk = next(f for f in range(cut['RUN'], T) if rexX(f) >= LOGX - 5.5); lowhit(fk, 0.3); thud(m, fk, 0.35); snapS(fk + 1, 0.3); whoosh(fk + 2, 0.7, 0.12, 200, 2500); thud(m, fk + 26, 0.2)
+whoosh(cut['TREE'] + D('TREE') // 2 - 4, 0.4, 0.12, 300, 2500)
 waves(cut['RIVER'], D('RIVER') / 30, 0.05); [splash(cut['RIVER'] + 14 + q * 12, 0.08) for q in range(3)]
 roar(cut['BEHIND'] + 6, 1.2, 0.15); heart(cut['HEART'], cut['CANYON'], 11, 0.16)
 skid(cut['CANYON'] + 2, 1.0, 0.12); wind(cut['CANYON'], (cut['JUMP'] - cut['CANYON']) / 30, 0.06)
