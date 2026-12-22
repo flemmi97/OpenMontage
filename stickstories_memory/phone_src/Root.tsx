@@ -8,8 +8,14 @@ import { TownFull, TownFullCover, TownAvatar, FULL_T } from "./TownFull";
 import { Super, SuperCover, SUPER_T } from "./Super";
 import { PriceTag, PriceTagCover, PRICE_T } from "./PriceTag";
 import { DogEp, DogCover, DOG_T } from "./Dog";
-import { LikesEp, LikesCover, LIKES_T } from "./Likes";
+import { LiesEp, LiesCover, LIES_T } from "./Lies";
+import { MBEp, MBCover, MB_T } from "./MB";
+import { L2Ep, L2Cover, L2_T } from "./L2";
+import { L3Ep, L3Cover, L3_T } from "./L3";
+import { LookTest, LT_T } from "./LookTest";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
+import { V3Test, V3TestV2, V3_T } from "./V3Test";
+import { L4, L4Cover, L4_T } from "./L4";
 import { TownTest, TownCover, TOWN_T } from "./Town";
 export const Root: React.FC = () => (<>
   <Composition id="Battle3D" component={Battle3D} durationInFrames={BATTLE_T} fps={30} width={1080} height={1920} />
@@ -29,8 +35,19 @@ export const Root: React.FC = () => (<>
   <Composition id="TownFullCover" component={TownFullCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="PriceTag" component={PriceTag} durationInFrames={PRICE_T} fps={30} width={1080} height={1920} />
   <Composition id="PriceTagCover" component={PriceTagCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Lies" component={LiesEp} durationInFrames={LIES_T} fps={30} width={1080} height={1920} />
+  <Composition id="LiesCover" component={LiesCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="MB" component={MBEp} durationInFrames={MB_T} fps={30} width={1080} height={1920} />
+  <Composition id="MBCover" component={MBCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="L2" component={L2Ep} durationInFrames={L2_T} fps={30} width={1080} height={1920} />
+  <Composition id="L3" component={L3Ep} durationInFrames={L3_T} fps={30} width={1080} height={1920} />
+      <Composition id="L3Cover" component={L3Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="L2Cover" component={L2Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="LookTest" component={LookTest} durationInFrames={LT_T} fps={30} width={1080} height={1920} />
   <Composition id="Dog" component={DogEp} durationInFrames={DOG_T} fps={30} width={1080} height={1920} />
   <Composition id="DogCover" component={DogCover} durationInFrames={1} fps={30} width={1080} height={1920} />
-  <Composition id="Likes" component={LikesEp} durationInFrames={LIKES_T} fps={30} width={1080} height={1920} />
-  <Composition id="LikesCover" component={LikesCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="V3Look" component={V3Test} durationInFrames={V3_T} fps={30} width={1080} height={1920} />
+  <Composition id="V2Look" component={V3TestV2} durationInFrames={V3_T} fps={30} width={1080} height={1920} />
+  <Composition id="L4" component={L4} durationInFrames={L4_T} fps={30} width={1080} height={1920} />
+  <Composition id="L4Cover" component={L4Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);
