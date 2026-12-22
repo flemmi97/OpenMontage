@@ -1,0 +1,73 @@
+HOUSES MADE OF LIKES 4 – "His name is Scott" – Skript v1
+(Follow-up zu Likes 3, Erzähler: Max – Stimme F1, speed 1.05, LOOK V3)
+
+[HOOK]
+In this town, every follower gets a house. The more likes your comment gets, the bigger your house.
+Last time, the shy guy from the empty lot had no name.
+So I asked you.
+And you answered.
+
+[NAME]
+Frankie got two likes.
+Fairs got two likes.
+Liam got three.
+But one name got six.
+Scott.
+His mailbox lit up. S. C. O. T. T.
+Scott read it. Then he read it again.
+And for the first time ever… Scott waved back.
+
+[TYTY]
+Then Tyty wrote: "I think I should be in this!"
+And I said: "You will!"
+A promise is a promise.
+Four likes. So Tyty got a real house. Two floors. A red door.
+And a balcony, so Tyty can watch the whole town… and make sure nobody forgets.
+
+[DD_BOSS]
+Dd_boss wrote just one word. "Me."
+Also four likes. Same size as Tyty.
+Right next door.
+Now they stare at each other from their balconies. Every single morning.
+
+[FREYA]
+Freya wrote: "Pleaseeee can I have a house."
+One like.
+One like gets you… a very small house.
+But the town has a rule about "pleaseeee".
+Every "e" builds one more floor.
+Four e's. Four floors. Freya got a tower.
+
+[CADEN]
+And then… Caden was back.
+He had already written: "I would like a big cottage pleaseeeeeeeeee."
+Ten e's.
+His little jumping house started shaking.
+One floor. Five floors. Ten floors.
+Now Caden lives in the tallest cottage in town.
+It still jumps when you knock. Very carefully.
+
+[ENDE]
+But Caden wrote something else.
+"Everyone please like my comment… and I will throw a massive pizza party."
+Right now, that comment has one like.
+Scott has never been to a party.
+So if Caden's comment gets enough likes…
+the whole town gets pizza.
+Scott is already waiting.
+And maybe your house is next.
+
+---
+Gesprochene Wörter: ca. 340 → bei speed 1.05 ca. 105–115 s (Ziel 90–130 s).
+
+Echte Kommentare (Likes 3, Stand 22.12.): Scott 6♥, Liam? 3♥, frankie 2♥, fairs 2♥, Tyty 4♥ ("I think I should be in this!", Antwort Bit Stories "you will!"), Dd_boss "Me" 4♥, freya "Pleaseeee can I have a house 🥺🥺" 1♥, Caden "ITS MEEEEEEE (everyone please like my comment and I will throw a massive pizza party trust)" 1♥ + früher "I would like a big cottage pleaseeeeeeeeee" (10 e's).
+
+Visuelle Notizen (kurz):
+- Komplett in LOOK V3 (Look3.tsx): lebendige Kamera (Push-in + Handkamera), Whip-Pans zwischen den Abschnitten, Stangen-Namensschilder über den Köpfen (NUR wo sinnvoll, ganz im Bild), qaProbe vor dem Render.
+- Kommentare als Holzschilder: nur Name (ohne Schnörkel) + Text + Herz-Zähler. Keine Profilbilder, KEIN Foto aus dem "Liam?"-Kommentar.
+- NAME: Abstimmungs-Tafel mit 4 Namen, Herzen fliegen zu den Namen, "SCOTT" gewinnt mit Konfetti. Briefkasten-Buchstaben leuchten einzeln auf. Scott (graue Figur, schüchternes Gesicht aus Likes 3) liest, winkt zum ersten Mal.
+- TYTY + DD_BOSS: zwei gleich große Häuser nebeneinander mit Balkonen, beide Figuren starren sich an (Gag-Schnitt hin und her).
+- FREYA: winziges Haus wächst 4× um ein Stockwerk, Comic-Wörter "e" "e" "e" "e".
+- CADEN: sein Hüpf-Haus aus Likes 3 schießt 10 Stockwerke hoch (Cottage-Stil: Holz, Fensterläden, Schornstein), Comic-Wörter zählen hoch, Kamera fährt am Turm hoch. Beim Klopfen hüpft der ganze Turm leicht ("YAYY!").
+- ENDE: Abend, leerer Partytisch mit Pizzakartons (zu), Scott steht mit Partyhut davor und wartet. Herz-Zähler "1 ♥" am Caden-Schild.
+- Hinweis Ende: kein "Part 2?". Der Aufruf ist "Like Cadens Kommentar".
