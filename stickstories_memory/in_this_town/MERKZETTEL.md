@@ -263,3 +263,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 23.12. Nutzer: „Mehr Ideen“ → Ideen 5–12 in derselben Datei, Empfehlung 10 (roter Knopf) und 12 (Stadt laeuft weg). Wartet auf Wahl.
 - 23.12. Nutzer wählt Türen-Idee, „aber jede Tür führt in eine andere Welt“ → `doors/doors_skript_v1.txt`. Warum-Logik: alle benutzen Fenster, das Bad hat keins. Wartet auf Freigabe.
 - 23.12. Nutzer: „Ja passt, mach die Folge“ → doors in Produktion (Stimme G1 v3, max 2500 Credits).
+- 23.12. funny-meitner, **Folge „Every Door“ FERTIG** (DR.tsx, DRWorld.tsx, `doors/`): 93,2 s, 84 Einstellungen, 13 Welten, Stimme G1 (eleven_v3, 687 Credits). Harnblasen-Anzeige als roter Faden. Frage: „Which world would you stay in?“ → Antworten der Zuschauer sind Stoff für eine spätere Folge. Lehren:
+  - **Weiße Räume/Flächen** (Bad, Toilettenwelt) überstrahlen sofort: Belichtung je Welt senken, Punktlichter schwächer, Boden/Tischdecke farbig. Leuchtschein HINTER die Tür, nie davor.
+  - **Überraschungen auf Verrat prüfen:** Moms Schnurrbart schaute von hinten schon vor der Enthüllung heraus; das Auge war vor „blinked“ zu sehen. Alles, was erst später auftauchen darf, in früheren Einstellungen ausblenden.
+  - **Comic-Blasen** am größten Punkt ihres Aufspringens (ca. Bild 4 bis 6) gegen feste Anzeigen oben prüfen, nicht in der Ruhegröße.
+  - **In Abschnitten rendern** und fertige Abschnitte schon prüfen, während der Rest rendert (`doors/fs.py` = Bogen mit jedem 3. Bild). Fehlerstellen mit `fixr.sh a-b` nachrendern, `join.py` setzt bildgenau zusammen.
+  - `tr.py` vergleicht am fertigen Video Stimme und Untertitel (Wortlaut und Zeit) in unter einer Minute. Abweichung über 12 Bilder ansehen.

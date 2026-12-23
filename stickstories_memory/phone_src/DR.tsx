@@ -253,7 +253,7 @@ const Burst: React.FC<{ f: number; a: number; txt: string; x: number; y: number;
     <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: CAPF, fontSize: txt.length > 8 ? 104 : txt.length > 5 ? 120 : 150, whiteSpace: "nowrap", color: col, WebkitTextStroke: "14px #121018", paintOrder: "stroke fill", textShadow: "0 8px 0 #121018" }}>{txt}</div></div>); };
 const BURSTS: { a: number; txt: string; x: number; y: number; rot: number; col: string; bg: string; s?: number }[] = [
   { a: 126, txt: "NOOT!", x: 300, y: 470, rot: -8, col: "#FFFFFF", bg: "#2FA8E0", s: 0.75 }, { a: 224, txt: "HA HA!", x: 780, y: 480, rot: 7, col: "#FFE14D", bg: "#FF4D3D", s: 0.75 }, { a: 440, txt: "CRASH!", x: 760, y: 480, rot: 7, col: "#FFE14D", bg: "#FF4D3D", s: 0.8 },
-  { a: 846, txt: "SLURP!", x: 540, y: 480, rot: -5, col: "#FFFFFF", bg: "#FF5FA2", s: 0.8 }, { a: 1104, txt: "SPLASH!", x: 760, y: 520, rot: 6, col: "#FFFFFF", bg: "#2FA8E0", s: 0.7 }, { a: 1338, txt: "FETCH!", x: 540, y: 470, rot: -5, col: "#FFE14D", bg: "#8A5CFF", s: 0.75 },
+  { a: 846, txt: "SLURP!", x: 540, y: 510, rot: -5, col: "#FFFFFF", bg: "#FF5FA2", s: 0.62 }, { a: 1104, txt: "SPLASH!", x: 760, y: 520, rot: 6, col: "#FFFFFF", bg: "#2FA8E0", s: 0.7 }, { a: 1338, txt: "FETCH!", x: 540, y: 505, rot: -5, col: "#FFE14D", bg: "#8A5CFF", s: 0.62 },
   { a: 2375, txt: "MAX!", x: 770, y: 480, rot: 7, col: "#FFE14D", bg: "#FF5FA2", s: 0.75 }];
 // bladder meter
 const METER: [number, number][] = [[589, 60], [724, 64], [865, 70], [1000, 76], [1144, 82], [1389, 88], [1608, 93], [1854, 97], [1957, 99], [2207, 99], [2246, 0], [2262, 0]];
