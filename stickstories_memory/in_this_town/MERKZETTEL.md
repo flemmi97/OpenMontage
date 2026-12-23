@@ -253,3 +253,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - QA-Standbilder daher mit 5 Bildern je Szene, plus die letzten 5 und ersten 5 Bilder um jeden Schnitt.
   - **Einzelne Abschnitte nachrendern** statt alles: `remotion bundle` einmal, dann `render <bundle> LY --frames=a-b` je Abschnitt, danach mit ffmpeg an den Bildnummern ersetzen.
 
+- 23.12. funny-meitner: Nutzer will nächstes Video **schneller** und mit **jüngerer Stimme, Höhe wie F1** (F1 = Median ca. 197 Hz). Auswahl aus der ElevenLabs-Bibliothek (Hörproben gratis, `ausgabe/stimmen_jung/`): 1 Anatoly UgMQ92GJ3C3bUAtHUKyd, 2 James QhpsGjDKZmM9qRYdMhBD, 3 Alex yl2ZDV1MzN4HbQJbMihG, 4 Lukas wSqOdjeNqDrHcoK0zorF, 5 Lucius P e79RFuEzhsq38bytJLIt, 6 Carl BisSY1UaEgMipJLxtUuX, 7 Erby n27L8GNoVt7SPUboEQb7, 8 Jay HuzL5SjSLF79ufYBmYgt, 9 Libby ONj3VvKVfYlrWHLOjfGl. Entscheidung offen. Noch keine Credits verbraucht.
