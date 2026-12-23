@@ -642,3 +642,4 @@ export const LYEp: React.FC<{ still?: number; cover?: boolean; noTag?: boolean }
 };
 export const LY: React.FC = () => <LYEp />;
 export const LYCover: React.FC<{ fr?: number; noTag?: boolean }> = ({ fr, noTag }) => <LYEp still={fr ?? 2352} cover noTag={noTag} />;
+export { house2, setFloors, lampPost, hairX, bunting, flowers, useFonts4, heartT }; // DR-Export

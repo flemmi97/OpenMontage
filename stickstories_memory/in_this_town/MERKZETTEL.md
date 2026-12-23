@@ -262,3 +262,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 23.12. funny-meitner: Ideenrunde D → `ideen/ideen_2026-12-23_d_schnell.txt`, Empfehlung Idee 1 (Lachen = Schweben). Wartet auf Wahl.
 - 23.12. Nutzer: „Mehr Ideen“ → Ideen 5–12 in derselben Datei, Empfehlung 10 (roter Knopf) und 12 (Stadt laeuft weg). Wartet auf Wahl.
 - 23.12. Nutzer wählt Türen-Idee, „aber jede Tür führt in eine andere Welt“ → `doors/doors_skript_v1.txt`. Warum-Logik: alle benutzen Fenster, das Bad hat keins. Wartet auf Freigabe.
+- 23.12. Nutzer: „Ja passt, mach die Folge“ → doors in Produktion (Stimme G1 v3, max 2500 Credits).

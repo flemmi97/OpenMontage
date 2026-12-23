@@ -1,3 +1,4 @@
+import { DR, DRCover, DR_T } from "./DR";
 import React from "react";
 import { Composition } from "remotion";
 import { Battle3D, BATTLE_T } from "./Battle";
@@ -53,4 +54,6 @@ export const Root: React.FC = () => (<>
   <Composition id="L4Cover" component={L4Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="LYCover" component={LYCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="LY" component={LY} durationInFrames={LY_T} fps={30} width={1080} height={1920} />
+  <Composition id="DR" component={DR} durationInFrames={DR_T} fps={30} width={1080} height={1920} />
+  <Composition id="DRCover" component={DRCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);
