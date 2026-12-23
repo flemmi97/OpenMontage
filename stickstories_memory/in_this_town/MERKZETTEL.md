@@ -298,7 +298,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Hund:** Skelett mit IK-Beinen in KnockSet.tsx (`makeDog4`/`poseDog4`); Marke am Halsband befestigen (y 0,15 / z 0,25), sonst schwebt sie.
 - **Tipps aus dem Nachbar-Chat (funny-meitner):** Untertitel liegen bei ca. 1480 px, Schilder darüber enden lassen; Namensschild mindestens 0,8 s ab Schnitt; Wortstart auf den echten Lautbeginn legen.
 
-## Siren („When the siren rings, don't move“, Held Nico) – 23.12.
+## Siren („When the siren rings, don't move“, Held Nico) – fertig 23.12.
 
 - Nutzer wollte „sehr spannend“; 3 Ideen (Sirene, Nachtbus, verschwindende Straßen) → **Idee 1**, Skript v1 mit „Passt“ freigegeben. Set/Folge: `SirenSet.tsx`, `SirenEp.tsx`, `SirenWords.ts` (phone_src).
 - **Countdown als roter Faden:** Zahl oben (120–300 px) in jeder Einstellung. Köpfe, vor allem der Watcher, müssen darunter liegen; Blickziel der Kamera höher setzen statt Figur verschieben.
@@ -310,3 +310,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Weite Bilder im Hochformat:** alle Figuren in ±3,5 Breite, Kamera weiter weg (z 14,6).
 - **Musik stoppt beim Einfrieren** (Wort 55) und kommt erst beim Aufwachen wieder (`siren/mix.sh`); dazwischen nur Wind, Schritte, Herzschlag, Tropfen.
 - `tools/render_chunks.sh <Komposition> <Frames> <Ordner>` nimmt jetzt Argumente. `framecheck.py` braucht die Schnitte mit Komma getrennt.
+- **Nach dem Render gefunden und gepatcht:** Fliege flog hinter die Haare; Eistropfen hing frei unter der Hand; Schallringe im 5-Frame-Takt flackerten (`rings` sp höchstens 0,018 in langen Einstellungen); Schluss-Pupille lag unter dem Schild. Schnelle Flugbahnen und Schlussbilder vorher mit 5–6 Stills prüfen.
+- **Cover:** nicht im Profil. Auge oder Gesicht muss groß und unter dem Titel sichtbar sein (hier LEAN+25).
+- **Transkript-Prüfung mit Effekten:** Whisper lässt manchmal ganze Sätze aus. Dann die Stelle als kurzen Ausschnitt einzeln prüfen, bevor man die Mischung ändert.
