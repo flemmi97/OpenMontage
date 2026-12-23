@@ -297,3 +297,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Schnittbild-Einstellungen (`cut()`):** Nachbarhaus, Bäume, Laterne, Busch und Pfütze ausblenden, sonst stehen sie vor der Kamera.
 - **Hund:** Skelett mit IK-Beinen in KnockSet.tsx (`makeDog4`/`poseDog4`); Marke am Halsband befestigen (y 0,15 / z 0,25), sonst schwebt sie.
 - **Tipps aus dem Nachbar-Chat (funny-meitner):** Untertitel liegen bei ca. 1480 px, Schilder darüber enden lassen; Namensschild mindestens 0,8 s ab Schnitt; Wortstart auf den echten Lautbeginn legen.
+
+## Siren („When the siren rings, don't move“, Held Nico) – in Arbeit
+
+- 23.12. Nutzer wollte „sehr spannend“; 3 Ideen (Sirene, Nachtbus, verschwindende Straßen) → **Idee 1** gewählt. Skript v1: `siren/siren_skript_v1.txt`, wartet auf Freigabe.
