@@ -316,7 +316,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 
 ## Hide and seek („The Counter“, Held Toby)
 
-- 23.12. Ideenrunde: 4 Ideen (Bus, Ei, Aufzug, Santa), Nutzer: „Noch bessere Ideen“ → 5 weitere (Lügen machen groß, gelöscht um Mitternacht, drei Rewinds, Verstecken, Schatten) → **Idee 4 Verstecken** gewählt, „mit der neuen Stimme“. Achtung: Eine Lügen-Folge gibt es schon (funny-meitner). Skript v1: `hide/hide_skript_v1.txt`, wartet auf Freigabe.
+- 23.12. Ideenrunde: 4 Ideen (Bus, Ei, Aufzug, Santa), Nutzer: „Noch bessere Ideen“ → 5 weitere (Lügen machen groß, gelöscht um Mitternacht, drei Rewinds, Verstecken, Schatten) → **Idee 4 Verstecken** gewählt, „mit der neuen Stimme“. Achtung: Eine Lügen-Folge gibt es schon (funny-meitner). Skript v1: `hide/hide_skript_v1.txt`, freigegeben; Folge am 23.12. fertig geliefert.
 - **Neue Stimme laut Chat funny-meitner (23.12., vom Nutzer gewählt, hier bestätigt): „BitStories Narrator G1“, voice_id 8JuLid2mXzvEilCdaW22, Modell `eleven_v3`, stability 0.0, similarity 0.8, speed 1.15**, sparsame Emotions-Tags ([excited], [laughs], [whispers] …), „so natürlich wie möglich“. Nicht pitchen. Jeden Take transkribieren: Tags dürfen nicht mitgelesen werden. Vorlage: `doors/audio/g1_tts.py` auf dem Branch claude/funny-meitner-971rjq.
 
 ### Hide and seek: Bau + Lehren (23.12.)
@@ -330,4 +330,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Lichterketten, Laternen und Bäume pro Einstellung ausblenden, wenn sie Gesichter kreuzen.
 - Namensschild unter einer Lampe überstrahlt: Punktlicht in der Einstellung senken.
 - Untertitel auslassen, wenn dasselbe Wort als großer Pop im Bild steht (SKIPW).
+- Funde der Alle-Frames-Prüfung: Schneeflocken direkt vor der Kamera ausblenden (Abstand < 4,5); Requisiten nie mitten in der Einstellung aufploppen lassen (4. Teller); Deckel/Türen am Schnitt im gleichen Zustand lassen (Kiste zu → nächste Einstellung offen); Licht weich einblenden statt springen; verdeckte Bewegung (Stuhl hinter dem Tisch) so weit drehen/schieben, dass man sie sieht.
 - Aus dem Chat funny-meitner: Weiße Schneeszenen niedriger belichten; Twist nicht vorab verraten; fertige Render-Abschnitte schon prüfen, während der Rest läuft.
