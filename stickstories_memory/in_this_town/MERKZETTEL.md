@@ -270,3 +270,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **In Abschnitten rendern** und fertige Abschnitte schon prüfen, während der Rest rendert (`doors/fs.py` = Bogen mit jedem 3. Bild). Fehlerstellen mit `fixr.sh a-b` nachrendern, `join.py` setzt bildgenau zusammen.
   - `tr.py` vergleicht am fertigen Video Stimme und Untertitel (Wortlaut und Zeit) in unter einer Minute. Abweichung über 12 Bilder ansehen.
 - 23.12. Nutzer: Videos müssen so gut werden wie goopie.yt → Auswertung in `REFERENZ_TIKTOKS.md` Abschnitt 8. Plan „Look v4“ (Licht/Farbe ohne Grauschleier, volle Stadt, Haare, Weitwinkel) vorgeschlagen, wartet auf Go.
+- 23.12. funny-meitner: **Look v4 gebaut** (`Look4.tsx` = Baukasten, `V4Test.tsx` = 10-s-Test „Achoo“, Composition V4), Nutzer-Auftrag „Standbilder und ein 10 Sekunden Testvideo“. Geliefert, wartet auf Urteil. Lehren:
+  - Grauschleier kam von ACES-Tonwerten + RoomEnvironment + warmem Tint + Vignette. Jetzt: `NeutralToneMapping`, eigene Himmels-Umgebung `skyEnv`, Vignette 0, kaum Nebel, Sonne von vorne rechts oben. Sättigung 0,57 (Vorbild 0,46, Every Door 0,37).
+  - Stadtplatz (Rathaus, Uhrturm, 16 Häuser mit Läden/Markisen, Brunnen, Marktstände, Ballons, Wimpel, Blumen) wird mit `Mer` zu wenigen Netzen verschmolzen: volle Kulisse, trotzdem nur ca. 2,4 s je Bild (300 Bilder = 12 min).
+  - Haare `hair4` aus dicken Strähnen, Gesichter `face4`. Hochformat zeigt wenig Breite: Kulisse nah an die Mitte stellen.
+  - CSS-Schriftkontur immer mit `strokeLinejoin: round`, sonst Zacken. Halbtransparente weiße Kugeln vor dem Himmel wirken lila: Rauch schrumpfen lassen statt ausblenden.
