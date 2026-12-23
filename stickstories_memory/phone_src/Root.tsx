@@ -21,6 +21,7 @@ import { DinoEp, DinoCover, DINO_T } from "./DinoEp";
 import { HouseEp, HouseCover, HOUSE_T } from "./HouseEp";
 import { Monster, MonsterCover, MONSTER_T } from "./Monster";
 import { TownTest, TownCover, TOWN_T } from "./Town";
+import { SirenEp, SirenCover, SIREN_T } from "./SirenEp";
 import { KnockEp, KnockCover, KNOCK_T } from "./KnockEp";
 export const Root: React.FC = () => (<>
   <Composition id="Battle3D" component={Battle3D} durationInFrames={BATTLE_T} fps={30} width={1080} height={1920} />
@@ -55,6 +56,8 @@ export const Root: React.FC = () => (<>
   <Composition id="V3Look" component={V3Test} durationInFrames={V3_T} fps={30} width={1080} height={1920} />
   <Composition id="V2Look" component={V3TestV2} durationInFrames={V3_T} fps={30} width={1080} height={1920} />
   <Composition id="DinoPrev" component={DinoPrev} durationInFrames={4} fps={30} width={1080} height={1920} />
+  <Composition id="Siren" component={SirenEp} durationInFrames={SIREN_T} fps={30} width={1080} height={1920} />
+  <Composition id="SirenCover" component={SirenCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Knock" component={KnockEp} durationInFrames={KNOCK_T} fps={30} width={1080} height={1920} />
   <Composition id="KnockCover" component={KnockCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="DinoEp" component={DinoEp} durationInFrames={DINO_T} fps={30} width={1080} height={1920} />

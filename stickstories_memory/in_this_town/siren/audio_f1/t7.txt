@@ -1,0 +1,1 @@
+Forty. <break time="0.4s" /> A fly landed on the baker's nose. Please don't sneeze. Please don't sneeze. <break time="0.5s" /> He didn't.

@@ -1,0 +1,1 @@
+Fifty. <break time="0.4s" /> Then I heard it. Step. <break time="0.4s" /> Step. <break time="0.4s" /> Step.
