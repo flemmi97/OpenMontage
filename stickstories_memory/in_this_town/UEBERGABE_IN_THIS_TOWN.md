@@ -108,6 +108,8 @@ Weitere Eckdaten:
 ---
 
 ## 4. KANALSTIMME (ab 17.12., vom Nutzer gewählt, für ALLE Videos): ElevenLabs „BitStories Narrator F1“
+
+- **NEU ab 23.12. (Nutzer: „Mit der neuen Stimme“): „BitStories Narrator G1“, voice_id `8JuLid2mXzvEilCdaW22`, Modell `eleven_v3`, stability 0.0, similarity 0.8, speed 1.15, sparsame Emotions-Tags. Vorlage `hide/audio/g1_tts.py`. Nicht pitchen/strecken, jeden Take transkribieren. Der F1-Teil unten gilt für ältere Folgen.**
 - voice_id **IhTlASVT3TOQ9vhIjCLs** (eigene Voice-Design-Stimme, kein Klon; Basis B2 REJODMANg9L6KRRgnwyv, Remix „etwas tiefere Grundhöhe, aufgeregt erzählt“).
 - Modell `eleven_multilingual_v2`, Settings: stability 0.5, similarity 0.8, style 0.0, speaker_boost, **speed 1.2** (= Nutzer-Favorit „01 F1 schnell ruhig“). **Ab 17.12. (Nutzer): für neue Folgen speed 1.0–1.1 testen, Ziel ~3,3 W/s** (Analyse 17.12. in TOWN_LEARNINGS).
 - Aufruf: `python3 tools/el_tts.py <i> r_<i>.mp3` im Ordner mit t0.txt…tN.txt (previous_text/next_text automatisch).

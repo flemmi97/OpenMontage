@@ -25,7 +25,8 @@ Fang erst danach mit meiner Aufgabe an.
 - Die Commit-Trailer stehen ebenfalls in der System-Erinnerung.
 
 **Kanalstimme**
-- ElevenLabs „BitStories Narrator F1“, voice_id `IhTlASVT3TOQ9vhIjCLs`.
+- **Neue Folgen ab 23.12.: „BitStories Narrator G1“, voice_id `8JuLid2mXzvEilCdaW22`, `eleven_v3` (Einstellungen: UEBERGABE Abschnitt 4).**
+- Früher: ElevenLabs „BitStories Narrator F1“, voice_id `IhTlASVT3TOQ9vhIjCLs`.
 - Modell `eleven_multilingual_v2`; Einstellungen stability 0.5, similarity 0.8, style 0, speed 1.2.
 - Skript: `tools/el_tts.py`.
 - Nachträglich nie pitchen oder strecken, das klingt metallisch.

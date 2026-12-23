@@ -314,7 +314,20 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Cover:** nicht im Profil. Auge oder Gesicht muss groß und unter dem Titel sichtbar sein (hier LEAN+25).
 - **Transkript-Prüfung mit Effekten:** Whisper lässt manchmal ganze Sätze aus. Dann die Stelle als kurzen Ausschnitt einzeln prüfen, bevor man die Mischung ändert.
 
-## Hide and seek („The Counter“, Held Toby) – in Arbeit
+## Hide and seek („The Counter“, Held Toby)
 
 - 23.12. Ideenrunde: 4 Ideen (Bus, Ei, Aufzug, Santa), Nutzer: „Noch bessere Ideen“ → 5 weitere (Lügen machen groß, gelöscht um Mitternacht, drei Rewinds, Verstecken, Schatten) → **Idee 4 Verstecken** gewählt, „mit der neuen Stimme“. Achtung: Eine Lügen-Folge gibt es schon (funny-meitner). Skript v1: `hide/hide_skript_v1.txt`, wartet auf Freigabe.
 - **Neue Stimme laut Chat funny-meitner (23.12., vom Nutzer gewählt, hier bestätigt): „BitStories Narrator G1“, voice_id 8JuLid2mXzvEilCdaW22, Modell `eleven_v3`, stability 0.0, similarity 0.8, speed 1.15**, sparsame Emotions-Tags ([excited], [laughs], [whispers] …), „so natürlich wie möglich“. Nicht pitchen. Jeden Take transkribieren: Tags dürfen nicht mitgelesen werden. Vorlage: `doors/audio/g1_tts.py` auf dem Branch claude/funny-meitner-971rjq.
+
+### Hide and seek: Bau + Lehren (23.12.)
+
+- Dateien: `HideEp.tsx`, `HideSet.tsx`, `HideWords.ts`, `SirenSet.tsx` (phone_src), `hide/` (Skript, G1-Audio, SFX, Mix, Texte). Stimme: 129,3 s in einem Durchgang, rund 2.100 Credits, keine Nachtakes.
+- Fell/Manschetten an Gliedmaßen immer an den Knochen hängen, an dem sie sitzen (Schienbein, nicht Knöchel), und die Kegelbasis im Glied versenken, sonst sieht es wie abgeschnittene Rohre aus.
+- Mützen/Hüte größer als der Haarblock bauen, sonst stoßen Haarkanten durch.
+- Geist-Look: Gesichtsmaterial fast ungefärbt lassen, sonst verlieren die Augen ihre Farbe (Twist „same eyes“ wäre weg).
+- Teller/Requisiten in der Hand in Weltkoordinaten aufrecht halten, nicht an die Handrotation hängen.
+- Tisch für Hochkant schmal bauen (3,2 breit, Stühle bei ±2,25). Innenräume: Wände hoch genug (kein Himmel über der Wand).
+- Lichterketten, Laternen und Bäume pro Einstellung ausblenden, wenn sie Gesichter kreuzen.
+- Namensschild unter einer Lampe überstrahlt: Punktlicht in der Einstellung senken.
+- Untertitel auslassen, wenn dasselbe Wort als großer Pop im Bild steht (SKIPW).
+- Aus dem Chat funny-meitner: Weiße Schneeszenen niedriger belichten; Twist nicht vorab verraten; fertige Render-Abschnitte schon prüfen, während der Rest läuft.
