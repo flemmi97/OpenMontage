@@ -49,5 +49,5 @@ for a,b in zip(D,D[1:]):
   if b["s"]<a["s"]+md: b["s"]=round(a["s"]+md,2)
   a["e"]=min(max(a["e"],a["s"]+.08),b["s"])
 json.dump(D,open("words.json","w"),ensure_ascii=False)
-open("/home/user/OpenMontage/remotion-composer/projects/phone/HideWords.ts","w").write("export const SW: [string, number, number][] = "+json.dumps([[x["w"],round(x["s"]*30),round(x["e"]*30)] for x in D],ensure_ascii=False)+";\n")
+open("/home/user/OpenMontage/remotion-composer/projects/phone/HideWords.ts","w").write("export const HW: [string, number, number][] = "+json.dumps([[x["w"],round(x["s"]*30),round(x["e"]*30)] for x in D],ensure_ascii=False)+";\n")
 print("dur",round(t0,2),"words",len(D)); print(" ".join(f"{k}:{x['w']}@{round(x['s']*30)}" for k,x in enumerate(D)))
