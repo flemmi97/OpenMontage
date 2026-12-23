@@ -298,6 +298,15 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Hund:** Skelett mit IK-Beinen in KnockSet.tsx (`makeDog4`/`poseDog4`); Marke am Halsband befestigen (y 0,15 / z 0,25), sonst schwebt sie.
 - **Tipps aus dem Nachbar-Chat (funny-meitner):** Untertitel liegen bei ca. 1480 px, Schilder darüber enden lassen; Namensschild mindestens 0,8 s ab Schnitt; Wortstart auf den echten Lautbeginn legen.
 
-## Siren („When the siren rings, don't move“, Held Nico) – in Arbeit
+## Siren („When the siren rings, don't move“, Held Nico) – 23.12.
 
-- 23.12. Nutzer wollte „sehr spannend“; 3 Ideen (Sirene, Nachtbus, verschwindende Straßen) → **Idee 1** gewählt. Skript v1: `siren/siren_skript_v1.txt`, wartet auf Freigabe.
+- Nutzer wollte „sehr spannend“; 3 Ideen (Sirene, Nachtbus, verschwindende Straßen) → **Idee 1**, Skript v1 mit „Passt“ freigegeben. Set/Folge: `SirenSet.tsx`, `SirenEp.tsx`, `SirenWords.ts` (phone_src).
+- **Countdown als roter Faden:** Zahl oben (120–300 px) in jeder Einstellung. Köpfe, vor allem der Watcher, müssen darunter liegen; Blickziel der Kamera höher setzen statt Figur verschieben.
+- **Versteinern:** `stonify(root)` (Shader-Höhe in Weltkoordinaten) + `stoneFace`. Kurze Einstellungen (<15 Frames): Effekt schon beim Schnitt starten, sonst sieht man ihn nicht.
+- **Echter Spiegel:** `Reflector`; alles, was im Bild ist, spiegelt sich mit. Lichtkegel in Nah- und Spiegelbildern aus (`beam: 0`), sonst sieht man Rechtecke.
+- **Großes Auge:** Punktlicht 2,4 vor das Auge, Iris-Glühen max. 0,6, Pupille als MeshBasicMaterial. Sonst überstrahlt es und die Pupille ist weg.
+- **Tief gebückter Riese (IK):** Hüfte absenken (3,3) und Knie seitlich (`knee` 1,0), sonst reicht der Hals nicht bis zum Gesicht.
+- **Kopf nach hinten drehen:** Kopf dabei auf die andere Seite des Körpers schieben, sonst läuft der Hals vor dem Auge.
+- **Weite Bilder im Hochformat:** alle Figuren in ±3,5 Breite, Kamera weiter weg (z 14,6).
+- **Musik stoppt beim Einfrieren** (Wort 55) und kommt erst beim Aufwachen wieder (`siren/mix.sh`); dazwischen nur Wind, Schritte, Herzschlag, Tropfen.
+- `tools/render_chunks.sh <Komposition> <Frames> <Ordner>` nimmt jetzt Argumente. `framecheck.py` braucht die Schnitte mit Komma getrennt.
