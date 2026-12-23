@@ -1,0 +1,21 @@
+HIDE AND SEEK – Skript v1 (Stimme G1, eleven_v3; [Tags] werden gespielt, nicht gesprochen). Held: Toby
+
+t0  [excited] In this town, once a year, everybody plays hide and seek. The baker hides in the bread. The mayor hides in a snowman. Grandma hides on the roof. [laughs] Don't ask how she got up there. Because the thing that's looking for us... is not human.
+
+t1  We call it the Counter. It covers its face, and it counts to one hundred. And there's only one rule. Don't let it find you. Because if it finds you... it takes you away.
+
+t2  I'm Toby. This was my first game. And nobody has ever won. At least, nobody remembers a winner. Oh, and my mom always sets four plates for dinner. There are only three of us. She never knows why. Weird, right? Okay. Back to the game.
+
+t3  Ninety-eight. Ninety-nine. One hundred. [whispers] Ready or not. It found the baker in four seconds. The bread was giggling. The mayor? [laughs] Snowmen don't wear ties. One by one, it put them in its bag.
+
+t4  But I had the perfect spot. The one box where nobody ever looks. The lost and found.
+
+t5  [whispers] Footsteps. Closer. Closer. It opened the box next to mine. And then, one giant eye looked through the gap. Right at me. I didn't breathe. [gasps] A cat jumped out! And it took the cat. [nervous] Even the cat!
+
+t6  By midnight, everyone was gone. And then it did something strange. It counted its bag. Ninety-eight. Ninety-nine. And it stopped. [nervous] It started running. Every house. Every tree. And it was calling my name. Toby? Please come out! Yeah. Nice try, monster.
+
+t7  Then the sun came up. The bell rang. [excited] I won! I actually won! I ran home, I kicked the door open, and everybody was there. The baker. The mayor. Even the cat. Eating cake. [confused] It took them... home?
+
+t8  Mom! Mom, I won! She didn't look at me. [nervous] Mom? I waved right in front of her face. Nothing. [sad] And then I understood. It wasn't hunting us. It was counting us. Because if nobody finds you... you stay hidden. Forever.
+
+t9  That night, Mom set the table. Four plates. Two people. She didn't know why. [whispers] And then, somebody pulled out the chair next to me. A boy. He had my eyes. He smiled, and he said: Hey, little brother. I won too.

@@ -313,3 +313,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Nach dem Render gefunden und gepatcht:** Fliege flog hinter die Haare; Eistropfen hing frei unter der Hand; Schallringe im 5-Frame-Takt flackerten (`rings` sp höchstens 0,018 in langen Einstellungen); Schluss-Pupille lag unter dem Schild. Schnelle Flugbahnen und Schlussbilder vorher mit 5–6 Stills prüfen.
 - **Cover:** nicht im Profil. Auge oder Gesicht muss groß und unter dem Titel sichtbar sein (hier LEAN+25).
 - **Transkript-Prüfung mit Effekten:** Whisper lässt manchmal ganze Sätze aus. Dann die Stelle als kurzen Ausschnitt einzeln prüfen, bevor man die Mischung ändert.
+
+## Hide and seek („The Counter“, Held Toby) – in Arbeit
+
+- 23.12. Ideenrunde: 4 Ideen (Bus, Ei, Aufzug, Santa), Nutzer: „Noch bessere Ideen“ → 5 weitere (Lügen machen groß, gelöscht um Mitternacht, drei Rewinds, Verstecken, Schatten) → **Idee 4 Verstecken** gewählt, „mit der neuen Stimme“. Achtung: Eine Lügen-Folge gibt es schon (funny-meitner). Skript v1: `hide/hide_skript_v1.txt`, wartet auf Freigabe.
+- **Neue Stimme laut Chat funny-meitner (23.12., vom Nutzer gewählt, hier bestätigt): „BitStories Narrator G1“, voice_id 8JuLid2mXzvEilCdaW22, Modell `eleven_v3`, stability 0.0, similarity 0.8, speed 1.15**, sparsame Emotions-Tags ([excited], [laughs], [whispers] …), „so natürlich wie möglich“. Nicht pitchen. Jeden Take transkribieren: Tags dürfen nicht mitgelesen werden. Vorlage: `doors/audio/g1_tts.py` auf dem Branch claude/funny-meitner-971rjq.
