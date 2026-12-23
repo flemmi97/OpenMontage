@@ -1,0 +1,21 @@
+EVERY DOOR – Skript v1 (Stimme G1, eleven_v3; [Tags] werden gespielt, nicht gesprochen)
+
+t0  [excited] In this town, every door leads to another world. Mr. Peters opened his fridge. Penguins! Millions of them! Mrs. Lee opened her closet. [laughs] She's a pirate queen now. And the mayor opened his car. We haven't seen him since Tuesday.
+
+t1  So nobody here uses doors. We use windows. Even Grandma. But me? I'm Max. And I have a problem. I really, really need to pee. And our bathroom... has no window.
+
+t2  [nervous] Okay. How bad can it be? I opened the door. Candy world! Candy trees! Candy river! Candy cow! The cow licked me. Next door!
+
+t3  Giant world! A giant baby picked me up. [scared] He thought I was a snack. Next door!
+
+t4  Upside-down world! Do you know what happens when you pee upside down? [laughs] Don't. Next door!
+
+t5  Dog world! Dogs drive cars. Dogs go to work. And the humans? On a leash. A poodle threw a stick. [embarrassed] I brought it back. Next door!
+
+t6  [whispers] This one was dark. No sound. Just one little light, far away. And then the light... blinked. [screaming] It was an eye! Next door! Next door! Next door!
+
+t7  [gasps] And there it was. Toilet world! Golden toilets! Flying toilets! A million toilets! And on every single one... a sign. Out of order. [crying] No. No, no, no!
+
+t8  One door left. Small. Old. I closed my eyes, and I opened it. My bathroom. MY bathroom! [sighs] Aaaah. Best moment of my life. And yes, I washed my hands. Then Mom called: Max! Dinner!
+
+t9  I ran downstairs. Same kitchen. Same table. Same Mom. Except... my mom doesn't have a mustache. [nervous] Or four arms. So this is not my world. But hey. The toilet works. [laughs] I'm staying.

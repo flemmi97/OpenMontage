@@ -261,3 +261,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 23.12. **Nutzer-Entscheidung Stimme neue Folge: G1 mit eleven_v3 (Spielweise 4, stab 0.0, speed 1.15), Lachen und andere Emotionen per Tag einbauen, „so natürlich wie möglich“** → Tags sparsam und nur wo die Geschichte sie trägt; jeden Take transkribieren (Tag darf nicht mitgelesen werden).
 - 23.12. funny-meitner: Ideenrunde D → `ideen/ideen_2026-12-23_d_schnell.txt`, Empfehlung Idee 1 (Lachen = Schweben). Wartet auf Wahl.
 - 23.12. Nutzer: „Mehr Ideen“ → Ideen 5–12 in derselben Datei, Empfehlung 10 (roter Knopf) und 12 (Stadt laeuft weg). Wartet auf Wahl.
+- 23.12. Nutzer wählt Türen-Idee, „aber jede Tür führt in eine andere Welt“ → `doors/doors_skript_v1.txt`. Warum-Logik: alle benutzen Fenster, das Bad hat keins. Wartet auf Freigabe.
