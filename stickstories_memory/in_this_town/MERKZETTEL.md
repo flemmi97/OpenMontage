@@ -269,3 +269,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Comic-Blasen** am größten Punkt ihres Aufspringens (ca. Bild 4 bis 6) gegen feste Anzeigen oben prüfen, nicht in der Ruhegröße.
   - **In Abschnitten rendern** und fertige Abschnitte schon prüfen, während der Rest rendert (`doors/fs.py` = Bogen mit jedem 3. Bild). Fehlerstellen mit `fixr.sh a-b` nachrendern, `join.py` setzt bildgenau zusammen.
   - `tr.py` vergleicht am fertigen Video Stimme und Untertitel (Wortlaut und Zeit) in unter einer Minute. Abweichung über 12 Bilder ansehen.
+- 23.12. Nutzer: Videos müssen so gut werden wie goopie.yt → Auswertung in `REFERENZ_TIKTOKS.md` Abschnitt 8. Plan „Look v4“ (Licht/Farbe ohne Grauschleier, volle Stadt, Haare, Weitwinkel) vorgeschlagen, wartet auf Go.

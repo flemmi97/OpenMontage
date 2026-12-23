@@ -66,3 +66,15 @@ Achtung: derselbe Kanal macht ebenfalls „In this town…“-Shorts → Format-
 - **3D-Grafik im Bild:** riesige 3D-Zahl („$1,000“) mit Geld-Regen, Handy in der Hand mit eigener App-Oberfläche, eingeblendete Karten mit Aufrufzahlen, Eingabezeilen-Chip (Textleiste mit Play-Knopf) über der Szene, Konfetti.
 - **Figur:** abgerundete Blockfigur, große Augen mit Glanzpunkten, keine dicken Lidstriche, Wimpern nur angedeutet, Stachelhaar modelliert; Gesten mit Handy, Arme hoch.
 - **Untertitel:** ein Wort, **hellgelb mit dunkler Kontur**, eher klein, **auf Brusthöhe der Figur** (~60–65 % Bildhöhe).
+
+## 8. Referenz 23.12. (goopie.yt, „everything you text actually happens“, 120 s, 3 Mio. Aufrufe, 298.200 Likes). Nutzer: „unsere Videos müssen so gut werden wie das hier“
+Nur Technik und Aufbau übernehmen, keine Figuren, Gags, Texte oder Sets.
+Gemessen (Referenz / unser „Every Door“): Sättigung 0,46 / 0,37 · Kontrast 0,22 / 0,18 · helle Spitzen p95 0,99 / 0,87 · gräuliche Fläche 22 % / 33 % · Schnitte ca. 80 in 120 s (alle ~1,5 s) / 84 in 93 s.
+- **Tempo ist NICHT unser Problem.** Unterschied = Licht, Farbe, volle Kulisse, Ketten-Story.
+- **Licht:** sattblauer Himmel mit Verlauf, scharf umrissene weiße Wolken, kräftige klare Sonne mit deutlichen Schlagschatten, Weiß darf fast weiß sein. Kein Grauschleier, keine dunklen Bildecken, kaum Nebel.
+- **Kulisse:** Stadtblöcke mit mehrstöckigen Häusern, Markisen, Wimpel, Ballons, Vögel, Bäume in Grün UND Rosa, Blumenbeete, Grasbüschel, Pflasterfugen; Stadtplatz mit Uhrturm und Rathaus. Innenräume mit Decke, Balken, Lampen, Bildern.
+- **Weitwinkel, tiefe Kamera, leicht gekippt**, Hände/Gegenstände riesig im Vordergrund, Blick über die Schulter, Handy in Ich-Sicht.
+- **Figuren:** dicke modellierte Haarsträhnen mit Glanz, klares Kleidungsmerkmal, einfache dunkle Augen; Hände immer beschäftigt.
+- **Story:** EINE sofort verständliche Regel → 10 schnelle Gags (je 2–4 s: Auslöser, wörtliche Folge, trockener Nachsatz „That was in March“) → große Gefahr ab ca. 55 % → Lösung mit derselben Regel → letzter Gag trifft den Helden durch dieselbe Regel.
+- **Gags bleiben in der Welt:** Drache schaut später noch übers Dach, das riesige L liegt noch am Auto, Enten und Skelett stehen später in der Menge.
+- Sprechblase mit dem auslösenden Text im Bild: Gag auch ohne Ton verständlich.
