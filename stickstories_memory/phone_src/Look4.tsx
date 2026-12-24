@@ -22,7 +22,7 @@ type Mat = "std" | "gloss" | "glass";
 const MATS: Record<Mat, () => THREE.Material> = {
   std: () => once("v4std", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 })), gloss: () => once("v4gloss", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28 })),
   glass: () => once("v4glass", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.08, metalness: 0.25 })) };
-const BX = new THREE.BoxGeometry(1, 1, 1), SP = new THREE.SphereGeometry(1, 18, 13), CY = new THREE.CylinderGeometry(1, 1, 1, 20), CN = new THREE.ConeGeometry(1, 1, 20);
+const BX = new THREE.BoxGeometry(1, 1, 1), SP = new THREE.SphereGeometry(1, 26, 18), CY = new THREE.CylinderGeometry(1, 1, 1, 20), CN = new THREE.ConeGeometry(1, 1, 20);
 export class Mer {
   q: Record<string, THREE.BufferGeometry[]> = {}; m = new THREE.Matrix4(); mat: Mat = "std";
   at(x: number, y: number, z: number, ry = 0) { this.m.makeRotationY(ry).setPosition(x, y, z); return this; }

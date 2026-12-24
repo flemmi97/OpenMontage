@@ -372,3 +372,14 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 ## Don't look up (Held Eli, Riese)
 
 - 24.12. Ideenrunde: Riesenhand, Minute ohne Schwerkraft, Angst schrumpft, Schau niemals nach oben, Einer zu viel (101). Nutzer wählt **Idee 4 „Schau niemals nach oben“**. Skript v1 → `lookup/lookup_skript_v1.txt`, freigegeben 24.12..
+
+### Don't look up: Bau + Lehren (24.12.)
+
+- Dateien: `LUEp.tsx`, `LUWorld.tsx` (Riese, Felsen, Hüte, Drachen, Büro, Nacht), `LookWords.ts`, `BYWorld.tsx` (phone_src), `lookup/` (Skript, G1-Audio, `look_sfx.py`, `mix.sh`, Texte). Stimme rund 2.000 Credits, 115 s, keine Nachtakes.
+- **Vor dem Vollrender mindestens ein Bild je Figur in voller Größe ansehen.** Auf kleinen Bögen war nicht zu sehen, dass Haarsträhnen durch den Hut stachen. Unter Hüten jetzt automatisch abgeflacht (`wear()` in LUWorld).
+- Schürze/Krawatte nur vorne aufsetzen (dünn, z ≈ 0,22), sonst sieht man sie von hinten.
+- Schnurrbart aus vielen kleinen Kugeln über dem Mund (`tache`), nie als Kasten, der den Mund verdeckt.
+- Winken mit breitem Hut: Arm nur bis z-Winkel ≈ 1,95, sonst steckt die Hand in der Krempe. Gruppen mit Armen oben: seitlich mindestens 1,9 Abstand, sonst liegen Arme vor Gesichtern.
+- Riesenszenen: Kameras innerhalb des Platzes (z ≤ 22) oder deutlich über den Dächern, sonst stehen sie in Häusern. Große Kugeln (Wolken, Mond) mit 44+ Segmenten.
+- Riesiger Hut: Krempe verdeckt das Gesicht von vorne. Erst Hut nach hinten kippen (Gesicht zeigen), dann für die Enthüllung aufsetzen.
+- `sed` im Merkzettel nur mit Zeilennummer benutzen: ein allgemeines Ersetzen hatte alte Zeilen mitgeändert (sofort zurückgeholt).
