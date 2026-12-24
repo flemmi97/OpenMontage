@@ -1,3 +1,4 @@
+import { BY, BYCover, BY_T } from "./BY";
 import { V4Test, V4_T } from "./V4Test";
 import { DR, DRCover, DR_T } from "./DR";
 import React from "react";
@@ -55,6 +56,8 @@ export const Root: React.FC = () => (<>
   <Composition id="L4Cover" component={L4Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="LYCover" component={LYCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="LY" component={LY} durationInFrames={LY_T} fps={30} width={1080} height={1920} />
+  <Composition id="BY" component={BY} durationInFrames={BY_T} fps={30} width={1080} height={1920} />
+  <Composition id="BYCover" component={BYCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="V4" component={V4Test} durationInFrames={V4_T} fps={30} width={1080} height={1920} />
   <Composition id="DR" component={DR} durationInFrames={DR_T} fps={30} width={1080} height={1920} />
   <Composition id="DRCover" component={DRCover} durationInFrames={1} fps={30} width={1080} height={1920} />

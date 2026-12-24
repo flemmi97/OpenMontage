@@ -4,7 +4,7 @@ t0  [excited] In this town, every sneeze is ten times stronger than your last on
 
 t1  Only one thing resets it. Somebody has to say: bless you. So everybody here is very, very polite. The baker says it. The dogs say it. [laughs] Even the robbers say it.
 
-t2  I'm Max. And this morning, I bought the biggest ice cream in town. Then a tiny flower landed on my nose. [nervous] Ah... ah... ACHOO! Number one. No big deal. Somebody say bless you? But everybody was watching the mayor.
+t2  I'm Max. And this morning, I bought the biggest ice cream in town. Then a tiny flower landed on my nose. [nervous] Ah... ahh... ACHOO! Number one. No big deal. Somebody say bless you? But everybody was watching the mayor.
 
 t3  ACHOO! Number two. The mayor's hat. Gone. And his hair. [laughs] We didn't know it was a wig. ACHOO! Number three. Every pigeon in town is bald now. Sorry, pigeons!
 
@@ -14,7 +14,7 @@ t5  [scared] Now everybody ran away from me. No, wait! You just have to say it! 
 
 t6  [whispers] And then the ground shook. Boom. Boom. My sneeze woke up the giant. Big as a mountain. Very grumpy. He picked up the town hall. [scared] With the mayor inside. And he opened his mouth.
 
-t7  Everybody looked at me. Max! Sneeze! [nervous] And of course... now I couldn't. So Grandma threw the pepper. All of it. Ah... ah... AAAH...
+t7  [nervous] Everybody looked at me. Max! Sneeze! And of course... now I couldn't. So Grandma threw the pepper. [laughs] ALL of it. [gasps] Ah... Ahh... AAAAAH...
 
 t8  [screaming] ACHOO! Number six! The giant flew over the houses. Over the hills. Over the ocean. The town was saved! [excited] And everybody finally yelled: bless you!
 
