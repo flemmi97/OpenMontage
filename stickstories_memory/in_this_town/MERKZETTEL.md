@@ -293,3 +293,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Zerstörung zeigen:** Kamera von oben, das Haus genau unter den Fuß stellen.
   - Wer abhebt, braucht ebenfalls `plant`: Beim Losfliegen kippen die Beine und stecken 1 bis 2 Bilder im Boden (`achoo/check_by.py` hat es gefunden).
   - Rahmung VOR dem Vollrender klären: Nachrendern kostete rund 500 Bilder.
+  - **Kleine Deko groß prüfen:** Die Vögel flogen dem Riesen vors Gesicht und sahen aus wie Reißzwecken. Fiel erst am Cover auf. Vor Nahaufnahmen und Riesen ausblenden.
+  - **Laut und Bild messen:** Bei Nieser 1 und 6 kam das CHOO rund 0,4 s nach dem Knall. Whisper-Wortanfang ist bei „A-CHOO“ der Anfang vom A. Lautbeginn an der Wellenform messen, dann nur schneiden und Stille verschieben (`achoo/audio/sync.py`, kein Dehnen, kein Pitch).
+  - **Geliefert 24.12.** Video 35 MB, Cover „DON'T SNEEZE!“ (Bild 2070), Texte. Prüfung: Bodenprüfung ohne Fund, Transkript passt, -16,2 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
