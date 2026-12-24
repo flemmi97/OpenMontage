@@ -368,3 +368,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Kamera läuft bei Gehszenen mit, Posen überblenden (`mixP`). Auf abgeschnittene Köpfe und Hände prüfen.
 - Getragene Gegenstände auf 0,8 und Bauchhöhe, sonst verdecken sie das Gesicht. Schrift auf Karten mit Abstand zu den Händen.
 - Miene „gasp“ hat geschlossene Augen, zum Hinsehen „shock“ nehmen. Punktlicht am Baum in Nahszenen halbieren.
+
+## Don't look up (Held Eli, Riese)
+
+- 24.12. Ideenrunde: Riesenhand, Minute ohne Schwerkraft, Angst schrumpft, Schau niemals nach oben, Einer zu viel (101). Nutzer wählt **Idee 4 „Schau niemals nach oben“**. Skript v1 → `lookup/lookup_skript_v1.txt`, wartet auf Freigabe.
