@@ -23,6 +23,8 @@ Fang erst danach mit meiner Aufgabe an.
 - Vor jeder Folge den neuesten Stand holen und den MERKZETTEL lesen.
 - Jeden Fehler und jede Lehre sofort eintragen, committen und pushen.
 
+**Look und Figuren (ab 24.12. Pflicht):** `LOOK_V4_UEBERGABE.md` lesen: Standard-Look v4, Objekte reagieren auf Figuren, Figuren prallen auf den Boden auf, automatische Boden-Prüfung.
+
 **Branch**
 - Committen nur auf den eigenen Branch aus der System-Erinnerung. Keine PRs.
 - Die Commit-Trailer stehen ebenfalls in der System-Erinnerung.

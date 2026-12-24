@@ -29,4 +29,11 @@ for k,q in enumerate((392,370)): x=tt(0.3); m.add(lp(ss.sawtooth(2*np.pi*q*x),15
 x=tt(0.9); m.add(np.sin(2*np.pi*np.cumsum(150+70*np.sin(2*np.pi*6.4*x)*np.exp(-x/0.3))/SR)*np.exp(-x/0.3)*0.3,244,1,0.3); whoosh(243,0.12,0.25)
 for f in (253,267,277,289): x=tt(0.3); m.add(bp(ss.sawtooth(2*np.pi*(210+60*np.sin(np.pi*x/0.3))*x),500,2200)*np.sin(np.pi*x/0.3)*0.05,f,1,0.3)
 for k in range(9): y=tt(0.05); m.add(bp(ns(0.05),800,4000)*np.exp(-y/0.012)*0.1,288+k*1.1,1,0.3)
+
+# landings: thud + small bounce, louder when near/hard, panned by position
+HITS=[[211, 0.39, 4.6, -0.5], [232, 0.24, 4.6, -0.7], [212, 0.37, -1.9, -1.8], [234, 0.27, -1.8, -1.4], [217, 0.43, 3.2, -4.9], [241, 0.28, 4.4, -6.8], [217, 0.38, 2.8, -10.5], [237, 0.22, 2, -11.1], [213, 0.45, -8, 3.8], [237, 0.27, -9.2, 3.2], [212, 0.36, 9.9, 2.7], [230, 0.19, 10.9, 2.8], [222, 0.36, -0.3, -17.8], [242, 0.23, -0.3, -18.6], [229, 0.46, 10.3, -13.5], [252, 0.25, 10.6, -14.2], [216, 0.36, -7.9, -9], [237, 0.25, -8.3, -9.4]]
+for f,v,px,pz in HITS:
+    near=max(0.35,1-(8-pz)/40); pan=max(-1,min(1,px/9)); g=v*near*(1.0 if f<236 else 0.6)
+    x=tt(0.28); m.add(lp(ns(0.28),420)*np.exp(-x/0.06)*1.5*g+np.sin(2*np.pi*np.cumsum(110*np.exp(-x/0.08)+45)/SR)*np.exp(-x/0.08)*0.9*g,f,1,pan)
+    if v>0.3: y=tt(0.3); m.add(np.sin(2*np.pi*(170+90*np.sin(2*np.pi*11*y)*np.exp(-y/0.12))*y)*np.exp(-y/0.12)*0.16*g/0.4,f+1,1,pan)
 m.save('sfx.wav')
