@@ -25,4 +25,8 @@ x=tt(0.6); m.add(np.sin(2*np.pi*np.cumsum(1500-1900*x)/SR)*np.sin(np.pi*x/0.6)*0
 thud(m,262,0.7); pop(m,262,0.3); x=tt(0.25); m.add(lp(ns(0.25),1500)*np.exp(-x/0.06)*0.3,262)
 x=tt(0.34); m.add(np.sin(2*np.pi*np.cumsum(1700-2600*x)/SR)*0.06,271); thud(m,281,0.9); x=tt(0.4); m.add(lp(ns(0.4),900)*np.exp(-x/0.1)*0.4,281); boing(m,283,0.12); 
 for k,q in enumerate((392,370)): x=tt(0.3); m.add(lp(ss.sawtooth(2*np.pi*q*x),1500)*np.exp(-x/0.15)*0.09,287+k*6)
+# bunting catches the resident: twang + rope creaks while swinging; flower bed rattles
+x=tt(0.9); m.add(np.sin(2*np.pi*np.cumsum(150+70*np.sin(2*np.pi*6.4*x)*np.exp(-x/0.3))/SR)*np.exp(-x/0.3)*0.3,244,1,0.3); whoosh(243,0.12,0.25)
+for f in (253,267,277,289): x=tt(0.3); m.add(bp(ss.sawtooth(2*np.pi*(210+60*np.sin(np.pi*x/0.3))*x),500,2200)*np.sin(np.pi*x/0.3)*0.05,f,1,0.3)
+for k in range(9): y=tt(0.05); m.add(bp(ns(0.05),800,4000)*np.exp(-y/0.012)*0.1,288+k*1.1,1,0.3)
 m.save('sfx.wav')

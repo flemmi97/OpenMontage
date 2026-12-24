@@ -276,3 +276,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Haare `hair4` aus dicken Strähnen, Gesichter `face4`. Hochformat zeigt wenig Breite: Kulisse nah an die Mitte stellen.
   - CSS-Schriftkontur immer mit `strokeLinejoin: round`, sonst Zacken. Halbtransparente weiße Kugeln vor dem Himmel wirken lila: Rauch schrumpfen lassen statt ausblenden.
 - 24.12. funny-meitner: Nutzer zum Look-v4-Test: „Das war wirklich perfekt lass uns etwas genau in der Szenerie machen“ → **Look v4 ist ab jetzt Standard** (Look4.tsx). Nächste Folge spielt auf genau diesem Stadtplatz. Vor Produktion: Eis nicht vors Gesicht, Pony weicher.
+- 24.12. **NEUE FESTE REGEL (Nutzer, gilt für ALLE Folgen): „Objekte in der Welt sollen auch auf Charaktere reagieren.“** Anlass: Bewohner hing im Test an der Wimpelkette, aber die Kette lief unbewegt hinter ihm durch, man sah nicht, dass er sich festhält.
+  - Vor jeder Szene fragen: Was berührt die Figur, und was macht der Gegenstand daraufhin? Seil hängt durch und schwingt nach, Beet wackelt und Blumen knicken, Bank federt, Tür bebt, Wasser spritzt, Tisch ruckelt.
+  - Technik: Gegenstand aus den ECHTEN Handpositionen (`r.hand[i].getWorldPosition`) nach `pose2` aufbauen, nie Hand und Gegenstand getrennt animieren. Beispiel in `V4Test.tsx`: `Taut` (Seilkurve durch beide Hände), `wraps` (Seil um die Hände), `bed`/`plants`.
+  - Griff muss auf einem Standbild ohne Bewegung erkennbar sein: Hände frei neben dem Kopf, Seil sichtbar geknickt, auf beiden Seiten im Bild. Auch das Zupacken zeigen, nicht nur das Hängen.
+  - Bewegliche Gegenstände nicht in das verschmolzene Stadt-Netz bauen, sondern als eigene Gruppe.

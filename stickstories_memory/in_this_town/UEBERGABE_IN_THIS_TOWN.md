@@ -222,6 +222,7 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 ---
 
 ## 7. Look-Regeln (gelernt durch Fehler)
+- **PFLICHT ab 24.12. (Nutzer): Objekte in der Welt reagieren auf Charaktere** (Seil hängt durch, Beet wackelt, Bank federt). Kontakt immer aus echten Handpositionen bauen; Details im MERKZETTEL 24.12. **Standard-Look ist v4** (`Look4.tsx`).
 - **Kamera Hochformat:** Bei fov 40 ist die horizontale Breite ≈ 0,41 × Abstand.
   - Gesicht 1,8–2,4 m, halbnah 3,5–4 m, zwei Figuren ≥ 5–6 m.
   - Immer auf die Körpermitte zielen, nie auf die Füße. Das Rig ist ~2,5 m hoch, das Gesicht liegt bei root.y + 2,17.
