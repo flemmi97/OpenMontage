@@ -298,3 +298,14 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Geliefert 24.12.** Video 35 MB, Cover „DON'T SNEEZE!“ (Bild 2070), Texte. Prüfung: Bodenprüfung ohne Fund, Transkript passt, -16,2 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
 - 24.12. Nutzer: neue Folge zu Weihnachten → `ideen/ideen_2026-12-24_e_weihnachten.txt`, Empfehlung Idee 1 (Santa nimmt). Nutzer: „Noch mehr Ideen“ → Ideen 5–10 in derselben Datei, Empfehlung 5 (Riesen-Santa) und 1. Wartet auf Wahl.
 - 24.12. Nutzer wählt Idee 10 (falsches Geschenk) → `gift/gift_skript_v1.txt`. Freigegeben („Gogogogog“, bis 2.000 Credits).
+  - funny-meitner, **Folge „The Wrong Gift“** (WG.tsx, WGWorld.tsx, WGWords.ts, `gift/`): 80 s, 44 Einstellungen, Look v4 bei Nacht + Wohnzimmer. rund 1.090 Credits. Lehren:
+  - **Handlung mit der Hand (klopfen, greifen) ausrechnen, nicht schätzen:** `knockAt()` in WG.tsx sucht den Schulterwinkel, bis die Hand auf Deckelhöhe ist, und stellt danach die Figur so hin, dass die Hand genau trifft. Vorher klopfte Max neben das Geschenk.
+  - **Füße flach beim Bücken:** Hüfte + Knie + Körperneigung müssen zusammen 0 ergeben (`put()` zieht `lean` jetzt automatisch ab; dazu Hüfte = -Knie). Die Bodenprüfung merkt angehobene Fersen NICHT.
+  - **Figur seitlich am Gegenstand, Kamera schräg von der Gegenstandsseite:** Dann sieht man Gesicht, Hand und Gegenstand. Baumseitige Hand nehmen.
+  - **Punktlicht am Baum:** Köpfe unter 1,5 Abstand brennen weiß aus. In Nahszenen halbieren.
+  - **Figur nie aus dem Bild laufen und dann hineinspringen lassen:** Kamera an die Laufposition koppeln, Pose überblenden (`mixP`).
+  - **Gegenstand beim Tragen:** auf 0,8 verkleinern und auf Bauchhöhe, sonst verdeckt die Schleife das Gesicht. Größe beim Aufheben überblenden.
+  - Miene „gasp“ hat geschlossene Augen: nicht verwenden, wenn die Figur gerade etwas ansieht (dann „shock“).
+  - Schrift auf Karten: Abstand zu den Händen lassen und im Vollbild lesen.
+  - **Whisper ordnet kurze Wörter vor/nach Pausen falsch zu:** „it“ stand 14, „I“ 30 Bilder zu früh im Bild. Vor dem Rendern `gift/wort_check.py vo.wav Words.ts` laufen lassen: Jeder Sprechabschnitt muss genau seine Wörter haben. Der Transkriptvergleich allein merkt das nicht zuverlässig.
+  - **Geliefert 24.12.** Video 27 MB, Cover „DON'T OPEN IT!“ (Bild 1385), Texte. Bodenprüfung ohne Fund, -16,2 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
