@@ -1,0 +1,11 @@
+t0 In this town, one gift under every tree is not from Santa. [whispers] Don't open it.
+t1 You can always tell which one it is. It has no name. It's warm. [whispers] And... it breathes.
+t2 So every Christmas Eve, we all do the same thing. You find it. You carry it outside. Very, very slowly. And by sunrise, it's gone.
+t3 Mrs. Lee sings to hers, so it stays asleep. Mr. Peters puts nine chains around his. And the mayor? The mayor opened his once. [deadpan] We have a new mayor now.
+t4 And me? I'm Max. Tonight, I knocked on all our presents. Knock knock. Nothing. Knock knock. Nothing. Knock knock...
+t5 [gasps] Found it.
+t6 So I picked it up. Nice and slow. Ten steps to the door. Five steps. Two... [nervous] And then I saw my dog.
+t7 [whispers] Biscuit. No. Biscuit, sit. [shouts] BISCUIT!
+t8 [scared, quiet] Every light went out. Our tree. Our street. The whole town.
+t9 [whispers] I turned on my flashlight. I looked inside the box. And it was... empty. [laughs] Empty! It's just a box! [relieved] Biscuit, you almost killed me!
+t10 [quiet] Then I saw a tiny card at the bottom. It said... [whispers] Thanks for letting me out.

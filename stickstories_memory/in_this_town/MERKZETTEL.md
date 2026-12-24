@@ -297,4 +297,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Laut und Bild messen:** Bei Nieser 1 und 6 kam das CHOO rund 0,4 s nach dem Knall. Whisper-Wortanfang ist bei „A-CHOO“ der Anfang vom A. Lautbeginn an der Wellenform messen, dann nur schneiden und Stille verschieben (`achoo/audio/sync.py`, kein Dehnen, kein Pitch).
   - **Geliefert 24.12.** Video 35 MB, Cover „DON'T SNEEZE!“ (Bild 2070), Texte. Prüfung: Bodenprüfung ohne Fund, Transkript passt, -16,2 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
 - 24.12. Nutzer: neue Folge zu Weihnachten → `ideen/ideen_2026-12-24_e_weihnachten.txt`, Empfehlung Idee 1 (Santa nimmt). Nutzer: „Noch mehr Ideen“ → Ideen 5–10 in derselben Datei, Empfehlung 5 (Riesen-Santa) und 1. Wartet auf Wahl.
-- 24.12. Nutzer wählt Idee 10 (falsches Geschenk) → `gift/gift_skript_v1.txt`. Wartet auf Freigabe (bis 2.000 Credits).
+- 24.12. Nutzer wählt Idee 10 (falsches Geschenk) → `gift/gift_skript_v1.txt`. Freigegeben („Gogogogog“, bis 2.000 Credits).
