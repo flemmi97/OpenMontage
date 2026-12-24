@@ -358,3 +358,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Staub zufällig streuen. Nach dem Knall kein leeres Bild: Rauchspur, Kamera schwenkt mit, jemand reagiert. Zerstörung von oben zeigen.
 - `plant` auch beim Abheben benutzen.
 - Laute wie „A-CHOO“ an der Wellenform messen, nicht nach Whisper; schneiden und Stille verschieben, nie dehnen.
+
+### Lehren aus „The Wrong Gift“ (laut Chat funny-meitner, 24.12., Weihnachtsfolge dort fertig)
+
+- Quellen auf Branch claude/funny-meitner-971rjq: `phone_src/WG*.ts(x)`, `in_this_town/gift/`. Bei Bedarf einzeln holen.
+- Whisper ordnet kurze Wörter an Pausen falsch zu („it“ 14, „I“ 30 Bilder zu früh). Vor dem Rendern `gift/wort_check.py vo.wav Words.ts` laufen lassen.
+- Handkontakt (klopfen, greifen) ausrechnen statt schätzen: `knockAt()` in `WG.tsx`.
+- Füße flach beim Bücken: Hüfte = -Knie, Körperneigung an den Beinen abziehen (`put()`). Die Bodenprüfung merkt angehobene Fersen nicht.
+- Kamera läuft bei Gehszenen mit, Posen überblenden (`mixP`). Auf abgeschnittene Köpfe und Hände prüfen.
+- Getragene Gegenstände auf 0,8 und Bauchhöhe, sonst verdecken sie das Gesicht. Schrift auf Karten mit Abstand zu den Händen.
+- Miene „gasp“ hat geschlossene Augen, zum Hinsehen „shock“ nehmen. Punktlicht am Baum in Nahszenen halbieren.
