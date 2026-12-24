@@ -24,6 +24,8 @@ Fang erst danach mit meiner Aufgabe an.
 - Committen nur auf den eigenen Branch aus der System-Erinnerung. Keine PRs.
 - Die Commit-Trailer stehen ebenfalls in der System-Erinnerung.
 
+**Look und Figuren (ab 24.12. Pflicht):** `LOOK_V4_UEBERGABE.md` lesen: Standard-Look v4, Objekte reagieren auf Figuren, Figuren prallen auf den Boden auf, automatische Boden-Prüfung.
+
 **Kanalstimme**
 - **Neue Folgen ab 23.12.: „BitStories Narrator G1“, voice_id `8JuLid2mXzvEilCdaW22`, `eleven_v3` (Einstellungen: UEBERGABE Abschnitt 4).**
 - Früher: ElevenLabs „BitStories Narrator F1“, voice_id `IhTlASVT3TOQ9vhIjCLs`.

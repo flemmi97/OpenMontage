@@ -332,3 +332,19 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Untertitel auslassen, wenn dasselbe Wort als großer Pop im Bild steht (SKIPW).
 - Funde der Alle-Frames-Prüfung: Schneeflocken direkt vor der Kamera ausblenden (Abstand < 4,5); Requisiten nie mitten in der Einstellung aufploppen lassen (4. Teller); Deckel/Türen am Schnitt im gleichen Zustand lassen (Kiste zu → nächste Einstellung offen); Licht weich einblenden statt springen; verdeckte Bewegung (Stuhl hinter dem Tisch) so weit drehen/schieben, dass man sie sieht.
 - Aus dem Chat funny-meitner: Weiße Schneeszenen niedriger belichten; Twist nicht vorab verraten; fertige Render-Abschnitte schon prüfen, während der Rest läuft.
+
+## Look v4 – übernommen vom Chat funny-meitner (24.12.)
+
+- Nutzer am 24.12. hier: „Ja, Look v4 als Standard übernehmen“. **Ab jetzt Standard für alle neuen Folgen**, samt der beiden festen Regeln (Objekte reagieren, Bodenkontakt). Alles steht in `LOOK_V4_UEBERGABE.md`. Die Folge „Bless You“ (Niesen) macht der Chat funny-meitner, hier nicht anfangen.
+- 23.12. funny-meitner: **Look v4 gebaut** (`Look4.tsx` = Baukasten, `V4Test.tsx` = 10-s-Test „Achoo“, Composition V4), Nutzer-Auftrag „Standbilder und ein 10 Sekunden Testvideo“. Geliefert, wartet auf Urteil. Lehren:
+  - Grauschleier kam von ACES-Tonwerten + RoomEnvironment + warmem Tint + Vignette. Jetzt: `NeutralToneMapping`, eigene Himmels-Umgebung `skyEnv`, Vignette 0, kaum Nebel, Sonne von vorne rechts oben. Sättigung 0,57 (Vorbild 0,46, Every Door 0,37).
+  - Stadtplatz (Rathaus, Uhrturm, 16 Häuser mit Läden/Markisen, Brunnen, Marktstände, Ballons, Wimpel, Blumen) wird mit `Mer` zu wenigen Netzen verschmolzen: volle Kulisse, trotzdem nur ca. 2,4 s je Bild (300 Bilder = 12 min).
+  - Haare `hair4` aus dicken Strähnen, Gesichter `face4`. Hochformat zeigt wenig Breite: Kulisse nah an die Mitte stellen.
+  - CSS-Schriftkontur immer mit `strokeLinejoin: round`, sonst Zacken. Halbtransparente weiße Kugeln vor dem Himmel wirken lila: Rauch schrumpfen lassen statt ausblenden.
+- 24.12. funny-meitner: Nutzer zum Look-v4-Test: „Das war wirklich perfekt lass uns etwas genau in der Szenerie machen“ → **Look v4 ist ab jetzt Standard** (Look4.tsx). Nächste Folge spielt auf genau diesem Stadtplatz. Vor Produktion: Eis nicht vors Gesicht, Pony weicher.
+- 24.12. **NEUE FESTE REGEL (Nutzer, gilt für ALLE Folgen): „Objekte in der Welt sollen auch auf Charaktere reagieren.“** Anlass: Bewohner hing im Test an der Wimpelkette, aber die Kette lief unbewegt hinter ihm durch, man sah nicht, dass er sich festhält.
+  - Vor jeder Szene fragen: Was berührt die Figur, und was macht der Gegenstand daraufhin? Seil hängt durch und schwingt nach, Beet wackelt und Blumen knicken, Bank federt, Tür bebt, Wasser spritzt, Tisch ruckelt.
+  - Technik: Gegenstand aus den ECHTEN Handpositionen (`r.hand[i].getWorldPosition`) nach `pose2` aufbauen, nie Hand und Gegenstand getrennt animieren. Beispiel in `V4Test.tsx`: `Taut` (Seilkurve durch beide Hände), `wraps` (Seil um die Hände), `bed`/`plants`.
+  - Griff muss auf einem Standbild ohne Bewegung erkennbar sein: Hände frei neben dem Kopf, Seil sichtbar geknickt, auf beiden Seiten im Bild. Auch das Zupacken zeigen, nicht nur das Hängen.
+  - Bewegliche Gegenstände nicht in das verschmolzene Stadt-Netz bauen, sondern als eigene Gruppe.
+- 24.12. **ZWEITE FESTE REGEL (Nutzer): „Charaktere sollen immer auch mit dem Boden connecten. Lass sie bitte aufstoßen auf den Boden.“** Anlass: weggeniestete Bewohner fielen durch den Boden (Flugformel ohne Boden, unter y -1 ausgeblendet); in meinen Kontaktbögen war es zu sehen, ich habe nur auf die Hauptfiguren geachtet → QA-Fehler. Jetzt `Phys.tsx` + `tools/check_ground.py`, alles in `LOOK_V4_UEBERGABE.md`.
