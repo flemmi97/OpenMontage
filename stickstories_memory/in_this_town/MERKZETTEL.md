@@ -348,3 +348,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Griff muss auf einem Standbild ohne Bewegung erkennbar sein: Hände frei neben dem Kopf, Seil sichtbar geknickt, auf beiden Seiten im Bild. Auch das Zupacken zeigen, nicht nur das Hängen.
   - Bewegliche Gegenstände nicht in das verschmolzene Stadt-Netz bauen, sondern als eigene Gruppe.
 - 24.12. **ZWEITE FESTE REGEL (Nutzer): „Charaktere sollen immer auch mit dem Boden connecten. Lass sie bitte aufstoßen auf den Boden.“** Anlass: weggeniestete Bewohner fielen durch den Boden (Flugformel ohne Boden, unter y -1 ausgeblendet); in meinen Kontaktbögen war es zu sehen, ich habe nur auf die Hauptfiguren geachtet → QA-Fehler. Jetzt `Phys.tsx` + `tools/check_ground.py`, alles in `LOOK_V4_UEBERGABE.md`.
+
+### Lehren aus „Bless You“ (laut Chat funny-meitner, 24.12.; Urteil des Nutzers steht noch aus)
+
+- Quellen auf Branch claude/funny-meitner-971rjq: `phone_src/BY.tsx`, `BYWorld.tsx`, Werkzeuge in `in_this_town/achoo/` (`check_by.py`, `join.py`, `tr.py`, `audio/sync.py`). Bei Bedarf einzeln holen.
+- Hochformat: halbe Bildbreite nur 0,24 bis 0,33 × Abstand; zwei Figuren brauchen Abstand 9 bis 10. Jede Einstellung an Anfang, Mitte und Ende als Standbild prüfen, vor dem Vollrender.
+- Miene gegen Text und Nachbareinstellungen prüfen. Requisiten und Personen durchgehend halten.
+- Dinge auf dem Gesicht am Hals-Knoten ausrichten (Lage und Drehung). Kleine Deko groß prüfen.
+- Staub zufällig streuen. Nach dem Knall kein leeres Bild: Rauchspur, Kamera schwenkt mit, jemand reagiert. Zerstörung von oben zeigen.
+- `plant` auch beim Abheben benutzen.
+- Laute wie „A-CHOO“ an der Wellenform messen, nicht nach Whisper; schneiden und Stille verschieben, nie dehnen.
