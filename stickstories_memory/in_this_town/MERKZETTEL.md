@@ -385,3 +385,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - `sed` im Merkzettel nur mit Zeilennummer benutzen: ein allgemeines Ersetzen hatte alte Zeilen mitgeändert (sofort zurückgeholt).
 - Funde der Alle-Frames-Prüfung: Laufwege von oben in parallelen Bahnen planen, sonst laufen Hüte ineinander. Posenwechsel immer überblenden (`sm`/`lerp`). Große Pop-Texte ab 12 Zeichen höchstens Größe 124. Wird ein Hut heruntergedrückt, Haare ausblenden. Erstes Bild: alle Gesichter ganz im Bild.
 - 24.12. geliefert: `ausgabe/lookup/` (Video 39,4 MB, Cover, Texte). Urteil des Nutzers steht noch aus.
+- **FESTE REGEL (Nutzer 24.12.): „Wenn Leute reden sollte sich immer nur der Mund bewegen anstatt die Augen und alles“.** Umsetzung in `Look4.tsx`: `face4(r, "happy~2", …)` = Miene fest, Mundform 0–3 (0 zu). In der Folge `say()`/`yell()` aus `LUEp.tsx` übernehmen; nie mehr zwischen zwei ganzen Mienen wechseln. Beim Reden kein Blinzeln.
