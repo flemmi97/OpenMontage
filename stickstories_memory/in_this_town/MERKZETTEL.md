@@ -275,3 +275,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Stadtplatz (Rathaus, Uhrturm, 16 Häuser mit Läden/Markisen, Brunnen, Marktstände, Ballons, Wimpel, Blumen) wird mit `Mer` zu wenigen Netzen verschmolzen: volle Kulisse, trotzdem nur ca. 2,4 s je Bild (300 Bilder = 12 min).
   - Haare `hair4` aus dicken Strähnen, Gesichter `face4`. Hochformat zeigt wenig Breite: Kulisse nah an die Mitte stellen.
   - CSS-Schriftkontur immer mit `strokeLinejoin: round`, sonst Zacken. Halbtransparente weiße Kugeln vor dem Himmel wirken lila: Rauch schrumpfen lassen statt ausblenden.
+- 24.12. funny-meitner: Nutzer zum Look-v4-Test: „Das war wirklich perfekt lass uns etwas genau in der Szenerie machen“ → **Look v4 ist ab jetzt Standard** (Look4.tsx). Nächste Folge spielt auf genau diesem Stadtplatz. Vor Produktion: Eis nicht vors Gesicht, Pony weicher.
