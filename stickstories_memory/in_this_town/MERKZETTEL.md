@@ -283,3 +283,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Bewegliche Gegenstände nicht in das verschmolzene Stadt-Netz bauen, sondern als eigene Gruppe.
 - 24.12. **ZWEITE FESTE REGEL (Nutzer): „Charaktere sollen immer auch mit dem Boden connecten. Lass sie bitte aufstoßen auf den Boden.“** Anlass: weggeniestete Bewohner fielen durch den Boden (Flugformel ohne Boden, unter y -1 ausgeblendet); in meinen Kontaktbögen war es zu sehen, ich habe nur auf die Hauptfiguren geachtet → QA-Fehler. Jetzt `Phys.tsx` + `tools/check_ground.py`, alles in `LOOK_V4_UEBERGABE.md`.
 - 24.12. Look-v4-Test **v3** geliefert (`ausgabe/look_v4/look_v4_test_10s_v3.mp4`): Boden-Prüfung über alle 300 Bilder leer. Wartet auf Urteil und auf Go für „Bless You“ (`achoo/achoo_skript_v1.txt`, bis 2.500 Credits, noch NICHT freigegeben).
+- 24.12. Nutzer: „Ja“ zu „Bless You“ (bis 2.500 Credits; verbraucht 1.093). funny-meitner, **Folge „Bless You“** (BY.tsx, BYWorld.tsx, `achoo/`): 102,3 s, 68 Einstellungen, Look v4. Lehren:
+  - **Kamera im Hochformat:** halbe Bildbreite nur 0,24 bis 0,33 x Abstand. Zwei Figuren brauchen 9 bis 10 Abstand. Jede Einstellung an Anfang, Mitte, Ende prüfen.
+  - **Gesicht muss zur Szene passen:** Der Riese lächelte beim Aufheben des Rathauses, obwohl er „very grumpy“ ist. Bei jeder Einstellung Miene gegen Text und Nachbareinstellungen prüfen.
+  - **Requisiten durchgehend:** Der Bürgermeister fehlte in sechs Einstellungen in der Rathaustür. Wer „inside“ ist, muss in ALLEN Einstellungen dort sein.
+  - **Etwas „auf der Nase“** am Hals-Knoten ausrichten (Lage UND Drehung), sonst rutscht es aus Kamerasicht aufs Auge.
+  - **Staub nie als gleichmäßige Reihe** (sieht wie ein Rohr aus): Winkel, Abstand und Größe zufällig.
+  - **Keine leeren Bilder nach dem Knall:** Wer wegfliegt, bleibt mit Rauchspur im Bild, die Kamera schwenkt mit, jemand reagiert.
+  - **Zerstörung zeigen:** Kamera von oben, das Haus genau unter den Fuß stellen.
+  - Wer abhebt, braucht ebenfalls `plant`: Beim Losfliegen kippen die Beine und stecken 1 bis 2 Bilder im Boden (`achoo/check_by.py` hat es gefunden).
+  - Rahmung VOR dem Vollrender klären: Nachrendern kostete rund 500 Bilder.
