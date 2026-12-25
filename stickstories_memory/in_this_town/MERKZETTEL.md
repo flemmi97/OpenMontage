@@ -355,3 +355,11 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Gemini als Hörprüfung taugt nur für Sprache, bei kurzen Geräuschen erfindet es Inhalte. Klangbild (showspectrumpic) ansehen.
   - Warnton nie auf den Wortanfang legen („Three“ wurde als „Brave“ verstanden) -> Ton 0,3 s vorher.
   - **Zeit einfügen ohne Vollrender:** `xm()` rechnet neue in alte Bilder um, einzelne Einstellungen laufen länger; nur geänderte Bereiche rendern, Rest aus raw.mp4 (`el/join_x.py`).
+- 25.12. Nutzer: Haus-Skript erst Gemini fuer zwei Meinungen geben, dann entscheiden -> **Folge „Your Shadow Can Talk“** (SD.tsx, SDWorld.tsx, SDWords.ts, `shadow/`), 36,3 s, 17 Einstellungen, Schleife, rund 770 Credits.
+  - **Ablauf Meinungen:** zwei verschiedene Modelle, gleiche Frage, Google-Suche an, Kanal anonym (`ideen/gemini_meinung.py`). Dann eigenes Skript, zweite Runde ohne Suche. Beide fanden unabhaengig dieselbe Schwaeche: Gefahr fuer den Helden kam zu spaet, Vergangenheitsform („I RAN“) bremst -> direkt rufen („RUN!“).
+  - **Versteckter Hinweis ab Bild 0:** der zweite Schatten mit Hoernern steht schon da, niemand erwaehnt ihn; Kommentarfrage „Did you spot it in the first second?“.
+  - **Sprechende Schatten:** flach gedrueckte Rigs (`makeShadow`, z-Skala 0.012) an der Wand, Augen/Mund als eigene Flaeche. Gelenkkugeln + Schulterbalken noetig, sonst schweben Arme und Kopf neben dem Koerper. Echter Schattenwurf der Figur AUS, sonst drei Schatten.
+  - Wer umarmt, darf kein Gesicht verdecken: beide Arme pruefen. Winkende Hand steil nach oben, sonst abgeschnitten.
+  - **Schleife:** auch `live()` und `GF.f` im letzten Shot mit q = f - T fuettern, sonst springt das Bild um einige Pixel.
+  - Zaehler-Schild („SHADOWS 1/2/3“) erklaert die Folge ohne Ton.
+  - **Geliefert 25.12.** 12,4 MB, Cover „THAT'S NOT ME!“ (Bild 440). Bodenpruefung ohne Fund, Transkript passt, -16,0 LUFS. Ton nur gemessen, nicht gehoert. Urteil offen.

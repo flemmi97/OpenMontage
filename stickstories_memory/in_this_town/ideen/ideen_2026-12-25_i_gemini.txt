@@ -1,0 +1,7 @@
+Ideenrunde 25.12. (i), zwei Gemini-Modelle unabhaengig + Google-Suche
+1 Every house can talk  -> 27 / 28,5 von 40 (Gefahr fuer Max erst ab Sekunde 8, doppelte Wendung, Schleife unlogisch) | Skript: skript_haus_v1.txt
+2 GPS knows the future  -> 33 / 33,5  (offen, gute naechste Idee)
+3 Shadow talks          -> 37 / 37    GEWAEHLT, Skript neu geschrieben, zweite Runde: beide "produzieren"
+D Reflection is late (beide Modelle von selbst vorgeschlagen): Spiegelbild haengt 3-5 s nach, zeigt hinter Max: "Duck." (offen)
+Trends mit Quelle: "In this town"-Regel-Format selbst laeuft gerade; Gefahr in den ersten 3 s; Schleifen/erneutes Ansehen. Quellen sind Anbieter-Blogs, nicht unabhaengig belegt.
+Verworfen: "huss huss" einbauen (unsere Huss-Folge lief schlecht).
