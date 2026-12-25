@@ -424,3 +424,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Mütze auf Haaren: Haargruppe flach skalieren (`hair.scale.y` 0,32), sonst stechen Spitzen durch.
 - Fallende/rollende Requisiten immer gegen Hund und Figuren prüfen (Geschenk lag in den Pfoten).
 - Untertitel immer gegen die Lautstärke der Stimme prüfen (Wort nach einer Pause war bis 13 Frames zu früh: „I sat“, „please“), in SantaWords korrigiert.
+
+## Otherworldly-Ideen (Nutzerwunsch 25.12.)
+
+- Nutzer zu einem Referenz-TikTok von @jexario („In this town, we pretend to be a GIANT shark“, 110 s, rund 699.000 Aufrufe am 25.12.): „wir brauchen manchmal auch so otherworldly Ideen die so krass aussehen“. Also **manchmal**, nicht jede Folge.
+- Was dort wirkt: unmögliche Welt in Frame 1; Kamera fliegt in 2 s vom Riesigen ins Kleinste (Hai aus tausenden Zimmern mit Menschen); jeder hat einen Job in der Welt; Größenvergleich steigert sich dreimal (Stadt → echter Hai → Meeresboden mit Augen); viele weite Totalen; eine starke Hauptfarbe; Schluss mit noch größerem Bild. Nur das Prinzip nutzen, nichts nachbauen.
+- Ideenrunde 25.12.: (1) Das Meer ist unser Himmel, (2) Städte auf Beinen rennen vor der Nacht weg, (3) Wir ziehen die Sonne, (4) Stadt innen in einer Kugel. Empfehlung 1. Wartet auf Wahl.
