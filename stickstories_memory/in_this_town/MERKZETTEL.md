@@ -391,3 +391,20 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 25.12. Nutzer: neue Folge als **„In this world…“** (ganze Welt statt Stadt). Skript v1 → `world/world_skript_v1.txt` (Held Sam; Noah war schon in Price Tag, wartet auf Freigabe). Schluss fragt nach dem Namen und lädt zum Folgen ein; Namen aus Kommentaren in der nächsten Folge zeigen.
 - 25.12. Nutzer: Skript „disappear“ (world_skript_v1) nicht genommen, will eine **neue, generelle „In this world“-Idee**. Neue Runde: (1) Wer zuletzt einschläft, bestimmt die Regel für morgen, (2) jeder hat einen Knopf, nur einmal drücken, (3) jeden Morgen in einem anderen Körper, (4) Klopfen hinter der Mauer am Ende der Welt. Empfehlung 1. Lehre: erst Ideen zeigen, nicht gleich ein Skript schreiben.
 - 25.12. **Nutzer-Idee: „In dieser Welt gibt es eine große Wand und sie trennt zwei Völker“** → Skript v1 `wall/wall_skript_v1.txt` (Held Sam, Sonnenvolk/Mondvolk; Twist: nur das Drücken aus Angst hielt die Wand; Schluss: Seite wählen + warme Teetasse). **Freigegeben 25.12.** mit G1, bis 4.000 Credits.
+
+### The wall: Bau + Lehren (25.12.)
+
+- Dateien: `WallEp.tsx`, `WallWorld.tsx` (lose Mauerblöcke, geteilter Himmel, Einsturz, Zimmer in der Wand), `WallWords.ts` (phone_src), `wall/` (Skript, G1-Audio, `wall_sfx.py`, `mix.sh`, Texte). 73 Einstellungen, 116,3 s, rund 2.000 Credits.
+- **Geteilter Himmel (Tag/Nacht):** ein Himmel-Shader mit Trennlinie (`splitSky`, `SK`), Dinge mit x>0 werden per `TINT` nachtblau. Sonne/Sterne je Seite ein- und ausblenden, sonst steht Nacht auf der Tagseite.
+- **Hände auf Kanten:** Schulterwinkel suchen, bis die Handfläche den Stein trifft (`rest()` in WallEp). Fest eingestellte Winkel schweben, und die Bodenprüfung merkt das nicht.
+- **Aufgemalte Schrift auf wackelnden Blöcken** muss mit dem Wackeln nach außen rücken (`lift`), sonst flackert sie. Durchsichtige Flächen (Riss, Schrift) immer mit `depthWrite = false`, sonst schneidet der unsichtbare Rand Buchstaben ab. Auf kleinen Bögen kaum zu sehen: Schrift in jedem Bild ganz lesen.
+- Rufen/Schreien/Schreck: runder O-Mund statt Lächelform (Look4).
+- Stände, Lampen und Trümmer je Einstellung ausblenden, wenn sie die Kamera verdecken (`clr`, `room`). Aufploppende Schilder nie mit negativer Größe starten (stehen sonst kopf).
+- Drücken: vorderer Fuß flach, hinteres Bein gestreckt, Hände per `touch` an die Wand.
+- ElevenLabs: Beim Kündigen oder Herabstufen verfallen ungenutzte Credits am Monatsende; eine Folge braucht rund 2.000.
+
+### Hinweise vom anderen Chat (funny-meitner, 25.12., nur Info)
+
+- Vor dem Vollrender Vorschau der ganzen Folge (jedes 8. Bild, Viertelgröße): dort `fake/prev.sh`. Hätte bei „The wall“ den Nachrender gespart.
+- Whisper ordnet kurze Wörter an Pausen falsch zu: dort `fake/audio/pausen.py`, `fake/wort_check.py`. Beim Essen „happy~n“ statt „eat“.
+- Kanalzahlen: dort `KANAL_ZAHLEN.md`. Laut dieser Auswertung zieht Alltagsding + persönliche Gefahr in den ersten Sätzen + großes Gesicht am besten; auf YouTube „bei allen, nur bei mir nicht“. Vorschlag kurze Testfolgen 40–45 s ist vom Nutzer **nicht freigegeben**.
