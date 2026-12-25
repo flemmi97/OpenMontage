@@ -260,3 +260,6 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 - Dog-Folge mit F1-Stimme: falls im alten Chat nicht mehr geliefert → aus `dog/audio_f1/vo.wav` + `DogWords.ts` (phone_src) neu mischen/rendern (SFX: `dog/dog_sfx.py`, Musik-Mix siehe Abschnitt 5), voller Frame-Check, Handy-Datei ≤45 MB, Cover = Frame 58 („MINE“).
 - Neue Folge: Ideen vorschlagen, die sofort catchen (Horror/Monster läuft gut). **Keine Parts.**
 - Kanalname: **Bit Stories** (erledigt). Kanal-Held: rothaariger Junge mit Stachelfrisur im blauen Hoodie (Details `stickstories_memory/TOWN_LEARNINGS.md`).
+
+## Stand 26.12.2026
+- Letzte fertige Folge: „Der leere Stuhl“ (Owen und Miles), Vorlage für zwei Welten (bunt/grau), blasse Geister-Figuren, Umarmung und Hinknien: `phone_src/ChairEp.tsx`, `ChairWorld.tsx`, Render-Skripte in `chair/`.

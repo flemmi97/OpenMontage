@@ -468,3 +468,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Lehre Arme: stark seitlich gehobene Arme lösten sich von der Schulter; Schulter rückt jetzt beim Heben nach innen (ChairEp `face`).
 - Lehre 2D-Porträt: Mama-Haare HINTER Hemd und Gesicht zeichnen, sonst sieht es wie ein Bart aus.
 - Untertitel-Zeiten: `chair/fixcap.py` korrigiert zu frühe Wörter automatisch anhand der Lautstärke.
+- FERTIG 25./26.12.2026: 63,5 s, 1904 Bilder, `ausgabe/chair/` (nicht im Repo), Texte in `chair/chair_texte.txt`. Rund 1.200 Credits.
+- Prüfung: Bildblitze 0, eingesunken 0, Transkript 189/189 Wörter. Nachgebessert: roter Stuhl rechts abgeschnitten, Schriftzug „GET UP!“ kam vor der Stimme (Schriftzüge immer an die Wortzeit koppeln).
+- Titelbild: Text nie über das wichtige Objekt legen; Szene mit klaren Gesichtern statt Wimmelbild nehmen.
