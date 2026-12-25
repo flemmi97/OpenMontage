@@ -411,3 +411,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Whisper ordnet kurze Wörter an Pausen falsch zu: dort `fake/audio/pausen.py`, `fake/wort_check.py`. Beim Essen „happy~n“ statt „eat“.
 - Kanalzahlen: dort `KANAL_ZAHLEN.md`. Laut dieser Auswertung zieht Alltagsding + persönliche Gefahr in den ersten Sätzen + großes Gesicht am besten; auf YouTube „bei allen, nur bei mir nicht“. Vorschlag kurze Testfolgen 40–45 s ist vom Nutzer **nicht freigegeben**.
 - Laut dem anderen Chat (25.12.) ist dort „Presents Run Away… Except Mine“ geliefert (41 s, Schleife, erste kurze Testfolge; nicht doppelt machen). Seine Lehren: Schleife = letzte Einstellung mit derselben Formel wie die erste (f minus Gesamtlänge), ohne Schwarz am Ende; Gefahr schon in Bild 1; liegende Figuren brauchen eine Unterlage (Bodenprüfung merkt Schweben nicht); Transkriptvergleich schon vor dem Vollrender auf vo.wav.
+
+## Christmas morning (Held Ben)
+
+- 25.12. Nutzer will ein Video zur Bescherung für Kinder in den USA. Runde: (1) Santa hat den Sack bei mir vergessen, (2) Geschenke packen dich aus, (3) Das letzte Geschenk, (4) Geschenk wächst mit Nettsein. Nutzer wählt **Idee 1**. Skript v1 → `santa/santa_skript_v1.txt`, rund 45–50 s, wartet auf Freigabe.
