@@ -66,3 +66,36 @@ Achtung: derselbe Kanal macht ebenfalls „In this town…“-Shorts → Format-
 - **3D-Grafik im Bild:** riesige 3D-Zahl („$1,000“) mit Geld-Regen, Handy in der Hand mit eigener App-Oberfläche, eingeblendete Karten mit Aufrufzahlen, Eingabezeilen-Chip (Textleiste mit Play-Knopf) über der Szene, Konfetti.
 - **Figur:** abgerundete Blockfigur, große Augen mit Glanzpunkten, keine dicken Lidstriche, Wimpern nur angedeutet, Stachelhaar modelliert; Gesten mit Handy, Arme hoch.
 - **Untertitel:** ein Wort, **hellgelb mit dunkler Kontur**, eher klein, **auf Brusthöhe der Figur** (~60–65 % Bildhöhe).
+
+## 8. Referenz 25.12. („What's at the other end of the string?“, Kanal oddfordstories, 121 s) – WICHTIGSTE STORY-REFERENZ
+Nutzer 25.12.: „merken lernen weiterbilden“. Stand beim Ansehen: 1,2 Mio. Aufrufe in 2 Tagen, 158.700 Likes (13 %), 23.900 Mal geteilt, 11.608 gespeichert.
+Nur **Bauweise** lernen. Faden, Krankenhaus/Koma, Bus, Figuren, Sätze **nicht** nachbauen.
+
+**Handlung kurz:** Alle haben einen roten Faden am Arm, der in die Wolken geht. Zieht er, wird er abgeschnitten. Theo schneidet den Faden der Freundin June ab, alle jubeln. Dann zieht sein eigener, er lässt los und wacht im Krankenhaus auf: Die Stadt war das Koma nach einem Busunfall, der Faden war die Hand der Mutter. June, die er „gerettet“ hat, stirbt.
+
+**Warum es so stark ist**
+1. **Ein sichtbares, einfaches Ding trägt alles** (roter Faden). In jedem Bild da, ohne Ton verständlich, sofort im ersten Satz.
+2. **Doppelter Boden:** Jede lustige Regel vom Anfang bekommt am Ende eine zweite, ernste Bedeutung: Vogelzwitschern = Herzmonitor, Skischuhe der Lehrerin = Gipsbeine, Bowlingkugel des Bürgermeisters = Gewicht am Krankenbett, Busfahrermütze = Busfahrer, „alle Kinder leben allein“ = keine Eltern dabei, 3-mal Ziehen = Mutter drückt die Hand.
+3. **Versteckte Hinweise im Bild:** Alle Uhren stehen auf 8:17 = Unfallzeit in der Zeitung; Infusionsständer stehen auf der Straße; Fenstergitter/Bett wie im Krankenhaus. Nie erwähnt → vermutlich ein Grund für Kommentare und zweites Ansehen.
+4. **Der Held macht aus guter Absicht das Falsche** (schneidet ab) und versteht es erst am Schluss. Zuschauer hat mitgejubelt → Schuldgefühl trifft doppelt.
+5. **Zwei Wendungen:** erst Trost (Mama ist da), dann der Schlag (June). Die zweite kommt erst in den letzten 5 Sekunden.
+6. **Ende ohne Erklärung:** Letzter Satz „It was just one long beep.“ (bei 116 s), danach 4 s **ohne Erzähler**: Blick von Theo, dann sein Arm. Kein „Part 2“, keine Frage, kein Aufruf.
+7. **Gefühl statt nur Gefahr:** Freundschaft + Mama. Das wird geteilt.
+8. **Titel = eine Frage**, die das Video beantwortet („What's at the other end of the string?“).
+
+**Aufbau (Sekunden):** 0–4 Regel · 4–12 Gefahr · 13–27 vier lustige Alltagsfolgen (= Hinweise) · 28–38 Held + Merkwürdiges an ihm · 38–42 Freundin · 42–57 Krise + falsche Rettung · 57–64 Jubel, leises Unbehagen · 64–83 Held selbst dran, entscheidet sich um · 83–92 Wendung 1 · 92–108 Hinweise lösen sich auf · 108–121 Wendung 2 + Stille.
+
+**Sprache:** 408 Wörter in 116 s (3,5 W/s), kurze Hauptsätze, einfache Wörter, ruhig erzählt, keine Rufe des Erzählers. Schlüsselsätze werden gespiegelt („I think I know that voice“ → „I knew that voice, too“).
+
+**Bild:** 80 Schnitte, im Mittel 1,5 s, je Satzteil ein neues Bild. Extreme Nahaufnahmen, Untersicht mit Blick nach oben, Blick von oben. **Farbe je Akt:** Tag türkis/weiß → Nacht kräftig blau-lila mit hell beleuchteten Figuren → Wolken weiß → Krankenhaus mint/creme. Übergang: Weiß → Schwarz → Augenlid öffnet sich (Zuschauer = Held). Weiches Licht, runde Kanten, Haare aus vielen Kugeln, Stoffmuster und Nähte auf Decken, beschriftete Requisiten. Untertitel: ein Wort, gelbgrün, dicke dunkle Kontur, auf 2/3 Höhe. Ganz am Ende keine Untertitel.
+
+**Regeln für unsere nächsten Skripte (Prüfliste)**
+- [ ] Ein sichtbares Ding/eine Regel, die man ohne Ton in 2 s versteht.
+- [ ] Mindestens **3 harmlose Details** vorne, die am Ende eine neue Bedeutung bekommen (als Tabelle ins Skript: Detail → wahre Bedeutung).
+- [ ] 1–2 Hinweise **nur im Bild**, nie erklärt.
+- [ ] Held trifft eine Entscheidung, die sich später als falsch oder schwer herausstellt.
+- [ ] Zweite, kleinere Wendung in den letzten 5–8 s.
+- [ ] Ein Mensch, der dem Helden wichtig ist.
+- [ ] Letzter Satz kurz und schlicht, danach 2–4 s Bild ohne Stimme.
+- [ ] Beim zweiten Ansehen muss alles aufgehen (keine Schummelei).
+- Junge Zuschauer: traurig ja, aber nicht grausam; bei uns lieber hoffnungsvoller Schluss oder offener Ausgang statt Tod eines Kindes.
