@@ -346,3 +346,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **ElevenLabs höchstens 5 Anfragen gleichzeitig:** zwei Fassungen nacheinander holen, nicht parallel (Fehler 429, kostet nichts).
   - **Fell aus Kegeln** zeigt dunkle Löcher (offene Böden) -> Kugeln nehmen.
   - Cover verrät die Pointe NICHT.
+  - **Einfarbige Flächen im Hintergrund** (Handtuch als rotes Viereck) sehen wie Darstellungsfehler aus -> Stange, Streifen, Falten dazu. Ort muss ohne Ton erkennbar sein: in der Dusche hängt jetzt ein Duschkopf mit Tropfen vorn im Bild.
+  - **Cover: Schrift nur zwischen Bild-y 240 und 1680**, sonst schneidet die Rasteransicht (3:4) sie ab.
+  - **Geliefert 25.12.** Video 14 MB, 41,3 s, Cover „3 FEET AWAY!“ (Bild 508). Bodenprüfung ohne Fund, Transkript passt, -16,2 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
