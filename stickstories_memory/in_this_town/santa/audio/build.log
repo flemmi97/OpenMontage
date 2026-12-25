@@ -1,0 +1,14 @@
+0 0.0 9.39 miss [] 
+   ASR: It's Christmas morning. Every kid in town is about to wake up, and Santa left all the presents at my house. I'm Ben, and the sun comes up in five minutes.
+1 9.74 10.01 miss ['grabbed', 'grabbed', 'grabbed'] 
+   ASR: So I grab the sack. I grab my sled. I grab my dog. Go! First house. Down the chimney. Second house. Through the window. Third house. Sorry, Grandma!
+2 20.1 10.86 miss [] 
+   ASR: Then an alarm clock rang. One light turned on. Then all the lights turned on. One present left. One house. One shot. Please, please, please. Yes!
+3 31.41 9.56 miss [] 
+   ASR: Everybody got a present. Everybody. Except me. I sat down under my empty tree. And then my chimney sneezed. Achoo!
+4 41.37 6.58 miss [] 
+   ASR: Santa didn't forget his sack. He was stuck all night. So we pulled, and pulled, and pop!
+5 48.35 5.35 miss [] 
+   ASR: He gave me his hat, and he said, same time next year? So, what did you get this morning?
+dur 54.4 words 141
+0:It's@0 1:Christmas@5 2:morning.@14 3:Every@32 4:kid@44 5:in@53 6:town@58 7:is@67 8:about@72 9:to@79 10:wake@83 11:up.@89 12:And@105 13:Santa@110 14:left@117 15:ALL@125 16:the@137 17:presents...@145 18:at@156 19:MY@170 20:house!@176 21:I'm@194 22:Ben.@206 23:And@218 24:the@226 25:sun@230 26:comes@235 27:up@242 28:in@250 29:five@254 30:minutes.@260 31:So@292 32:I@296 33:grabbed@300 34:the@308 35:sack.@313 36:I@332 37:grabbed@335 38:my@343 39:sled.@347 40:I@359 41:grabbed@365 42:my@373 43:dog.@378 44:Go!@393 45:First@425 46:house:@431 47:down@446 48:the@458 49:chimney!@463 50:Second@478 51:house:@490 52:through@505 53:the@514 54:window!@518 55:Third@533 56:house...@543 57:sorry,@561 58:Grandma!@574 59:Then@603 60:an@609 61:alarm@613 62:clock@620 63:rang.@629 64:One@649 65:light@660 66:turned@668 67:on.@676 68:Then@692 69:ALL@701 70:the@711 71:lights@719 72:turned@728 73:on!@736 74:One@759 75:present@764 76:left.@773 77:One@788 78:house.@797 79:One@815 80:shot.@824 81:Please,@845 82:please,@861 83:please...@876 84:Yes!@899 85:Everybody@942 86:got@956 87:a@965 88:present.@969 89:Everybody...@987 90:except@1015 91:me.@1034 92:I@1053 93:sat@1066 94:down@1074 95:under@1083 96:my@1091 97:empty@1096 98:tree.@1104 99:And@1123 100:then...@1134 101:my@1143 102:chimney@1158 103:sneezed.@1171 104:Achoo!@1203 105:Santa@1241 106:didn't@1249 107:forget@1259 108:his@1266 109:sack.@1274 110:He@1294 111:was@1298 112:STUCK!@1303 113:All@1312 114:night!@1327 115:So@1344 116:we@1352 117:pulled.@1358 118:And@1372 119:pulled.@1380 120:And...@1398 121:Pop!@1407 122:He@1450 123:gave@1455 124:me@1460 125:his@1465 126:hat.@1469 127:And@1478 128:he@1485 129:said:@1489 130:Same@1499 131:time@1510 132:next@1516 133:year?@1523 134:So...@1536 135:what@1552 136:did@1566 137:YOU@1571 138:get@1577 139:this@1584 140:morning?@1590

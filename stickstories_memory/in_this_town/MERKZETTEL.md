@@ -414,4 +414,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 
 ## Christmas morning (Held Ben)
 
-- 25.12. Nutzer will ein Video zur Bescherung für Kinder in den USA. Runde: (1) Santa hat den Sack bei mir vergessen, (2) Geschenke packen dich aus, (3) Das letzte Geschenk, (4) Geschenk wächst mit Nettsein. Nutzer wählt **Idee 1**. Skript v1 → `santa/santa_skript_v1.txt`, rund 45–50 s, wartet auf Freigabe.
+- 25.12. Nutzer will ein Video zur Bescherung für Kinder in den USA. Runde: (1) Santa hat den Sack bei mir vergessen, (2) Geschenke packen dich aus, (3) Das letzte Geschenk, (4) Geschenk wächst mit Nettsein. Nutzer wählt **Idee 1**. Skript v1 → `santa/santa_skript_v1.txt`, rund 45–50 s. **Freigegeben 25.12.** mit G1, bis 2.000 Credits.

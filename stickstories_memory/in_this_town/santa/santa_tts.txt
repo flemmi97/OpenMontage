@@ -1,0 +1,6 @@
+t0 [excited] It's Christmas morning. Every kid in town is about to wake up. And Santa left ALL the presents... at MY house! [nervous] I'm Ben. And the sun comes up in five minutes.
+t1 [excited] So I grabbed the sack. I grabbed my sled. I grabbed my dog. [shouting] Go! [excited] First house: down the chimney! Second house: through the window! Third house... [nervous] sorry, Grandma!
+t2 [scared] Then an alarm clock rang. One light turned on. Then ALL the lights turned on! [serious] One present left. One house. One shot. [whispers] Please, please, please... [shouting] Yes!
+t3 [happy] Everybody got a present. Everybody... [sad] except me. I sat down under my empty tree. [mysterious] And then... my chimney sneezed. [shouting] Achoo!
+t4 [excited] Santa didn't forget his sack. He was STUCK! All night! So we pulled. And pulled. And... [shouting] Pop!
+t5 [warm] He gave me his hat. And he said: Same time next year? [excited] So... what did YOU get this morning?
