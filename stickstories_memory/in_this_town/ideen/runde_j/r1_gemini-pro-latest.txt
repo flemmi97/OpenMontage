@@ -1,0 +1,39 @@
+Listen up. If you want to hit >80% retention on a new channel in late December 2026, you can't afford slow setups. Right now, the algorithm heavily favors lightweight 3D animation with AR-style visual hooks and audio-driven jump scares. Viewers are also eating up "cursed" blocky horror characters invading everyday scenarios. Your formula—everyday object + immediate personal danger—is solid, but half of your ideas are too conceptual and will tank your retention. 
+
+Here is my brutally honest breakdown.
+
+### 1. Idea Evaluation Table
+
+| Idea | Hook (1-10) | Retention (1-10) | Shares (1-10) | Comments (1-10) | Originality (1-10) | Total (/50) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Mirror** | 10 | 9 | 9 | 8 | 9 | **45** |
+| **2. GPS** | 7 | 6 | 6 | 7 | 5 | **31** |
+| **3. Elevator** | 7 | 7 | 6 | 7 | 6 | **33** |
+| **4. Subtitles** | 9 | 8 | 8 | 9 | 7 | **41** |
+| **5. Lost & Found** | 6 | 6 | 7 | 7 | 8 | **34** |
+| **6. Voicemail** | 8 | 7 | 7 | 9 | 6 | **37** |
+| **7. Midnight** | 5 | 5 | 6 | 6 | 5 | **27** |
+
+*Harsh truth:* "Midnight" and "Lost & Found" take way too long to explain. "Subtitles" is strong, but forcing viewers to read text in a 40-second fast-cut video kills retention. "GPS" and "Voicemail" are overused 2010s creepypasta tropes. 
+
+### 2. The Winner: MIRROR
+**Why it wins:** It is 100% visual. Physical comedy (the reflection ducking and screaming) translates flawlessly to blocky 3D animation. It instantly subverts expectations and puts Max in immediate danger without needing a single word of exposition. 
+**Its weakest point:** The pacing. Establishing the baseline rule ("reflections are 5 seconds late") and the twist ("Max's reflection is 5 seconds *early*") in a 40-second window risks confusing younger viewers if the visual timing isn't masterfully executed. 
+
+### 3. A Better Idea: AR FACE FILTERS
+*Since high-impact AR-style video trends are dominating shorts right now, use the viewer's own UI against them.*
+**The Idea:** "In this town, face filters detect faces you can't see." 
+**The Twist:** Max is playing with a cute blocky dog-ear filter on his phone. It tracks his face perfectly. He laughs and pans the camera to his pitch-black, empty closet. Suddenly, a massive pair of dog ears and a cartoon tongue apply themselves to the darkness. The cartoon tongue licks its lips. Max slowly lowers the phone, but we hear breathing. It blends relatable everyday tech with an instant, highly visual scare.
+
+### 4. Scripting the Winner (MIRROR)
+**The Strongest First 3 Seconds:**
+*(Fast cut: Grandma walks out of frame, but her reflection is still brushing its teeth).*
+**Narrator/Max:** "In this town, your reflection is five seconds late."
+*(Max steps in front of the glass. Instead of standing still, his reflection is ALREADY screaming in terror and covering its head.)*
+**Max:** "Wait, why is it ducking?!"
+
+**The Strongest Last Line (The Loop):**
+*(A massive monster claw smashes through the wall behind Max, shattering the mirror. Max ducks just in time. He stares in shock at a broken shard of glass on the floor. His reflection in the shard smirks up at him and says:)*
+**Reflection:** "I always forget that..."
+*(Seamless loop back to start)* 
+**Narrator/Max:** "...In this town, your reflection is five seconds late."

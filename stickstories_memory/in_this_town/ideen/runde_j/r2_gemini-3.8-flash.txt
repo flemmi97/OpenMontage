@@ -1,0 +1,29 @@
+**1. Rank A, B, C**
+* **#1: A (Mirror):** Highest retention and comedy density; the "predictive mirror" format turns every gag into an active visual mystery.
+* **#2: B (Blanket):** Universally relatable childhood trope with an instant physical punchline, though lower rewatch potential than A.
+* **#3: C (Face Filter):** Instantly recognizable hook, but overly saturated across short-form platforms and harder to make funny-scary.
+
+**2. Is "ahead" better?**
+Yes. One strict rule ("5 seconds ahead") creates an instant tension engine: viewers see an absurd outcome and stick around for the *how*. Alternating early/late in under 45 seconds would wreck comprehension.
+
+**3. Script A Critique & Fixes**
+* **Cut:** Drop Mr. Peters entirely. Two world-building setup gags drag the pacing. Keep only Grandma’s pie splat to hit the rule in under 6 seconds, preserving runtime for the monster dynamic.
+* **Shower Curtain:** **Never show it.** An ominous rattle, steam, and a horrifying shadow-silhouette is ten times funnier, scarier, and cheaper to animate.
+* **Ending & Loop:** "Both gone" is a great panic escalation. The loop is genius: Reflection Max enters an empty frame five seconds early to deliver the opening line, seamlessly handing off to the video’s start.
+
+**4. Line Replacements (Max 3)**
+* **Replace Max:**  
+  *Old:* "HA! I can see EVERYTHING you do!"  
+  *New:* "Ha! I’m five seconds un-touchable!"
+* **Replace Max:**  
+  *Old:* "Uh... where did we GO?!"  
+  *New:* "Wait... if we aren't in the mirror, *WHAT JUST ATE US?!*"
+* **Replace Reflection (Loop handoff):**  
+  *Old:* "In this town..."  
+  *New:* (whispering to camera) "Whatever you do... don't look into—" *(Cuts to video start: "In this town, your mirror is five seconds AHEAD!")*
+
+**5. Comment Question (Pinned)**
+"What was behind the shower curtain? Wrong answers only. 👇"
+
+**6. Verdict**
+**PRODUCE A WITH CHANGES** (cut Mr. Peters, keep the unseen curtain beast, lock the loop).

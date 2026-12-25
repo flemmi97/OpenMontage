@@ -1,0 +1,46 @@
+### 1. Concept Scorecard (Late 2026 Short-Form Benchmark)
+
+In late 2026, YouTube Shorts and TikTok retention algorithms heavily punish delayed narrative payoffs; swipe-away thresholds hit within the first 1.5 to 3 seconds. The dominating animated micro-fiction format is "Rule Horror" (a relatable physical rule with a strict, immediate consequence).
+
+| # | Concept | Hook (1–10) | Retention (1–10) | Shareability (1–10) | Comments (1–10) | Originality (1–10) | Total (/50) | Brutal Verdict |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| **1** | **Mirror** (5s late / 5s early ducking) | **9** | **9** | **8** | **8** | **7** | **41** | **Top Contender.** Built-in 5-second countdown forces viewers to stay. |
+| **2** | **GPS** ("Do not turn around") | 6 | 5 | 5 | 5 | 3 | **24** | **Stale.** 2021 creepypasta trope; viewers swipe the moment they hear GPS horror. |
+| **3** | **Elevator** (Button 13 / Capacity 2) | 5 | 5 | 4 | 4 | 2 | **20** | **Dead on arrival.** Weight sensor detecting an invisible person has been animated hundreds of times. |
+| **4** | **Subtitles** (Empty chair: "He can see me") | 8 | 8 | 7 | 8 | 6 | **37** | **Strong visual gag.** Native to 9:16 UI, but mind-reading tropes dilute high-stakes tension. |
+| **5** | **Lost & Found** ("You lost me when you were 5") | 8 | 8 | 7 | 9 | 4 | **36** | **Disqualified by formula.** Dangerously encroaches on the forbidden *"one of us is fake"* doppelgänger trope. |
+| **6** | **Voicemail** ("Don't open the...") | 6 | 5 | 5 | 5 | 4 | **25** | **Fails constraints.** Ending on an unresolved cut-off scream violates the "self-contained / no Part 2" rule. |
+| **7** | **Midnight/New Year** (Turns zero) | 6 | 6 | 5 | 6 | 6 | **29** | **Wrong tone.** Turning into a zero/baby is slapstick absurdism, lacking personal survival tension. |
+
+---
+
+### 2. The Winner & Its Weakest Point
+
+* **Winner:** **Idea 1 (Mirror)**
+* **Why it wins:** It establishes a clear, relatable visual rule instantly, then breaks it with an inversion that creates a **literal ticking clock**. When the reflection screams and ducks *5 seconds early*, it triggers an active curiosity gap: viewers are psychologically locked in for the next 5 real-time seconds to see what enters the frame.
+* **Its Weakest Point:** **Payoff deflation.** If whatever hits Max is a cheap jump-scare or a silly anticlimax (like a flying shoe), rewatches plummet. The incoming threat must be punchy, physically impactful, and directly explain *why* the reflection was early, without breaking the family-friendly PG rating.
+
+---
+
+### 3. Better Own Idea: *The Blanket Shield*
+
+* **Hook:** *"In this town, your bed blanket is 100% monster-proof... as long as not a single toe sticks out."*
+* **The Everyday Object:** The household bed blanket / duvet (universal childhood psychological shield).
+* **The Setup (0:00–0:15):** Max is tucked up to his chin under his red blocky quilt. A hulking, shadowy toy monster hacks at the blanket with jagged claws—*CLANG! CLANG!* Metallic sparks fly off the fabric like vibranium armor. Max eats a chip, completely unbothered: *"Nice try, razor-claws. Seven inches of cotton!"*
+* **The Escalation (0:15–0:25):** Max rolls over to grab his controller. The blanket shifts. His left bare foot slips out from under the bottom hem into the cold air. The clanging instantly stops. Utter silence.
+* **The Twist & Danger (0:25–0:35):** The monster slowly tilts its head, yellow blocky eyes locking onto the exposed toes. Max’s eyes bug out. He tries to pull his foot back in, but his calf locks: *"CRAMP! NOT NOW!"* The monster pulls out a tiny blocky tape measure, measures the distance to his toe, and grins: *"Target acquired."*
+* **The Causal Loop (0:35–0:40):** The monster lunges. Max panics, yanks the entire duvet over his head and tucks into a tight ball just as the monster crashes into him—bouncing off the impenetrable fabric again with a loud *CLANG!* Max peeks through a tiny gap, out of breath: *"Phew... that was close."* -> Camera pans to the monster furiously sharpening its claws outside the blanket -> Audio loops seamlessly: *"In this town, your bed blanket is 100% monster-proof..."*
+
+---
+
+### 4. Directing the Winner (Idea 1: Mirror)
+
+#### Strongest First 3 Seconds (0:00–0:03)
+* **Visual:** Close-up on the bathroom sink. Max spits toothpaste, wipes his mouth with his sleeve, and turns to the mirror. 
+* **Audio / Action:** Max smiles at the glass. The reflection in the mirror is **frozen**, still vigorously brushing its teeth with white foam flying.
+* **Spoken Voiceover (Max):** *"In this town, your reflection is five seconds late."* (Text on screen matches word-for-word in bold yellow font).
+
+#### Strongest Last Line (Causal Loop)
+* **Setup (0:35–0:39):** Max dodges the flying object just in time. The object smashes the bathroom window, sending a shockwave that cracks the mirror straight down the middle. Max stands up, panting, and checks the cracked glass. Both halves of his reflection are now out of sync: one half is 5 seconds early, but the other half is frozen mid-brush again.
+* **Last Spoken Line (0:40):** Max groans, rubs his forehead, and sighs: *"Ugh, not again... now one half is broken, because..."*
+* **Seamless Cut to Start:** *"In this town, your reflection is 5 seconds late."*
