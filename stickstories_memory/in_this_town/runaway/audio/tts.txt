@@ -1,0 +1,7 @@
+t0 [excited] In this town, Christmas presents run away. Except mine. [panicked] Mine is chasing ME!
+t1 [out of breath] Okay, quick! You only keep what you catch. Grandma's got eleven. [laughs] Mr. Peters caught one. Actually... it caught HIM. And the mayor built a trap. [flatly] He's in it.
+t2 [panicked] But nobody ever got CHASED! Past the bakery! Through the snowmen! Over Mr. Peters! [apologetic] Sorry, Mr. Peters!
+t3 [scared] Dead end. It came closer. [whispers] And closer. The lid opened...
+t4 [relieved, laughing] A PUPPY! He wasn't hunting me. [warmly] He picked me.
+t5 [happily] Best Christmas ever! [confused] Buddy? Why are you shaking?
+t6 [terrified, quietly] Oh no. There's another one. [screaming] RUN! [panicked] Because...

@@ -325,3 +325,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 25.12. Nutzer zu „Spelling Counts“: „Eine bessere Idee?“ → drei neue in `ideen/ideen_2026-12-25_g_auspacken.txt`, Empfehlung 1 (Geschenke rennen weg). Wartet auf Auswahl.
 - 25.12. Nutzer zeigt Kanalzahlen (Reichweite zu niedrig) → Auswertung und Plan in `KANAL_ZAHLEN.md` (VOR jeder neuen Folge lesen), kurzes Testskript `runaway/runaway_skript_v1.txt`. Wartet auf Freigabe und auf Studio-Screenshots.
 - 25.12. Studio-Daten ausgewertet (`KANAL_ZAHLEN.md`): persoenliche Gefahr in Satz 1–3, "except mine", Hund, 40–45 s testen, keine TikTok-Werbung mehr. Skript v2 `runaway/runaway_skript_v2.txt` wartet auf Freigabe (bis 1.000 Credits).
+- 25.12. Nutzer gibt „Presents Run Away… Except Mine“ frei („Ja“, bis 1.000 Credits). Erste kurze Testfolge.
+  - funny-meitner, **Folge „Presents Run Away… Except Mine“** (RA.tsx, RAWorld.tsx, RAWords.ts, `runaway/`): 40,9 s, 26 Einstellungen, Look v4 im Schnee bei TAG, Schleife. 628 Credits (zwei Aufnahmen je Absatz). Lehren:
+  - **Schleife bauen:** erste und letzte Einstellung benutzen DIESELBE Formel, die letzte mit `f - Gesamtlänge` (negative Zeit). Dann passt der Übergang von selbst. Musik nicht ausblenden, kein Schwarz am Ende.
+  - **Bild 1 = Gefahr:** Läuft schon, Verfolger groß hinter der Hauptfigur, Name am Geschenk (MAX) erklärt den Witz ohne Ton.
+  - **Kamera nicht in die Häuser stellen:** Südseite steht bei z = 31. Kamera höchstens z = 29,8, sonst Markise riesig vorn im Bild.
+  - **Südhaus wirft Schatten bis z = 18:** Szenen ab z = 20 brauchen höhere Sonne (`high` in RA.tsx), sonst Gesichter grau.
+  - **Liegende Figur:** `rz: PI/2`, unterer Arm flach nach vorn (aL = [-1.55, 0.05, -0.1]), sonst schwebt der Körper auf dem Arm. Bodenprüfung merkt das NICHT.
+  - **Hund im Karton:** 0,3 nach hinten setzen, sonst schaut die Nase durch die Vorderwand.
+  - **Schneeflocken** mindestens 3,6 von der Kamera weg, sonst weiße Kugeln vor dem Gesicht.
+  - **Geschenk mit Maul:** Deckel (hinten gelagert) als Kiefer, Zähne innen am Deckel, Augen im Spalt. Wirkt sofort bedrohlich und bleibt lustig.
