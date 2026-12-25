@@ -423,3 +423,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Gehaltene Sachen (Kuchen, Geschenk) tief halten, sonst verdecken sie das Gesicht. Geschenk im Kamin beim Fallen verkleinern, sonst schaut es durch die Wand.
 - Mütze auf Haaren: Haargruppe flach skalieren (`hair.scale.y` 0,32), sonst stechen Spitzen durch.
 - Fallende/rollende Requisiten immer gegen Hund und Figuren prüfen (Geschenk lag in den Pfoten).
+- Untertitel immer gegen die Lautstärke der Stimme prüfen (Wort nach einer Pause war bis 13 Frames zu früh: „I sat“, „please“), in SantaWords korrigiert.
