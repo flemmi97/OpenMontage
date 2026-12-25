@@ -1,0 +1,15 @@
+„Presents Run Away“ – Skript v1 kurz (25.12., wartet auf Freigabe). Testfolge fuer Reichweite: 35–45 s, kein Aufbau-Bild, Schleife. Stimme G1, eleven_v3, Look v4 Schnee/Morgen.
+
+[Bild 1, ab Frame 0: Oma haengt am Band eines rennenden Pakets, rast auf die Kamera zu, Schnee spritzt]
+In this town, your presents run away. You only keep what you catch!
+Grandma's got eleven. Mr. Peters got one. Actually... it got him.
+The mayor built a trap. [SNAP] He's in it.
+But mine? Mine didn't run away. It ran AT me.
+So I ran! Past the bakery! Through the snowmen! Over Mr. Peters! Sorry, Mr. Peters!
+Dead end. The box came closer. And closer. The lid opened...
+[Woof!]
+A puppy! It wasn't hunting me. It picked me.
+Best Christmas ever! ... Buddy? Why are you shaking?
+[Riesiger Schatten, viel groesseres Paket knurrt]
+Oh no. RUN! Because...
+[Schleife: letztes Bild = Rennen auf die Kamera zu -> Satz 1]
