@@ -321,3 +321,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Pausen: `fake/audio/pausen.py` findet Pausen, auf die kein Wortanfang folgt (Whisper-Fehler), vor dem Bauen laufen lassen.
   - Wimpelkette bei z 6 läuft in weiten Einstellungen vor der Tafel: dort ausblenden.
   - **Geliefert 25.12.** Video 34 MB, Cover „WHO IS FAKE?“ (Bild 2468), Texte. Bodenprüfung ohne Fund, Transkript passt, -16,1 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
+- 25.12. Nutzer: noch ein Weihnachtsvideo, passend zum Auspacken am 25. in den USA → `spelling/spelling_skript_v1.txt` (Idee 6 aus Runde E, Max wird „Gary“). Wartet auf Freigabe (bis 2.500 Credits).
