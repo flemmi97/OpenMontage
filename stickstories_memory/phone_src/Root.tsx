@@ -1,3 +1,4 @@
+import { FK, FKCover, FK_T } from "./FK";
 import { WG, WGCover, WG_T } from "./WG";
 import { BY, BYCover, BY_T } from "./BY";
 import { V4Test, V4_T } from "./V4Test";
@@ -64,4 +65,6 @@ export const Root: React.FC = () => (<>
   <Composition id="DRCover" component={DRCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="WG" component={WG} durationInFrames={WG_T} fps={30} width={1080} height={1920} />
   <Composition id="WGCover" component={WGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="FK" component={FK} durationInFrames={FK_T} fps={30} width={1080} height={1920} />
+  <Composition id="FKCover" component={FKCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);
