@@ -166,6 +166,6 @@ const Word: React.FC<{ f: number }> = ({ f }) => { let i = -1; for (let q = 0; q
 export const ChairEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cover }) => { const ok = useFonts4(); const fr = useCurrentFrame(), f = still ?? fr;
   return (<AbsoluteFill style={{ background: "#17123A" }}>{ok ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 50, near: 0.15, far: 900 }} gl={{ antialias: false }}><Scene f={f} /></ThreeCanvas> : null}
     {ok && !cover ? <><Mood f={f} /><Fx f={f} /><Word f={f} /></> : null}
-    {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 960, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 176, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #E3243F" }}>DON'T SIT<br />HERE!</div> : null}</AbsoluteFill>); };
+    {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 236, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 168, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #E3243F" }}>DON'T SIT<br />HERE!</div> : null}</AbsoluteFill>); };
 export const CHR0: React.FC = () => <ChairEp />;
-export const CHCover: React.FC<{ fr?: number }> = ({ fr }) => <ChairEp still={fr ?? 12} cover />;
+export const CHCover: React.FC<{ fr?: number }> = ({ fr }) => <ChairEp still={fr ?? 1392} cover />;
