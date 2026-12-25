@@ -10,3 +10,13 @@
 Sechs Folgen à 35–45 s, Action ab Bild 1, Schleife am Ende, je eine andere Art von Idee. Danach nur die beste Art weiterbauen.
 ## Regeln (aus Suchergebnissen, offizielle Seiten hier nicht abrufbar)
 YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping, KEINE Werbung. Werbung: 1.000 Abos + 10 Mio./90 Tage, ab 1.2.2027 20 Mio. fuer neue Bewerber. "Inauthentic content": Vorlagen-Massenware bekommt kein Geld -> Folgen deutlich verschieden halten.
+
+## Studio-Daten 25.12. (3 Bildschirmaufnahmen, Stand 23.12.) – KORRIGIERT die Vermutungen oben
+**YouTube, 28 Tage:** 23.940 Aufrufe, 14.434 Engaged Views, 278 Std. Wiedergabezeit (= rund 42 s je Aufruf, grob gerechnet, Co-Views enthalten), 381 Likes, +60 Abos in Shorts. 67,8 % angesehen / 32,2 % weggewischt. Shorts-Feed 93,6 %, Suche 5,4 % ("in this town dog meme", "in this town roblox"). 99,8 % neue Zuschauer, Abonnenten 0,1 % der Wiedergabezeit. Geraete: Handy 39,6 %, TV 39,3 % (Co-Viewing 1,5), Tablet 16,6 %. Alter 25–44: 60,7 %, 13–17: 14,9 %. USA 23,9 / DE 18,2 / PH 11,2 %. Aktivste Zeit: Samstag mittags/nachmittags (GMT+1). Top: Dog 2.979, Lies 2.048, Superpower 1.577, House ran away 1.568.
+**TikTok, 28 Tage:** 35.000 Aufrufe, 921 Likes, 36 Kommentare, NUR 8x geteilt, 29 Follower. Top: Akku-Folge 13.793 (11.000 neue Zuschauer, organisch, aelteste Folge, 176 s lang), Lies 948, Dog 948, 3-AM-Monster 804, Superpower 786. Erste Woche 670–950 je Folge, danach meist 200–470. Drei Folgen nur 11/11/18 Aufrufe (Monster-Ruecken, Lava, Huss) – Grund unklar.
+**Bezahlte Werbung 23.12.:** 8 € -> 14.628 Aufrufe, 15 Likes, 0 Follower, 0 Kommentare ("Wrong Door" 12.941 ist also Werbung, kein Hit). NICHT wiederholen.
+### Schluesse
+- Hauptproblem ist eher Halten + Teilen als der erste Wisch (68 % bleiben). 42 s Schnitt bei 80–126 s Laenge -> 40–45 s testen. Gegenbeispiel: Akku-Folge lief lang und trotzdem am besten -> Laenge ist nicht allein entscheidend.
+- Akku-Folge: "And mine just hit one percent. And someone is standing right behind me." = Alltagsding + persoenliche Gefahr in den ersten Saetzen + Gesicht gross. Das fehlt fast allen spaeteren Folgen.
+- Beste Titel haben "except me/mine" (Dog, Lies, Superpower). Aber Dragon "except me" nur 200 auf TikTok.
+- Hund zieht (Platz 1 YouTube, Suchbegriff).

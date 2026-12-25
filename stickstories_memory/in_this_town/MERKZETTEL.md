@@ -324,3 +324,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 25.12. Nutzer: noch ein Weihnachtsvideo, passend zum Auspacken am 25. in den USA → `spelling/spelling_skript_v1.txt` (Idee 6 aus Runde E, Max wird „Gary“). Wartet auf Freigabe (bis 2.500 Credits).
 - 25.12. Nutzer zu „Spelling Counts“: „Eine bessere Idee?“ → drei neue in `ideen/ideen_2026-12-25_g_auspacken.txt`, Empfehlung 1 (Geschenke rennen weg). Wartet auf Auswahl.
 - 25.12. Nutzer zeigt Kanalzahlen (Reichweite zu niedrig) → Auswertung und Plan in `KANAL_ZAHLEN.md` (VOR jeder neuen Folge lesen), kurzes Testskript `runaway/runaway_skript_v1.txt`. Wartet auf Freigabe und auf Studio-Screenshots.
+- 25.12. Studio-Daten ausgewertet (`KANAL_ZAHLEN.md`): persoenliche Gefahr in Satz 1–3, "except mine", Hund, 40–45 s testen, keine TikTok-Werbung mehr. Skript v2 `runaway/runaway_skript_v2.txt` wartet auf Freigabe (bis 1.000 Credits).
