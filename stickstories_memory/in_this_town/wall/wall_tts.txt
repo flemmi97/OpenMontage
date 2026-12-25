@@ -1,0 +1,10 @@
+t0 [excited] In this world, there's a giant wall. And it keeps two peoples apart. On our side, it's always day. We're the Sun People. [mysterious] On the other side, it's always night. That's where the Moon People live.
+t1 [whispers] And everybody knows what Moon People are like. [normal] They have three rows of teeth. They eat your socks. And they never, ever blink.
+t2 [serious] So every single day, for a hundred years, we all push against the wall. The baker pushes. The teacher pushes. Even my grandma pushes. So the monsters can't get in.
+t3 [excited] My name is Sam. And yesterday, I kicked my ball over the wall. [nervous] Oops. Nobody moved. Nobody breathed. And then... the ball came back. [curious] It was clean. And there was a note on it. Nice kick. Monsters don't write, nice kick.
+t4 [excited] So that night... okay, we don't have night. So that day, I climbed the wall. Higher than the houses. Higher than the clouds. [whispers] I looked over the top. And somebody looked back.
+t5 [shouting] Aaah! Aaah! [curious] It was a boy. He was holding a book about monsters. So I looked inside. Three rows of teeth. Eats your socks. Never blinks. [whispers] And it was wearing my hat. The monster... was us.
+t6 [serious] Then I looked down. And on his side, everybody was pushing too. [shouting] Stop! They're just people! [normal] And my side stopped. Crack. [scared] Oh no. The wall started to fall. Right on top of us!
+t7 [serious] And that's when I understood. The wall was never strong. The only thing holding it up... was us. Being scared. On both sides. [shouting] Everybody has to let go! he yelled. At the same time! [excited] Three. Two. One. Boom!
+t8 [relieved] The wall fell straight down. [warm] And when the dust was gone, the sun met the moon. And the whole sky turned orange. A hundred years. And nobody had ever seen a sunset.
+t9 [excited] So, which side are you on? Sun, or moon? Follow, and pick your side. [mysterious] Oh. And one more thing. Inside the wall, we found a tiny room. With a bed. And a cup of tea. [whispers] It was still warm.
