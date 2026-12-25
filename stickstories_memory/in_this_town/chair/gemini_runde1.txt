@@ -1,0 +1,21 @@
+##### gemini-3.1-pro-preview
+**1) Noten 1-10**
+* Anfang: 10
+* Verständlichkeit beim ersten Hören: 8
+* Spannung: 9
+* Wendungen: 9
+* Gefühl: 9
+* Schleife: 10
+* Teilbarkeit: 10 (Das Easter-Egg mit dem angepinnten Kommentar ist ein Algorithmus-Cheatcode).
+
+**2) Logikfehler / Verständnisprobleme**
+Das "Stuhl-Regelwerk" geht extrem schnell. Wenn Owen sich *auf* den leeren Stuhl setzt, verwirrt der Satz "There was a boy right next to me". Wo sitzt der Bruder? Sie müssen sich den Stuhl teilen oder in einer Art Zwischenwelt landen. Zudem muss visuell sofort klar sein, dass Miles' Satz "I pulled you out" ein Ereignis aus der Vergangenheit meint, sonst verliert der Zuschauer beim ersten Hören den Faden.
+
+**3) Satz-Änderungen (Englisch)**
+1. *Alt:* "There was a boy right next to me." -> *Neu:* "Suddenly, a boy was sitting there with me." (Löst das Platzproblem auf dem einen Stuhl).
+2. *Alt:* "But this time, I pushed HIM out." -> *Neu:* "So I shoved him back into the real world." (Macht den Dimensionswechsel für den Zuschauer sofort greifbar).
+3. *Alt:* "Mom ran in. She hugged Miles. And she looked right through me." -> *Neu:* "Mom ran in, hugged Miles, and looked right through me." (Besseres, schnelleres Pacing für den Höhepunkt).
+
+**4) Urteil**
+PRODUZIEREN.
+Die Mechanik der Schleife ist makellos und der Easter-Egg-Trick wird die Rewatch-Rate für den Algorithmus durch die Decke gehen lassen.

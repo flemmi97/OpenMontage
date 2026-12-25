@@ -1,0 +1,9 @@
+t0 [scared] In this town, every table has one empty chair. [shouting] And you never, EVER sit on it!
+t1 [happy] My mom always makes one extra pancake. My dog wags his tail at nobody. [curious] And I have a bunk bed... but I'm an only child.
+t2 [mysterious] Last night, the empty chair whispered my name. So I sat down. [whispers] And everything went silent.
+t3 [whispers] Owen... get up. [scared] Suddenly, there was a boy right next to me. He had my nose. He had my pajamas. [sad] And then I remembered. Miles. My big brother.
+t4 [excited] I grabbed his hand. [shouting] Come home! [sad] He shook his head. Whoever stays here gets forgotten. And one of us has to stay.
+t5 [crying] Then why you? [warm] He smiled. Because you sat here first. I pulled you out.
+t6 [scared] On the wall, my face was fading from our family photo. Miles screamed: [shouting] Owen, GET UP! [excited] But this time... I pushed HIM out.
+t7 [relieved] Mom ran in. She hugged Miles. [sad] And she looked right through me.
+t8 [warm] Now Miles sleeps in the top bunk. He feeds my dog. He thinks he's an only child. [mysterious] But every night, he looks at my chair. He doesn't know why. He just tells everybody:

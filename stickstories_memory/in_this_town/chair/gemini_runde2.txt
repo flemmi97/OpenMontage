@@ -1,0 +1,32 @@
+##### gemini-3.8-flash
+### 1) Noten (1–10)
+* **Anfang:** 9/10 (Sofortige Regel, baut Neugier auf)
+* **Verständlichkeit:** 8/10 (Regel-Tausch ist schnell, aber durch die Bilder greifbar)
+* **Spannung:** 9/10 (Gutes Pacing, Eskalation sitzt)
+* **Wendungen:** 9/10 (Doppelte Enthüllung: Miles hat sich geopfert, Owen tauscht zurück)
+* **Gefühl:** 8/10 (Emotionaler Bruder-Opfer-Moment funktioniert bei der Zielgruppe)
+* **Schleife:** 9.5/10 (Nahtlos, Miles übernimmt die Erzähler-Rolle)
+* **Teilbarkeit:** 9/10 (Der Such-Hook „Did you spot him?“ + Twist erzwingt Re-Watches und Kommentare)
+
+---
+
+### 2) Echte Logikprobleme / Unverständliches
+* **Owens Motivation ist zu schwach:** Du etablierst: *„You never, EVER sit on it!“* – und im nächsten Moment sagt er: *„The chair creaked. So I sat down.“* Das lässt die Hauptfigur dumm wirken, nicht verflucht. Ein Knarren reicht nicht, um ein absolutes Tabu zu brechen. Er muss gerufen/gezwungen worden sein.
+
+---
+
+### 3) Satz-Änderungen (Englisch)
+
+1. **Owens Fehler motivieren:**
+   * **Alt:** `Last night, the empty chair creaked. So I sat down.`
+   * **Neu:** `Last night, our kitchen chair whispered my name. And like an idiot... I sat down.`
+
+2. **Regel des Stuhls beim ersten Hören sofort verständlich machen:**
+   * **Alt:** `He shook his head. "Whoever stays here gets forgotten. And one of us has to stay."`
+   * **Neu:** `He shook his head. "The chair feeds on the forgotten. And it won't let both of us leave."`
+
+---
+
+### 4) Urteil
+**PRODUZIEREN.** 
+Das Skript ist viral optimiert, die Schleife schließt perfekt ab und der versteckte Junge im ersten Frame garantiert eine extrem hohe Wiedergaberate.

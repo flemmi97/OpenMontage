@@ -1,0 +1,20 @@
+0 0.0 5.31 miss [] 
+   ASR: In this town, every table has one empty chair, and you never, ever sit on it.
+1 5.56 6.7 miss [] 
+   ASR: My mom always makes one extra pancake. My dog wags his tail at nobody. And I have a bunk bed. But I'm an only child.
+2 12.66 5.67 miss [] 
+   ASR: Last night, the empty chair whispered my name. So I sat down, and everything went silent.
+3 18.88 9.57 miss [] 
+   ASR: Owen, get up! Suddenly, there was a boy right next to me. He had my nose. He had my pajamas. And then I remembered. Miles, my big brother.
+4 28.9 6.81 miss [] 
+   ASR: I grabbed his hand. Come home! He shook his head. Whoever stays here gets forgotten, and one of us has to stay.
+5 36.01 5.5 miss [] 
+   ASR: Then why you? He smiled. Because you sat here first. I pulled you out.
+6 42.01 8.17 miss [] 
+   ASR: On the wall. My face was fading from our family photo. Miles screamed, Owen, get up! But this time, I pushed him out.
+7 50.48 3.57 miss [] 
+   ASR: Mom ran in. She hugged Miles. And she looked right through me.
+8 54.75 8.48 miss [] 
+   ASR: Now Miles sleeps in the top bunk. He feeds my dog. He thinks he's an only child. But every night he looks at my chair. He doesn't know why. He just tells everybody.
+dur 63.23 words 189
+0:In@0 1:this@4 2:town,@10 3:every@23 4:table@35 5:has@47 6:one@55 7:empty@62 8:chair.@69 9:And@85 10:you@95 11:never,@100 12:EVER@117 13:sit@132 14:on@143 15:it!@150 16:My@167 17:mom@171 18:always@176 19:makes@183 20:one@192 21:extra@197 22:pancake.@207 23:My@235 24:dog@239 25:wags@245 26:his@257 27:tail@262 28:at@268 29:nobody.@272 30:And@288 31:I@295 32:have@299 33:a@304 34:bunk@308 35:bed...@314 36:but@326 37:I'm@334 38:an@338 39:only@343 40:child.@348 41:Last@380 42:night,@388 43:the@398 44:empty@403 45:chair@410 46:whispered@419 47:my@439 48:name.@443 49:So@464 50:I@468 51:sat@472 52:down.@476 53:And@490 54:everything@502 55:went@515 56:silent.@526 57:Owen...@566 58:get@587 59:up.@592 60:Suddenly,@615 61:there@626 62:was@632 63:a@637 64:boy@640 65:right@646 66:next@655 67:to@662 68:me.@670 69:He@676 70:had@685 71:my@691 72:nose.@695 73:He@708 74:had@717 75:my@722 76:pajamas.@726 77:And@748 78:then@760 79:I@766 80:remembered.@770 81:Miles.@796 82:My@814 83:big@825 84:brother.@833 85:I@867 86:grabbed@870 87:his@878 88:hand.@883 89:Come@895 90:home!@906 91:He@928 92:shook@941 93:his@948 94:head.@953 95:Whoever@964 96:stays@977 97:here@986 98:gets@995 99:forgotten.@1001 100:And@1021 101:one@1031 102:of@1037 103:us@1041 104:has@1045 105:to@1050 106:stay.@1054 107:Then@1080 108:why@1087 109:you?@1096 110:He@1120 111:smiled.@1136 112:Because@1168 113:you@1176 114:sat@1181 115:here@1187 116:first.@1193 117:I@1207 118:pulled@1218 119:you@1226 120:out.@1231 121:On@1260 122:the@1264 123:wall,@1270 124:my@1281 125:face@1292 126:was@1301 127:fading@1306 128:from@1316 129:our@1324 130:family@1329 131:photo.@1339 132:Miles@1366 133:screamed:@1373 134:Owen,@1392 135:GET@1408 136:UP!@1414 137:But@1430 138:this@1439 139:time...@1446 140:I@1458 141:pushed@1471 142:HIM@1480 143:out.@1488 144:Mom@1514 145:ran@1519 146:in.@1526 147:She@1538 148:hugged@1546 149:Miles.@1559 150:And@1574 151:she@1584 152:looked@1589 153:right@1596 154:through@1603 155:me.@1611 156:Now@1642 157:Miles@1648 158:sleeps@1654 159:in@1664 160:the@1671 161:top@1676 162:bunk.@1681 163:He@1693 164:feeds@1697 165:my@1706 166:dog.@1712 167:He@1731 168:thinks@1736 169:he's@1743 170:an@1748 171:only@1752 172:child.@1758 173:But@1773 174:every@1779 175:night,@1785 176:he@1794 177:looks@1800 178:at@1806 179:my@1811 180:chair.@1815 181:He@1831 182:doesn't@1838 183:know@1846 184:why.@1852 185:He@1860 186:just@1866 187:tells@1872 188:everybody:@1879

@@ -459,3 +459,12 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Falsch:** „Untertitel ohne Farben/Animation“ (haben wir beides).
 - Ideen-Rangliste Gemini: Leerer Stuhl (Schleife!) > Lichter > Häuser auf Rädern > Schneekugel (Klischee, streichen). Neue Empfehlung: **Leerer Stuhl**, 50–60 s, letzter Satz geht in den ersten über. Wartet auf Wahl.
 - 25.12. Nutzer wählt **„Der leere Stuhl“** → Skript v1 `chair/chair_skript_v1.txt` (Held Owen, Bruder Miles; rund 60 s, Schleife). Erste Fassung von Gemini geprüft: Tausch war verwirrend, Lehrerin raus, Spiegel-Satz „only child“ rein. Wartet auf Freigabe.
+
+## Folge „Der leere Stuhl“ (Don't sit here), Held Owen + Bruder Miles, 25.12.2026
+- Skript freigegeben: Nutzer „Wenn alles mit Gemini abgeklärt ist Go“; beide Gemini-Modelle sagten „PRODUZIEREN“. Stimme G1, Obergrenze 2.500 Credits.
+- Dateien: `chair/` (Skript, Ton, Render), Quellen `phone_src/ChairEp.tsx`, `ChairWorld.tsx`, `ChairWords.ts`.
+- Lehre Bildausschnitt: Hochkant ist sehr schmal (halbe Breite = tan(fov/2)·0,56·Abstand). Zwei Figuren nebeneinander brauchen Abstand 8+ bei fov 50. Erste Vorschau hatte fast überall abgeschnittene Figuren.
+- Lehre Hinknien: Oberschenkel 0, Knie ca. 1,78 beugen, dann liegen die Knie wirklich auf dem Boden.
+- Lehre Arme: stark seitlich gehobene Arme lösten sich von der Schulter; Schulter rückt jetzt beim Heben nach innen (ChairEp `face`).
+- Lehre 2D-Porträt: Mama-Haare HINTER Hemd und Gesicht zeichnen, sonst sieht es wie ein Bart aus.
+- Untertitel-Zeiten: `chair/fixcap.py` korrigiert zu frühe Wörter automatisch anhand der Lautstärke.
