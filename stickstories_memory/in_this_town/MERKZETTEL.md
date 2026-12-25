@@ -458,3 +458,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Nachgeprüft:** Menge bei 1:18–1:22 – beim Rennen stecken einzelne Leute ineinander (`herd`, zufällige Plätze ohne Abstand). Von mir vor der Lieferung übersehen. Nächstes Mal: Mindestabstand 1,1 zwischen Läufern und gleiche Geschwindigkeit je Reihe. „Moonwalk“ nicht eindeutig bestätigt; Lauftakt an die Geschwindigkeit koppeln.
 - **Falsch:** „Untertitel ohne Farben/Animation“ (haben wir beides).
 - Ideen-Rangliste Gemini: Leerer Stuhl (Schleife!) > Lichter > Häuser auf Rädern > Schneekugel (Klischee, streichen). Neue Empfehlung: **Leerer Stuhl**, 50–60 s, letzter Satz geht in den ersten über. Wartet auf Wahl.
+- 25.12. Nutzer wählt **„Der leere Stuhl“** → Skript v1 `chair/chair_skript_v1.txt` (Held Owen, Bruder Miles; rund 60 s, Schleife). Erste Fassung von Gemini geprüft: Tausch war verwirrend, Lehrerin raus, Spiegel-Satz „only child“ rein. Wartet auf Freigabe.
