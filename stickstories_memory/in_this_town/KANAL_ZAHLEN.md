@@ -20,3 +20,8 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Akku-Folge: "And mine just hit one percent. And someone is standing right behind me." = Alltagsding + persoenliche Gefahr in den ersten Saetzen + Gesicht gross. Das fehlt fast allen spaeteren Folgen.
 - Beste Titel haben "except me/mine" (Dog, Lies, Superpower). Aber Dragon "except me" nur 200 auf TikTok.
 - Hund zieht (Platz 1 YouTube, Suchbegriff).
+
+## Testreihe (Ziel: im Schnitt >= 80 % angesehen, nach etwa sechs Folgen auswerten)
+| Nr. | Folge | Länge | Art | geliefert | YouTube angesehen / Schnitt % / Aufrufe | TikTok Aufrufe / geteilt |
+|---|---|---|---|---|---|---|
+| 1 | Presents Run Away… Except Mine | 40,9 s | Verfolgung + Hund + Schleife | 25.12. | offen | offen |

@@ -335,3 +335,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Hund im Karton:** 0,3 nach hinten setzen, sonst schaut die Nase durch die Vorderwand.
   - **Schneeflocken** mindestens 3,6 von der Kamera weg, sonst weiße Kugeln vor dem Gesicht.
   - **Geschenk mit Maul:** Deckel (hinten gelagert) als Kiefer, Zähne innen am Deckel, Augen im Spalt. Wirkt sofort bedrohlich und bleibt lustig.
+  - **Liegende Figur berichtigt:** Auch mit flachem unteren Arm blieb eine sichtbare Lücke unter dem Körper (Bodenprüfung ohne Fund, erst im großen Bild gesehen). Lösung: Schneehaufen unter die Figur (`heap()` in RA.tsx). Liegende immer groß ansehen.
+  - **Untertitel nach Lachern/Pausen prüfen:** „A PUPPY“ stand auf dem Lachen, „MR“ und „HE“ 15–18 Bilder zu früh. `wort_check.py` merkt das nicht. `tr.py` (Abweichung > 12) VOR dem Vollrender auf `vo.wav` laufen lassen, dann kurze Ausschnitte nachmessen.
+  - **Geliefert 25.12.** Video 14 MB, 40,9 s, Cover „IT'S CHASING ME!“ (Bild 32), Texte. Bodenprüfung ohne Fund, Transkript passt, -16,1 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
