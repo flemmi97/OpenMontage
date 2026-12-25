@@ -441,3 +441,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Kamera in Räumen: Rückwand Fensterdeck z 11, Brücke z 7,6. Weiter hinten filmt sie die Wand.
 - Menge lächelt normal, Angstmund nur mit `fear: true`. Beschädigtes braucht eine helle Bruchkante, sonst sieht man Bisse im Dunkeln nicht.
 - Putzarm/Wisch-Bewegungen neben dem Kopf führen, nicht davor.
+- Untertitel nach Pausen **vor dem Vollrender** mit `ship/cap.py` prüfen (Lautstärke der Stimme): 18 Wörter waren 8–13 Bilder zu früh („Grandma“, „tipped“, „would“). Alles ab 8 Bildern korrigieren, das nächste Wort mit mindestens 4 Bildern Abstand mitschieben.
+- Fluglinien (`streaks`) brauchen eine Grenze vor der Kamera (`zmax`), sonst fliegt eine riesige Linie durchs Bild. Beim Hochholen von Schildern: Schild erst zeigen, wenn es vor dem Körper ist.
