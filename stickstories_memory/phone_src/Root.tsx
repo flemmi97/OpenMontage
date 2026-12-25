@@ -25,6 +25,7 @@ import { SirenEp, SirenCover, SIREN_T } from "./SirenEp";
 import { HideEp, HideCover, HIDE_T } from "./HideEp";
 import { LU, LUCover, LU_T } from "./LUEp";
 import { WL, WLCover, WL_T } from "./WallEp";
+import { SA, SACover, SA_T } from "./SantaEp";
 import { V4Test, V4_T } from "./V4Test";
 import { KnockEp, KnockCover, KNOCK_T } from "./KnockEp";
 export const Root: React.FC = () => (<>
@@ -64,6 +65,8 @@ export const Root: React.FC = () => (<>
   <Composition id="SirenCover" component={SirenCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="WL" component={WL} durationInFrames={WL_T} fps={30} width={1080} height={1920} />
   <Composition id="WLCover" component={WLCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="SA" component={SA} durationInFrames={SA_T} fps={30} width={1080} height={1920} />
+  <Composition id="SACover" component={SACover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="LU" component={LU} durationInFrames={LU_T} fps={30} width={1080} height={1920} />
   <Composition id="LUCover" component={LUCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Hide" component={HideEp} durationInFrames={HIDE_T} fps={30} width={1080} height={1920} />
