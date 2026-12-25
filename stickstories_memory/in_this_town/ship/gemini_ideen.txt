@@ -1,0 +1,42 @@
+MODEL gemini-3.1-pro-preview tokens 3867
+Hier ist mein knallhartes Feedback. TikTok- und YouTube-Shorts-Zuschauer haben null Geduld. Wenn es nicht sofort kickt oder am Ende enttäuscht, swipen sie weg. 
+
+Hier ist die Analyse:
+
+### Idee A (Licht an / Flugzeug)
+*   **Noten:** Anfang: 8 | Verständlichkeit: 7 | Wendung: 9 | Gefühl: 10 | Teilbarkeit: 8
+*   **Größtes Problem:** Logik-Lücke. Warum lässt eine *ganze Stadt* jahrelang jedes Licht an, nur für den Vater eines einzigen Jungen? Das lenkt ab.
+*   **Konkrete Verbesserung:** Mach den Vater zum Helden der Stadt. Erkläre im Hook kurz: "Wir lassen das Licht an für den Mann, der uns alle gerettet hat."
+*   **Erratbar / Bekannt:** Die Zeitverschiebung erinnert stark an *Interstellar*. Die Wendung ist trotzdem schwer zu erraten und der emotionale Punch ("Baby boy") am Ende ist extrem stark. Das generiert massiv Kommentare.
+
+### Idee B (Leerer Stuhl / Vergessener Bruder)
+*   **Noten:** Anfang: 10 | Verständlichkeit: 9 | Wendung: 8 | Gefühl: 7 | Teilbarkeit: 10
+*   **Größtes Problem:** Das "Vergessen" ist schwer rein visuell zu zeigen, ohne dass es verwirrend wird.
+*   **Konkrete Verbesserung:** Zeig am Ende, wie der Held sich setzt und im selben Moment sein Gesicht aus dem Familienfoto an der Wand verschwindet, während das Gesicht des Bruders wieder auftaucht. **Wichtig:** Mach den Text so, dass der letzte Satz nahtlos in den ersten Satz des Hooks übergeht (Perfekter Video-Loop = massive Watchtime!).
+*   **Erratbar / Bekannt:** Typische Creepypasta-Struktur. Dass ein Platztausch stattfindet, ahnen Horror-Fans ab der Mitte. Aber die Ausführung ist so simpel und unheimlich, dass es perfekt funktioniert.
+
+### Idee C (10 Sekunden Schnee / Schneekugel)
+*   **Noten:** Anfang: 6 | Verständlichkeit: 8 | Wendung: 2 | Gefühl: 4 | Teilbarkeit: 3
+*   **Größtes Problem:** Gähnend langweilig. "Wir sind in einer Schneekugel" ist das älteste und billigste Twist-Klischee der Welt. 
+*   **Konkrete Verbesserung:** Streich das Riesenkind. Mach es zu düsterem Sci-Fi: Die Kuppel war der letzte Schutz auf einer toten, toxischen Erde. Der Held hat gerade die Menschheit vernichtet, weil er "frei" sein wollte.
+*   **Erratbar / Bekannt:** Extrem vorhersehbar. Spätestens bei "Vögel stoßen an den Himmel" (*Truman Show*) weiß jeder Zuschauer, was los ist, und swipt weg.
+
+### Idee D (Häuser auf Rädern / Falsche Richtung)
+*   **Noten:** Anfang: 9 | Verständlichkeit: 7 | Wendung: 7 | Gefühl: 5 | Teilbarkeit: 7
+*   **Größtes Problem:** Es ist ein reiner Cliffhanger. Auf TikTok hassen Leute das, wenn es keinen Part 2 gibt. Es fühlt sich unfertig an.
+*   **Konkrete Verbesserung:** Zeig in der allerletzten Sekunde rein visuell, *warum* es die falsche Richtung ist. Lass die Kamera über die fahrende Stadt hinausfliegen und zeig einen gigantischen Abgrund oder den Schlund eines Monsters, auf den alle zufahren.
+*   **Erratbar / Bekannt:** Erinnert an *Mortal Engines*. Die Wendung (Verfolger sind keine Monster, sondern Warner) ist gut und nicht sofort erratbar, braucht aber zwingend eine visuelle Auflösung.
+
+---
+
+### Rangliste (Nach Wahrscheinlichkeit für virale Hits)
+
+1.  **Idee B (Leerer Stuhl)** - Bester Hook, extrem klare Prämisse, lässt sich als perfekter Loop produzieren (Zuschauer schauen es 2-3 Mal, was den Algorithmus pusht).
+2.  **Idee A (Licht an)** - Emotionaler Zerstörer. Traurige Enden werden extrem oft geteilt und Leute markieren ihre Freunde ("Schau dir das an, ich weine").
+3.  **Idee D (Häuser auf Rädern)** - Sehr cooler Anfang, aber das Ende ist ohne meine Verbesserung zu frustrierend für ein Standalone-Short.
+4.  **Idee C (Schneekugel)** - Tonne. Zu klischeehaft.
+
+### Klare Empfehlung
+Produziere **Idee B** für maximales Algorithmus-Wachstum (Fokus auf Grusel und perfekten Loop). 
+Produziere **Idee A**, wenn du eine treue Community aufbauen willst, die deine Storytelling-Fähigkeiten schätzt (Fokus auf Emotionen und Kommentare). 
+Lass die Finger von C.

@@ -450,3 +450,11 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Vor jedem neuen Skript** die Prüfliste in `REFERENZ_TIKTOKS.md` Abschnitt 8 durchgehen: harmlose Details vorne bekommen am Ende eine neue Bedeutung, Hinweise nur im Bild, Held irrt sich, zweite Wendung kurz vor Schluss, schlichter letzter Satz und 2–4 s Stille.
 - Download-Trick: `yt-dlp -f h264_720p…-0` nehmen (Bild + Ton in einer Datei); die reine Tonspur liegt auf einem gesperrten Host.
 - 25.12. Ideenrunde „doppelter Boden“: (1) Lichter müssen jede Nacht an sein (= Landebahn für ein verschollenes Flugzeug, an Bord sind nur 10 Minuten vergangen), (2) an jedem Tisch ein leerer Stuhl (= vergessener Bruder, Schleife), (3) jeden Morgen 10 Sekunden Schnee (= Schneekugel, das Glas schützt), (4) Stadt zieht jede Nacht weiter (= die Verfolger sind die eigenen Leute). Empfehlung 1. Wartet auf Wahl.
+
+## Gemini als Kritiker (erster Test 25.12., vom Nutzer erlaubt: Raumschiff-Video + 4 Ideen)
+
+- Ergebnisse: `ship/gemini_video.txt`, `ship/gemini_ideen.txt`. Rund 17.000 Tokens zusammen. Nur Meinung einer KI, Behauptungen immer am Bild nachprüfen; echte Zahlen zählen mehr.
+- **Deckt sich mit unseren Kanalzahlen:** langsamer Anfang (Überblicksflug), Mittelteil 0:13–0:26 (Berufe) ohne Bezug zur Geschichte, zu wenig Gefühl, zu lang. Empfehlung 45–50 s.
+- **Nachgeprüft:** Menge bei 1:18–1:22 – beim Rennen stecken einzelne Leute ineinander (`herd`, zufällige Plätze ohne Abstand). Von mir vor der Lieferung übersehen. Nächstes Mal: Mindestabstand 1,1 zwischen Läufern und gleiche Geschwindigkeit je Reihe. „Moonwalk“ nicht eindeutig bestätigt; Lauftakt an die Geschwindigkeit koppeln.
+- **Falsch:** „Untertitel ohne Farben/Animation“ (haben wir beides).
+- Ideen-Rangliste Gemini: Leerer Stuhl (Schleife!) > Lichter > Häuser auf Rädern > Schneekugel (Klischee, streichen). Neue Empfehlung: **Leerer Stuhl**, 50–60 s, letzter Satz geht in den ersten über. Wartet auf Wahl.
