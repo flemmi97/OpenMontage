@@ -403,6 +403,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Drücken: vorderer Fuß flach, hinteres Bein gestreckt, Hände per `touch` an die Wand.
 - ElevenLabs: Beim Kündigen oder Herabstufen verfallen ungenutzte Credits am Monatsende; eine Folge braucht rund 2.000.
 
+- 25.12. geliefert: `ausgabe/wall/` (39,3 MB, 116,3 s, −15,9 LUFS, Cover, Texte). Alle Frames geprüft, 5 Bereiche nachgerendert. Urteil des Nutzers steht noch aus.
+
 ### Hinweise vom anderen Chat (funny-meitner, 25.12., nur Info)
 
 - Vor dem Vollrender Vorschau der ganzen Folge (jedes 8. Bild, Viertelgröße): dort `fake/prev.sh`. Hätte bei „The wall“ den Nachrender gespart.
