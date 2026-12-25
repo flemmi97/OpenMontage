@@ -443,3 +443,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Putzarm/Wisch-Bewegungen neben dem Kopf führen, nicht davor.
 - Untertitel nach Pausen **vor dem Vollrender** mit `ship/cap.py` prüfen (Lautstärke der Stimme): 18 Wörter waren 8–13 Bilder zu früh („Grandma“, „tipped“, „would“). Alles ab 8 Bildern korrigieren, das nächste Wort mit mindestens 4 Bildern Abstand mitschieben.
 - Fluglinien (`streaks`) brauchen eine Grenze vor der Kamera (`zmax`), sonst fliegt eine riesige Linie durchs Bild. Beim Hochholen von Schildern: Schild erst zeigen, wenn es vor dem Körper ist.
+- Coverschrift nur zwischen y 240 und 1680 setzen (TikTok zeigt im Profil den mittleren 3:4-Ausschnitt; Hinweis aus dem Chat funny-meitner). Beim Raumschiff erst zu tief, danach korrigiert.
