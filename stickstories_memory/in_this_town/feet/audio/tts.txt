@@ -1,0 +1,7 @@
+t0 [fast, excited, storytelling] In this town, your phone tells you how CLOSE your monster is! [playful] Grandma's? Four thousand miles. Mr. Peters? Nine hundred.
+t1 [nervous] Mine? [gulps] [whispers] Six feet.
+t2 [panicked, fast, out of breath] I RAN! Six feet. I took the BUS! Six feet! I locked myself in the BATHROOM!... [scared whisper] Three feet.
+t3 [whispering, scared] I checked the shower. Nothing. I checked behind me. Nothing. [terrified] TWO feet!
+t4 [slowly realizing] Wait. Every time I look BEHIND me... it's in FRONT of me.
+t5 [shocked whisper] It's... YOU. [accusing] You've been following me this WHOLE time!
+t6 [nervous laugh] Okay, okay. Please don't leave! Because when YOU swipe away... the next one comes. [whispers] And the next one is...

@@ -338,3 +338,11 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Liegende Figur berichtigt:** Auch mit flachem unteren Arm blieb eine sichtbare Lücke unter dem Körper (Bodenprüfung ohne Fund, erst im großen Bild gesehen). Lösung: Schneehaufen unter die Figur (`heap()` in RA.tsx). Liegende immer groß ansehen.
   - **Untertitel nach Lachern/Pausen prüfen:** „A PUPPY“ stand auf dem Lachen, „MR“ und „HE“ 15–18 Bilder zu früh. `wort_check.py` merkt das nicht. `tr.py` (Abweichung > 12) VOR dem Vollrender auf `vo.wav` laufen lassen, dann kurze Ausschnitte nachmessen.
   - **Geliefert 25.12.** Video 14 MB, 40,9 s, Cover „IT'S CHASING ME!“ (Bild 32), Texte. Bodenprüfung ohne Fund, Transkript passt, -16,1 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
+- 25.12. Nutzer gibt „Your phone shows how close your monster is“ frei („1“, bis 1.000 Credits). Zweite kurze Testfolge.
+  - funny-meitner, **Folge „How Close Is Your Monster“** (FT.tsx, FTWorld.tsx, FTWords.ts, `feet/`): 41,3 s, 18 Einstellungen, Look v4 auf dem Sommerplatz + Bus + Bad, Schleife. **Die Kamera ist das Monster:** ihr Abstand zu Max' Gesicht ist immer die Zahl auf dem Handy (6 Fuß = 3,5 Einheiten, Funktion `at()`).
+  - **Zuschauer als Figur:** eigene Pfoten hängen an der Kamera (`paw()`, Kameraraum), blitzen vor der Auflösung zweimal auf, danach erschrecken, abwinken, winken, wischen sie. Nebenfiguren schauen vorher schon erschrocken in die Kamera (Hinweis fürs zweite Ansehen).
+  - **Abstandsschild** oben (Badge) = dieselbe Zahl wie auf dem Handy, funktioniert ohne Ton.
+  - **Handy in der Hand:** `ph()` richtet den Bildschirm zur Kamera; Arm eng am Körper (rz ca. 0,1), sonst ist das Handy am Bildrand abgeschnitten. Beim Lesen halb zur Kamera drehen, sonst sieht man nur die Kante.
+  - **ElevenLabs höchstens 5 Anfragen gleichzeitig:** zwei Fassungen nacheinander holen, nicht parallel (Fehler 429, kostet nichts).
+  - **Fell aus Kegeln** zeigt dunkle Löcher (offene Böden) -> Kugeln nehmen.
+  - Cover verrät die Pointe NICHT.

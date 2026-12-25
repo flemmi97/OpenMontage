@@ -25,3 +25,4 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | Nr. | Folge | Länge | Art | geliefert | YouTube angesehen / Schnitt % / Aufrufe | TikTok Aufrufe / geteilt |
 |---|---|---|---|---|---|---|
 | 1 | Presents Run Away… Except Mine | 40,9 s | Verfolgung + Hund + Schleife | 25.12. | offen | offen |
+| 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | offen | offen |
