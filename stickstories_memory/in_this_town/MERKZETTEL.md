@@ -434,7 +434,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 
 ## Raumschiff (Held Kai)
 
-- 25.12. gebaut: `ShipEp.tsx`, `ShipWorld.tsx` (Raumschiff mit Stadt, altes Schiff mit Bissen, lebender Planet mit Auge und Maul, Fensterdeck, Brücke, Menschenmenge `buildCrowd` bis 260 Leute), 3234 Frames/107,8 s, 61 Einstellungen. Stimme beim ersten Versuch richtig (rund 1.930 Zeichen).
+- 25.12. gebaut und geliefert (36,5 MB, −16 LUFS): `ShipEp.tsx`, `ShipWorld.tsx` (Raumschiff mit Stadt, altes Schiff mit Bissen, lebender Planet mit Auge und Maul, Fensterdeck, Brücke, Menschenmenge `buildCrowd` bis 260 Leute), 3234 Frames/107,8 s, 61 Einstellungen. Stimme beim ersten Versuch richtig (rund 1.930 Zeichen).
 - Render immer in kleinen Stücken und fortsetzbar: `ship/seg.sh` (81 Frames je Stück, fertige bleiben liegen). Beim ersten Lauf pausierte die Umgebung und rund 750 fertige Frames in 4 großen Stücken waren weg. Lange Läufe als Hintergrundaufgabe starten und zusätzlich mit Zeitplan nachsehen.
 - Vorschau der ganzen Folge als kleines Video (`ship/prev.sh`, jedes 6. Bild, Viertelgröße, rund 6 Min.) statt vieler Einzelbilder: Einzelbilder laden jedes Mal die ganze Welt neu und sind viel langsamer.
 - Gehaltene Schilder: Bauchhöhe (Schulter −0,62 statt −1,02), sonst sind Mund oder Augen verdeckt.
