@@ -320,3 +320,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Bei Standbildern/Vorschau den Ordner `/home/user/OpenMontage/projects/phone/public` angeben**, nicht den unter remotion-composer, sonst fehlen die Schriften und der Render hängt.
   - Pausen: `fake/audio/pausen.py` findet Pausen, auf die kein Wortanfang folgt (Whisper-Fehler), vor dem Bauen laufen lassen.
   - Wimpelkette bei z 6 läuft in weiten Einstellungen vor der Tafel: dort ausblenden.
+  - **Geliefert 25.12.** Video 34 MB, Cover „WHO IS FAKE?“ (Bild 2468), Texte. Bodenprüfung ohne Fund, Transkript passt, -16,1 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
