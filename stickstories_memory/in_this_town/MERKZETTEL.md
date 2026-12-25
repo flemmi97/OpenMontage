@@ -415,3 +415,11 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 ## Christmas morning (Held Ben)
 
 - 25.12. Nutzer will ein Video zur Bescherung für Kinder in den USA. Runde: (1) Santa hat den Sack bei mir vergessen, (2) Geschenke packen dich aus, (3) Das letzte Geschenk, (4) Geschenk wächst mit Nettsein. Nutzer wählt **Idee 1**. Skript v1 → `santa/santa_skript_v1.txt`, rund 45–50 s. **Freigegeben 25.12.** mit G1, bis 2.000 Credits.
+
+- **Fertig 25.12.:** `SantaEp.tsx`, `SantaWorld.tsx` (Schneedorf `buildVillage` mit einzeln schaltbaren Fenstern, Zimmer `buildRoomS` mit offenem Kamin, Schlitten, Sack, Wecker, Kuchen), 1650 Frames/55 s, Musik nur in frohen Teilen. Render nur rund 13 Min.
+- Lehren: Hochformat ist schmal: bei fov 50 ist die sichtbare halbe Breite rund 0,26 x Abstand, also Kamera im Zimmer ruhig hinter die Rückwand (z 7,5–8,7) stellen (Rückseite der Wand ist unsichtbar).
+- Schleifen auf Geschenken flimmern, wenn das Band nur 1 cm absteht: `giftM` in SantaWorld nehmen (Band 4 cm vor dem Deckel), Kamera-`near` 0,5 statt 0,15.
+- Punktlichter knapp über leerem Schnee machen helle Flecken: in Weitwinkel-/Flug-Shots ausschalten.
+- Gehaltene Sachen (Kuchen, Geschenk) tief halten, sonst verdecken sie das Gesicht. Geschenk im Kamin beim Fallen verkleinern, sonst schaut es durch die Wand.
+- Mütze auf Haaren: Haargruppe flach skalieren (`hair.scale.y` 0,32), sonst stechen Spitzen durch.
+- Fallende/rollende Requisiten immer gegen Hund und Figuren prüfen (Geschenk lag in den Pfoten).

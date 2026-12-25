@@ -62,7 +62,7 @@ def click(f0, g=0.12): x = tt(0.05); m.add(bp(noise(0.05), 1200, 5000) * np.exp(
 def splat(f0, g=0.4): x = tt(0.35); m.add(lp(noise(0.35), 1500) * np.exp(-x / 0.07) * g, f0); thud(m, f0, g * 0.6)
 def tension(f0, d, g=0.05): x = tt(d); q = 220 * 2 ** (x / d * 0.7); m.add((np.sin(2 * np.pi * np.cumsum(q) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(q * 1.5) / SR)) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * x)) * np.minimum(1, x / 0.6) * np.minimum(1, (d - x) / 0.1) * g, f0)
 # --- Christmas morning
-sparkle(0, 0.05); whoosh(5, 0.4, 0.1); thud(m, 22, 0.25); wind(44, 2.2, 0.04); bells(48, 108, 15, 0.012)
+sparkle(0, 0.05); whoosh(5, 0.4, 0.1); thud(m, 25, 0.25); wind(44, 2.2, 0.04); bells(48, 108, 15, 0.012)
 whoosh(108, 0.3, 0.18); thud(m, 112, 0.3); knock(143, 0.18); knock(164, 0.18); sparkle(126, 0.06); boing(m, 170, 0.12)
 whoosh(192, 0.22, 0.12); wind(226, 2.2, 0.05); ding(m, 252, 0.14, 1174); [tick(262 + 10 * q, 0.06, 1900 if q % 2 else 2400) for q in range(3)]
 whoosh(290, 0.25, 0.15); rustle(299, 0.9, 0.08); creak(300, 0.8, 0.07); grunt(300, 0.05)
