@@ -449,3 +449,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 
 - **Vor jedem neuen Skript** die Prüfliste in `REFERENZ_TIKTOKS.md` Abschnitt 8 durchgehen: harmlose Details vorne bekommen am Ende eine neue Bedeutung, Hinweise nur im Bild, Held irrt sich, zweite Wendung kurz vor Schluss, schlichter letzter Satz und 2–4 s Stille.
 - Download-Trick: `yt-dlp -f h264_720p…-0` nehmen (Bild + Ton in einer Datei); die reine Tonspur liegt auf einem gesperrten Host.
+- 25.12. Ideenrunde „doppelter Boden“: (1) Lichter müssen jede Nacht an sein (= Landebahn für ein verschollenes Flugzeug, an Bord sind nur 10 Minuten vergangen), (2) an jedem Tisch ein leerer Stuhl (= vergessener Bruder, Schleife), (3) jeden Morgen 10 Sekunden Schnee (= Schneekugel, das Glas schützt), (4) Stadt zieht jede Nacht weiter (= die Verfolger sind die eigenen Leute). Empfehlung 1. Wartet auf Wahl.
