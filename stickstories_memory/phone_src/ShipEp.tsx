@@ -175,6 +175,6 @@ const Word: React.FC<{ f: number }> = ({ f }) => { let i = -1; for (let q = 0; q
 export const ShipEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cover }) => { const ok = useFonts4(); const fr = useCurrentFrame(), f = still ?? fr;
   return (<AbsoluteFill style={{ background: "#0A0820" }}>{ok ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 50, near: 0.15, far: 900 }} gl={{ antialias: false }}><Scene f={f} /></ThreeCanvas> : null}
     {ok && !cover ? <><Fx f={f} /><Word f={f} /></> : null}
-    {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 1290, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 176, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #7A2BD8" }}>IT'S NOT<br />A PLANET!</div> : null}</AbsoluteFill>); };
+    {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 1450, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 176, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #7A2BD8" }}>IT'S NOT<br />A PLANET!</div> : null}</AbsoluteFill>); };
 export const SP: React.FC = () => <ShipEp />;
-export const SPCover: React.FC<{ fr?: number }> = ({ fr }) => <ShipEp still={fr ?? 2196} cover />;
+export const SPCover: React.FC<{ fr?: number }> = ({ fr }) => <ShipEp still={fr ?? 2184} cover />;

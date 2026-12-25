@@ -430,4 +430,14 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Nutzer zu einem Referenz-TikTok von @jexario („In this town, we pretend to be a GIANT shark“, 110 s, rund 699.000 Aufrufe am 25.12.): „wir brauchen manchmal auch so otherworldly Ideen die so krass aussehen“. Also **manchmal**, nicht jede Folge.
 - Was dort wirkt: unmögliche Welt in Frame 1; Kamera fliegt in 2 s vom Riesigen ins Kleinste (Hai aus tausenden Zimmern mit Menschen); jeder hat einen Job in der Welt; Größenvergleich steigert sich dreimal (Stadt → echter Hai → Meeresboden mit Augen); viele weite Totalen; eine starke Hauptfarbe; Schluss mit noch größerem Bild. Nur das Prinzip nutzen, nichts nachbauen.
 - Ideenrunde 25.12.: (1) Das Meer ist unser Himmel, (2) Städte auf Beinen rennen vor der Nacht weg, (3) Wir ziehen die Sonne, (4) Stadt innen in einer Kugel. Empfehlung 1. Wartet auf Wahl.
-- 25.12. **Nutzer-Idee statt der vier: „Die Stadt ist im Weltall in einem großen Raumschiff“** → Skript v1 `ship/ship_skript_v1.txt` (neuer Junge Kai, Fensterputzer; Twist: der Zielplanet lebt und hat Hunger; Schluss: Kai schreibt selbst das Schild fürs nächste Schiff). Wartet auf Freigabe.
+- 25.12. **Nutzer-Idee statt der vier: „Die Stadt ist im Weltall in einem großen Raumschiff“** → Skript v1 `ship/ship_skript_v1.txt` (neuer Junge Kai, Fensterputzer; Twist: der Zielplanet lebt und hat Hunger; Schluss: Kai schreibt selbst das Schild fürs nächste Schiff). **Freigegeben 25.12.** mit G1, bis 3.000 Credits.
+
+## Raumschiff (Held Kai)
+
+- 25.12. gebaut: `ShipEp.tsx`, `ShipWorld.tsx` (Raumschiff mit Stadt, altes Schiff mit Bissen, lebender Planet mit Auge und Maul, Fensterdeck, Brücke, Menschenmenge `buildCrowd` bis 260 Leute), 3234 Frames/107,8 s, 61 Einstellungen. Stimme beim ersten Versuch richtig (rund 1.930 Zeichen).
+- Render immer in kleinen Stücken und fortsetzbar: `ship/seg.sh` (81 Frames je Stück, fertige bleiben liegen). Beim ersten Lauf pausierte die Umgebung und rund 750 fertige Frames in 4 großen Stücken waren weg. Lange Läufe als Hintergrundaufgabe starten und zusätzlich mit Zeitplan nachsehen.
+- Vorschau der ganzen Folge als kleines Video (`ship/prev.sh`, jedes 6. Bild, Viertelgröße, rund 6 Min.) statt vieler Einzelbilder: Einzelbilder laden jedes Mal die ganze Welt neu und sind viel langsamer.
+- Gehaltene Schilder: Bauchhöhe (Schulter −0,62 statt −1,02), sonst sind Mund oder Augen verdeckt.
+- Kamera in Räumen: Rückwand Fensterdeck z 11, Brücke z 7,6. Weiter hinten filmt sie die Wand.
+- Menge lächelt normal, Angstmund nur mit `fear: true`. Beschädigtes braucht eine helle Bruchkante, sonst sieht man Bisse im Dunkeln nicht.
+- Putzarm/Wisch-Bewegungen neben dem Kopf führen, nicht davor.
