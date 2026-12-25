@@ -1,5 +1,5 @@
 import { RA, RACover, RA_T } from "./RA";
-import { FT, FTCover, FT_T } from "./FT";
+import { FT, FTCover, FT_T, FX, FX_T } from "./FT";
 import { FK, FKCover, FK_T } from "./FK";
 import { WG, WGCover, WG_T } from "./WG";
 import { BY, BYCover, BY_T } from "./BY";
@@ -68,6 +68,7 @@ export const Root: React.FC = () => (<>
   <Composition id="WG" component={WG} durationInFrames={WG_T} fps={30} width={1080} height={1920} />
   <Composition id="WGCover" component={WGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="FT" component={FT} durationInFrames={FT_T} fps={30} width={1080} height={1920} />
+  <Composition id="FX" component={FX} durationInFrames={FX_T} fps={30} width={1080} height={1920} />
   <Composition id="FTCover" component={FTCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="RA" component={RA} durationInFrames={RA_T} fps={30} width={1080} height={1920} />
   <Composition id="RACover" component={RACover} durationInFrames={1} fps={30} width={1080} height={1920} />

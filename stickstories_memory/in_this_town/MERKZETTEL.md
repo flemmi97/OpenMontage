@@ -349,3 +349,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Einfarbige Flächen im Hintergrund** (Handtuch als rotes Viereck) sehen wie Darstellungsfehler aus -> Stange, Streifen, Falten dazu. Ort muss ohne Ton erkennbar sein: in der Dusche hängt jetzt ein Duschkopf mit Tropfen vorn im Bild.
   - **Cover: Schrift nur zwischen Bild-y 240 und 1680**, sonst schneidet die Rasteransicht (3:4) sie ab.
   - **Geliefert 25.12.** Video 14 MB, 41,3 s, Cover „3 FEET AWAY!“ (Bild 508). Bodenprüfung ohne Fund, Transkript passt, -16,2 LUFS. Ton nur gemessen, nicht gehört. Urteil des Nutzers offen.
+- 25.12. Nutzer: „Hol mal für eine kurze Folge alles raus was elevenlabs zu bieten hat“ -> **Fassung X der Monster-Folge** (Komposition `FX` in FT.tsx, FXWords.ts, `feet/el/`), 43,2 s, Urteil offen (Vergleich mit der alten Fassung).
+  - **Stimmen (Bibliothek, eleven_v3, ohne Aufpreis, IDs in `el/voices.py`):** Oma = Grandma Rachel, Mr. Peters = Charlie, Handy = Eva, Monster = Nib. Max/Erzähler bleibt G1. Untertitel je Sprecher eigene Farbe (Oma rosa, Peters orange, Monster helllila, Handy rot/weiß).
+  - **Geräusche (`el/sfx_gen.py`):** etwa 11 Credits je Sekunde, eine Stimmzeile 4–20 Credits. Immer 2 Fassungen. Tiefe Töne (Stampfer, Spannung) sind am Handy unhörbar -> anzerren und mit eigenen Tönen mischen; `el/vergl.py` misst ab 200 Hz.
+  - Gemini als Hörprüfung taugt nur für Sprache, bei kurzen Geräuschen erfindet es Inhalte. Klangbild (showspectrumpic) ansehen.
+  - Warnton nie auf den Wortanfang legen („Three“ wurde als „Brave“ verstanden) -> Ton 0,3 s vorher.
+  - **Zeit einfügen ohne Vollrender:** `xm()` rechnet neue in alte Bilder um, einzelne Einstellungen laufen länger; nur geänderte Bereiche rendern, Rest aus raw.mp4 (`el/join_x.py`).
