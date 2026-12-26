@@ -1,0 +1,16 @@
+##### gemini-3.1-pro-preview tokens 2468
+**A) Score:** 8/10. Brilliant loop and emotional core, but it slightly violates the "don't describe what we see" rule. 
+
+**B) Line Changes:**
+1. **Old 1:** In this world, the night eats everything. So our houses run. -> **New 1:** In this world, the night eats everything. *(We already see them running).*
+2. **Old 2:** We eat running. We sleep running. Even our school runs. -> **New 2:** Drop your fork at dinner, and it’s gone forever. *(Introduces plot slowly, shows how they live).*
+3. **Old 11:** The night never ate anyone. We just never stopped to look. -> **New 11:** The dark wasn't a monster. It was just a place to park.
+4. **Old 13:** But they only saw the night coming. -> **New 13:** But to them, my lantern is just the monster's eye. 
+
+**C) Daily-life gag:** A tiny mailbox on legs sprints frantically behind the house. When the house's leg breaks and it stops, the exhausted mailbox finally catches up, collapses, and spits out a letter. *(Objects react to characters).*
+
+**D) Night = death/heaven risk?** Yes, it heavily implies the afterlife. **Fix:** Show Grandpa roasting marshmallows over a campfire. Ghosts don't eat marshmallows. 
+
+**E) Ending clear?** Mostly, but the visual must explicitly match Frame 0. Show the running crowd looking backward, terrified specifically of *his* swinging lantern, to land the tragic irony.
+
+**F) Title:** The Town That Ran From the Dark
