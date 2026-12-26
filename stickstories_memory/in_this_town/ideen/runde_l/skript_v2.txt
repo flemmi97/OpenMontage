@@ -1,4 +1,4 @@
-HAUSSCHILD – Skript v2 nach zwei Gemini-Runden. WARTET AUF FREIGABE. Ziel ca. 38 s, eine Erzaehlstimme.
+HAUSSCHILD – Skript v2 nach zwei Gemini-Runden. FREIGEGEBEN am 26.12. ("Go"), max. 1.000 Credits. Ziel ca. 38 s, eine Erzaehlstimme.
 [0-4]   In this town, every house shows how many people are inside.
 [4-8]   Grandma just went shopping. So ours should say ONE. ...It says TWO.
 [8-14]  Closet? Nothing. Under my bed? Nothing. STILL two. (hinter Max huscht jedes Mal etwas)
