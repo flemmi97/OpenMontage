@@ -408,3 +408,14 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Canvas: nach `clip()` und neuem `beginPath()` malt `stroke()` den falschen Pfad -> Path2D verwenden.
 - Geminis zum fertigen Video: Flash 6,5/10, Pro 5/10, beide verstanden die Geschichte ohne Erklaerung. Richtig: Suche zog sich, Oma glitt, Laecheln brauchte staerkeren Ton. Falsch: „Omas Mund bewegt sich nicht“, „Untertitel should fehlt“, „harte Schleife“ (gemessener Unterschied letztes/erstes Bild 1,1 von 255). Die Korrekturfassung haben sie nicht nochmal gesehen (Guthaben).
 - 422 von 1.000 freigegebenen ElevenLabs-Credits. Nur einzelne Bildbereiche nachgerendert (`join.py`, Liste F).
+
+## 26.12. Folge „Every door tells you when someone will KNOCK“ (Es klopft, 37,1 s, 1112 Bilder, knock/, KN.tsx + KNWorld.tsx + KNWords.ts)
+- **Haende muessen das Moebel auch BERUEHREN:** Beim Sofa schwebten sie ueber der Lehne, Max schob Luft. Bodenpruefung und Uebersichtsblaetter melden das nicht. Pflicht: jede Schieb-/Halte-Szene in 1:1-Ausschnitten ansehen.
+- **Enthuellung exakt aufs Wort:** Im Schluesselloch war Max schon bei „And“ ganz zu sehen statt bei „ME“. Schwenk so legen, dass er auf dem Pointen-Wort endet.
+- **Toene im Mix messen, nicht nur in der Toenespur:** Klopfen war 5 dB leiser als die Stimme, beide Geminis hoerten Sog bzw. Moebelruecken nicht. mix_hs.sh jetzt sfx 0.55, ratio 3 (vorher 0.32, ratio 4).
+- Schranktuer von vorn: wenn die Figur vor dem Griff steht, sieht man das Oeffnen nicht. Erst seitlich stehen, Tuer ganz auf, dann davortreten.
+- Ins Portal saugen: Arme und Kopf ausblenden, sobald sie hinter der Portalflaeche sind, sonst stecken sie im Schrank.
+- KNOCK!-Schriften nie gleichzeitig: 10–11 Bilder Lebensdauer, zweite an anderer Stelle.
+- Cover: nicht den Blinzel-/Seufzer-Moment nehmen, sondern aufgerissene Augen.
+- Geminis (Fassung vor der Korrektur): beide 8/10, beide verstanden die Geschichte. Beide: drei Moebelstuecke hintereinander (0:09–0:14) koennten zu lang sein -> an der Bindungskurve pruefen. Falsch: „Haende im Sofa/Kissen“, „kein Moebelton vorhanden“ (war da, zu leise), „Schleife ruckt“ (Unterschied 0,6 von 255; Pro nannte sie fehlerlos).
+- 354 von 1.000 freigegebenen ElevenLabs-Credits.

@@ -75,7 +75,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => { const { scene, camera, gl } 
   if (k === "SIGN") put("max", { p: { x: 0.1, z: 3.1, ry: PI - 0.5, nod: -0.3, aL: [-0.1, -0.15, -0.3], aR: [-2.2, 0.25, -1.9] } as P2, e: "happy" }, "-");
   if (k === "MINE") put("max", seq(f, [[222, 1, (f) => ({ x: 0.55, z: 3.1, ry: 0.35, turn: 0.3, nod: -0.18, aR: [-0.3, 0.2, -1.2], aL: [-1.6, 0.3, -1.4], tilt: 0.05 * s(f * 0.2) }), "oops"], [247, 4, (f) => ({ x: 0.55, z: 3.3, ry: 0.0, aR: [-1.35, 0.5, -2.05], aL: [-1.35, -0.5, -2.05], twist: 0.03 * s(f * 1.9), sq: 1 + 0.08 * exp(-max(0, f - 250) / 4) }), "shock"]]), "");
   if (k === "CHAIR") put("max", seq(f, [[276, 1, () => push(chx + 1.3, 0.95, -1, chv, 0), "mad"], [308, 5, (f) => ({ x: FX + 1.55, z: 1.4, ry: 0.2, aL: [-1.1, -0.45, -1.7], aR: [-1.1, 0.45, -1.7], twist: 0.03 * s(f * 1.6) }), "shock"]]), "");
-  if (k === "COUCH") put("max", seq(f, [[322, 1, () => push(cox - 2.35, 2.15, 1, cov, 0), "mad"], [364, 5, (f) => ({ x: FX - 2.5, z: 2.5, ry: 0.35, aL: [-1.1, -0.45, -1.7], aR: [-1.1, 0.45, -1.7], twist: 0.03 * s(f * 1.6) }), "shock"]]), "");
+  if (k === "COUCH") put("max", seq(f, [[322, 1, () => ({ ...push(cox - 2.42, 2.15, 1, cov, -0.5), lean: 0.42 }), "mad"], [364, 5, (f) => ({ x: FX - 2.5, z: 2.5, ry: 0.35, aL: [-1.1, -0.45, -1.7], aR: [-1.1, 0.45, -1.7], twist: 0.03 * s(f * 1.6) }), "shock"]]), "");
   if (k === "FRIDGE") put("max", seq(f, [[376, 1, () => push(frx + 1.68, 3.4, -1, frv, 0), "mad"], [436, 5, (f) => ({ x: FX + 1.95, z: 3.9, ry: 0.1, aL: [-0.4, -0.3, -0.7], aR: [-0.4, 0.3, -0.7], lean: 0.2 + 0.05 * s(f * 0.8), nod: 0.05 }), "gasp"]]), "");
   if (k === "HOLD") put("max", seq(f, [[450, 1, (f) => ({ x: FX, z: 4.42, ry: 0, lean: -0.05, aL: [0.12, -1.25, -0.15], aR: [0.12, 1.25, -0.15], turn: 0.35 * s((f - 450) * 0.25), twist: 0.014 * s(f * 2.1) }), "shock"], [488, 6, (f) => ({ x: FX, z: 4.42, ry: 0, lean: -0.05, nod: -0.22, aL: [0.12, -1.25, -0.15], aR: [0.12, 1.25, -0.15], twist: 0.014 * s(f * 2.1) }), "oops"]]), "");
   const MXO = 1.35, haP = (f: number): Partial<P2> => ({ x: MXO, z: 5.0, ry: -0.05, nod: -0.16 - 0.05 * s(f * 0.9), lean: -0.1, aL: [0.25, -0.75, -1.75], aR: [0.25, 0.75, -1.75], sq: 1 + 0.03 * s(f * 0.9) }), frz = (f: number): Partial<P2> => ({ x: MXO, z: 5.0, ry: -0.05, turn: -0.25, aL: [0.2, -0.7, -1.75], aR: [0.2, 0.7, -1.75], twist: 0.006 * s(f * 2) });
@@ -106,7 +106,7 @@ const Scene: React.FC<{ f: number }> = ({ f }) => { const { scene, camera, gl } 
   if (k === "PEEK") cam = lc(C([1.6, 2.4, 9.6], [-2.4, 2.1, 2.2], 45), C([1.2, 2.3, 9.0], [-2.6, 2.15, 2.0], 45), E3);
   if (k === "DARK") cam = lc(C([DX - 0.9, 2.1, 8.2], [DX - 0.35, 2.0, 0], 42), C([DX - 0.7, 2.1, 6.6], [DX - 0.25, 2.1, 0], 42), E3);
   if (k === "EYE") cam = lc(C([DX - 0.5, 2.0, 6.6], [DX + 0.1, 1.9, 0.2], 42), C([DX + 0.2, 1.85, 4.0], [DX + 0.4, 1.8, 0.2], 42), ez(sm(914, 950, f)));
-  if (k === "POV") { const p = V3(-3.1, 1.95, 5.5), v = ez(sm(980, 998, f)); cam = { p, l: V3(lerp(1.35, 1.35, v), lerp(1.75, 2.0, v), lerp(3.55, 5.0, v)), fov: lerp(56, 50, v) }; hand = 1.0; }
+  if (k === "POV") { const p = V3(-3.1, 1.95, 5.5), v = ez(sm(997, 1010, f)); cam = { p, l: V3(lerp(1.35, 1.35, v), lerp(1.75, 2.0, v), lerp(3.55, 5.0, v)), fov: lerp(56, 50, v) }; hand = 1.0; }
   if (k === "RAP") cam = lc(C([DX - 0.4, 2.0, 6.4], [DX + 0.05, 2.0, 0], 42), C([DX - 0.3, 2.0, 5.8], [DX + 0.1, 2.0, 0], 42), E3);
   if (k === "LOOP") { const v = ez(sm(1090, T, f)); cam = lc(W0, G0, v); cam.p.y += 0.9 * s(PI * v); }
   console.log(`GROUND ${f} ${k} ${JSON.stringify(lo)} FLOAT ${JSON.stringify(fl)}`);
@@ -131,4 +131,4 @@ export const KNEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cov
     {ok ? <Hole f={f} /> : null}{ok && !cover ? <><Badge f={f} /><Boom f={f} /><Word f={f} /></> : null}
     {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 1235, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 176, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #E3243F" }}>WHO&apos;S<br />KNOCKING?</div> : null}</AbsoluteFill>); };
 export const KN: React.FC = () => <KNEp />;
-export const KNCover: React.FC<{ fr?: number }> = ({ fr }) => <KNEp still={fr ?? 440} cover />;
+export const KNCover: React.FC<{ fr?: number }> = ({ fr }) => <KNEp still={fr ?? 474} cover />;

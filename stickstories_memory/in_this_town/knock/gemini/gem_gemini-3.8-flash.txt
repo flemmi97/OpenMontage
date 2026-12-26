@@ -1,0 +1,28 @@
+**1. Story Retelling**  
+In a world where digital timers above doors count down to the next visitor, a boy’s timer drops to ten seconds. He frantically barricades his front door, but when the timer hits zero, a knock comes from inside his bedroom closet instead. He opens it, gets sucked into a dark void, and looks through the keyhole to see his past self laughing by the fridge. Realizing the loop, he knocks on the closet door from the inside.  
+*Unclear:* Why barricading a door stops a knock, and why the closet door also had a timer that wasn't noticed earlier.
+
+**2. First 3 Seconds**  
+Yes. "Every door tells you when someone will knock" is a high-concept, irresistible premise with instant visual clarity.
+
+**3. Swipe-away Risks**  
+- **00:11–00:14:** The furniture-barricade sequence drags—pushing three separate items (chair, couch, fridge) kills momentum.  
+- **00:25–00:28:** Inside the closet, the pacing dips before the keyhole reveal.
+
+**4. Mistakes**  
+- **00:07.3–00:08.3 (sure):** Narration says "10 seconds," but timer displays 0:11 for over a second before ticking down.  
+- **00:10.6–00:12.0 (sure):** Red clipping issue—hands sink completely inside the turquoise couch mesh.  
+- **00:24.0–00:25.0 (sure):** Getting sucked into the portal looks stiff; the rig rotates rigidly with zero vacuum physics.  
+- **00:36.0–00:37.0 (sure):** Music and room tone snap off harshly at the cut instead of creating a seamless audio loop.
+
+**5. Voices & Sound**  
+Voiceover is crisp, intelligible, and well-acted for the 10–16 demographic. Knocking SFX is punchy. *Missing:* A sci-fi suction/whoosh sound at 00:24 when pulled into the vortex.
+
+**6. Ending & Loop**  
+The bootstrap time-loop concept works great conceptually. However, the visual cut at 00:36.6 to 00:00.0 is slightly jarring because the camera angle snaps from a wide back-shot to an extreme close-up of the door frame.
+
+**7. Score & Priority Change**  
+**8/10.**  
+*The ONE change:* Cut the barricading sequence (00:09–00:14) down to just the couch or fridge. Spending 5 seconds pushing furniture ruins the pacing right before the climax.
+
+VERBRAUCH {"promptTokenCount": 8478, "candidatesTokenCount": 612, "totalTokenCount": 9939, "promptTokensDetails": [{"modality": "VIDEO", "tokenCount": 8252}, {"modality": "TEXT", "tokenCount": 226}], "thoughtsTokenCount": 849, "serviceTier": "standard"} STOP

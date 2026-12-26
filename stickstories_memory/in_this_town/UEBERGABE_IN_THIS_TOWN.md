@@ -265,3 +265,6 @@ Nur Max (G1) spricht, andere Figuren werden zitiert. Begruendung und Beleg: MERK
 
 ## Stand 26.12. abends: Hausschild-Folge fertig
 Quellen: house/ (Stimme, Toene, Render- und Pruefskripte) und phone_src/HS*.tsx. Lehren im MERKZETTEL. Wichtigste neue Pflicht: Wortanfaenge nach Pausen an der Lautstaerkekurve pruefen (`audio/fix.json`).
+
+## Stand 26.12. spaeter Nachmittag: „Es klopft“ fertig
+Datei `ausgabe/knock/every_door_tells_when_someone_knocks_musik.mp4` (37,1 s, 12,7 MB), Cover „WHO'S KNOCKING?“, Texte. Quellen: knock/ und phone_src/KN*.tsx/ts. Vorlage fuer die naechste Folge: knock/ (neuer Mix mit lauteren Toenen).

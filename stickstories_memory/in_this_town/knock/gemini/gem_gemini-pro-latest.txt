@@ -1,0 +1,20 @@
+1. In a town where doors display timers counting down to the next knock, a boy panics when his timer hits 10 seconds. He barricades his front door, but the knock comes from his closet. He gets pulled into a portal inside, looks through the keyhole, and realizes *he* is the one knocking from the inside, creating a time loop. The story is perfectly clear. 
+
+2. Yes, I'd keep watching. The first 3 seconds establish a unique, high-stakes rule ("every door tells you when someone will knock"). It sets up an immediate mystery.
+
+3. Viewers might swipe away around 0:11-0:14. Watching him push three separate pieces of furniture (chair, couch, fridge) gets repetitive and stalls the fast pacing you built. 
+
+4. Mistakes:
+- 0:08-0:13 (sure): Character's walk cycle doesn't match his movement speed; he's sliding across the floor.
+- 0:11 (sure): Hands clip directly through the pink pillow on the couch. 
+- 0:23 (sure): The swirling purple portal effect is a flat, low-res 2D texture that looks cheap.
+- 0:31 (unsure): The keyhole mask overlay feels slightly misaligned or jagged.
+
+5. The voiceover is energetic and intelligible. However, the sound design is empty. There are no scraping or thudding sound effects when he pushes the heavy furniture, making it feel weightless. The portal needs a magical "whoosh" or suction sound. 
+
+6. The ending works brilliantly. The time-paradox twist pays off, and the loop is flawless—his final knock inside the closet triggers his exact reaction on the outside, seamlessly restarting the narrative.
+
+7. Score: 8/10. 
+ONE change: Overhaul the foley/sound effects. Add heavy dragging noises for the barricade and a massive, bass-heavy thud for the actual knocks to make the threat feel real.
+
+VERBRAUCH {"promptTokenCount": 8478, "candidatesTokenCount": 437, "totalTokenCount": 10540, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 226}, {"modality": "VIDEO", "tokenCount": 8252}], "thoughtsTokenCount": 1625, "serviceTier": "standard"} STOP
