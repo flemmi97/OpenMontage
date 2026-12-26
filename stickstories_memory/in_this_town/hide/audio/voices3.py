@@ -2,6 +2,7 @@
 import json,sys,urllib.request,urllib.error,concurrent.futures as cf
 V='8JuLid2mXzvEilCdaW22'
 L={'n2a':"[mischievous storytelling] I broke Grandma's vase. So I hid ONE tiny piece under my bed.",
+'n2c':"[whiny, defensive] It was just ONE tiny piece of Grandma's vase!",
 'n2b':"[strained, deadpan] Yeah... not so tiny anymore.",
 'n3a':"[determined, straining] So I hid it in the CLOSET!",
 'n3b':"[deadpan] That was worse.",

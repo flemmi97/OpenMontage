@@ -18,7 +18,7 @@ const { exp, sin, cos, PI, max, min, abs } = Math;
 // "When you hide something, it GROWS" - 31 s, loops: the last shot is the first one with f - ST.
 export { HI_T };
 // video frame F -> scene frame f (one narrator voice). Same table: hide/zeit.py
-const ST = 930, XM = [[0, 0, 100, 100], [100, 100, 216, 184], [216, 184, 242, 208], [242, 208, 297, 240], [297, 246, 326, 300], [326, 300, 354, 322], [354, 322, 430, 390], [430, 390, 545, 505], [545, 505, 568, 538], [568, 538, 650, 620], [650, 620, 694, 646], [694, 646, 720, 672], [720, 672, 808, 748], [808, 748, 826, 760], [826, 760, 906, 770], [906, 770, 981, 842], [981, 842, 1012, 858], [1012, 858, 1035, 880], [1035, 880, 1052, 896], [1052, 896, 1086, 930]]; let FR = 0; const HA = [826, 906], KN = [845, 856, 889], kn = (d: number) => KN.reduce((a, k) => a + (FR >= k ? exp(-(FR - k) / d) : 0), 0);
+const ST = 930, XM = [[0, 0, 100, 100], [100, 100, 180, 184], [180, 184, 198, 202], [198, 202, 226, 208], [226, 208, 261, 240], [261, 246, 290, 300], [290, 300, 318, 322], [318, 322, 394, 390], [394, 390, 509, 505], [509, 505, 532, 538], [532, 538, 614, 620], [614, 620, 658, 646], [658, 646, 684, 672], [684, 672, 772, 748], [772, 748, 790, 760], [790, 760, 870, 770], [870, 770, 945, 842], [945, 842, 976, 858], [976, 858, 999, 880], [999, 880, 1016, 896], [1016, 914, 1032, 930]]; let FR = 0; const HA = [790, 870], KN = [809, 820, 853], kn = (d: number) => KN.reduce((a, k) => a + (FR >= k ? exp(-(FR - k) / d) : 0), 0);
 const xm = (F: number) => { const [F0, f0, F1, f1] = XM.find((s) => F < s[2]) ?? XM[XM.length - 1]; return f0 + ((F - F0) * (f1 - f0)) / (F1 - F0); };
 type Cam = { p: THREE.Vector3; l: THREE.Vector3; fov: number };
 export const SH: [string, number][] = [["VASE", 0], ["BED", 46], ["PIN", 100], ["STUFF", 208], ["LEAN", 268], ["STEPS", 322], ["CHEST", 406], ["HOUSE", 450], ["GLOOK", 538], ["NOTH", 620], ["RULE", 672], ["BASE", 770], ["BLOCK", 842], ["LOOP", 896]];
@@ -140,4 +140,4 @@ export const HIEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cov
     {ok && !cover ? <><Rule f={f} /><Badge f={f} /><Word f={F} /></> : null}
     {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 1235, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 180, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #E3243F" }}>DON'T HIDE<br />ANYTHING!</div> : null}</AbsoluteFill>); };
 export const HI: React.FC = () => <HIEp />;
-export const HICover: React.FC<{ fr?: number }> = ({ fr }) => <HIEp still={fr ?? 541} cover />;
+export const HICover: React.FC<{ fr?: number }> = ({ fr }) => <HIEp still={fr ?? 505} cover />;

@@ -261,4 +261,4 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 
 
 ## Stand 26.12.: EINE Erzaehlstimme ist feste Regel
-Nur Max (G1) spricht, andere Figuren werden zitiert. Begruendung und Beleg: MERKZETTEL „GRUNDREGEL (26.12.)“. Versteckt-Folge entsprechend neu vertont (36,2 s). Nach `pose2` immer `fitArms(r)` (HI.tsx).
+Nur Max (G1) spricht, andere Figuren werden zitiert. Begruendung und Beleg: MERKZETTEL „GRUNDREGEL (26.12.)“. Versteckt-Folge entsprechend neu vertont (34,4 s). Nach `pose2` immer `fitArms(r)` (HI.tsx).

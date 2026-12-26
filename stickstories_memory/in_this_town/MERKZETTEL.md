@@ -394,3 +394,8 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Gilt ab sofort fuer ALLE neuen Folgen: nur Max (G1). Andere Figuren werden von ihm zitiert und leicht nachgeaefft; ihre Muender bewegen sich nur bei ihren Zitaten, bei „she said“ ist der Mund zu (Untertitel-Kennung „n“ = Erzaehler). Skript v3 der Versteckt-Folge: ideen/runde_stimme/skript_v3.txt.
 - **Arm-Luecke (selbst gefunden, war in der ersten Lieferung drin):** seitlich gehobene Arme standen mit Abstand neben dem Koerper. `fitArms(r)` aus HI.tsx nach jedem `pose2` aufrufen (Schulter rutscht mit).
 - Transkripte neu erstellen: Referenzvideos liegen nur im Scratchpad (ref/, insp/, ref5/).
+- **Neue Stimme auf alte Bilder (Gemini Pro 3/10, zu Recht):** Text darf nie nacherzaehlen, was man schon gesehen hat. Der Satz muss zum Bild gehoeren, das gerade laeuft. Geloest mit „ONE tiny piece of Grandma's vase! ... Not so tiny anymore.“ (Kontrast Text/Bild). Kuenftig zuerst Erzaehltext, dann Bilder bauen; Standbilder > 2 s pruefen.
+- Uebergang zur Schleife hoechstens 0,5 s (vorher 1,1 s Stillstand; beide Geminis einig).
+- Gemini-Runde zum fertigen Video: Flash 6,5/10, Pro 3/10 (vor der Korrektur). Falsch waren „Oma bewegt den Mund nicht“ (dort spricht der Erzaehler) und „komplette Stille am Ende“ (gemessen -25,7 dB, also nur leiser).
+- Credits: neue Sprachspur 682 statt freigegebener 500. Kuenftig VOR dem zweiten Take zusammenrechnen.
+- Schlussfassung 34,4 s, 1032 Bilder: hide/join2.py (alter Render + neu gerenderte Bilder 100–317).

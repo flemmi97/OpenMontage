@@ -1,10 +1,10 @@
 # Zeilen setzen -> vo.wav, HIWords.ts  (30 fps)
 import json,subprocess,re,os,numpy as np,soundfile as sf
 from scipy import signal as ss
-H=os.path.dirname(os.path.abspath(__file__)); SR=48000; fr=1600; T=1086
+H=os.path.dirname(os.path.abspath(__file__)); SR=48000; fr=1600; T=1032
 # Datei, Startbild, Sprecher, Woerter
-P=[('01_b',2,'','In this town, when you hide something... it GROWS!'),('n2a_b',102,'','I broke Grandma\'s vase. So I hid ONE tiny piece under my bed.'),('n2b_c',217,'','Not so tiny anymore.'),('n3a_a',264,'','So I hid it in the CLOSET!'),('n3b_b',330,'n','That was worse.'),('n4a_a',362,'','Then I heard Grandma coming.'),('n4b_a',407,'','So I hid... MYSELF!'),('n5_a',514,'','Yeah... BIG mistake.'),
-('n6a_a',570,'nnngggg','Grandma looked up: WHAT are you hiding?'),('n6b_a',653,'','I lied: ...Nothing?'),('n7a_a',722,'gggggggnn','We don\'t hide things in THIS house! she said.'),('n7b_a',822,'n','Then something KNOCKED... in the BASEMENT.'),('n8a_b',908,'','I asked: Grandma... what\'s down there?'),('n8b_a',983,'nng','She smiled: NOTHING!')]
+P=[('01_b',2,'','In this town, when you hide something... it GROWS!'),('n2c_x',102,'','ONE tiny piece of Grandma\'s vase!'),('n2b_c',181,'','Not so tiny anymore.'),('n3a_a',228,'','So I hid it in the CLOSET!'),('n3b_b',294,'n','That was worse.'),('n4a_a',326,'','Then I heard Grandma coming.'),('n4b_a',371,'','So I hid... MYSELF!'),('n5_a',478,'','Yeah... BIG mistake.'),
+('n6a_a',534,'nnngggg','Grandma looked up: WHAT are you hiding?'),('n6b_a',617,'','I lied: ...Nothing?'),('n7a_a',686,'gggggggnn','We don\'t hide things in THIS house! she said.'),('n7b_a',786,'n','Then something KNOCKED... in the BASEMENT.'),('n8a_b',872,'','I asked: Grandma... what\'s down there?'),('n8b_a',947,'nng','She smiled: NOTHING!')]
 from faster_whisper import WhisperModel
 M=WhisperModel('small.en',compute_type='int8',cpu_threads=4); FIX=json.load(open(H+'/fix.json')) if os.path.exists(H+'/fix.json') else {}
 def load(n): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/../raw/{n}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)

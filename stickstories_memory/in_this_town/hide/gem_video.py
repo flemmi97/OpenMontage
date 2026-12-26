@@ -2,7 +2,7 @@
 import base64,json,subprocess,sys,threading,urllib.request
 V,O=sys.argv[1:3]; K=O+'/gem_klein.mp4'
 subprocess.run(['ffmpeg','-v','error','-y','-i',V,'-vf','scale=480:-2','-c:v','libx264','-crf','26','-c:a','aac','-b:a','96k',K],check=True)
-Q="""You are a brutally honest short-form video editor. This is a finished vertical short (31 s, meant to loop) for TikTok / YouTube Shorts, blocky 3D animation, audience roughly 10-16. You get no explanation of the story on purpose. Watch it WITH sound.
+Q="""You are a brutally honest short-form video editor. This is a finished vertical short (36 s, meant to loop) for TikTok / YouTube Shorts, blocky 3D animation, audience roughly 10-16. You get no explanation of the story on purpose. Watch it WITH sound.
 1. Retell the story in 3-4 sentences exactly as you understood it. What was unclear?
 2. The first 3 seconds: would you keep watching? Why / why not?
 3. At which timestamps would viewers swipe away?

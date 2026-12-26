@@ -2,7 +2,7 @@
 import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from sfxlib import *
-T=1086; m=Mix(T)
+T=1032; m=Mix(T)
 sys.path.insert(0,H+"/.."); from zeit import nf
 _add=m.add
 def add(x,f,*a,**k): _add(x,nf(f),*a,**k)
@@ -105,9 +105,9 @@ grow(646,1.2,0.5); boom(647,0.7); S('roof_a',647,0.45,VON['roof'],1.2,fo=0.4)
 # Keller
 S('whoosh_a',672,0.2,lo=150)
 for f in (748,757): knock(f,95,1.3); boom(f,0.45); rattle(f,3,0.03)
-for F_ in (845,856,889): f=760+(F_-826)/8; knock(f,95,1.3); boom(f,0.45); rattle(f,3,0.03)
+for F_ in (809,820,853): f=760+(F_-790)/8; knock(f,95,1.3); boom(f,0.45); rattle(f,3,0.03)
 S('tension_a',760,0.28,0.4,2.7,5.0,0.3,0.2,lo=70); S('whoosh_a',842,0.2,lo=150)
 grow(858,1.4,0.5); boom(858,0.6); S('growl_a',858,1.0,0,1.3,drive=2.6,fo=0.2); growl(858,1.2,0.3,70); S('growl_a',880,0.9,0.4,0.9,drive=2.6,fo=0.3); S('sting_a',880,0.4,fo=0.4); S('burst_a',880,0.6,VON['burst'],0.9,fo=0.5); boom(880,1.0)
-[thud(m,f,0.25*0.8**i) for i,f in enumerate((899,904,909,914))]; [bell(f,1500,0.03+0.004*i,0.3,-0.3) for i,f in enumerate((902,908,914,919,923,926))]
+[thud(m,f,0.25*0.8**i) for i,f in enumerate((915,920))]; [bell(f,1500,0.03+0.004*i,0.3,-0.3) for i,f in enumerate((916,919,923,926))]
 m.out=np.tanh(m.out*1.5)
 m.save('/tmp/claude-0/s/756142612128/scratchpad/hi/sfx.wav')
