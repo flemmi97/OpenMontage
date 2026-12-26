@@ -45,3 +45,12 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Damit ist die alte Deutung oben (Zeile "Akku-Folge: … Alltagsding + Gefahr", "organisch") NICHT belegt: der Anfang hat die Suchenden gerade nicht gehalten. Studio zeigt bei 0:00 ein schwarzes Bild (ungeprueft, ob Video oder Anzeige); alle neun neueren Folgen in ausgabe/ starten hell (gemessen).
 - Verlauf: erste Folgen nach der Akku-Folge 672–948 Aufrufe, spaeter meist 200–470. Ursache offen.
 - Folgerung: (1) Themen nach laufenden Suchanfragen waehlen, Suchwoerter in Text + gesprochenen Satz + Bildtext, eigene Geschichte (nichts kopieren). (2) Erste Sekunde muss das Gesuchte sofort zeigen. (3) Vergleich Schatten-Folge steht noch aus.
+
+### Suchvorschlaege TikTok (Screenshots 26.12., 03:54; koennen persoenlich gefaerbt sein, keine Mengenangabe)
+- "in this town …": video tutorial, papa frita, everyone, everyone goes partying, patrick, husshuss, the monster dances first, everyone dances
+- "in this town part 2 …": sword multiplier, cheat code, jungle, when you hide something, everyone is a geeknqt, the longer your hair, animal, dragon anger on her arm, zoo keeper
+- "in this world …": everybody, roblox, full story, when you turn 13, everyone plays gta 6, there is no villain p4, if you confess to your crush, the crown behind your back, when you die in your sleep part 2
+- "in this world my …": mythical creatures, dad can beat up my dad, crush, mom is the greatest, sister, heart, brother can see the past
+### Schatten-Folge (36 s, 26.12. 00:13), Stand nach 4 h
+- 224 Aufrufe, 31 Likes (13,8 %), 0 Kommentare/geteilt/gespeichert, 0 Follower. Schnitt 9,5 s (= 26 %), ganz gesehen 14,17 %. Kurve nach 4 h bei fast 0 -> Testrunde beendet, nicht weiter ausgespielt.
+- Vergleich Akku: 8,7 s, 2,06 %. Kuerze hebt die Quote ganz gesehen, aber die Sekunden sind fast gleich: rund 9 s, dann weg.
