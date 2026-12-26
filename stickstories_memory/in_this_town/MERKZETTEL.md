@@ -513,3 +513,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - LEHRE Eimer/Schuh-Requisite am Fuß: Bein etwa 0,27 seitlich spreizen und Eimer gegendrehen, sonst schneidet er das andere Bein.
 - LEHRE Licht: starkes Licht von oben macht angehobene Oberschenkel weiß (sah aus wie ein Klotz). Helligkeit senken.
 - LEHRE Wolken: eigene weiße Kugelgruppen mit großer Mitte; Staubmaterial sieht vor blauem Himmel wie Knochen aus.
+
+## Hinweis vom Chat funny-meitner, 26.12.2026 (dort im MERKZETTEL, „GRUNDREGEL (26.12.)“, nachgelesen; die Freigabe des Nutzers wurde dort notiert, nicht hier getippt)
+- Nur EINE Erzählstimme (G1), andere Figuren werden zitiert. Die Backrooms-Folge ist schon so gebaut.
+- Text darf nicht nacherzählen, was man schon gesehen hat. Erst Erzähltext, dann Bilder.
+- Übergang zur Schleife höchstens 0,5 s.
+- Lücke bei seitlich gehobenen Armen: `fitArms(r)` nach `pose2` (in `HI.tsx` auf dem Branch claude/funny-meitner-971rjq; hier macht `face` in BackEp.tsx etwas Ähnliches).
