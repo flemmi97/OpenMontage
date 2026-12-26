@@ -1,0 +1,23 @@
+##### gemini-3.1-pro-preview tokens 2940
+**1) Lines to fix:**
+*   **L1:** "In this town, we live in the backrooms. And something just fell through our ceiling." 
+    *Replacement:* *We live in the Backrooms. Something just crashed through the ceiling.*
+*   **L3:** "It has no yellow on it!" my dad whispers. 
+    *Replacement:* *My dad whispers, "It has no yellow!"*
+*   **L4-5 (Slow middle):** "It drags one foot down the hall. And it keeps asking for something called... 'Outside?' Nobody here knows what an outside is." 
+    *Replacement:* *It drags a foot, begging for the 'Outside.' We don't know what that is.*
+*   **L8:** "So I wake up the whole town. We stack every chair we own..." 
+    *Replacement:* *We stack every chair we have, reaching for the hole.*
+
+**2) Loop clarity:** 
+The causal time-loop is clever but risks confusing younger viewers. 
+*Smallest fix:* End L13 with *"Guys? It's just me! ...Wait."* Crucially, he must look down at his own dust-covered blue jacket in first-person POV right as the loop restarts, visually connecting "no yellow" to himself.
+
+**3) First 2 seconds:** 
+Exploding ceiling debris. A dusty, blue-jacketed figure crashes directly onto the camera lens. Instant snap to pitch black. (Must hook viewers before the 9-second drop-off).
+
+**4) YouTube Title:** 
+I Broke the BACKROOMS
+
+**5) Score & Verdict:** 
+8/10. **FIX** (Tighten the pacing, then produce).

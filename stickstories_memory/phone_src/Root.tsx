@@ -27,6 +27,7 @@ import { LU, LUCover, LU_T } from "./LUEp";
 import { WL, WLCover, WL_T } from "./WallEp";
 import { SA, SACover, SA_T } from "./SantaEp";
 import { CHR0, CHCover, CH_T } from "./ChairEp";
+import { BRR0, BRCover, BR_T } from "./BackEp";
 import { PLR0, PLCover, PL_T } from "./PlugEp";
 import { SP, SPCover, SP_T } from "./ShipEp";
 import { V4Test, V4_T } from "./V4Test";
@@ -68,6 +69,8 @@ export const Root: React.FC = () => (<>
   <Composition id="SirenCover" component={SirenCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="WL" component={WL} durationInFrames={WL_T} fps={30} width={1080} height={1920} />
   <Composition id="WLCover" component={WLCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="BR" component={BRR0} durationInFrames={BR_T} fps={30} width={1080} height={1920} />
+  <Composition id="BRCover" component={BRCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="PL" component={PLR0} durationInFrames={PL_T} fps={30} width={1080} height={1920} />
   <Composition id="PLCover" component={PLCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="CH" component={CHR0} durationInFrames={CH_T} fps={30} width={1080} height={1920} />

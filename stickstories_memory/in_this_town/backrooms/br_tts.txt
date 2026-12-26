@@ -1,0 +1,12 @@
+t0 [scared] In this town, we live in the BACKROOMS. [shouting] And something just FELL through our ceiling!
+t1 [whispers] The lights die. Everybody hides.
+t2 [whispers] "It has no YELLOW on it," Dad whispers.
+t3 [scared] It drags one foot down the hall. Clonk. Clonk. It's crying for something called... [sad] "Outside."
+t4 [curious] Nobody here knows what that is.
+t5 [whispers] It stops at MY door. [surprised] It's... a KID.
+t6 [excited] So our whole town stacks every chair we own! All the way up to the hole.
+t7 [happy] He gives me his jacket. I give him a push.
+t8 [amazed] Then I look out. There's NO ceiling. It just goes up, and up... FOREVER.
+t9 [mysterious] I look too long.
+t10 [whispers] The lights die. Everybody hides.
+t11 [curious] Guys? It's just me! [scared] Wait...
