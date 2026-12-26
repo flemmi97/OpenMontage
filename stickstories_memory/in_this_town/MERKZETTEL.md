@@ -501,3 +501,15 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 ## Backrooms-Folge, Ideenrunde 26.12.2026 (Nutzer: „in this town we live in the backrooms“)
 - Zu dritt diskutiert (`backrooms/b1_*`, `b2_*`). Zur Wahl: A DAS NEUE KIND (etwas fällt durch die Decke, das Monster ist ein normales Kind; Favorit Flash und eigener), B ZWEI MÜTTER (Mama ruft aus beiden Fluren; Favorit Pro, aber beide warnen: Nachahmer-Mama oft gesehen), C DER AUSGANG (Tür nach draußen, die Stadt hat Angst vor dem Himmel). Wartet auf Wahl des Nutzers.
 - Keine bekannten Backrooms-Filme, Spiele, Level-Namen oder Monster kopieren; nur eigene gelbe Räume.
+
+## Folge „Backrooms“ (Something FELL Into The Backrooms), Held Ezra + fremdes Kind Gus, 26.12.2026
+- Nutzer: „Mach bitte einfach weiter du hast jede Erlaubnis ich gehe schlafen“ → Idee A und Skript v2 selbst gewählt. 44,1 s, 1322 Bilder, `ausgabe/backrooms/` (nicht im Repo). Dateien: `backrooms/`, Quellen `phone_src/BackEp.tsx`, `BackWorld.tsx`, `BackWords.ts`. Texte: `backrooms/br_texte.txt`. Rund 1.000 Credits.
+- Schleife: Ezra trägt am Ende die blaue Jacke, ist voller Staub und steckt mit dem Fuß im Eimer = das „Ding“ vom Anfang. Hinweis: beim zweiten Mal hat der Schatten Ezras Stachelhaare.
+- Diskussion zu dritt: Fassung 1 = 6/6, Fassung 2 = 7 (Pro) und 6 (Flash), beide PUBLISH. Danach noch Hände beim Schulterzucken, Bein im Eimer, Staubwolke beim Jackenwechsel und Untertitel verbessert; danach nicht noch einmal gefragt.
+- Mein Plan „Kamera fliegt ins Weltall“ wurde von beiden abgelehnt, zu Recht: endloser Himmel mit Wolkenschichten passt besser zu „kein Dach“.
+- Falsch von Gemini: „Papas Mund bewegt sich nicht“, „Tür geht von selbst auf“. Von beiden übersehen, selbst gefunden: Gestalt fehlte im Lichtkegel, als das Licht ausging.
+- LEHRE Untertitel: `fixcap.py` übersieht Wörter, die mitten in einer Sprechpause starten (And, Outside, It, FOREVER lagen 12–15 Bilder zu früh). Neu: `backrooms/fixcap2.py`, danach zusätzlich Whisper-Zeiten vergleichen (über 6 Bilder Abweichung = an der Lautstärke prüfen), und zwar VOR dem ersten vollen Rendern.
+- LEHRE Folgebilder: Wer in einer Einstellung im Raum steht, muss auch in der nächsten dort stehen (Liste der Figuren pro Einstellung prüfen).
+- LEHRE Eimer/Schuh-Requisite am Fuß: Bein etwa 0,27 seitlich spreizen und Eimer gegendrehen, sonst schneidet er das andere Bein.
+- LEHRE Licht: starkes Licht von oben macht angehobene Oberschenkel weiß (sah aus wie ein Klotz). Helligkeit senken.
+- LEHRE Wolken: eigene weiße Kugelgruppen mit großer Mitte; Staubmaterial sieht vor blauem Himmel wie Knochen aus.

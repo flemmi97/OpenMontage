@@ -264,3 +264,5 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 ## Stand 26.12.2026
 - Letzte fertige Folge: „Der leere Stuhl“ (Owen und Miles), Vorlage für zwei Welten (bunt/grau), blasse Geister-Figuren, Umarmung und Hinknien: `phone_src/ChairEp.tsx`, `ChairWorld.tsx`, Render-Skripte in `chair/`.
 - Neueste fertige Folge: „Der Stöpsel im Meer“ (Noah und Toby), Vorlage für Wasser/Strudel, Kette, Wal, Riesenauge und eine Schleife mit Ursache: `phone_src/PlugEp.tsx`, `PlugWorld.tsx`. Fertige Videos immer zu dritt mit beiden Gemini-Modellen besprechen (`plug/vask.py`, Ablauf im MERKZETTEL).
+
+- 26.12.2026: Nach `fixcap.py` immer auch `backrooms/fixcap2.py` laufen lassen (Wörter in Sprechpausen) und mit Whisper vergleichen, vor dem vollen Rendern. Neueste Vorlage für Folgen: `phone_src/BackEp.tsx` + Ordner `backrooms/`.
