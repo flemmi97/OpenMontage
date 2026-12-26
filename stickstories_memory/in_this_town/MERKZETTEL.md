@@ -519,3 +519,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Text darf nicht nacherzählen, was man schon gesehen hat. Erst Erzähltext, dann Bilder.
 - Übergang zur Schleife höchstens 0,5 s.
 - Lücke bei seitlich gehobenen Armen: `fitArms(r)` nach `pose2` (in `HI.tsx` auf dem Branch claude/funny-meitner-971rjq; hier macht `face` in BackEp.tsx etwas Ähnliches).
+
+## Backrooms Fassung 3 (Nutzer 26.12.2026: „noch etwas krasser … von oben sehen wie sie leben und wie die Stadt aussieht und dann die Handlung langsam einführen“)
+- Nutzerwunsch generell: Welt zuerst groß von oben zeigen (Stadt + Alltag), dann die Handlung langsam einführen. Erstes Bild muss trotzdem sofort beeindrucken.
+- Skript `backrooms/skript_v3.txt`, mit beiden Geminis besprochen (`b4_*.txt`; Entwurf 4/10 und 5/10, danach umgeschrieben). Wartet auf Freigabe.
