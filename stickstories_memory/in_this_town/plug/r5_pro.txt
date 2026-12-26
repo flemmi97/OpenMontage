@@ -1,0 +1,41 @@
+##### gemini-3.1-pro-preview tokens 3204
+Hier ist mein Feedback als Story-Editor. Brutal ehrlich, kurz und auf den Punkt. 
+
+**1) Noten (1-10)**
+*   **Erste 2 Sekunden:** 9/10 (Starker Hook, macht sofort neugierig).
+*   **Verständlichkeit (erstes Hören):** 7/10 (Ortswechsel verwirrt, siehe Punkt 2).
+*   **Spannung:** 8/10 (Das Auge ist unheimlich gut).
+*   **Wendungen:** 10/10 (Auge -> Träne -> Himmel-Kette. Geniale Kette an Twists).
+*   **Humor:** 8/10 (Absurdität funktioniert super in 3D-Block-Optik).
+*   **Schluss:** 9/10 (Perfekter Cliffhanger für einen Loop).
+*   **Teilen:** 9/10 (Hohes Potenzial, weil das Ende zum Diskutieren anregt).
+
+**2) Echte Logikfehler & verwirrende Stellen**
+*   **Fehler 1 (Ort):** Noah sagt, ein Wal fliegt an seiner *Schule* vorbei. Im nächsten Satz schreit er Toby am *Loch* an und springt rein. Wo ist Noah? Er muss von Anfang an bei Toby am Strand stehen, sonst verliert der Zuschauer die Orientierung.
+*   **Fehler 2 (Träne & Stöpsel):** Alle drücken den Stöpsel rein ("CLUNK"). *Danach* weint das Auge eine Träne, die den Ozean füllt. Wie kommt die Träne durch den geschlossenen Stöpsel nach oben? Das Auge muss die Träne absondern, *bevor* oder *während* der Stöpsel das Loch versiegelt.
+
+**3) Streichen?**
+*   Streiche die Schule. Bleibt am Strand.
+*   Streiche: *"Everybody cheered. We had saved the world."* Das ist ein Klischee, bremst das Tempo und verschwendet wertvolle Sekunden vor dem letzten genialen Twist.
+
+**4) Höchstens 5 Satz-Änderungen (alt -> neu)**
+1.  *Alt:* Then a whale flew past my school.
+    *Neu:* **A whole whale flew right past my head.** *(Hält Noah am Strand bei Toby).*
+2.  *Alt:* That's when I got it. The ocean was never just water. It was the LID.
+    *Neu:* **The ocean wasn't just water. It was a LID.** *(Kürzer, besserer Flow).*
+3.  *Alt:* CLUNK. The eye squeezed shut. And one single tear came out. It filled the whole ocean.
+    *Neu:* **The eye squeezed shut, dropping one massive tear just before the plug slammed in.** *(Löst das Logikproblem mit dem Stöpsel).*
+4.  *Alt:* So THAT'S why it's salty. Everybody cheered. We had saved the world. Then Toby pulled on my sleeve.
+    *Neu:* **So THAT'S why it's salty. Then Toby pulled my sleeve.** *(Direkter Schnitt zum nächsten Problem, hält die Spannung oben).*
+
+**5) Erstes Bild (Sekunde 0)**
+Was man genau sieht, damit niemand wegwischt:
+Ein extremes Close-Up (Froschperspektive). Tobys kleine, blockige Hände umklammern einen gigantischen, rostigen Eisenring im Sand. Im Hintergrund sieht man keine normale See, sondern eine massive Wand aus Wasser, die sich wie ein Trichter nach unten biegt. Noahs Beine stehen im Vordergrund. Man muss sofort die absurde Größe des Stöpsels im Vergleich zum Kind sehen.
+
+**6) Titel**
+**a) My Little Brother PULLED The Ocean's Plug**
+*Warum:* "Little Brother" zieht bei der Zielgruppe extrem gut. Das aktive Verb "PULLED" triggert Klicks. Option B ist sprachlich zu klobig, Option C ist zu generisch.
+
+**7) Urteil**
+**UEBERARBEITEN.** 
+Das Skript ist zu 90 % ein Hit. Die Twists sind fantastisch für Shorts. Repariere nur die Ort-Logik (Schule raus) und die Stöpsel-Tränen-Reihenfolge mit den Änderungen oben. Danach sofort in die Produktion gehen!

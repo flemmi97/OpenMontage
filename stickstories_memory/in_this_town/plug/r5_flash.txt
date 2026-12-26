@@ -1,0 +1,60 @@
+##### gemini-3.8-flash tokens 3234
+### 1) Noten (1–10)
+* **Erste 2 Sekunden:** 9/10 (Starker, visueller Hook. Jeder kapiert sofort die Prämisse.)
+* **Verständlichkeit beim ersten Hören:** 6/10 (Räumliche Sprünge verwirren das Gehirn.)
+* **Spannung:** 8/10 (Gute Eskalation von lustig zu kosmischem Horror.)
+* **Wendungen:** 8/10 (Auge statt Loch + Himmelskette am Ende funktionieren super.)
+* **Humor:** 7/10 (Solider Blocky-Cartoon-Humor.)
+* **Schluss:** 9/10 (Perfekter Loop/Kommentar-Magnet.)
+* **Teilen:** 7/10 (Wird geliked und kommentiert; geteilt eher, wenn relatable.)
+
+---
+
+### 2) Echte Logikfehler & Verwirrung
+1. **Räumliches Chaos:** Noah ist erst bei Toby am Strand, dann fliegt ein Wal an seiner *Schule* vorbei, dann rutscht die *Stadt* ab, dann springt Noah plötzlich wieder an die Kette. Für ein 50s-Video verliert der Zuschauer hier die Orientierung. Noah muss die ganze Zeit direkt bei Toby stehen.
+2. **Träne vs. Stöpsel:** Wenn der Stöpsel mit einem harten „CLUNK“ drin ist, ist das Loch dicht. Wo kommt die Träne her? Drückt die Träne den Stöpsel nicht wieder raus? Das muss visuell klar sein (Träne schießt an den Rändern vorbei).
+3. **Wer schiebt da eigentlich?** „Then my dad. My teacher. The whole town.“ – Wo kommen die plötzlich her, wenn alle gerade noch ins Loch gesaugt wurden? Das wirkt faul geschrieben.
+
+---
+
+### 3) Streichen?
+* **Die Schule komplett streichen.** Der Wal fliegt einfach über ihre Köpfe am Strand. 
+* Das spart Zeit und hält die Kamera an einem einzigen Schauplatz, was bei Blocky-Animationen die Produktionszeit halbiert.
+
+---
+
+### 4) Satz-Änderungen (Maximal 5)
+
+**1. Raumlogik vereinfachen (Schule raus):**
+* **Alt:** *Then a whale flew past my school. Ships. Islands. The entire ocean was spinning down ONE hole. And our town was sliding in after it.*
+* **Neu:** *A whale flew right over our heads. Ships, islands, the entire sea was spiraling down into ONE giant hole.*
+
+**2. Auge-Klarstellung (Präziseres Bild):**
+* **Alt:** *That's when I got it. The ocean was never just water. It was the LID.*
+* **Neu:** *The ocean was never just water. It was a blanket covering something alive.*
+
+**3. Wer hilft schieben (Glaubhaftere Cartoon-Action):**
+* **Alt:** *I pushed. Nothing. Then Toby pushed. Then my dad. My teacher. The whole town. Even the whale.*
+* **Neu:** *Toby and I pushed. Nothing. Then twenty stranded sailors and a beached whale slammed their weight into it.*
+
+**4. Tränen-Logik fixen:**
+* **Alt:** *The eye squeezed shut. And one single tear came out. It filled the whole ocean.*
+* **Neu:** *The eye squeezed shut, blasting out a single massive tear that flooded the world back to normal.*
+
+---
+
+### 5) Erstes Bild (Sekunde 0)
+**Frame 0:** 
+Extreme Froschperspektive direkt vor Toby (5). Er grinst debil in die Kamera und hält mit beiden Händen eine rostige Kette, die doppelt so dick ist wie seine Arme. Direkt hinter ihm bricht der Ozean ab: Eine gigantische, schwarze Schlucht im Wasser, in die gerade ein Frachtschiff senkrecht nach unten stürzt. Helle, knallige Block-Farben, maximaler Kontrast.
+
+---
+
+### 6) Titel
+**a) My Little Brother PULLED The Ocean's Plug** 
+*(Klares Narrativ, aktives Verb, sofortiges Kopfkino. b ist grammatikalisch schwächer, c klingt nach generischer Belehrung).*
+
+---
+
+### 7) Urteil
+**UEBERARBEITEN**
+*(Kompakter machen, Geografie säubern. Die Grundidee ist extrem viral, aber mit den Logik-Sprüngen springen Teens nach 15 Sekunden ab.)*
