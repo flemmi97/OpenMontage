@@ -28,3 +28,10 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | offen | offen |
 | 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | offen | offen |
 | 4 | Your Mirror Is Five Seconds Ahead | 35,0 s | Spiegel verrät die Zukunft + Countdown im Bild + Geheimnis bleibt offen + Schleife | 26.12. | offen | offen |
+
+## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
+- **Wir:** 27 Videos, Median 318. Letzte vier (25.12.): 227 / 217 / 227 / 223 = praktisch gleich, bleiben nach der ersten Testgruppe stehen (nur Stunden alt). Likes dort 8–15 % (gut), geteilt 0–2.
+- **Teilen je Aufruf:** wir 0,018 % (durch Werbung verzerrt), fruiiityvids 0,10 %, negu.story 0,67 %, synelite1 1,92 %.
+- **fruiiityvids = DEUTSCH** (Sprache an 3 Videos per Transkript geprueft), "In dieser Stadt…", 40 Videos in 6 Tagen (bis 8 am Tag), Median 10.550, Spitze 274.000 (Murmel-Stadt, 137 s). Geschichten: Regel + Bedrohung + Gefuehl + Aufloesung.
+- **Vermutung (nicht bewiesen):** TikTok zeigt unsere englischen Folgen zuerst Leuten in Deutschland. Pruefen: TikTok Studio -> Zuschauer -> Standorte. Test: dieselbe Folge auf Deutsch. Gegenargument: Kanalgroesse/-alter von fruiiityvids unbekannt.
+- **Anbindung:** Everygen kann TikTok, aber kein YouTube, und braucht ein Abo. Metricool-Connector gibt es im Verzeichnis (nicht verbunden, Kosten ungeprueft). YouTube-Einzelseiten sind hier gesperrt.
