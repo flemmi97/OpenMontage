@@ -1,0 +1,6 @@
+from ask import both
+p="""You are one of three equal writers (two Gemini models and Claude) for a vertical animated short series for US kids and teens on TikTok/YouTube Shorts (channel Bit Stories, 3D blocky style, one narrator boy, series opening "In this town..."). The channel owner wants: "In this town, we live in the backrooms." (endless yellow empty office rooms, humming lights.)
+Facts: YouTube median about 1,350 views, TikTok about 320, average watch time about 9 seconds; best titles are family/childhood situations with ONE word in capitals. Last film was criticised for a slow middle and no reason to share.
+Rules: 35-45 seconds, about 110 words, hero is a NEW boy, present tense, danger clear within 8 seconds, scary but fine for kids, no gore, no parts, loop with a cause (last line triggers the first), a twist that turns the story over. Do not copy existing backrooms films, games, named levels or known monsters. Already used on the channel, do not repeat: siren/don't move, don't look up, a wall between peoples, empty chair, shadows, mirrors, hiding things, giant eye.
+Give 3 clearly different story ideas. For each, in at most 70 words: first spoken sentence, what frame 1 shows, danger, twist, last line/loop, and the exact reason someone would send it to a friend. Then name your favourite and its biggest weakness."""
+both(p,p,'b1')

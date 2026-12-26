@@ -497,3 +497,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - LEHRE Kette: Punkte durch BEIDE Hände legen, nicht durch die Mitte dazwischen.
 - LEHRE Schleife: das Ende muss den Anfang auslösen (Klick → Stöpsel fällt vom Himmel → Meer reißt auf → erstes Bild).
 - LEHRE Kamera: fährt sie mit dem geschobenen Ding mit, sieht man keine Bewegung. Kamera stehen lassen.
+
+## Backrooms-Folge, Ideenrunde 26.12.2026 (Nutzer: „in this town we live in the backrooms“)
+- Zu dritt diskutiert (`backrooms/b1_*`, `b2_*`). Zur Wahl: A DAS NEUE KIND (etwas fällt durch die Decke, das Monster ist ein normales Kind; Favorit Flash und eigener), B ZWEI MÜTTER (Mama ruft aus beiden Fluren; Favorit Pro, aber beide warnen: Nachahmer-Mama oft gesehen), C DER AUSGANG (Tür nach draußen, die Stadt hat Angst vor dem Himmel). Wartet auf Wahl des Nutzers.
+- Keine bekannten Backrooms-Filme, Spiele, Level-Namen oder Monster kopieren; nur eigene gelbe Räume.

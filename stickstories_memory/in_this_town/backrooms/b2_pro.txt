@@ -1,0 +1,21 @@
+##### gemini-3.1-pro-preview tokens 3307
+**Top 3 Ranking:**
+1. **Claude B (Two Moms):** Instant audio hook, highly relatable (getting yelled at by mom), strong shareability. 
+2. **Claude A (The New Kid):** Brilliant perspective flip and a perfect loop, though slightly slower to build tension.
+3. **Gemini 1 (Dollhouse):** Striking visual hook (peeling reality) with a clear, engaging share reason.
+
+**Attack on Idea B (Two Moms):**
+The "mimic/alternate family member" is heavily overplayed on Shorts (a massive *Mandela Catalogue* cliché). Furthermore, the twist ("Then who are you?") breaks POV logic. If the protagonist is the fake, why was he genuinely terrified and running? Viewers will feel cheated by the unearned perspective shift, causing confusion that hurts the algorithm's loop-retention metric. 
+
+**Improvement to Winner’s Twist (Idea B):**
+Keep his POV human. He sits safely at the table, but the "angry" Mom suddenly smiles sweetly, her jaw unhinging as she locks the door: *"You fell for it."* The monster didn't just copy voices; it *learned* the kids' survival rule. 
+
+**Improved First Spoken Sentence:**
+"In this town, we live in the backrooms, and if your mom calls you, pray she sounds angry." 
+*(10 words after the mandatory prefix, creating an immediate, high-stakes mystery).*
+
+**YouTube Title:**
+Never Choose The WRONG Mom
+
+**Score:**
+8.5/10
