@@ -89,20 +89,20 @@ for a,b in OUTD: seg(a,b,lambda x,d: lp(ns(d),500)*0.006); birds(a+6,b-8,0.012)
 # Schild, Strasse, Oma geht
 for a in (0,): seg(a,40,lambda x,d: np.sin(2*np.pi*120*x)*0.006)
 W(4,0.22); W(39,0.2); steps(np.arange(46,80,5.07),0.15); flip(80,1.0); S('slam_a',90,0.35,0,0.4)
-steps(np.arange(104,156,8.27),0.14); right(128,0.02); W(155,0.15); right(194,0.05); W(213,0.2); alarm(230,1.0)
+steps(np.arange(104,156,8.27),0.14); right(128,0.02); W(155,0.15); right(194,0.05); W(213,0.2); alarm(242,1.1)
 # Schrank, Bett
-S('closet_a',264,0.6); pop(m,273,0.12); squeak(275,1.4,0.04); squeak(279,1.6,0.03); W(299,0.18); patter(np.arange(303,324,4.19),0.12); pop(m,328,0.10); squeak(330,1.5,0.04)
+S('closet_a',263,0.6); pop(m,271,0.12); squeak(273,1.4,0.04); squeak(277,1.6,0.03); W(296,0.18); patter(np.arange(299,320,4.19),0.12); pop(m,325,0.10); squeak(327,1.5,0.04)
 W(345,0.2); pop(m,353,0.12); alarm(358,1.0)
 # Licht aus, Kichern
-seg(380,402,lambda x,d: np.sin(2*np.pi*120*x)*0.01); powerdown(402,0.9,0.22); boom(402,0.35); drone(406,466,55,0.07); heart(412,0.35); heart(424,0.4); pop(m,430,0.10); S('giggle_a',434,0.62,0,1.02,fo=0.06); S('tension_a',446,0.3,0.4,0.66,4.0,0.1,0.05,lo=70); sweep(450,120,520,0.5,0.08)
+seg(380,402,lambda x,d: np.sin(2*np.pi*120*x)*0.01); powerdown(402,0.9,0.22); boom(402,0.35); drone(406,466,55,0.07); heart(412,0.35); heart(424,0.4); pop(m,436,0.10); S('giggle_a',442,0.75,0,0.8,fo=0.06); S('tension_a',450,0.3,0.4,0.53,4.0,0.1,0.05,lo=70); sweep(456,120,560,0.33,0.10)
 # Kueche
 click(466,0.3); right(467,0.045); seg(466,606,lambda x,d: bp(ns(d),900,2600)*0.006*(1+0.6*np.sin(2*np.pi*5.3*x)))
 steps(np.arange(526,553,5.07),0.17); W(546,0.2); thud(m,553,0.5); boing(m,554,0.06); creak(578,150,0.5,0.05)
 S('ring_a',624,0.34,0,0.62,fo=0.03); S('ring_a',644,0.5,0,1.5,fo=0.08); W(641,0.15); sting(664,104,0.08); S('store_a',690,0.16,0,2.2,fi=0.1,fo=0.15); click(690,0.2)
 # Laecheln
-drone(757,853,52,0.10); [ (S('sting_a',f,g,0,0.8,fo=0.3),creak(f,q,0.35,0.13),boom(f,0.2+0.1*i)) for i,(f,g,q) in enumerate(((781,0.10,130),(800,0.14,150),(820,0.26,180))) ]
-S('tension_a',835,0.22,0.4,1.7,4.0,0.2,0.1,lo=70); heart(856,0.35); heart(868,0.4); heart(880,0.45)
+drone(757,853,52,0.10); [ (S('sting_a',f,g,0,0.8,fo=0.3),creak(f,q,0.35,0.13),boom(f,0.3+0.2*i)) for i,(f,g,q) in enumerate(((790,0.22,130),(810,0.32,150),(829,0.65,180))) ]
+S('tension_a',838,0.3,0.4,1.7,4.0,0.2,0.1,lo=70); heart(856,0.35); heart(868,0.4); heart(880,0.45)
 # Raus
-W(892,0.4); knock(895,150,0.7); steps(np.arange(900,936,4.36),0.17); S('slam_a',915,1.0,drive=2.0); boom(915,0.25); pant(938,960,0.05); right(967,0.05); W(980,0.2); pop(m,992,0.10); alarm(999,1.25); W(1030,0.25)
+W(892,0.4); knock(895,150,0.7); steps(np.arange(900,936,4.36),0.17); S('slam_a',915,1.0,drive=2.0); boom(915,0.25); pant(938,960,0.05); right(967,0.05); W(980,0.2); pop(m,990,0.10); pop(m,1008,0.12); squeak(1010,1.5,0.04); alarm(1015,1.35); S('sting_a',1015,0.3,0,0.8,fo=0.3); W(1036,0.25)
 m.out=np.tanh(m.out*1.5)
 m.save('/tmp/claude-0/s/756142612128/scratchpad/hs/sfx.wav')

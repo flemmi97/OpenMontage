@@ -28,6 +28,8 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | 79,1 % / 91,0 % / 11.224 (15 h) | 231 / 0 |
 | 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | ? / 96,6 % / 1.020 (13 h) | 228 / 0 |
 | 4 | Your Mirror Is Five Seconds Ahead | 35,0 s | Spiegel verrät die Zukunft + Countdown im Bild + Geheimnis bleibt offen + Schleife | 26.12. | offen | offen |
+| 5 | When You Hide Something, It GROWS | 34,4 s | Eine Erzählstimme + wachsendes Geheimnis + Schleife | 26.12. | offen | offen |
+| 6 | Every House Shows How Many People Are INSIDE | 35,1 s | Eine Erzählstimme + Zahl im Bild stimmt nicht + Doppelgängerin + Schleife | 26.12. | offen | offen |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
 - **Wir:** 27 Videos, Median 318. Letzte vier (25.12.): 227 / 217 / 227 / 223 = praktisch gleich, bleiben nach der ersten Testgruppe stehen (nur Stunden alt). Likes dort 8–15 % (gut), geteilt 0–2.

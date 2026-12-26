@@ -399,3 +399,12 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Gemini-Runde zum fertigen Video: Flash 6,5/10, Pro 3/10 (vor der Korrektur). Falsch waren „Oma bewegt den Mund nicht“ (dort spricht der Erzaehler) und „komplette Stille am Ende“ (gemessen -25,7 dB, also nur leiser).
 - Credits: neue Sprachspur 682 statt freigegebener 500. Kuenftig VOR dem zweiten Take zusammenrechnen.
 - Schlussfassung 34,4 s, 1032 Bilder: hide/join2.py (alter Render + neu gerenderte Bilder 100–317).
+
+## 26.12. Folge „Every house shows how many people are INSIDE“ (Hausschild, 35,1 s, 1054 Bilder, house/, HS.tsx + HSWorld.tsx + HSWords.ts)
+- **Wortzeiten nach Sprechpausen NIE nur von Whisper nehmen:** „TWO“, „GIGGLED“, „Way/Too/WIDE“ standen 13–20 Bilder zu frueh, weil Whisper die Pause dem naechsten Wort zuschlaegt. Der Transkript-Vergleich (84/84) merkt das nicht. Pflicht: Anfang jedes betonten Wortes an der Lautstaerkekurve pruefen. Korrektur je Aufnahme in `audio/fix.json` (Versatz pro Wort), `bau.py` uebernimmt sie. Danach Alarm, Blende, Mimik und Toene auf dieselben Bilder legen.
+- Nur EIN offener Mund im Bild: der Mund der Figur, die gerade zitiert wird. Bei „Who's on the phone?“ sah Max mit offenem Schreckmund wie der Sprecher aus (`shut: true`).
+- Keine weissen Staubbaelle bei Umarmung/Stopp: sahen neben den Fuessen wie Knochen aus.
+- Figuren hinter Fenstern: Haende und Fuesse nach allen Seiten pruefen, sie stecken sonst durch die Hauswand (erst in 2,3-facher Vergroesserung gesehen). Waehrend einer Szene keine Figur langsam verschieben, ohne dass sie geht (Oma „glitt“).
+- Canvas: nach `clip()` und neuem `beginPath()` malt `stroke()` den falschen Pfad -> Path2D verwenden.
+- Geminis zum fertigen Video: Flash 6,5/10, Pro 5/10, beide verstanden die Geschichte ohne Erklaerung. Richtig: Suche zog sich, Oma glitt, Laecheln brauchte staerkeren Ton. Falsch: „Omas Mund bewegt sich nicht“, „Untertitel should fehlt“, „harte Schleife“ (gemessener Unterschied letztes/erstes Bild 1,1 von 255). Die Korrekturfassung haben sie nicht nochmal gesehen (Guthaben).
+- 422 von 1.000 freigegebenen ElevenLabs-Credits. Nur einzelne Bildbereiche nachgerendert (`join.py`, Liste F).
