@@ -3,6 +3,10 @@ import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from sfxlib import *
 T=930; m=Mix(T)
+sys.path.insert(0,H+"/.."); from straff import nf
+_add=m.add
+def add(x,f,*a,**k): _add(x,nf(f),*a,**k)
+m.add=add
 def ns(d): return rng.normal(0,1,int(SR*d))
 def sweep(a,f0,f1,d,g,pan=0): x=tt(d); m.add(np.sin(2*np.pi*np.cumsum(f0*(f1/f0)**(x/d))/SR)*np.sin(np.pi*x/d)**0.6*g,a,1,pan)
 def whoosh(a,g,d,lo=300,hi=3500,pan=0): x=tt(d); m.add(bp(ns(d),lo,hi)*np.sin(np.pi*x/d)**2*g,a,1,pan)
@@ -102,7 +106,7 @@ grow(646,1.2,0.5); boom(647,0.7); S('roof_a',647,0.45,VON['roof'],1.2,fo=0.4)
 S('whoosh_a',672,0.2,lo=150)
 for f in (748,757): knock(f,95,1.3); boom(f,0.45); rattle(f,3,0.03)
 S('tension_a',760,0.28,0.4,2.7,5.0,0.3,0.2,lo=70); S('whoosh_a',842,0.2,lo=150)
-grow(858,1.4,0.5); boom(858,0.6); S('growl_a',860,0.7,0,1.1,drive=1.8,fo=0.2); S('burst_a',880,0.6,VON['burst'],0.9,fo=0.5); boom(880,1.0)
+grow(858,1.4,0.5); boom(858,0.6); S('growl_a',858,1.0,0,1.3,drive=2.6,fo=0.2); growl(858,1.2,0.3,70); S('growl_a',880,0.9,0.4,0.9,drive=2.6,fo=0.3); S('sting_a',880,0.4,fo=0.4); S('burst_a',880,0.6,VON['burst'],0.9,fo=0.5); boom(880,1.0)
 [thud(m,f,0.25*0.8**i) for i,f in enumerate((899,904,909,914))]; [bell(f,1500,0.03+0.004*i,0.3,-0.3) for i,f in enumerate((902,908,914,919,923,926))]
 m.out=np.tanh(m.out*1.5)
 m.save('/tmp/claude-0/s/756142612128/scratchpad/hi/sfx.wav')

@@ -376,4 +376,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Geliefert 26.12.** 12,0 MB, Cover „5 SECONDS AHEAD!“ (Bild 272). Bodenpruefung ohne Fund, 42 von 44 Woertern erkannt (fehlend „HA!“, „Uh...“), -16,0 LUFS, Spitze -3,4 dBFS. 619 ElevenLabs-Credits. Ton nur gemessen, nicht gehoert. Urteil offen.
 
 ## FESTE REGEL (Nutzer, 26.12.): Immer 3 Meinungen
-Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage beim Nutzer mit zwei Gemini-Modellen (gemini-pro-latest + gemini-3.8-flash) diskutieren: Runde 1 = unabhaengige Meinungen, Runde 2 = jeder antwortet auf die anderen, dann Ergebnis mit offen genannten Streitpunkten. Vorlage: ideen/runde_k/. Keine persoenlichen Daten des Nutzers mitschicken.
+Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage beim Nutzer mit zwei Gemini-Modellen (gemini-pro-latest + gemini-3.8-flash) diskutieren: Runde 1 = unabhaengige Meinungen, Runde 2 = jeder antwortet auf die anderen, dann Ergebnis mit offen genannten Streitpunkten. Vorlage: ideen/runde_k/. Keine persoenlichen Daten des Nutzers mitschicken. Seit 26.12. auch das FERTIGE VIDEO (hide/gem_video.py), einmal je Folge.
+
+- **26.12. Testfolge 5 „When you hide something, it GROWS“ (29,5 s, 885 Bilder, hide/, HI.tsx + HIWorld.tsx + HIWords.ts):**
+  - **NEU, ab jetzt Pflicht: fertiges Video an beide Gemini-Modelle** (`hide/gem_video.py`, 480 px, 3 Bilder/s, etwa 8.500 Tokens je Modell). Nutzer hat Preisstufe 1 mit wenig Guthaben (2,52 EUR am 26.12.) -> nur einmal je Folge schicken. Danach JEDEN Hinweis am Bild pruefen: Pro erfand „Junge springt in die Vase“ und „Oma gleitet ohne Gehbewegung“. Echt waren: Schranktuer durch die Arme, Schrankszene zu langsam, Keller ohne Grollen. In der Token-Abrechnung steht kein Ton -> unklar, ob sie den Ton wirklich hoeren.
+  - **Straffen ohne Neurender (`hide/straff.py`):** Pausen doppelt so schnell (jedes 2. Bild weg), `nf(f)` rechnet Toene und Woerter um. Tonschnitte nur in GEMESSENE Stille legen (zwei lagen erst im Atmer).
+  - Wortende in `bau.py` nach Pegel kuerzen, sonst bewegt sich der Mund in Sprechpausen („Max. ... What are you hiding?“).
+  - Federndes Wachsen schwingt ueber -> Hoehe begrenzen, sonst steckt der Kopf in der Decke.
+  - Riesensohlen von vorn sahen wie ein Garagentor aus -> Fuesse als V drehen, rote Sohle mit Profil.
+  - `SKY.top/hor/bot` muss jede Folge selbst setzen, sonst weisser Himmel. Tueren und Deckel, die zuschlagen, gegen die Figur davor pruefen.
+  - **Geliefert 26.12.** Cover „DON'T HIDE ANYTHING!“ (Bild 503, ohne Keller-Pointe). Bodenpruefung ohne Fund, 45 von 46 Woertern erkannt (fehlend „Ugh!“), -16,1 LUFS, Spitze -3,9 dBFS. Rund 465 ElevenLabs-Credits. Ton nur gemessen, nicht gehoert. Urteil offen.

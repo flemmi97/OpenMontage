@@ -1,0 +1,27 @@
+**1. Story Retelling**
+Max breaks a vase in a town where anything you hide magically multiplies/grows. Hiding the shards under the bed and in the closet causes them to explode to massive sizes; hiding himself in a chest makes Max grow giant and crush the house. When he asks Grandma what’s hidden in the basement, ominous eyes emerge. Unclear: The rule shift from hiding *an object* to hiding *himself* happens too fast without clear audio-visual cues connecting the two.
+
+**2. First 3 Seconds**
+Yes for the 10–14 demo. The immediate breakage plus high-contrast caption ("When you hide something... it grows") establishes a clear TikTok/Roblox mystery trope right away.
+
+**3. Swipe-away Timestamps**
+* **00:07.5 – 00:09.5:** Max slowly shutting the closet doors; pacing stalls completely.
+* **00:23.0 – 00:25.0:** Grandma standing still talking with zero dynamic action or camera movement.
+
+**4. Mistakes**
+* **00:00.0 – 00:01.0:** Subtitle desync: top text says "WHEN YOU HIDE SOMETHING...", bottom flashes single words "IN", "TOWN", cluttering the frame. *(sure)*
+* **00:04.5 – 00:06.0:** Ceiling crack texture sits static with no falling debris or dust particles. *(sure)*
+* **00:13.2:** Max disappears into the chest with no hop-in animation—just an instantaneous cut to eyes inside. *(sure)*
+* **00:28.5:** "×???" text clips behind the basement doors when they swing open. *(sure)*
+
+**5. Voices & Sound**
+Intelligible, clear AI voices, balanced levels. However, the destruction SFX (ceiling cracking, house bursting) lack bass/impact, and the basement reveal needs a dramatic sting or rumble.
+
+**6. Ending & Loop**
+The loop fails. The ending cuts on the basement eyes mid-beat with no resolution, and snapping instantly back to Max standing next to the unbroken vase feels like a harsh glitch rather than an intentional narrative loop.
+
+**7. Score & #1 Change**
+**6/10.** 
+**The ONE change:** Cut 4–5 seconds of dead air (closet closing, Grandma idling) and punch up the impact sound effects to make the exponential escalation feel chaotic and fast-paced.
+
+VERBRAUCH {"promptTokenCount": 7140, "candidatesTokenCount": 549, "totalTokenCount": 8379, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 226}, {"modality": "VIDEO", "tokenCount": 6914}], "thoughtsTokenCount": 690, "serviceTier": "standard"} STOP
