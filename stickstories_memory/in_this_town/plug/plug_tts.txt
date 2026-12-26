@@ -1,0 +1,10 @@
+t0 [shouting] My little brother just pulled the PLUG out of the ocean!
+t1 [scared] A ship. A WHALE. Our whole SCHOOL... [shouting] all going down the drain!
+t2 [curious] Noah? The hole is LOOKING at me.
+t3 [whispers] That's no hole. [scared] That's an EYE.
+t4 [mysterious] The ocean was never just water. It was keeping that thing ASLEEP. [scared] And now... it's staring at Toby.
+t5 [excited] I grab the chain. I grab Toby. [shouting] And I JUMP!
+t6 [scared] We push. It doesn't move. [excited] Then our whole town comes sliding down... and pushes with us. Even the whale!
+t7 [excited] The eye squeezes shut. One giant tear... [shouting] CLUNK!
+t8 [relieved] That one tear fills the whole ocean. [laughs] So THAT'S why it's salty.
+t9 [curious] Noah? [mysterious] This one is hanging from the SKY. [excited] What does THIS one do?
