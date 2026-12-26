@@ -14,7 +14,7 @@ import type { Hair4, Expr4, Face4 } from "./Look4";
 import { lowest, plant, flail } from "./Phys";
 import { crowdJ } from "./ChairWorld";
 import type { KP } from "./ChairWorld";
-import { HW } from "./BackWords";
+import { HW } from "./BackWords"; const OLD = HW;
 import { H, HX, HZ, RX, OX, TOP, DESKS, PILE, hallG, ceilG, roomG, chairs, topDesk, hideDesk, binG, binOn, jacketG, stripe, outG, bird } from "./BackWorld";
 // "The new kid" - a town in the backrooms, Ezra + Gus, loop: Ezra becomes the thing that fell through the ceiling.
 export const BR_T = 1322;
@@ -38,7 +38,7 @@ const rr = (s: string) => random(s);
 const FOLK: { x: number; z: number; ry: number; d: number }[] = []; DESKS.forEach(([x, z, r], i) => { const n = i < 6 ? 3 : 2; for (let q = 0; q < n; q++) { const a = (q - (n - 1) / 2) * 1.25; FOLK.push({ x: x + a * cos(r) - sin(r) * 1.3, z: z - a * sin(r) - cos(r) * 1.3, ry: 0, d: i }); } }); [[-2.6, -14.5], [2.9, -15.5], [-3.0, -22], [2.4, -23.5], [0.4, -28], [-1.8, -33], [1.9, -36], [-3.3, -40]].forEach(([x, z]) => FOLK.push({ x, z, ry: 0, d: -1 }));
 const DUR = (f: number, a: number, b: number) => f >= a && f < b;
 
-const Scene: React.FC<{ f: number }> = ({ f }) => {
+export const Scene: React.FC<{ f: number }> = ({ f }) => {
   const { scene, camera, gl } = useThree(); GF.f = f; const { k, t, u, i: si } = shotAt(f); const room = k === "DOOR" || k === "KID", out = k === "LOOK" || k === "SKY" || k === "AWE", hall = !room && !out;
   const B = React.useMemo(() => { gl.toneMapping = THREE.NeutralToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; scene.environment = skyEnv(gl); const G = new THREE.Group(); const dome = skyDome(); G.add(dome); const HA = hallG(), CE = ceilG(), RO = roomG(), OU = outG(), CH = chairs(120), TD = topDesk(), HD = hideDesk(), JA = jacketG(BLU), BN = binG(), BI = [bird(), bird(), bird()], CR = crowdJ(48, 0, ["#FFB400", "#FFC93A", "#FF9F1A", "#FFD23F", "#F5A623"], ["#7A4A26", "#8F5C2E", "#6B4430", "#A56A33"]); G.add(HA, CE.G, RO.G, OU, CH.m, TD, HD, JA, BN, ...BI.map((b) => b.g), CR.g);
     const R: Record<string, Rig2> = {}, bl: Record<string, THREE.Mesh> = {}; Object.entries(CAST).forEach(([n, [l, h]]) => { const r = makeRig2(l); if (h !== "none") hair4(r, l.hair, h); const sk = new THREE.Color(l.skin); r.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial; if (m && m.color && !m.map && m.color.equals(sk)) m.roughness = 0.85; }); r.root.scale.setScalar(SCALE[n]); G.add(r.root); R[n] = r; bl[n] = blob(G, 0, 0, 1.7, 1.4, 0.45); }); ["ezraJ", "ezraD", "gus"].forEach((n) => stripe(R[n])); const bins = Object.fromEntries(["ezraD", "gus", "thing", "thingE"].map((n) => [n, binOn(R[n])]));
@@ -133,7 +133,7 @@ const SFXT: [number, number, string, number, string, number][] = [[374, 390, "CL
 const Fx: React.FC<{ f: number }> = ({ f }) => { const b = SFXT.find((q) => f >= q[0] && f < q[1]); if (!b) return null; const t = f - b[0]; return (<div style={{ position: "absolute", left: 0, right: 0, top: b[5], textAlign: "center", lineHeight: 1, whiteSpace: "nowrap", transform: `scale(${pop(t)}) rotate(${-4 + 1.8 * Math.sin(f * 2.1) * Math.exp(-t / 8)}deg)`, fontFamily: CAPF, fontSize: b[3], color: b[4], WebkitTextStroke: `${Math.round(b[3] * 0.12)}px #1A1420`, ...OUT, textShadow: "0 12px 0 #E3243F" }}>{b[2]}</div>); };
 const KEYW = new Set(["town", "backrooms", "ceiling", "yellow", "outside", "kid", "chair", "hole", "jacket", "push", "up"]), REDW = new Set(["fell", "die", "hides", "no", "drags", "my", "crying", "forever", "wait", "long"]);
 const clean = (w: string) => w.toLowerCase().replace(/[^a-z']/g, "");
-const Word: React.FC<{ f: number }> = ({ f }) => { let i = -1; for (let q = 0; q < HW.length; q++) if (f >= HW[q][1]) i = q; if (i < 0) return null; const [w, s] = HW[i], nxt = i + 1 < HW.length ? HW[i + 1][1] : BR_T, end = min(nxt, HW[i][2] + 12); if (f >= end) return null; const c = clean(w); if (c === "clonk") return null; return <Cap3 txt={w.replace(/[.,?!:"“”…\\]/g, "")} t={f - s} top={1480} col={REDW.has(c) ? "#FF5A4D" : KEYW.has(c) ? "#FFE14D" : "#FFFFFF"} />; };
+export const Word: React.FC<{ f: number; W?: [string, number, number][]; T?: number }> = ({ f, W: HW = OLD, T: BR_T = 1322 }) => { let i = -1; for (let q = 0; q < HW.length; q++) if (f >= HW[q][1]) i = q; if (i < 0) return null; const [w, s] = HW[i], nxt = i + 1 < HW.length ? HW[i + 1][1] : BR_T, end = min(nxt, HW[i][2] + 12); if (f >= end) return null; const c = clean(w); if (c === "clonk") return null; return <Cap3 txt={w.replace(/[.,?!:"“”…\\]/g, "")} t={f - s} top={1480} col={REDW.has(c) ? "#FF5A4D" : KEYW.has(c) ? "#FFE14D" : "#FFFFFF"} />; };
 export const BackEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cover }) => { const ok = useFonts4(); const fr = useCurrentFrame(), f = still ?? fr;
   return (<AbsoluteFill style={{ background: "#EBD48A" }}>{ok ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 50, near: 0.3, far: 900 }} gl={{ antialias: false }}><Scene f={f} /></ThreeCanvas> : null}
     {ok && !cover ? <><Fx f={f} /><Word f={f} /></> : null}

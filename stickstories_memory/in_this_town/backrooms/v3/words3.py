@@ -1,0 +1,6 @@
+# final caption times (Whisper + pauses in the waveform); joins the v2 words shifted by 436
+import json,re
+P='/home/user/OpenMontage/remotion-composer/projects/phone/'
+N=[["In",0,5],["this",5,12],["town,",12,26],["we",30,34],["live",34,40],["in",40,45],["the",45,50],["BACKROOMS.",50,76],["Ten",81,90],["thousand",91,104],["rooms.",104,120],["All",123,130],["yellow.",130,147],["No",151,160],["way",160,168],["out.",168,177],["We",185,191],["race",191,204],["office",204,218],["chairs",218,229],["to",229,236],["school!",236,249],["We",254,259],["go",259,266],["FISHING",269,280],["in",280,286],["the",286,291],["water",291,301],["cooler!",301,313],["And",324,329],["the",329,334],["lights",334,341],["have",341,351],["NEVER",351,363],["gone",363,371],["out.",371,381],["Ever.",386,398],["Then",411,422],["one",422,431],["morning...",431,446],["the",451,457],["ceiling",457,467],["cracked.",467,481],["And",485,491],["something",491,504],["FELL",510,520],["through!",522,537]]
+O=json.loads(re.search(r'= (\[\[.*\]\]);',open(P+'BackWords.ts').read(),re.S).group(1)); old=[[w,a+436,b+436] for w,a,b in O if a>=158]
+open(P+'Back3Words.ts','w').write('export const HW: [string, number, number][] = '+json.dumps(N+old,ensure_ascii=False)+';\n'); print(len(N),len(old))

@@ -522,4 +522,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 
 ## Backrooms Fassung 3 (Nutzer 26.12.2026: „noch etwas krasser … von oben sehen wie sie leben und wie die Stadt aussieht und dann die Handlung langsam einführen“)
 - Nutzerwunsch generell: Welt zuerst groß von oben zeigen (Stadt + Alltag), dann die Handlung langsam einführen. Erstes Bild muss trotzdem sofort beeindrucken.
-- Skript `backrooms/skript_v3.txt`, mit beiden Geminis besprochen (`b4_*.txt`; Entwurf 4/10 und 5/10, danach umgeschrieben). Wartet auf Freigabe.
+- Skript `backrooms/skript_v3.txt`, mit beiden Geminis besprochen (`b4_*.txt`; Entwurf 4/10 und 5/10, danach umgeschrieben). Freigegeben am 26.12.2026 („Ja direkt ins Video“).
+- Bau: `phone_src/BackMaze.tsx` = Stadt mit genau 10.000 Zimmern (100 x 100, instanziert), Schreibtisch-Autobahn, Riesen-Wasserspender, Stuhlberg, ca. 2.200 Leute; Lampen-Welle über `uR` (alles weiter weg als uR ist nachtblau). `Back3Ep.tsx` = neuer Anfang + Schluss; der alte Teil wird über `SEG` (neues Bild -> altes Bild) weiterverwendet, der unveränderte Mittelteil kommt direkt aus dem alten fertigen Video.
+- Lehre: Decke nur von unten sichtbar machen (einseitige Fläche). Von oben sieht man in die Stadt wie in ein Puppenhaus, in den Zimmern ist trotzdem Decke mit Lampen da.
+- Lehre: Untertitel-Zeiten aus build_vo.py waren wieder bis zu 17 Bilder zu früh (Wörter nach Pausen, verteilte Zahlwörter „Ten thousand“). Immer vor dem Render mit `v3/audio/chk.py` (Pausen + Whisper) prüfen, dann feste Zeiten in `words3.py`.
+- Lehre: Details vom Anfang zahlen sich später aus (Stuhlberg -> Turm, Lampen gehen nie aus -> gehen aus, Eimer-Helme -> Fuß im Eimer).
