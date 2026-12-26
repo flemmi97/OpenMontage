@@ -1,6 +1,7 @@
 import { MI, MICover, MI_T } from "./MI";
 import { HI, HICover, HI_T } from "./HI";
 import { HS, HSCover, HS_T } from "./HS";
+import { KN, KNCover, KN_T } from "./KN";
 import { RA, RACover, RA_T } from "./RA";
 import { SD, SDCover, SD_T } from "./SD";
 import { FT, FTCover, FT_T, FX, FX_T } from "./FT";
@@ -72,6 +73,8 @@ export const Root: React.FC = () => (<>
   <Composition id="WG" component={WG} durationInFrames={WG_T} fps={30} width={1080} height={1920} />
   <Composition id="WGCover" component={WGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HS" component={HS} durationInFrames={HS_T} fps={30} width={1080} height={1920} />
+  <Composition id="KN" component={KN} durationInFrames={KN_T} fps={30} width={1080} height={1920} />
+  <Composition id="KNCover" component={KNCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HSCover" component={HSCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HI" component={HI} durationInFrames={HI_T} fps={30} width={1080} height={1920} />
   <Composition id="HICover" component={HICover} durationInFrames={1} fps={30} width={1080} height={1920} />

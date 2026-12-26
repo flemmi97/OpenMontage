@@ -1,0 +1,10 @@
+**1. Reihenfolge klar?**  
+**Ja, absolut.** Die Kausalkette greift perfekt: Draußen lacht (21s) → Drinnen hört es (29s) → Blick durchs Schlüsselloch (32s) → Drinnen klopft (34s), was draußen den Loop bei Sekunde 22 auslöst.
+
+**2. Eine Zeile ändern (Zeile [34-36]):**  
+*Ersatz:* **„Panicked, I knocked.“**  
+(Ersetzt *„So I knocked.“* – liefert auf 3 Wörtern die emotionale Begründung, warum er klopft, statt dass es wie ein absichtlicher Loop-Trigger wirkt).
+
+**3. Das EINE Schlüsselbild:**  
+**Blick aus dem Schrankinneren (Over-the-Shoulder):**  
+Im dunklen Vordergrund schlägt Max’ blockige Faust von innen gegen das Holz; durch das hell erleuchtete Schlüsselloch sieht man zeitgleich den *anderen* Max vor dem Kühlschrank stehen und zusammenzucken.

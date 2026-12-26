@@ -1,0 +1,13 @@
+Runde 3, Deutsch, sehr knapp (max. 160 Woerter). Skript v2 ist vom Kanalbesitzer freigegeben und wird gedreht (blockige 3D-Shorts, eine Ich-Erzaehlstimme, ab ca. 10). Prueft nur den neuen Schluss ab Sekunde 22: 1. Ist die Reihenfolge Lachen -> Schluesselloch -> Klopfen klar? 2. Hoechstens EINE Zeile aendern (englischer Ersatz, nicht laenger). 3. Welches EINE Bild muss unbedingt gezeigt werden, damit man versteht, dass Max selbst geklopft hat?
+ES KLOPFT – Skript v2 nach zwei Gemini-Runden (v2-Schluss von Claude, den Geminis noch nicht gezeigt). NOCH NICHT FREIGEGEBEN. Ziel ca. 36 s, eine Erzaehlstimme.
+[0-4]   In this town, every door tells you when someone will knock.
+[4-8]   Grandma's? Three days. Mr. Peters'? Nine YEARS.
+[8-10]  Mine? TEN SECONDS.
+[10-19] Chair! Couch! FRIDGE! (echter Countdown gross im Bild)
+[19-22] Zero. ...Nothing. HA!
+[22-25] Knock. Knock. ...Wait. That's my CLOSET.
+[25-28] I just peeked inside. And it pulled me IN. (SLAM, dunkel)
+[28-31] Then, outside, somebody laughed. "HA!" ...That's MY laugh.
+[31-34] I looked through the keyhole. My fridge. And... ME.
+[34-36] So I knocked. (klopf klopf, der Max draussen erstarrt) -> Schleife
+Reihenfolge bewusst: erst das Lachen, dann das Klopfen, genau wie vorher von aussen gesehen.
