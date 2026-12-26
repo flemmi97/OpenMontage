@@ -1,0 +1,10 @@
+##### gemini-3.1-pro-preview
+A) None. The blocky 3D style holds up well, and there are no visible rendering, rigging, or text errors. 
+
+B) Claude is spot on. A 1.7-second black screen on short-form platforms is a death sentence for audience retention; viewers will instinctively swipe away, assuming the video is over. The lantern light being too tiny is a secondary but valid concern for the loop's payoff. 
+*What to change:* Slash the black screen duration to 0.5 seconds maximum, or keep the boy's eyes faintly visible in the dark so the screen isn't entirely dead. Additionally, slightly increase the bloom/glow of the lantern in the wide shots (00:00 and 00:35) to subconsciously draw the eye without ruining the twist.
+
+C) 8/10. FIX (Reduce the black screen duration to 0.5s max).
+
+D) Title: Why Do The Houses Run?
+Caption: Look closely at the tiny light in the very first second... it all makes sense when it loops! 🤯🔦

@@ -16,7 +16,7 @@ whoosh(428, .4, .22); herd(430, 466, .24); creak(440, .7, .14); creak(454, .5, .
 herd(485, 560, .22); [whoosh(f, .7, .2, 150, 2500, p) for f, p in ((497, -.6), (508, .6), (519, -.6), (531, .6))]; wind(520, 3, .1); [squeak(f, .04) for f in (546, 555, 563)]; squish(568, .2); thud(m, 569, .3)
 rumble(541, 2.2, .35); drone(541, 2.1, .12); tension(550, 1.6, .06); suck(598, .9); lowhit(600, .9)
 # silence, bark
-bark(634, .5); bark(638, .4); bark(649, .6); bark(653, .5); rustle(676, .4, .03)
+bark(634, 1.0); bark(638, .8); bark(649, 1.15); bark(653, .95); rustle(676, .4, .03)
 # stars
 whoosh(712, 1.0, .35, 200, 6000); sparkle(716, .09); harp(m, 718, .09); sparkle(734, .06); cheer(m, 720, 1.6, .1); [bark(f, .2) for f in (728, 734, 741)]; steps(720, 748, 4, .05)
 murmur(757, 5.6, .05); rustle(757, 2.2, .07); [snapS(f, .06) for f in (762, 779, 795, 812)]; whoosh(757, .4, .1); splat(778, .1); splat(812, .1)

@@ -529,3 +529,14 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Lehre: Details vom Anfang zahlen sich später aus (Stuhlberg -> Turm, Lampen gehen nie aus -> gehen aus, Eimer-Helme -> Fuß im Eimer).
 - Fertig und geliefert 26.12.2026: `ausgabe/backrooms_v3/` (60,4 s, 1812 Bilder, −16,2 LUFS, 143/143 Wörter). Gemini: 9/10 (Pro) und 8/10 (Flash), beide PUBLISH (v2: 7 und 6). Offene Meinung: Pro würde das Angeln kürzen, Flash 0:11–0:13; nicht gekürzt, weil der Nutzer die Handlung ausdrücklich langsam einführen will.
 - Lehre: Figur aus einer dunklen Szene in eine helle Welt übernommen = überbelichtet (Haare weiß). Licht am Schnitt an die Szene davor angleichen und dort ein großes Standbild prüfen.
+
+## Folge „Die laufende Stadt“ (Our Houses Run From The Night), Held Kai, 26.12.2026
+- „In this world, the night eats everything. So our houses run.“ 38,3 s, 1150 Bilder, `ausgabe/night/` (nicht im Repo). Dateien `night/`, Quellen `phone_src/NightEp.tsx`, `NightWorld.tsx`, `NightWords.ts`. Texte `night/night_texte.txt`.
+- Schleife: Kai läuft am Ende mit der Laterne aus der Nacht; das Licht ist schon in Bild 0 zu sehen, die Stadt flieht also vor ihm.
+- Bau: Häuser mit Gelenkbeinen (`herd()`: Hüfte, Knie, Fuß, rechnet die Höhe aus dem Standbein), kleiner Planet dreht sich unter der Herde, Nachtwand aus instanzierten Wolkenkugeln mit fünf greifenden Händen, Nordlicht-Shader, 3.400 Sterne.
+- Diskussion zu dritt über Fassung 1: 8 (Pro) und 8,5 (Flash). Beide: 2 s Schwarz zu lang, Laternenlicht in der Totalen zu schwach. Lösung: Augen gehen im Dunkeln auf statt kürzen, Licht größer mit hellem Kern.
+- Von beiden Geminis übersehen, selbst in Ausschnitten gefunden: Toast sprang beim Loslassen unters Geländer, umgefallener Briefkasten schwebte (Schatten falsch, Beine in der Luft), Griff unter statt an den Laternenring, Fäuste bei der Umarmung vor dem Gesicht.
+- LEHRE: Requisite, die losgelassen wird, muss im ersten freien Bild genau an der Handposition starten (Bild davor/danach groß ansehen).
+- LEHRE: Schuhe von sitzenden Häusern mit der Sohle nach vorn sehen aus wie Grabsteine. Bei ernsten Themen auf solche Lesarten achten.
+- LEHRE: Punktlicht nah an der Figur (Laterne) mit kleiner Stärke (5 bis 9), sonst wird das Gesicht weiß. Große Kugeln in der Wolkenwand wirken wie Felsen, kleine mit Farbverlauf wie Wolken.
+- LEHRE: Gags vom Anfang am Ende zurückbringen (Toast beim Hund, Briefkasten feiert mit).

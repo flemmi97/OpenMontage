@@ -1,0 +1,18 @@
+##### gemini-3.8-flash
+**A) Real visible mistakes**  
+None. Animation, clipping, and assets are clean.
+
+**B) Claude’s risks & solutions**  
+Agreed 100%. 
+1. **Black screen (20.0s–22.0s):** 2 seconds of pure black is an instant swipe-away death sentence on Shorts. Trim it to 0.6s max, or keep faint purple fog/glowing dog eyes visible so the screen never looks like a dead phone.
+2. **Tiny lantern (0:00 & 0:36):** Yes, it’s too subtle. Add a sharp golden volumetric beam/lens flare cutting through the purple clouds so people instantly connect the dots on repeat.
+
+**C) Score & Verdict**  
+**8.5/10 — FIX**  
+**Single fix:** Shorten the black screen gap (20.0–22.0s) to under 1 second and make the "WOOF!" trigger instantly to protect watch time.
+
+**D) Title & Caption**  
+* **Title (40 chars):**  
+  Our Houses Run To Escape The Night...
+* **Loop Caption:**  
+  Watch the glowing spot in frame 1 again… 🤯🔁
