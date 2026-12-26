@@ -1,7 +1,7 @@
 import json,base64,urllib.request,urllib.error,concurrent.futures as cf
 def one(m,p,v):
     parts=[]
-    for q in v: parts.append({"inlineData":{"mimeType":"video/mp4","data":base64.b64encode(open(q,'rb').read()).decode()},"videoMetadata":{"fps":4}})
+    for q in v: parts.append({"inlineData":{"mimeType":"video/mp4","data":base64.b64encode(open(q,'rb').read()).decode()},"videoMetadata":{"fps":3}})
     d=json.dumps({"contents":[{"role":"user","parts":parts+[{"text":p}]}],"generationConfig":{"temperature":0.5}}).encode(); r=''
     for k in range(2):
         try:

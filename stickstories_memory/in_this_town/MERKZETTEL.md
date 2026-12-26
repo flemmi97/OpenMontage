@@ -486,3 +486,14 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 26.12. Nutzer weist auf neue Verbindung hin: **Metricool** (TikTok + YouTube, nur lesen). Heute verbunden, alle Abfragen noch leer (0 Zeilen) → später erneut: Felder TKPO05/07/10/13/15/16/21 (TikTok: Aufrufe, geteilt, ganz gesehen, Schnitt, Für dich, Suche), YTVP06/08/12/17 (YouTube). Nie über Metricool posten, außer der Nutzer verlangt es.
 - Öffentliche Zahlen 26.12. (`ideen_2026-12-26/own_*.txt`): **YouTube Median rund 1.350 (24 Shorts), TikTok Median 318 (27 Videos)**. YouTube-Spitzen: Falsches Geschenk 3.260, Hund 2.981, Bless You 2.129, Lügen 2.050. Kurze Folgen (36–55 s) auf YouTube 968/1.001/1.362 nach einem Tag, also bisher kein Beleg, dass kürzer besser ist.
 - KORREKTUR: Badezimmer/Türen 13.000 auf TikTok kam laut KANAL_ZAHLEN (funny-meitner) aus bezahlter Werbung (8 €), Akku-Folge aus der Suche. Es gibt also bisher KEINEN echten TikTok-Treffer über „Für dich“.
+
+## Folge „Der Stöpsel im Meer“ (My Little Brother PULLED The Ocean's Plug), Held Noah + Bruder Toby, 26.12.2026
+- 43,5 s, 1304 Bilder, `ausgabe/plug/` (nicht im Repo). Dateien: `plug/`, Quellen `phone_src/PlugEp.tsx`, `PlugWorld.tsx`, `PlugWords.ts`. Texte: `plug/plug_texte.txt`.
+- NUTZERREGEL 26.12.: „Bitte das Video mit beiden Gemini ki abklären wenn fertig“ und „das ist eine Diskussion zu dritt. Deine Meinung gilt auch“. Ablauf hier: Rohfassung mit Ton an beide (`plug/vask.py`), Runde 2 mit Antworten aufeinander und eigener Gegenrede, dann Umbau, dann eine Schlussrunde (`plug/video_v1..v3_*.txt`). Guthaben ist knapp: kleine Datei (480 px, 3 Bilder/s).
+- Noten: Fassung 1 = 5 (Pro) und 5,5 (Flash), Fassung 2 = 6 und 6. Pro: erst Kette richten (danach gemacht), Flash: veröffentlichen. Nach der Kette wurde nicht noch einmal gefragt.
+- Etwa die Hälfte der Gemini-Hinweise zu Fassung 1 war falsch (fehlendes „OF“, fehlender Klick, CLUNK zu früh, kein Sand am Wal). Jeden Hinweis am Bild prüfen. Echt waren: voller Anfang, Schleife ohne Ursache, Kette nicht in der Hand.
+- Von beiden Modellen übersehen, selbst gefunden: Noahs Arm löste sich beim Rutschen von der Schulter, Schwimmringe steckten ineinander. LEHRE: Kontaktbögen reichen dafür nicht, von jeder Einstellung zwei Bilder groß ansehen (Hände, Schultern, Berührungen).
+- LEHRE Schulter: Arme über Kopf fast ohne seitliche Drehung (rund ±0,12), sonst entsteht eine Lücke.
+- LEHRE Kette: Punkte durch BEIDE Hände legen, nicht durch die Mitte dazwischen.
+- LEHRE Schleife: das Ende muss den Anfang auslösen (Klick → Stöpsel fällt vom Himmel → Meer reißt auf → erstes Bild).
+- LEHRE Kamera: fährt sie mit dem geschobenen Ding mit, sieht man keine Bewegung. Kamera stehen lassen.
