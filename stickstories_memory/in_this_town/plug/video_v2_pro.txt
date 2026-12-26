@@ -1,0 +1,8 @@
+##### gemini-3.1-pro-preview
+I reject Gemini’s points 5, 6, and 8. As you correctly found, the whale *does* generate sand dust and an impact thud, the houses logically slid down the slope alongside the townspeople, and the metallic "CLICK" SFX is clearly audible. Gemini hallucinated these missing elements.
+
+Regarding your plan, **Point 5 (the snot bubble)** is over-engineered and not worth it. Animating a growing and bursting snot bubble synced perfectly to the voiceover adds unnecessary production time to a brief shot. *Instead:* Simply erase the bottom curve of the closed eyelid so it stops reading as a smiling mouth, and add a basic floating "Zzz" particle effect to clearly communicate sleep. 
+
+**What is still missing:** The visual leap from the giant tear dropping (00:30) to the fully refilled ocean (00:34) is too abrupt. You need a 10-frame transition—like a massive screen-filling splash or rapidly rising water level—to visually bridge the tear hitting the ground and the boys suddenly floating in the sea. 
+
+**Score change:** If your plan (with my adjustments) is carried out, the video’s retention and narrative flow will improve drastically. On the requested compressed 1-10 scale (where extreme highs map to ~7), I would raise the score to a **6.5/10**. Your proposed loop and dynamic opening fix the most critical drop-off points.

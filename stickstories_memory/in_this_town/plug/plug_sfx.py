@@ -5,7 +5,7 @@ sys.path.insert(0, WD)
 from sfxlib import *
 W = json.load(open(WD + '/words.json')); MW = [(round(x['s'] * 30), round(x['e'] * 30)) for x in W]
 Wf = lambda i: MW[i][0]
-T = 1292; m = Mix(T, seed=91)
+T = 1304; m = Mix(T, seed=91)
 src = open(SRC).read()
 SH = [(k, int(v)) for k, v in re.findall(r'\["(\w+)", (\d+)\]', re.search(r'const SH[^=]*=\s*\[(.*?)\];', src, re.S).group(1))]
 cut = dict(SH); keys = [k for k, _ in SH]; nxt = {k: (cut[keys[j + 1]] if j + 1 < len(keys) else T) for j, k in enumerate(keys)}
@@ -79,6 +79,9 @@ def horn(f0, d=0.8, g=0.09): x = tt(d); s = lp(ss.sawtooth(2 * np.pi * 98 * x) +
 def chain(f0, n=8, every=2.2, g=0.07):
     for k in range(n): x = tt(0.12); s = sum(np.sin(2 * np.pi * q * x) for q in (1870, 2930, 4210)) * np.exp(-x / 0.025); m.add((s * 0.4 + bp(noise(0.12), 2000, 7000) * np.exp(-x / 0.012)) * g * m.rng.uniform(0.6, 1), f0 + k * every, 1, m.rng.uniform(-0.3, 0.3))
 def squish(f0, g=0.14, d=0.35): x = tt(d); q = 260 - 380 * x; m.add((np.sin(2 * np.pi * np.cumsum(np.maximum(q, 60)) / SR) * 0.6 + bp(noise(d), 300, 1400) * 0.7) * np.sin(np.pi * x / d) * g, f0)
+def suck(f0, g=0.5):
+    x = tt(0.22); q = 180 + 2600 * (x / 0.22) ** 2; m.add(np.sin(2 * np.pi * np.cumsum(q) / SR) * np.exp(-x / 0.09) * g, f0); m.add(lp(noise(0.5), 1200) * np.exp(-tt(0.5) / 0.1) * g * 0.8, f0)
+suck(0, 0.6); thud(m, 0, 0.9); splash(0, 0.35); chain(3, 6, 2, 0.09)
 surge(0, 7.6, 0.075); gurgle(0, 7.6, 0.05); lowhit(0, 0.22); chain(0, 5, 3, 0.06); chain(26, 6, 3, 0.05); lowhit(38, 0.3)
 whoosh(C['SHIP'], 0.5, 0.18); horn(C['SHIP'] + 2, 0.75, 0.1); creak(C['SHIP'] + 4, 0.6, 0.08)
 whoosh(C['WHALE'], 0.4, 0.14); whaleS(C['WHALE'] + 1, 1.0, 0.11); splash(118, 0.14)
@@ -100,6 +103,7 @@ splash(941, 0.42); whoosh(941, 0.9, 0.3, 500, 6000); fall(946, 0.7, 0.03); skid(
 thud(m, 982, 1.0); lowhit(982, 1.0); snapS(982, 0.3); rattle(984, 0.7, 0.09); murmur(986, 0.9, 0.12); thud(m, 998, 0.25)
 fall(1009, 0.42, 0.09); splash(1021, 0.6); lowhit(1021, 0.6); surge(1021, 1.9, 0.12); whaleS(1040, 0.9, 0.07); splash(1070, 0.12)
 waves(C['SALT'], 7.1, 0.07); squish(1084, 0.05); splash(1101, 0.1); birds(1086, 6.5, 0.022); whaleS(1132, 0.8, 0.035)
-chain(1160, 4, 3, 0.05); sparkle(1172, 0.03); whoosh(1204, 1.1, 0.13, 500, 5000); spaceout(1222, 0.07); whoosh(1238, 0.35, 0.12); steps(1259, 1282, 4, 0.06); chain(1277, 3, 2, 0.06)
-click(1282, 0.4); snapS(1282, 0.35); lowhit(1283, 0.45); rumble(1283, 0.3, 0.12)
+chain(1160, 4, 3, 0.05); sparkle(1172, 0.03); whoosh(1204, 1.1, 0.13, 500, 5000); spaceout(1222, 0.07); whoosh(1238, 0.35, 0.12); steps(1259, 1282, 4, 0.06); chain(1275, 3, 2, 0.06)
+click(1280, 0.6); snapS(1280, 0.5); lowhit(1281, 0.5); surge(1282, 0.75, 0.2); fall(1283, 0.45, 0.07); chain(1285, 9, 2, 0.08); splash(1298, 0.45)
+[snore(446 + 24 * q, 1.0, 0.0) for q in range(0)]
 m.save(WD + '/sfx.wav'); print('ok', T, T / 30)

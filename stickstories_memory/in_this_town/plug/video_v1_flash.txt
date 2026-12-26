@@ -1,0 +1,26 @@
+##### gemini-3.8-flash
+**1. First 3 seconds**
+No. Frame 1 is cluttered and fails to hook. The giant red plug is half out-of-frame at the top left, the cargo ship is clipping the right edge, and Toby holding a slack chain doesn't visually communicate that he *just pulled* a bath plug from the seabed. Viewers see random Roblox assets, not a clear visual premise.
+
+**2. Visual/Animation/Sound Mistakes**
+1. **00:00.5** – The plug is already detached and hanging in the sky; we never see the dramatic popping action. *Fix: Start on a 0.5s snap/recoil of the chain popping the plug free with a loud rubber suction "POP!".*
+2. **00:05.5** – Water draining is rendered as flat white foam sliding weirdly uphill/flat rather than rushing into a vortex. *Fix: Add downward particle velocity and tilt the sand horizon.*
+3. **00:14.7** – In the cross-section, the word caption "WATER" covers the purple creature’s face/fish awkwardly. *Fix: Raise the camera framing or reposition subtitles above the creature.*
+4. **00:23.5** – The boys push against the plug, but their hands clip into the red plastic and feet slip without physical resistance. *Fix: Add camera shake and lean characters 15 degrees deeper into the push.*
+5. **00:28.5** – The whale slides across dry sand with zero impact dust, completely rigid. *Fix: Add a heavy screen thud and sand spray around the whale’s base.*
+6. **00:33.7** – Scale mismatch: the town is suddenly clustered tightly around the plug, though houses were scattered on a cliff earlier. *Fix: Keep houses in distant background; show only beachgoers pushing.*
+7. **00:37.0** – Toby tastes the water ("so that's why it's salty"), but his mouth texture stays open/smiling while drinking. *Fix: Swap to a quick sipping/grimacing mouth frame.*
+8. **00:42.7** – The "CLICK!" text card appears, but there is no mechanical click/ratchet SFX to sell pulling the sky chain. *Fix: Add a sharp metallic latch sound on 00:42.7.*
+
+**3. Swipe-away point**
+**00:03.5–00:05.0.** The quick cut sequence of ship, whale, and school sliding into the vortex is disorienting rather than funny. The school looks like a toy asset sliding on glass; the momentum dies before the eye is revealed.
+
+**4. Understandable without sound?**
+Yes. The comic text overlays ("CLUNK!", "JUMP!") and captioned dialogue make the narrative beat sheet readable on mute.
+
+**5. Loop: does the end work?**
+No. It ends on a cliffhanger ("What does *this* one do? CLICK!"), but Frame 1 opens with "My little brother just pulled the plug out of the *ocean*," showing the sea chain again. It doesn’t create a causal infinite loop (pulling sky chain = resets ocean).
+
+**6. Score and #1 Change**
+**5.5/10.**
+**Single change:** Rework 00:00–00:02 into an extreme close-up of Toby yanking the plug with a massive suction sound, then immediately cut wide to the draining sea to deliver an instant, scroll-stopping premise.

@@ -1,0 +1,14 @@
+##### gemini-3.8-flash
+**Rejections of the other model:**
+I reject cutting the exposition (09–18s)—the creature's sleeping lore directly pays off the giant tear twist; narrative logic collapses without it. I also reject their factual errors: "OF" is present, townspeople are in swim tubes (not standing), "CLUNK" syncs frame-accurately, and whale "clipping" is a stylized slapstick collision.
+
+**Critique of your plan:**
+* **Point 2 (The Loop) is broken and contradictory.** Dropping the giant plug from the sky in just 14 frames is visually illegible chaos, and worse, in Frame 1 the plug is grounded in the sea floor, *not* falling from the sky. 
+  * *Instead:* When Toby pulls the sky chain and it clicks, have the sky instantly rip open a drain vortex that pulls the camera/screen into black, snapping immediately to Toby yanking the sea chain on frame 1. Simple, clean, causal.
+* **Point 5 (Snot bubble):** Risky kid-slapstick that distracts from reading the face quickly. Stick to heavy snoring Zzz's and prominent eyelid shading so it doesn't read as a smile.
+
+**What is still missing:**
+* **The Tear Impact (32s–34s):** The single giant tear creates an instant, full-screen tidal wave, but visually lacks a devastating hydraulic shockwave or secondary splash. Add radial screen shake and an explosive tidal crest when the droplet hits the plug.
+
+**Score:**
+If you execute the opening yank, fix the tracking camera during the push (point c), repair the chain continuity, and implement a clean loop snap, this jumps from a **5/10 to an 8/10**. It preserves the narrative payoff while resolving the dead pacing at 09s.

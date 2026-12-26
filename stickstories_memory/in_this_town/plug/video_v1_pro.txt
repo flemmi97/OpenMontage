@@ -1,0 +1,19 @@
+##### gemini-3.1-pro-preview
+1. First 3 seconds: Frame 1 stops the scroll with bright colors and a bizarre scenario, but it is cluttered. The spatial relationship between the boy holding the chain in the foreground and the giant red plug in the background is unclear. The text covers the action. 
+
+2. Mistakes:
+- 00:01.500: Text reads "OUT THE OCEAN". Fix: Change to "OUT OF THE OCEAN".
+- 00:05.500: The characters fall down the drain against a flat blue/white gradient, lacking depth. Fix: Add vortex lines or tunnel walls.
+- 00:14.000: The purple creature looks untextured and unfinished compared to other assets. Fix: Add basic shading or texture.
+- 00:24.500: Townspeople slide down the sand in static standing poses. Fix: Give them sliding or falling poses.
+- 00:28.000: The whale clips through the crowd of townspeople. Fix: Adjust the whale's path or move the crowd.
+- 00:32.000: The "CLUNK!" text appears a fraction of a second before the plug visually hits the hole. Fix: Delay text to sync with the visual impact.
+- 00:41.500: The older brother's feet slide across the sand while running. Fix: Match the run cycle animation to his translation speed.
+
+3. Swipe away point: 00:09.000. The fast-paced chaotic action completely stops for a static exposition shot of the giant eye. Viewers with a 9-second average attention span will leave when the momentum dies.
+
+4. Understandable without sound? Yes, the large subtitles carry the entire narrative. The sound effects (clunk, click) enhance it but are not required for comprehension.
+
+5. Loop: The end does not work narratively. Toby pulls a sky chain, there is a "CLICK!", and it cuts back to him having pulled the ocean plug. Pulling a chain in the sky does not logically cause the ocean to drain again. It is a jarring cut, not a seamless loop.
+
+6. Score: 5/10. The single change that would raise it most is condensing the exposition section (00:09.000 - 00:18.000). Cut the explanation about the water keeping the creature asleep and move straight from realizing it's an eye to running away/pushing the plug to maintain the initial fast pacing.
