@@ -1,0 +1,19 @@
+##### gemini-3.1-pro-preview tokens 4683
+**A) Top 3 Rankings**
+1. **C1 (Snow Globe):** Perfectly nails our winning data metric: everyday object + existential danger.
+2. **P1 (Spotlight City):** The visual rules are instantly readable, forcing immediate viewer anxiety and retention.
+3. **F2 (Five-Tile Walkers):** High visual tension with a built-in comment debate. 
+
+**B) Weaknesses & Fixes**
+**C1 Weakness:** The sister picking it up ruins the seamless visual match to Frame 0. 
+**Fix:** The boy reaches down to grab the tiny globe, and we realize *his* hand is the giant one descending from the sky in Frame 0.
+
+**C2 Weakness:** Shouting at the end is an audio cue, not a visual loop. 
+**Fix:** He runs ahead of the night wall, becoming the massive dark shadow chasing the golden town in Frame 0.
+
+**C) Where Claude is Wrong**
+Claude fears the "2x2 loophole" in F2. That is a fundamental misunderstanding of short-form algorithms. Viewers rushing to the comments to "outsmart" the creator is exactly what drives engagement metrics and pushes the video viral. Rage-bait is retention.
+
+**D) Final Winner**
+**Winner:** C1 (The Snow Globe) - with the upgraded loop.
+**First Line:** "Every day, a giant hand falls from the sky to shake us."

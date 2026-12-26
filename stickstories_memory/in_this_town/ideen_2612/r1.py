@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/440889570514/scratchpad/gem2'); from ask import both
+P='''We make vertical 3D shorts (35-60 s, own blocky toy look, one narrator, a boy as hero, kids/teens audience) that start with "In this world..." or "In this town...". The owner wants a NEW idea set in ANOTHER, totally different world. It must look jaw-dropping in the very first frame, show from above how people live there, then introduce the plot slowly, end with a twist that loops into the first frame.
+Already made, do not repeat: backrooms town, spaceship town, wall between two peoples, plug in the ocean, empty chair (memory), looking up forbidden, jungle dinosaurs, Santa/presents, monsters behind you, talking shadow, mirror five seconds ahead, hidden things grow, house signs that count people inside.
+No existing games, films or characters. One simple rule a 9-year-old understands in 3 seconds. Emotional core. Everything must be buildable from simple 3D blocks.
+Give your 4 best ideas. For each: first spoken line, first frame, the rule, what goes wrong, twist/loop, why people comment. Max 75 words each. Be wild, not generic (no upside-down city, no floating islands without a fresh rule).'''
+both(P+'\nYour role: strict story director.',P+'\nYour role: 13-year-old viewer and retention analyst.','r1')
