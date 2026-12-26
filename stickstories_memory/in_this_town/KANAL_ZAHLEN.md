@@ -27,3 +27,4 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | 1 | Presents Run Away… Except Mine | 40,9 s | Verfolgung + Hund + Schleife | 25.12. | offen | offen |
 | 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | offen | offen |
 | 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | offen | offen |
+| 4 | Your Mirror Is Five Seconds Ahead | 35,0 s | Spiegel verrät die Zukunft + Countdown im Bild + Geheimnis bleibt offen + Schleife | 26.12. | offen | offen |

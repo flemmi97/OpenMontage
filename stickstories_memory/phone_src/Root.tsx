@@ -1,3 +1,4 @@
+import { MI, MICover, MI_T } from "./MI";
 import { RA, RACover, RA_T } from "./RA";
 import { SD, SDCover, SD_T } from "./SD";
 import { FT, FTCover, FT_T, FX, FX_T } from "./FT";
@@ -68,6 +69,8 @@ export const Root: React.FC = () => (<>
   <Composition id="DRCover" component={DRCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="WG" component={WG} durationInFrames={WG_T} fps={30} width={1080} height={1920} />
   <Composition id="WGCover" component={WGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="MI" component={MI} durationInFrames={MI_T} fps={30} width={1080} height={1920} />
+  <Composition id="MICover" component={MICover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="SD" component={SD} durationInFrames={SD_T} fps={30} width={1080} height={1920} />
   <Composition id="SDCover" component={SDCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="FT" component={FT} durationInFrames={FT_T} fps={30} width={1080} height={1920} />

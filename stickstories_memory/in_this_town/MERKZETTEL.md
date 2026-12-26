@@ -363,3 +363,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - **Schleife:** auch `live()` und `GF.f` im letzten Shot mit q = f - T fuettern, sonst springt das Bild um einige Pixel.
   - Zaehler-Schild („SHADOWS 1/2/3“) erklaert die Folge ohne Ton.
   - **Geliefert 25.12.** 12,4 MB, Cover „THAT'S NOT ME!“ (Bild 440). Bodenpruefung ohne Fund, Transkript passt, -16,0 LUFS. Ton nur gemessen, nicht gehoert. Urteil offen.
+
+- **26.12. Testfolge 4 „Your mirror is five seconds AHEAD“ (35 s, 1050 Bilder, mirror/, MI.tsx + MIWorld.tsx + MIWords.ts):**
+  - **Echte Regel statt gemalter Tricks:** Spiegelbild = dieselbe Bewegungsfunktion mit f + 150 in einer Gruppe mit scale.z = -1. So passt alles auf das Bild genau. Oeffentliche Regel also immer: `maxAt(f)` echt, `maxAt(f + AH)` im Spiegel.
+  - **Countdown-Kreis 5-4-3-2-1** erklaert die Folge ohne Ton und baut Spannung auf.
+  - **FEHLER (vor Lieferung gefunden): Mund bewegte sich nicht**, weil Sprecher Max die Kennung "" hat und `o.mouth && ...` dann falsch ist. Immer `o.mouth !== undefined`. Pflicht: in JEDER Sprechzeile zwei Standbilder ansehen, ob der Mund aufgeht, auch beim Haupterzaehler.
+  - **Sprecher muss zu sehen sein:** Pointe nicht nur mit Ruecken zeigen. Erst Spiegel (leer), dann Schnitt auf das Gesicht.
+  - Haende/Krallen in Umarmungen unter Mundhoehe (Schulter-Pitch hoechstens ca. -0.95). Schaum unter den Mund.
+  - Figuren erst NACH dem Schnitt umstellen (Schluessel auf Bild Schnitt - 1 mit Dauer 1), sonst rutschen sie sichtbar.
+  - Gegenstand am Mund (Zahnbuerste): Spitze jedes Bild auf den Mundpunkt rechnen (`inMouth`) und weich ein-/ausblenden.
+  - Spiegelraum: Boden-Verlaengerung nur in Gegenschuss sichtbar, sonst flimmern zwei Boeden. Schatten am Vorhang muss mit der Beule nach vorn wandern.
