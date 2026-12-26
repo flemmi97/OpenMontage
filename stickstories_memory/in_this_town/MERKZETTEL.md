@@ -527,3 +527,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Lehre: Decke nur von unten sichtbar machen (einseitige Fläche). Von oben sieht man in die Stadt wie in ein Puppenhaus, in den Zimmern ist trotzdem Decke mit Lampen da.
 - Lehre: Untertitel-Zeiten aus build_vo.py waren wieder bis zu 17 Bilder zu früh (Wörter nach Pausen, verteilte Zahlwörter „Ten thousand“). Immer vor dem Render mit `v3/audio/chk.py` (Pausen + Whisper) prüfen, dann feste Zeiten in `words3.py`.
 - Lehre: Details vom Anfang zahlen sich später aus (Stuhlberg -> Turm, Lampen gehen nie aus -> gehen aus, Eimer-Helme -> Fuß im Eimer).
+- Fertig und geliefert 26.12.2026: `ausgabe/backrooms_v3/` (60,4 s, 1812 Bilder, −16,2 LUFS, 143/143 Wörter). Gemini: 9/10 (Pro) und 8/10 (Flash), beide PUBLISH (v2: 7 und 6). Offene Meinung: Pro würde das Angeln kürzen, Flash 0:11–0:13; nicht gekürzt, weil der Nutzer die Handlung ausdrücklich langsam einführen will.
+- Lehre: Figur aus einer dunklen Szene in eine helle Welt übernommen = überbelichtet (Haare weiß). Licht am Schnitt an die Szene davor angleichen und dort ein großes Standbild prüfen.
