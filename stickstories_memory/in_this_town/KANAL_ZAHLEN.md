@@ -55,3 +55,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - 224 Aufrufe, 31 Likes (13,8 %), 0 Kommentare/geteilt/gespeichert, 0 Follower. Schnitt 9,5 s (= 26 %), ganz gesehen 14,17 %. Kurve nach 4 h bei fast 0 -> Testrunde beendet, nicht weiter ausgespielt.
 - Vergleich Akku: 8,7 s, 2,06 %. Kuerze hebt die Quote ganz gesehen, aber die Sekunden sind fast gleich: rund 9 s, dann weg.
 - Praezisierung (Einwand Gemini Flash, stimmt): 9,5 s ist ein DURCHSCHNITT, kein Ausstiegspunkt. Wo die Leute gehen, zeigt nur die Bindungskurve. Von Gemini genannte Schwellen (50/60 % ganz gesehen) sind ohne Beleg.
+
+### Zwischenstand 26.12., 11:00 (oeffentliche TikTok-Zahlen; Metricool noch leer, naechste Pruefung 27.12. 19:12)
+- Letzte vier: Schatten 228 Aufrufe / 31 Likes (ca. 11 h alt), Monster-Handy 231 / 18, Raumschiff 224 / 26, Presents Run Away 238 / 34 (ca. 23 h). In den letzten ca. 7 h praktisch kein Zuwachs. Median aller 27 Videos: 318.
+- Alle vier haben noch das alte Format (Dialog/mehrere Stimmen oder anderes). Erste Folge mit EINER Stimme: Versteckt-Folge. Eine Folge allein beweist nichts.
