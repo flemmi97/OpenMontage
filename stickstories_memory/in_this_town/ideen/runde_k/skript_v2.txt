@@ -1,0 +1,10 @@
+VERSTECKT v2 nach Diskussion (Ziel ca. 35 s, rund 60 Woerter)
+[0-3]   Vase kippt, KRACH. Max kickt EINE Scherbe unters Bett, das Bett schiesst hoch. Max: "In this town, when you hide something... it GROWS!"  Bildtext: WHEN YOU HIDE SOMETHING... IT GROWS
+[3-7]   Max klebt oben zwischen Bett und Decke. Oma (off): "Max? What was that?" Max: "NOTHING!" -> Scherbe waechst einen Ruck.
+[7-12]  Er stopft die Scherbe in den Schrank. Tueren biegen sich, der Schrank platzt.
+[12-15] Schritte. Schatten von Oma unter der Tuer. Max: "If I hide... she can't see me!" Springt in die Truhe.
+[15-21] Stille. Knack. Truhe platzt, Max wird riesig: Kopf durchs Dach, Fuesse durch die Haustuer. "Oh no."
+[21-26] Oma, winzig, schaut hoch: "Max. What are you hiding?" Riesen-Max, die Scherbe hinter dem Ruecken: "...Nothing?" -> beides waechst noch einen Ruck.
+[26-31] Oma: "We don't hide things in this house." Hinter ihr beult sich die Kellertuer. KLOPF. KLOPF.
+[31-35] Max: "Grandma... what's in the basement?" Oma, zu schnell: "NOTHING." -> Tuer waechst, RUMMS, das Haus bebt -> die Vase kippt = Anfang.
+Entscheidungen: kein Schrumpfen (beide: unlogisch ohne Ton), Teppich raus, Anfang nahtlos ueber Erschuetterung statt Monsterklaue (Flash), Suchsatz bleibt gesprochen (Claude).

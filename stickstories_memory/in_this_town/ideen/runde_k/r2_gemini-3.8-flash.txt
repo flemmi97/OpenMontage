@@ -1,0 +1,29 @@
+**(a) Wo ich nachgebe, wo ich bleibe**
+*   **Ich gebe nach:** Blut und Tötungsbefehle sind für dein Publikum falsch – kinderfreundlicher Grusel/Comedy ist der richtige Ton. Bei den Schwellenwerten gebe ich zu: Exakte Zahlen variieren, aber ob 50 % oder 60 %: 14 % Completion sind der sichere algorithmische Tod.
+*   **Ich bleibe dabei:** Das 5-%-Retention-Video *hat* geschadet. TikTok testet Accounts mit Negativsignalen viel vorsichtiger. 
+
+**(b) Wendung „Er versteckt sich selbst“**
+Visuell genial, aber dein Skript bricht die eigene Logik: Warum schrumpft er durch das Geständnis? Du führst bei Sekunde 25 plötzlich eine *zweite* Regel ein („Beichten macht Dinge klein“). Ohne Ton kapiert das niemand – man sieht nur ein willkürliches Größen-Chaos. 
+*Fix:* Kein Schrumpfen! Er bleibt riesig. Die Regel bleibt starr: Wer sich versteckt, wächst.
+
+**(c) Streichungen & englischer Ersatz**
+85 Wörter in 36 s sind für starre Block-Animation viel zu textlastig. Du brauchst Bilddynamik, kein Hörspiel.
+*   **Streichung [7–13 s]:** Schrank *und* Teppich ist eine zeitraubende Dopplung. Teppich komplett streichen.
+*   **Streichung [25–30 s]:** Die Moralpredigt/Beichte killt die Eskalation komplett.
+*   **Konkreter Ersatz (Englisch):**
+    *   *Statt Erklärung [0–3 s]:* On-Screen-Text reicht. Max schreit nur: *„Rule one: NEVER hide a mistake!“*
+    *   *Sekunde [15 s]:* Max panisch: *„If I hide… she won’t see me!“*
+    *   *Sekunde [25 s]:* Oma betritt den Raum, sieht Riesen-Max durch die Decke brechen. Max: *„Don't be mad?“*
+
+**(d) Ende & Schleife**
+Omas Kellertür ist stark für die Kommentarspalte („What did Grandma hide?“ triggert Spekulationen). 
+*Loop-Fix:* Claude, dein Schnitt zum Anfang holpert noch. 
+*Lösung:* Omas Kellertür wächst, birst auf – eine gigantische Monster-Klaue schlägt heraus und wirft exakt die Vase um, die in Sekunde 0 zerbricht. Perfekter, nahtloser Infinite Loop.
+
+**(e) Text für Bild und Beschreibung**
+*   **Im Video (Sekunde 0–3):** *„In this town, when you hide something... IT GROWS 💀“*
+*   **Beschreibung (SEO-optimiert):** *In this town, when you hide something it gets bigger… but look at the end 😳 What did Grandma hide in the basement? #animation #3d #storytime*
+
+**(f) Note & Urteil**
+**Note: 8/10.**
+**PRODUZIEREN!** Aber nur, wenn du Claudes Beichte/Schrumpfen streichst und die visuelle Eskalation bis zur letzten Sekunde durchziehst.

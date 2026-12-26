@@ -1,0 +1,31 @@
+**(a) Deine Deutung & blinde Flecken**  
+Teilweise richtig: Das 13,8k-Video war reiner „Unfall-Traffic“ über die Suche. Was du übersiehst: 8,7 s Schnitt bei einem 176-s-Video (5 % Retention) ist ein Totalausfall. Nutzer suchten Teil 2 eines anderen Videos, sahen deines und wischten sofort weg. 
+Beim neuen Video (36 s) ist eine Watchtime von 9,5 s (26 % AVD) und 14 % Completion der Todesstoß. Für die For-You-Page brauchst du bei 35 s mindestens 50 % Completion. Likes pushen kaum noch, 0 Shares und 0 Kommentare signalisieren TikTok: "Das Video ist irrelevant." Deine Hook verliert die Leute vor Sekunde 10.
+
+**(b) Rangliste (1-10: Halten nach 9s / Teilen / Suche)**  
+**Platz 1: BRUDER** (Halten: 8 | Teilen: 9 | Suche: 9)  
+Mystery und ein harter Plottwist generieren Kommentare.  
+**Platz 2: VERSTECKT** (Halten: 7 | Teilen: 5 | Suche: 8)  
+Visuell stark für 3D, aber die Eskalation ist etwas vorhersehbar.  
+**Platz 3: HERZ** (Halten: 4 | Teilen: 3 | Suche: 5)  
+Zu generisch, passt nicht zum Monster-Setting. Suchbegriff nur vage getroffen.
+
+**(c) Schwäche des Siegers & Verbesserung**  
+*Schwäche (BRUDER):* Dein Kanal-Setup! Du hast Max, die Oma und ein Monster. Wer ist plötzlich der Bruder? Ein neuer Charakter lenkt ab und kostet wertvolle Zeit. Zudem ist das Ende ("You're not my brother") auf Audio/Text angewiesen.  
+*Verbesserung:* Ändere den Bruder zum Monster. "In this world, my monster can see the past of anything." Das Monster berührt die friedliche Oma. Flashback (visuell!): Die Oma ist das eigentliche, blutrünstige Ursprungs-Monster.
+
+**(d) Bessere Idee aus den Suchvorschlägen**  
+*Kombiniere zwei Top-Suchen:* "In this world, when you turn 13 / mythical creatures".  
+*Konzept:* "In this world, everyone gets a mythical creature when they turn 13." Max (bläst Kerzen aus) erwartet stolz einen Drachen, aber aus der Box bricht dein weirdes Monster. Der Konflikt: Max versucht, das peinliche Monster vor der Oma zu verstecken.
+
+**(e) Was ICH produzieren würde (Wissen vs. Vermutung)**  
+*Wissen:* Watchtime bricht bei dir um Sekunde 9 drastisch ein. Pacing-Problem.  
+*Vermutung:* Deine Animationen brauchen zu lange, um zum Punkt zu kommen.  
+*Meine Wahl:* **VERSTECKT ("when you hide something")**. 
+Warum? Es ist zu 100 % visuell und erfordert keinen Erklärungsdialog. Es ist das beste Format für blockiges 3D. 
+*Umsetzung für Retention:* 
+Sekunde 0-3: Text steht schon im Bild. Max kickt panisch etwas Winziges unters Bett. 
+Sekunde 4-8: Das Bett knackt und wächst sofort in absurde Höhen. *Hier musst du visuell übertreiben, um die 9-Sekunden-Marke zu knacken!*
+Ende: Oma öffnet ahnungslos ihren kleinen Schrank – heraus quillt das gigantische Monster. 
+
+Fokussiere dich auf extreme visuelle Eskalation in den ersten 5 Sekunden, sonst rettet dich auch die beste Story nicht.

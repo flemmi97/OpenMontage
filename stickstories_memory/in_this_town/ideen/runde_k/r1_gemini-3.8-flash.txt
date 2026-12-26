@@ -1,0 +1,28 @@
+**(a) Zahlen-Analyse & blinde Flecken**
+Deine Deutung stimmt: Video 1 war reiner Klick-Diebstahl durch die Suche, hat deinem Kanal aber massiv geschadet (Signal an den Algorithmus: „Inhalt hält niemanden“). 
+**Was du übersiehst:** Du verlierst die Leute nicht bei Sekunde 9, sondern in Sekunde 1–3. Die 9,5 s bei Video 2 sind der *Durchschnitt* – die Fallkurve war davor steil. Eine Completion-Rate von 14 % bei 36 s ist verheerend (nötig für Push: >60 %). 0 Shares und 0 Kommentare bedeuten: Die Story hat emotional absolut niemanden berührt.
+
+**(b) Rangliste der Ideen**
+*Bewertung: [Halten nach Sek 9 / Teilen / Suche]*
+
+1. **Platz 1: Idee 2 (VERSTECKT)** – [8/10 | 7/10 | 9/10]
+Direkter Suchtreffer („when you hide something“). Hohe visuelle Eskalation, funktioniert ohne tiefes Storytelling sofort.
+2. **Platz 2: Idee 3 (BRUDER)** – [7/10 | 5/10 | 8/10]
+Starke Prämisse, aber Twist („You’re not my brother“) ist zu generisch und erfordert zu viel Setup für 35 s.
+3. **Platz 3: Idee 1 (HERZ)** – [4/10 | 3/10 | 5/10]
+Cringe-Gefahr, schwer packend zu inszenieren, Kitsch senkt die Bindung männlicher Zuschauer sofort.
+
+**(c) Schwäche des Siegers (Idee 2) & Fix**
+* **Schwäche:** Zu langsames Pacing. Wenn das Haus erst nach 20 Sekunden wackelt, sind 80 % der Zuschauer weg.
+* **Fix:** Hook in Sekunde 0–3 sofort visuell liefern: Max kickt Scherben unters Bett -> Bett schießt sofort an die Decke. Eskalation im Sekundentakt. Cliffhanger-Ende: Omas Keller/Schrank pocht wie ein Herzschlag.
+
+**(d) Klar bessere Idee (Suchbegriff: "when you turn 13")**
+„In this world, when you turn 13, you see the monster that was assigned to kill you.“
+*Ablauf:* Max pustet Kerzen aus. Er blickt auf. Oma hat drei Zähne, die Klauen wachsen, sie sperrt die Tür ab: „Happy Birthday, Max.“
+*Warum besser:* Monster-Element deines Kanals bedient, maximale Fallhöhe ab Sekunde 1.
+
+**(e) Mein Produktions-Pick**
+Ich würde **Idee 2 (VERSTECKT)** produzieren.
+
+* **Wissen (Fakt):** Der Suchbegriff „when you hide something“ existiert real. Visuelle Comedy (Dinge wachsen unkontrolliert) überbrückt schlechte englische Synchronisation oder starre Block-Mimik um Längen besser als Drama.
+* **Vermutung (Hypothese):** Ein offenes Ende mit Omas Schrank („What did grandma hide?!“) provoziert Kommentare. Das fehlt deinem Kanal bisher komplett, ist aber die einzige Metrik, die dich aus dem 200-View-Gefängnis befreit.

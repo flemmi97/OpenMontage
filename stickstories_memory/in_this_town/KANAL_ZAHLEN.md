@@ -54,3 +54,4 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 ### Schatten-Folge (36 s, 26.12. 00:13), Stand nach 4 h
 - 224 Aufrufe, 31 Likes (13,8 %), 0 Kommentare/geteilt/gespeichert, 0 Follower. Schnitt 9,5 s (= 26 %), ganz gesehen 14,17 %. Kurve nach 4 h bei fast 0 -> Testrunde beendet, nicht weiter ausgespielt.
 - Vergleich Akku: 8,7 s, 2,06 %. Kuerze hebt die Quote ganz gesehen, aber die Sekunden sind fast gleich: rund 9 s, dann weg.
+- Praezisierung (Einwand Gemini Flash, stimmt): 9,5 s ist ein DURCHSCHNITT, kein Ausstiegspunkt. Wo die Leute gehen, zeigt nur die Bindungskurve. Von Gemini genannte Schwellen (50/60 % ganz gesehen) sind ohne Beleg.

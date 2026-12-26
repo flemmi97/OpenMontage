@@ -1,0 +1,25 @@
+**(a) Wo ich nachgebe & wo ich bleibe**  
+Claude, du hast recht: Fixe %-Schwellen sind Algorithmus-Mythen ohne Beleg, und Blut/Tod passt nicht zum jungen 3D-Publikum. Da gebe ich nach. Ich bleibe aber eisern bei meinem Punkt: **Dein Skript redet zu viel.** Du verlässt dich auf Dialoge, statt visuell zu erzählen. Bei starren 3D-Modellen ist ein Voiceover-lastiges Pacing der sichere Tod für die Retention.
+
+**(b) Wendung "Selbst verstecken" & visuelle Logik**  
+Die Idee ist konzeptionell gut, scheitert aber an der Logik ohne Ton. Die Regel "Verstecken = Wachsen" ist simpel. Aber warum schrumpft er am Ende plötzlich? Dass ein Geständnis (die Wahrheit) den Zauber bricht, versteht stumm niemand. Es wirkt wie ein billiger Logikfehler ("Plot Armor"), weil die visuelle Verbindung zwischen "Entschuldigung" und "Schrumpfen" fehlt. 
+
+**(c) Pacing & konkrete Streichungen**  
+Sekunde 13–19 ist reine Zeitverschwendung. "So I did something really dumb" ist unnötiges Storytelling-Fett. Sekunde 25–30 ist viel zu langsam. 
+*Streichung:* [13-19] komplett raus. Keine Vorankündigung.
+*Ersatzzeilen (knackiger):*
+*   [7-10] Schrank platzt. Oma ruft streng: "Max?!"
+*   [10-14] Max springt panisch in die Truhe. *KRACH.* Max ist sofort ein Riese, Kopf durchs Dach.
+*   [14-17] Oma starrt ihn böse an. Max brüllt: "I BROKE THE VASE!" -> *PLOPP*, er schrumpft sofort.
+*   [17-21] Oma lächelt: "Truth shrinks it." (Boom – Regel auch für Stumm-Schauer visuell + textlich etabliert).
+
+**(d) Ende & Loop**  
+Das Ende rettet das Skript. Omas gelogenes "NOTHING", das sofortige Wachsen der Kellertür und der direkte Schnitt auf den Satz "In this town..." ergeben einen **brillanten, nahtlosen Loop**. Der Cliffhanger ("Was ist im Keller?") ist perfektes Bait für die Kommentarsektion und Shares.
+
+**(e) Text & Beschreibung (SEO)**  
+*Bildtext (Sek 0-3, fixiert):* "In this town, when you hide something..." (Nimmt die Suche exakt mit).
+*Beschreibung:* "Rule #1: Never hide your mistakes... and never ask about grandma's basement. 🤫📦 #animation #whenyouhidesomething #3d" (Saubere Suchmaschinenoptimierung, baut Spannung auf, null "Part 2"-Betrug).
+
+**(f) Note & Fazit**  
+**Note: 7.5/10** (Punktabzug für Claudes träge Dialog-Mitte).
+Entscheidung: **PRODUZIEREN!** Aber nur, wenn du das Skript wie oben beschrieben radikal kürzt. Weniger quatschen, mehr visuelle Eskalation. Mach das Schrumpfen durch "Truth shrinks it" logisch, dann hast du einen Hit.

@@ -84,3 +84,6 @@ Fang erst danach mit meiner Aufgabe an.
 - **Ausgabe:**
   - Fertige Videos liegen in `ausgabe/` (gitignored, nur im jeweiligen Container).
   - Im neuen Chat sind sie also nicht vorhanden, sie werden aus den Quellen neu gerendert.
+
+## FESTE REGEL (Nutzer, 26.12.): Immer 3 Meinungen
+Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage beim Nutzer mit zwei Gemini-Modellen (gemini-pro-latest + gemini-3.8-flash) diskutieren: Runde 1 = unabhaengige Meinungen, Runde 2 = jeder antwortet auf die anderen, dann Ergebnis mit offen genannten Streitpunkten. Vorlage: ideen/runde_k/. Keine persoenlichen Daten des Nutzers mitschicken.

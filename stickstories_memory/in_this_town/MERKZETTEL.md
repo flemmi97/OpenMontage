@@ -374,3 +374,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Gegenstand am Mund (Zahnbuerste): Spitze jedes Bild auf den Mundpunkt rechnen (`inMouth`) und weich ein-/ausblenden.
   - Spiegelraum: Boden-Verlaengerung nur in Gegenschuss sichtbar, sonst flimmern zwei Boeden. Schatten am Vorhang muss mit der Beule nach vorn wandern.
   - **Geliefert 26.12.** 12,0 MB, Cover „5 SECONDS AHEAD!“ (Bild 272). Bodenpruefung ohne Fund, 42 von 44 Woertern erkannt (fehlend „HA!“, „Uh...“), -16,0 LUFS, Spitze -3,4 dBFS. 619 ElevenLabs-Credits. Ton nur gemessen, nicht gehoert. Urteil offen.
+
+## FESTE REGEL (Nutzer, 26.12.): Immer 3 Meinungen
+Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage beim Nutzer mit zwei Gemini-Modellen (gemini-pro-latest + gemini-3.8-flash) diskutieren: Runde 1 = unabhaengige Meinungen, Runde 2 = jeder antwortet auf die anderen, dann Ergebnis mit offen genannten Streitpunkten. Vorlage: ideen/runde_k/. Keine persoenlichen Daten des Nutzers mitschicken.
