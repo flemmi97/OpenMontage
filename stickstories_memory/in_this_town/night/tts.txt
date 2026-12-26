@@ -1,0 +1,11 @@
+t0 [mysterious] In this world, the night eats EVERYTHING. [excited] So our houses RUN.
+t1 [happy] We have breakfast running. We have SCHOOL running!
+t2 [scared] And whatever falls behind... is gone.
+t3 [sad] Last winter, it took Grandpa. And my dog.
+t4 [scared] Then today, our leg BROKE.
+t5 [scared] Everybody ran past us. And the night... [whispers] ate us.
+t6 [curious] Wait. [excited] That's MY dog!
+t7 [happy] "You're late for dinner," says Grandpa.
+t8 [amazed] Nobody got eaten. They just... stopped running.
+t9 [excited] So I grab a lantern, and I run to tell the others!
+t10 [scared] But they don't see ME. They just see the night... coming.

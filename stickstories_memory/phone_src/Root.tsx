@@ -28,6 +28,7 @@ import { WL, WLCover, WL_T } from "./WallEp";
 import { SA, SACover, SA_T } from "./SantaEp";
 import { CHR0, CHCover, CH_T } from "./ChairEp";
 import { BRR0, BRCover, BR_T } from "./BackEp";
+import { NI0, NICover, NI_T } from "./NightEp";
 import { B3R0, B3Cover, B3_T } from "./Back3Ep";
 import { PLR0, PLCover, PL_T } from "./PlugEp";
 import { SP, SPCover, SP_T } from "./ShipEp";
@@ -74,6 +75,8 @@ export const Root: React.FC = () => (<>
   <Composition id="BRCover" component={BRCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="B3" component={B3R0} durationInFrames={B3_T} fps={30} width={1080} height={1920} />
   <Composition id="B3Cover" component={B3Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="NI" component={NI0} durationInFrames={NI_T} fps={30} width={1080} height={1920} />
+  <Composition id="NICover" component={NICover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="PL" component={PLR0} durationInFrames={PL_T} fps={30} width={1080} height={1920} />
   <Composition id="PLCover" component={PLCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="CH" component={CHR0} durationInFrames={CH_T} fps={30} width={1080} height={1920} />
