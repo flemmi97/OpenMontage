@@ -258,3 +258,7 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 - Dog-Folge mit F1-Stimme: falls im alten Chat nicht mehr geliefert → aus `dog/audio_f1/vo.wav` + `DogWords.ts` (phone_src) neu mischen/rendern (SFX: `dog/dog_sfx.py`, Musik-Mix siehe Abschnitt 5), voller Frame-Check, Handy-Datei ≤45 MB, Cover = Frame 58 („MINE“).
 - Neue Folge: Ideen vorschlagen, die sofort catchen (Horror/Monster läuft gut). **Keine Parts.**
 - Kanalname: **Bit Stories** (erledigt). Kanal-Held: rothaariger Junge mit Stachelfrisur im blauen Hoodie (Details `stickstories_memory/TOWN_LEARNINGS.md`).
+
+
+## Stand 26.12.: EINE Erzaehlstimme ist feste Regel
+Nur Max (G1) spricht, andere Figuren werden zitiert. Begruendung und Beleg: MERKZETTEL „GRUNDREGEL (26.12.)“. Versteckt-Folge entsprechend neu vertont (36,2 s). Nach `pose2` immer `fitArms(r)` (HI.tsx).

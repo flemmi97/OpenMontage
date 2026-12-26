@@ -388,8 +388,9 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
   - **Geliefert 26.12.** Cover „DON'T HIDE ANYTHING!“ (Bild 503, ohne Keller-Pointe). Bodenpruefung ohne Fund, 45 von 46 Woertern erkannt (fehlend „Ugh!“), -16,1 LUFS, Spitze -3,9 dBFS. Rund 465 ElevenLabs-Credits. Ton nur gemessen, nicht gehoert. Urteil offen.
   - **Urteil Nutzer 26.12.: Oma-Stimme (Grandma Rachel) „sehr langweilig“**, nicht so interessant wie Max. Messung bestaetigt es: Zeile „We don't hide things“ hatte nur 4,9 Halbtoene Umfang. Nebenrollen brauchen genauso viel Schauspiel wie Max: Regie-Tags mit Gefuehlswechsel, Grossschreibung, Lacher/Atmer. Hoervergleich A Rachel lebhaft, B Nana Margaret, C Harriet, D Dolly (`hide/audio/oma_test.py`, Aufnahmen in `hide/raw/oma/`), Wahl offen.
 
-## GRUNDREGEL VORSCHLAG (26.12., Nutzer-Einwand, belegt): EINE Erzaehlstimme
+## GRUNDREGEL (26.12., vom Nutzer freigegeben): EINE Erzaehlstimme
 - Nutzer: „Keine anderen in this town Videos haben mehrere Stimmen.“ Geprueft: 12 fremde Videos (0,8–26,8 Mio. Aufrufe, je bis zu 60 s abgeschrieben): **in allen 12 erzaehlt eine Ich-Figur durchgehend, Dialoge werden zitiert** („Grandma said ...“), alle 2–3 s ein neuer kleiner Witz/Fakt. Unsere Folgen seit 25.12. waren Theaterstuecke mit Dialog. Einschraenkung: nur erfolgreiche Videos geprueft, also kein Beweis, dass die Stimme der Grund ist.
 - Beide Gemini-Modelle haben ihre Meinung danach geaendert (ideen/runde_stimme/). Zitate knapp: „I lied:“, „She smiled:“ statt „and then she said“.
-- Die Regel gilt ab Freigabe durch den Nutzer. Skript v3 fuer die Versteckt-Folge: ideen/runde_stimme/skript_v3.txt.
+- Gilt ab sofort fuer ALLE neuen Folgen: nur Max (G1). Andere Figuren werden von ihm zitiert und leicht nachgeaefft; ihre Muender bewegen sich nur bei ihren Zitaten, bei „she said“ ist der Mund zu (Untertitel-Kennung „n“ = Erzaehler). Skript v3 der Versteckt-Folge: ideen/runde_stimme/skript_v3.txt.
+- **Arm-Luecke (selbst gefunden, war in der ersten Lieferung drin):** seitlich gehobene Arme standen mit Abstand neben dem Koerper. `fitArms(r)` aus HI.tsx nach jedem `pose2` aufrufen (Schulter rutscht mit).
 - Transkripte neu erstellen: Referenzvideos liegen nur im Scratchpad (ref/, insp/, ref5/).
