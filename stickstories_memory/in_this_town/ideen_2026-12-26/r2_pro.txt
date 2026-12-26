@@ -1,0 +1,70 @@
+##### gemini-3.1-pro-preview tokens 6946
+Hier ist das Feedback aus dem Writers' Room. Direkt und ohne Umschweife.
+
+### 1) Wo der Rivale falsch liegt (2 Punkte)
+
+*   **Spam-Bann durch 5 Uploads:** Falsch. YouTube Shorts bestraft keine 5 Uploads am Tag bei neuen Kanälen mit einem "Bann". Der Algorithmus testet neue Shorts im sogenannten "Seed-Audience-Test" (daher eure 200-900 Views). Wenn dort die Swipe-Away-Rate zu hoch ist (weil eure Hooks/Titel bisher schlecht waren), stoppt die Ausspielung. Es liegt an der Qualität der ersten 2 Sekunden, nicht an der Upload-Menge.
+*   **Bann-Gefahr bei "Crack/Mutter bricht Rücken":** Unsinn. "Step on a crack, break your mother's back" ist weltbekannte Folklore. Plattformen bannen keine magischen Kinderreime oder Aberglauben als "Selbstverletzung", solange es nicht als reale, blutige Anleitung animiert wird.
+
+---
+
+### 2) Ranking (Retention + Shareability) & Verbesserungen
+
+**Platz 1: R) RUNNER** (Massives Share-Potenzial, weil *jeder* das als Kind gemacht hat. Perfekter Loop.)
+*   **Logikfehler:** Wenn er jetzt selbst draußen rennt, wie erzählt er die Geschichte aus der Ich-Perspektive?
+*   **Verbesserung:** Mach klar, dass er jetzt als eine Art Geist/Wächter das nächste Kind beschützt.
+*   **Besserer letzter Satz:** *"And if you look out your window tonight... just know I am running as fast as I can."* (Loopt perfekt in den ersten Satz).
+
+**Platz 2: S) STAIRS** (Sehr kurz, extrem relatable, starkes Pacing.)
+*   **Logikfehler:** Wenn das Monster *mit* ihm rennt, warum schubst es ihn? Und ein flüsterndes Monster nimmt oft den Horror.
+*   **Verbesserung:** Mach die physische Interaktion panischer. Das Monster flüstert nicht entspannt, es hat selbst Todesangst.
+*   **Besserer letzter Satz:** *"It pushed me up and hissed: 'Run faster. IT is waking up.'"*
+
+**Platz 3: M) MILK** (Guter Twist eines bekannten Memes, aber etwas melancholisch für schnelle Shorts.)
+*   **Logikfehler:** Dass die Mutter *genau jetzt* Brot holen ist, wirkt zu konstruiert und nimmt dem Vater-Twist die Wucht.
+*   **Verbesserung:** Der Vater muss realisieren, dass er in einer Falle war, und die Mutter hat versucht, ihn zu retten.
+*   **Besserer letzter Satz:** *"He dropped the milk. 'But... I didn't see her in the store.'"*
+
+**Platz 4: F) FACE** (Zu saisonal, stirbt nach dem 1. Januar. Eher traurig als spannend.)
+*   **Unklare Stelle:** Es fehlt die finale Aktion des Jungen um Mitternacht. Was tut er?
+*   **Verbesserung:** Der Junge nutzt die Regel, um dem Opa zu helfen oder das zu vertreiben, was den Opa traurig macht.
+*   **Besserer letzter Satz:** *"At 11:59, I pulled the scariest face I could. To frighten away whatever was making him cry."*
+
+---
+
+### 3) Metadaten (Titel, TikTok, Tags)
+
+**R) RUNNER**
+*   **YT Titel:** The Car Window Runner Is REAL 🚗 | Who Runs Next To Your Car? | He Was Never Racing Me
+*   **TikTok Text:** You know the little guy running next to the car? He is real. And he needs help.
+*   **TikTok Hashtags:** #animatedstory #nostalgia #plottwist #creepy
+*   **YT Beschr.:** Ever imagined a little guy running beside your car window? Here is the terrifying truth about him.
+*   **YT Tags:** animated story, 3d animation, creepy story, plot twist, relatable, car window runner, childhood memories, scary animation
+
+**S) STAIRS**
+*   **YT Titel:** Running Up Basement Stairs 🏃 | What Chases You Up The Stairs? | The Basement Light Rule
+*   **TikTok Text:** We all run up the basement stairs when the light goes out. Here is the real reason why.
+*   **TikTok Hashtags:** #basement #relatable #scarystory #animation
+*   **YT Beschr.:** Turning off the basement light is a universal fear. But you are not running alone.
+*   **YT Tags:** basement stairs, scary story, 3d animation, short story, plot twist, relatable fear, monster, animated shorts
+
+**M) MILK**
+*   **YT Titel:** My Dad Finally Came Back 🥛 | The Store With No Clocks | He Went To Get Milk
+*   **TikTok Text:** My dad went to get milk 7 years ago. Tonight he came back with a balloon for my birthday.
+*   **TikTok Hashtags:** #dadwentformilk #timetravel #storytime #mystery
+*   **YT Beschr.:** A classic meme turns into a dark mystery. Where do the dads really go when they leave?
+*   **YT Tags:** dad went for milk, animated story, time travel, mystery story, 3d animation, plot twist, sad story, creepy animation
+
+**F) FACE**
+*   **YT Titel:** The New Year's Eve Rule 🕛 | Don't Make A Face At Midnight | Grandpa's Fake Smile
+*   **TikTok Text:** Whatever face you make at midnight stays all year. Choose wisely before the clock strikes.
+*   **TikTok Hashtags:** #newyearseve #animatedshort #sadstory #creepy
+*   **YT Beschr.:** The old rule about making a face at midnight is actually true. Grandpa knows it best.
+*   **YT Tags:** new years eve, animated story, 3d animation, short story, creepy rule, sad animation, midnight, plot twist
+
+---
+
+### 4) Welche EINE zuerst gebaut werden soll
+
+**R) RUNNER.**
+Baut diese sofort. Sie hat den stärksten "Hook" für die Gen-Z-Zielgruppe (universelles Kopfkino, das fast jeder als Kind hatte). Die Kombination aus Nostalgie, unheimlichem Twist und dem perfekten Loop am Ende garantiert hohe Watchtime und extrem viele Shares ("Bro, genau das hab ich mir auch immer vorgestellt!").

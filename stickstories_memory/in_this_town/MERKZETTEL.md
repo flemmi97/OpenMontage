@@ -471,3 +471,10 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - FERTIG 25./26.12.2026: 63,5 s, 1904 Bilder, `ausgabe/chair/` (nicht im Repo), Texte in `chair/chair_texte.txt`. Rund 1.200 Credits.
 - Prüfung: Bildblitze 0, eingesunken 0, Transkript 189/189 Wörter. Nachgebessert: roter Stuhl rechts abgeschnitten, Schriftzug „GET UP!“ kam vor der Stimme (Schriftzüge immer an die Wortzeit koppeln).
 - Titelbild: Text nie über das wichtige Objekt legen; Szene mit klaren Gesichtern statt Wimmelbild nehmen.
+
+## Ideenrunde + Trends 26.12.2026 (Nutzer: „Mehr Ideen, alles mit Gemini abklären, auch Titel, Beschreibung, Tags, untereinander diskutieren, Trends auf TikTok und YouTube“)
+- Alles in `ideen_2026-12-26/` (echte Zahlen, 3 Gemini-Runden). www.youtube.com ist jetzt freigegeben; Zahlen lesen mit yt-dlp (`--flat-playlist` für Kanäle, `--skip-download --ignore-no-formats-error` für einzelne Shorts). TikTok-Kanäle gehen ebenso, Hashtag-Seiten nicht.
+- YouTube-Treffer: Dinge aus Kindheit/Familie (Santa zweimal, falsches Kind abgeholt, Kellertreppe), Titel kurz mit EINEM Wort in Großbuchstaben, kaum „In this town“, 3–4 Hashtags, Tags oft leer. TikTok: Regel am eigenen Körper/Alltag.
+- Eigener Kanal (öffentlich, 26.12.): 27 Videos in 10 Tagen, fast alle 136–948 Aufrufe; Ausreißer Akku 13.800, Badezimmer/Türen 13.000, Dino 2.077. Ursache unbekannt, Zuschauerbindung nur in der App sichtbar.
+- Einigung: 1 LÄUFER neben dem Auto (beide Gemini: produzieren), 2 MILCH, 3 TREPPE/Decke, SILVESTER-GESICHT (Favorit funny-meitner, nur bis 31.12.). Titel künftig nach dem Muster oben, Hashtags #roblox #robloxstory #animation #scarystory. Wartet auf Wahl des Nutzers.
+- Gemini-Behauptungen ohne Beleg nicht übernehmen (z. B. „5 Uploads sind Spam“, beide Modelle widersprachen sich selbst).
