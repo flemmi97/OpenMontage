@@ -1,0 +1,10 @@
+[0-4]   In this town, every door tells you when someone will knock. (riesiger Countdown auf der Haustuer)
+[4-8]   Grandma's? Three days. Mr. Peters'? Nine YEARS.
+[8-10]  Mine? TEN SECONDS.
+[10-19] Chair! Couch! FRIDGE! (echter Countdown 10..1 im Bild, er stapelt alles vor die Haustuer)
+[19-22] Zero. ...Nothing. HA!
+[22-25] Knock. Knock. ...That's NOT the front door. (Kleiderschrank)
+[25-29] I opened it. Empty. I stepped inside. SLAM. (Schranktuer faellt zu, dunkel)
+[29-32] So I did what anybody would do. I knocked.
+[32-36] And outside, I heard someone laugh. "HA!" ...It was ME. (Lichtspalt: draussen steht Max vor dem Moebelberg, Zahl auf 0) -> Schleife zur Haustuer mit Countdown
+Pointe: Er selbst war der Klopfer.

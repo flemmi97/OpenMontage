@@ -1,0 +1,28 @@
+**(a) Rangliste & Schwächen**
+1. **Idee 3 (Fernseher)** – Note: 8/10. 
+*Schwäche:* Visuell ist schwer sofort erkennbar, dass Max *im* TV gefangen ist, ohne dass es wie sein normales Zimmer aussieht.
+2. **Idee 2 (Es klopft)** – Note: 7/10. 
+*Schwäche:* Der Schrank-Twist ist ein solides, aber abgenutztes Horror-Klischee ohne den Meta-Ebenen-Bruch deines Ausreißers.
+3. **Idee 1 (Zehn Schritte)** – Note: 5/10. 
+*Schwäche:* Zu viele visuelle Elemente (Schuhe, Monster, Uhrzeit, Ausweichmanöver) erfordern zu viele unruhige Schnitte für 35 Sekunden.
+4. **Idee 4 (Der Name)** – Note: 2/10. 
+*Schwäche:* Schwebende Buchstaben sind nicht greifbar; das Betteln um Zuschauer-Interaktion wirkt plump und baut keine Bedrohung auf.
+
+**(b) Schnellstes Verständnis im ersten Bild**
+**Idee 2 (Es klopft).** 
+*Begründung:* Ein riesiger, leuchtender Countdown auf einer geschlossenen Tür signalisiert kulturübergreifend und sofort eine tickende Zeitbombe. Ein Text-Prompt (Idee 3) erfordert im ersten Frame zu viel Lesezeit.
+
+**(c) Ähnliche bekannte Videos**
+Ich kenne keine exakten 1:1-Klone deiner Ideen als virale Shorts. 
+*Fakt ist aber:* Die Grundkonzepte sind Popkultur-Tropes. Idee 1 bedient sich beim Film "In Time" (Uhr als Währung). Idee 3 erinnert an bekannte "Black Mirror"-Konzepte. Die Umsetzung im blockigen 3D-Stil mit Max macht sie jedoch ausreichend eigenständig.
+
+**(d) Eigene Idee mit Pointe: "Das Blinzeln"**
+"In this town, a floating number drops every time you blink." 
+Eine große rote Zahl schwebt vor Max. Er hat Panik, reißt die Augen auf, klebt sie mit Tape fest. Die Zahl fällt trotzdem rasant weiter. Max starrt direkt in die Kamera, zeigt auf den Zuschauer: "I'm not blinking... *you* are. Stop!" Die Zahl springt auf 0. (Schleife).
+*Stärke:* Verbindet Alltagsreflex, große Zahl und macht den Zuschauer zur Ursache der Gefahr.
+
+**(e) Welche EINE drehen?**
+Drehe **Idee 3 (Der Fernseher)**. 
+*Fakt:* Fast 50 % deiner Ausreißer-Wiedergabezeit stammen vom TV. 
+*Vermutung:* Meta-Horror, der exakt das Gerät thematisiert, auf dem er konsumiert wird, erzeugt eine extrem hohe Bindung. 
+*Strategie:* Nutze das typische YouTube/Netflix-Interface visuell als Teil der Story. Wenn Max am Ende fragt "Are you still watching?", fordert das (ohne plump zu betteln) die Zuschauer heraus, in den Kommentaren "Yes" zu schreiben. Das treibt die Engagement-Rate hoch.

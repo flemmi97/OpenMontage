@@ -1,0 +1,14 @@
+Runde 2, Deutsch, knapp, kritisch, keine erfundenen Zahlen. Wir drei (Claude, Gemini Pro, Gemini Flash) waehlen die naechste Folge eines kleinen Shorts-Kanals (blockige 3D-Geschichten, EINE Ich-Erzaehlstimme, Grusel mit Witz ab ca. 10, ca. 36 s, Schleife).
+RUNDE 1: Pro: Fernseher 8, Klopfen 7, Schritte 5, Name 2. Flash: Klopfen 8,5, Schritte 8, Fernseher 6,5, Name 5. BEIDE: Klopfen ist im ersten Bild am schnellsten verstaendlich, aber der Schreck "Klopfen kommt aus dem Schrank" ist ein Klischee. Flash zum Fernseher: Logikbruch.
+CLAUDES VORSCHLAG: Klopfen, aber mit neuer Wendung: Max selbst ist der Klopfer (Zeitschleife). SKRIPT:
+[0-4]   In this town, every door tells you when someone will knock. (riesiger Countdown auf der Haustuer)
+[4-8]   Grandma's? Three days. Mr. Peters'? Nine YEARS.
+[8-10]  Mine? TEN SECONDS.
+[10-19] Chair! Couch! FRIDGE! (echter Countdown 10..1 im Bild, er stapelt alles vor die Haustuer)
+[19-22] Zero. ...Nothing. HA!
+[22-25] Knock. Knock. ...That's NOT the front door. (Kleiderschrank)
+[25-29] I opened it. Empty. I stepped inside. SLAM. (Schranktuer faellt zu, dunkel)
+[29-32] So I did what anybody would do. I knocked.
+[32-36] And outside, I heard someone laugh. "HA!" ...It was ME. (Lichtspalt: draussen steht Max vor dem Moebelberg, Zahl auf 0) -> Schleife zur Haustuer mit Countdown
+Pointe: Er selbst war der Klopfer.
+FRAGEN: 1. Hebt die neue Wendung das Klischee auf? 2. Versteht ein Zehnjaehriger sie ohne Erklaerung beim ersten Sehen? Wo hakt es genau? 3. Hoechstens vier Zeilen aendern, englischer Ersatztext, einfache Woerter, nie nacherzaehlen was man schon sieht. 4. Hoechstens zwei bildliche Hinweise, die die Pointe klarer machen. 5. Pro: Bleibst du beim Fernseher? 6. Titel fuer YouTube. 7. Note, drehen ja/nein. Max 300 Woerter.

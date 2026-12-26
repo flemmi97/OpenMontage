@@ -1,0 +1,28 @@
+Hier sind die Antworten der Runde (knapp und kritisch):
+
+**1. Hebt die Wendung das Klischee auf?** 
+Ja. Sie macht aus einem abgedroschenen Monster-im-Schrank-Tropus ein cooles Sci-Fi-Paradoxon. Das wertet die Prämisse enorm auf.
+
+**2. Verstehen 10-Jährige das sofort? Wo hakt es?** 
+Die Pointe kommt sehr schnell, was für einen Loop gut ist, aber beim ersten Sehen verwirren kann. Der größte Haken (Logikbruch!): Warum geht er *freiwillig* in den Schrank, aus dem es gerade geklopft hat? Das ist das klassische "Idioten-Klischee" aus Horrorfilmen. 
+
+**3. Skript-Änderungen (max. 4 Zeilen):**
+Wir beheben den Logikbruch (er wird eingesaugt) und vereinfachen den Text am Ende für den Loop:
+[22-25] Knock. Knock. ...Wait, that's the closet!
+[25-29] I peeked inside. Empty. Then... WHOOSH! Sucked in! SLAM. 
+[29-32] Pitch black. I panicked and pounded on the door.
+[32-36] Outside, someone laughed "HA!" Wait... that's MY voice!
+
+**4. Bildliche Hinweise (max. 2):**
+*   **Der Möbelberg:** Wenn Max am Ende durch den Lichtspalt des Schranks schaut, MUSS man exakt seinen absurd gestapelten Stuhl-Couch-Kühlschrank-Turm sehen.
+*   **Kamera-Perspektive:** Beim "Sucked in!" wechselt die Kamera hart in die Ego-Perspektive *aus dem Schrank heraus*. Wir sehen, wie sich die Türen von selbst zuziehen.
+
+**5. Pro zum Fernseher:**
+"Ich (Pro) gebe den Fernseher auf. Die Schrank-Zeitschleife nutzt das Medium (Shorts-Loop) mechanisch viel besser aus und hat das stärkere visuelle Pacing."
+
+**6. Titel für YouTube:**
+My Door Has A Countdown 🚪⏳
+
+**7. Note & Drehen:**
+Note: 9/10. 
+Drehen: JA. Perfektes Pacing, sehr belohnende Schleife, starker Hook (Countdown) in den ersten 3 Sekunden.
