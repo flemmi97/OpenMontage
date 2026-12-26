@@ -373,3 +373,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Figuren erst NACH dem Schnitt umstellen (Schluessel auf Bild Schnitt - 1 mit Dauer 1), sonst rutschen sie sichtbar.
   - Gegenstand am Mund (Zahnbuerste): Spitze jedes Bild auf den Mundpunkt rechnen (`inMouth`) und weich ein-/ausblenden.
   - Spiegelraum: Boden-Verlaengerung nur in Gegenschuss sichtbar, sonst flimmern zwei Boeden. Schatten am Vorhang muss mit der Beule nach vorn wandern.
+  - **Geliefert 26.12.** 12,0 MB, Cover „5 SECONDS AHEAD!“ (Bild 272). Bodenpruefung ohne Fund, 42 von 44 Woertern erkannt (fehlend „HA!“, „Uh...“), -16,0 LUFS, Spitze -3,4 dBFS. 619 ElevenLabs-Credits. Ton nur gemessen, nicht gehoert. Urteil offen.
