@@ -1,0 +1,10 @@
+HAUSSCHILD – Skript v2 nach zwei Gemini-Runden. WARTET AUF FREIGABE. Ziel ca. 38 s, eine Erzaehlstimme.
+[0-4]   In this town, every house shows how many people are inside.
+[4-8]   Grandma just went shopping. So ours should say ONE. ...It says TWO.
+[8-14]  Closet? Nothing. Under my bed? Nothing. STILL two. (hinter Max huscht jedes Mal etwas)
+[14-17] Then the lights went out. And something GIGGLED.
+[17-21] "Dinner's ready, sweetie!" Grandma was back! I hugged her SO hard. (sie kommt aus der KUECHE, Schild bleibt 2 = Hinweis)
+[21-26] Then my phone rang. It was... Grandma. "Honey, I'm still at the store."
+[26-31] (Max schaut hoch) She smiled. Way. Too. Wide. And whispered: "Who's on the phone?"
+[31-38] I ran outside. So NOW it should say one. ...It says TWO. -> Schleife (gleiches Schild wie Bild 1)
+Offen: Pro/Flash wollen Schluss direkt nach dem Laecheln; der letzte Schildblick ist Claudes Zusatz fuer die Schleife. Flash wollte Schild auf 3 (Oma kommt zur Tuer rein) – verworfen, weil sie nie hereinkam.

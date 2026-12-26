@@ -25,8 +25,8 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | Nr. | Folge | Länge | Art | geliefert | YouTube angesehen / Schnitt % / Aufrufe | TikTok Aufrufe / geteilt |
 |---|---|---|---|---|---|---|
 | 1 | Presents Run Away… Except Mine | 40,9 s | Verfolgung + Hund + Schleife | 25.12. | offen | offen |
-| 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | offen | offen |
-| 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | offen | offen |
+| 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | 79,1 % / 91,0 % / 11.224 (15 h) | 231 / 0 |
+| 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | ? / 96,6 % / 1.020 (13 h) | 228 / 0 |
 | 4 | Your Mirror Is Five Seconds Ahead | 35,0 s | Spiegel verrät die Zukunft + Countdown im Bild + Geheimnis bleibt offen + Schleife | 26.12. | offen | offen |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
@@ -59,3 +59,12 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 ### Zwischenstand 26.12., 11:00 (oeffentliche TikTok-Zahlen; Metricool noch leer, naechste Pruefung 27.12. 19:12)
 - Letzte vier: Schatten 228 Aufrufe / 31 Likes (ca. 11 h alt), Monster-Handy 231 / 18, Raumschiff 224 / 26, Presents Run Away 238 / 34 (ca. 23 h). In den letzten ca. 7 h praktisch kein Zuwachs. Median aller 27 Videos: 318.
 - Alle vier haben noch das alte Format (Dialog/mehrere Stimmen oder anderes). Erste Folge mit EINER Stimme: Versteckt-Folge. Eine Folge allein beweist nichts.
+
+## AUSREISSER YouTube 26.12., 13:40: Monster-Handy-Folge (Studio-Aufnahme, 15 h nach Upload)
+- **11.224 Aufrufe** (normal in dieser Zeit 190–1.400, 8x), 102 Likes, 3 Kommentare, 29x gespeichert, **+21 Abos** (Kanal jetzt 86). Shorts-Feed 96,2 %, Suche 2,5 %.
+- **79,1 % angesehen / 20,9 % weggewischt** (Kanal 28 Tage: 67,8 / 32,2). Schnitt 0:38 = 91,0 %. TV 48,4 %, Handy 34,8 %.
+- Kam in Schueben nach ca. 7 h und 13 h -> eine Folge nicht vor 24 h beurteilen. TikTok, gleiche Folge: 231.
+- 0:38 / 91 % = ca. 41,8 s -> passt zur 41,3-s-Fassung mit EINER Stimme, nicht zur 43,2-s-Fassung (gerechnet, nicht bestaetigt).
+- Schatten-Folge (mehrere Stimmen): 1.020 nach 13 h, 96,6 % angesehen-Dauer, Rang 9 von 10. Durchschnittsdauer allein erklaert also nicht den Erfolg; ihr Wischwert fehlt noch.
+- Weitere (Kanalansicht): Geschenk 3.537, Raumschiff 2.708 (Studio 3.313), Presents Run Away 1.369, Nicht hochschauen 465.
+- Zwei Gemini-Runden (ideen/runde_l): keine direkte Fortsetzung, sondern gleicher Bauplan: Alltagsding + grosse Zahl im Bild + persoenliche Gefahr + Wendung + Schleife.

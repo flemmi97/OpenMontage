@@ -1,0 +1,32 @@
+**(a) Treiber & Grenzen der Daten**
+* **Wissen (Fakten):** Der Auslöser für den Push war die VVSA-Rate von 79,1 % (Shorts-Feed skaliert meist erst verlässlich ab ~75–80 %). 48 % TV-Anteil ist massiv und bläht die Watchtime künstlich auf, da TV-Zuschauer seltener aktiv wischen. Die Interaktion ist schwach: 102 Likes auf 11.200 Views sind unter 1 % (üblich sind 3–5 %).
+* **Vermutung:** Die sichtbare Zahl im Bild erzeugte sofortige visuelle Neugier. Der Meta-Bruch („You are the monster“ / „Don’t swipe“) funktionierte als Retention-Falle für Kinder.
+* **Nicht ableitbar:** Ob die Story inhaltlich begeisterte oder schlicht der TV-Leanback-Effekt plus Klick-Falle die Metriken hochgejazzt hat.
+
+---
+
+**(b) Rangliste der Ideen**
+1. **Idee 1 (Hausschild) – 8.5/10:** Exzellenter Grusel-Mechanismus für 10-Jährige. Visuelle Zahl, Paranoia, starker Doppel-Twist.
+2. **Idee 3 (Wer schaut zu) – 5.5/10:** Netter Meta-Gag mit Live-Zahlen, verpufft aber dramaturgisch nach 15 Sekunden.
+3. **Idee 2 (Der Nächste) – 4.0/10:** Shorts-Todsünde: Verlangt Kontext/Vorwissen. Neue Viewer swipen sofort weg.
+4. **Idee 4 (Rückwärts) – 2.5/10:** Zerstört die Immersion, nimmt dem Monster das Bedrohliche, reines Füllmaterial.
+
+---
+
+**(c) Fortsetzung oder Bauplan?**
+**Immer Bauplan.** Der Shorts-Algorithmus bestraft zwingende Fortsetzungen („Teil 2“), weil er Videos zufällig an neue Nutzer ausspielt. Behalte den Bauplan bei: Bekannte Alltags-Prämisse („In this town...“) + visuelle Zahl/Anzeige im Bild + Zeitdruck + Schlusstwist.
+
+---
+
+**(d) Eigene Idee mit Pointe**
+*Titel:* **Der Akku.**  
+*Text:* „In this town, your battery shows the life left of the person next to you.“  
+Max sitzt neben Mr. Peters im Bus. Phone: 12 %. Er wechselt den Platz zu einem Fremden: 89 %. Er kommt nach Hause zu Oma: 99 %. Max atmet auf: „Noch lange Zeit.“ Er umarmt sie. Sein Handy piept: Akku fällt in Sekunden auf 5 % … 2 % … 1 %.  
+Max: „Oma, bist du krank?“  
+Oma schaut auf ihr eigenes Handy: „Nein, Max. Aber meins zeigt null.“
+
+---
+
+**(e) Eine Produktion & ihre größte Schwäche**
+**Entscheidung:** Drehe **Idee 1 (Hausschild)**. Sie nutzt die visuelle Stärke des Ausreißers (Zahl als Spannungs-Messwert).  
+**Größte Schwäche:** **Das Pacing.** In 40 Sekunden den Raumwechsel, das Absuchen, den Anruf und die Oma-Doppelgängerin glaubhaft zu inszenieren, ist extrem riskant. Wird es zu hektisch oder unübersichtlich, sinkt die VVSA-Rate unter 70 % und das Video verhungert bei 500 Views.

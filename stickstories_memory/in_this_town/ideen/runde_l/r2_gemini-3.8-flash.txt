@@ -1,0 +1,27 @@
+**1. Logik-Check**  
+Sie hakt massiv bei [26–31]. Wenn Fake-Oma das Haus betritt [17–21], **muss** das Schild sofort auf **3** springen. Dass es bei 2 bleibt, verwirrt Zehnjährige komplett oder entlarvt Fake-Oma als Geist statt greifbare Bedrohung.
+
+**2. Schwächste Stelle**  
+[31–36] Die dritte Oma macht die Szene zum albernen Meme (Spider-Man-Meme-Effekt). Der Grusel verpufft, das Pacing bricht ein.
+
+**3. Zeilen-Korrektur (Englisch)**  
+*[17–21] ersetzen:*  
+„Then the front door clicked. (klack: THREE) ‚I’m back, sweetie!‘“ *(Zahl stimmt wieder mit Logik überein)*  
+
+*[21–26] ersetzen:*  
+„My phone buzzed. A text from Grandma: ‚Still at the store. Lock the door.‘“ *(Textnachricht ist visuell schneller lesbar als Anruf)*  
+
+*[26–31] ersetzen:*  
+„I looked at the woman in my kitchen. She smiled. Way. Too. Wide.“  
+
+*[31–36] ersetzen:*  
+„And her teeth weren’t blocky at all.“ *(Setzt die Pointe, kein Slapstick)*
+
+**4. Welches Ende?**  
+Ganz klar: **Ende nach dem Lächeln.** Doppelgänger-Horror funktioniert über das Uncanny Valley (falsches Lächeln, falsche Zähne), nicht über Slapstick-Kopien an der Tür. Max rennt panisch raus, Schild springt wieder um -> perfekter Loop.
+
+**5. Titel**  
+*The Sign Says 3...* (oder: *Never Open When It Says 2*)
+
+**6. Note & Empfehlung**  
+**8/10.** Mit dem logischen Fix und dem gestrichenen Drei-Oma-Klamauk: **Zwingend drehen.** Starker, einfacher Visueller Hook, perfekt für den Algorithmus.

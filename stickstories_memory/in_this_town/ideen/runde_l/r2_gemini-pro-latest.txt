@@ -1,0 +1,22 @@
+**1. Zahlen-Logik:**  
+Grundsätzlich für Zehnjährige klar. Es hakt in Sekunde 4: Wenn Oma geht, waren sie vorher zu zweit. Das Schild müsste von 2 auf 1 springen. Es muss visuell extrem eindeutig sein, dass es bei 2 *bleibt* oder (falls der Eindringling just in dem Moment kommt) auf 3 springt und dann auf 2 fällt. 
+
+**2. Schwächste Stelle & Verlust:**  
+Zeile [31-36]. Der Auftritt der "dritten" Oma macht das Ganze zur Slapstick-Comedy (Spider-Man-Meme). Die mühsam aufgebaute Paranoia und der Grusel gehen hier komplett verloren. 
+
+**3. Skript-Änderungen (max. 4 Zeilen):**  
+*Ziel: Kein "See-Say" (nicht erzählen, was man sieht), Fokus auf die echte Bedrohung.*
+* [4-8] "I was alone. It should say ONE. But..." *(Visuell: Schild verharrt bedrohlich auf 2)*
+* [17-21] "The front door opened. 'I'm back, sweetie!'" *(Visuell: Max umarmt sie erleichtert, sagt kein Wort)*
+* [26-31] "The sign said TWO. And the woman in front of me..." *(Visuell: Falsche Oma lächelt viel zu breit)*
+* [31-36] "...whispered: 'Who is on the phone?'" *(Visuell: Max reißt sich los, rennt panisch raus auf die Straße -> Blick aufs nächste Haus für den Loop)*
+
+**4. Welches Ende?**  
+Zwingend das Ende direkt beim breiten Lächeln (bzw. dem fiesen Flüstern)! Das reißt die Spannung auf dem Höhepunkt ab, treibt die Kids in die Kommentare ("Omg, er hat das Monster umarmt!") und leitet viel eleganter in den Loop (Flucht nach draußen), ohne die Story mit einer dritten Oma zu überladen.
+
+**5. Titel:**  
+🏠 Never trust the house sign...
+
+**6. Fazit:**  
+Note: **9/10** (mit dem angepassten Ende). 
+Drehen: **JA.** Der Loop ist flüssiger und die emotionale Fallhöhe (Sicherheit -> Verrat) sitzt perfekt für die Zielgruppe.
