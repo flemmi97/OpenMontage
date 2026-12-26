@@ -2,8 +2,8 @@
 import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from sfxlib import *
-T=930; m=Mix(T)
-sys.path.insert(0,H+"/.."); from straff import nf
+T=988; m=Mix(T)
+sys.path.insert(0,H+"/.."); from zeit import nf
 _add=m.add
 def add(x,f,*a,**k): _add(x,nf(f),*a,**k)
 m.add=add

@@ -387,3 +387,9 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
   - `SKY.top/hor/bot` muss jede Folge selbst setzen, sonst weisser Himmel. Tueren und Deckel, die zuschlagen, gegen die Figur davor pruefen.
   - **Geliefert 26.12.** Cover „DON'T HIDE ANYTHING!“ (Bild 503, ohne Keller-Pointe). Bodenpruefung ohne Fund, 45 von 46 Woertern erkannt (fehlend „Ugh!“), -16,1 LUFS, Spitze -3,9 dBFS. Rund 465 ElevenLabs-Credits. Ton nur gemessen, nicht gehoert. Urteil offen.
   - **Urteil Nutzer 26.12.: Oma-Stimme (Grandma Rachel) „sehr langweilig“**, nicht so interessant wie Max. Messung bestaetigt es: Zeile „We don't hide things“ hatte nur 4,9 Halbtoene Umfang. Nebenrollen brauchen genauso viel Schauspiel wie Max: Regie-Tags mit Gefuehlswechsel, Grossschreibung, Lacher/Atmer. Hoervergleich A Rachel lebhaft, B Nana Margaret, C Harriet, D Dolly (`hide/audio/oma_test.py`, Aufnahmen in `hide/raw/oma/`), Wahl offen.
+
+## GRUNDREGEL VORSCHLAG (26.12., Nutzer-Einwand, belegt): EINE Erzaehlstimme
+- Nutzer: „Keine anderen in this town Videos haben mehrere Stimmen.“ Geprueft: 12 fremde Videos (0,8–26,8 Mio. Aufrufe, je bis zu 60 s abgeschrieben): **in allen 12 erzaehlt eine Ich-Figur durchgehend, Dialoge werden zitiert** („Grandma said ...“), alle 2–3 s ein neuer kleiner Witz/Fakt. Unsere Folgen seit 25.12. waren Theaterstuecke mit Dialog. Einschraenkung: nur erfolgreiche Videos geprueft, also kein Beweis, dass die Stimme der Grund ist.
+- Beide Gemini-Modelle haben ihre Meinung danach geaendert (ideen/runde_stimme/). Zitate knapp: „I lied:“, „She smiled:“ statt „and then she said“.
+- Die Regel gilt ab Freigabe durch den Nutzer. Skript v3 fuer die Versteckt-Folge: ideen/runde_stimme/skript_v3.txt.
+- Transkripte neu erstellen: Referenzvideos liegen nur im Scratchpad (ref/, insp/, ref5/).

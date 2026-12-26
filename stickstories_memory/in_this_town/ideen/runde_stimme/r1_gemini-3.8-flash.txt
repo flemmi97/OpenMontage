@@ -1,0 +1,14 @@
+**1. Diese Folge: Variante A (zwei Stimmen)**
+Der Twist am Ende („Grandma... what's in the basement?“ – Oma: „NOTHING!“) braucht den Schockmoment. Variante B killt das Pacing durch Nacherzählung („she said“); Variante C zerstört mit albernem Nachäffen die Grusel-Atmosphäre.
+
+**2. Grundregel: Variante B (Max als alleiniger Erzähler)**
+Der virale Kern von „In this town...“ ist der hypnotische Creepypasta-/Tagebuch-Vibe einer einzigen Stimme. Das hält den Flow hoch und spart Reibungsverlust. Dialoge nur als absolute Ausnahme bei finalen Pointen einsetzen.
+
+**3. Größtes Gegenargument gegen A**
+Inkonsistenz. Wenn der Zuschauer nach 15 Sekunden plötzlich eine neue Stimme hört, bricht die Immersion („Audio-Clutter“). Schlechte Voice-Actors wirken auf TikTok sofort „cringe“ und treiben den Daumen zum Weiterscrollen.
+
+**4. Analyse über die Analytics**
+* **Fakt (Wissen):** Das Thema/Hook entscheidet über die *View-to-Swipe-Rate* (Sekunde 0–3). Stimmen, Sounddesign und Pacing entscheiden über die *Retention* im weiteren Verlauf.
+* **Diagnose (Fakt & Vermutung):** 
+  * Bricht die Kurve in Sekunde 1–3 ein? -> Hook/Thema ist schuld.
+  * *Vermutung:* Knickt die Retention-Grafik exakt in der Sekunde schlagartig ein, in der Omas Stimme das erste Mal spricht, liegt es am Stimmwechsel (schlechter Mix, unpassende Stimme, Immersionsbruch), nicht an der Grundidee.

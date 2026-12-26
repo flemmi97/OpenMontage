@@ -1,0 +1,9 @@
+EINE Stimme (Max, G1). Gleiche Bilder, neue Sprachspur. WARTET AUF FREIGABE DES NUTZERS.
+[0-3]   In this town, when you hide something... it GROWS.
+[3-7]   I broke Grandma's vase. So I hid ONE tiny piece under my bed. ... Not so tiny anymore.
+[7-11]  So I hid it in the closet. (platzt) That was worse.
+[11-15] Then I heard Grandma coming. So I hid... myself.
+[15-20] (Riese) Yeah. Big mistake.
+[20-25] Grandma looked up: "What are you hiding?" I lied: "Nothing." (waechst wieder)
+[25-29] "We don't hide things in this house," she said. (KNOCK KNOCK) Then something knocked... in the basement.
+[29-33] I asked: "Grandma, what's down there?" She smiled: "Nothing." (Keller platzt -> Vase faellt)
