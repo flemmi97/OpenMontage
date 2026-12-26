@@ -536,7 +536,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Bau: Häuser mit Gelenkbeinen (`herd()`: Hüfte, Knie, Fuß, rechnet die Höhe aus dem Standbein), kleiner Planet dreht sich unter der Herde, Nachtwand aus instanzierten Wolkenkugeln mit fünf greifenden Händen, Nordlicht-Shader, 3.400 Sterne.
 - Diskussion zu dritt über Fassung 1: 8 (Pro) und 8,5 (Flash). Beide: 2 s Schwarz zu lang, Laternenlicht in der Totalen zu schwach. Lösung: Augen gehen im Dunkeln auf statt kürzen, Licht größer mit hellem Kern.
 - Von beiden Geminis übersehen, selbst in Ausschnitten gefunden: Toast sprang beim Loslassen unters Geländer, umgefallener Briefkasten schwebte (Schatten falsch, Beine in der Luft), Griff unter statt an den Laternenring, Fäuste bei der Umarmung vor dem Gesicht.
-- LEHRE: Requisite, die losgelassen wird, muss im ersten freien Bild genau an der Handposition starten (Bild davor/danach groß ansehen).
+- LEHRE: Requisite, die losgelassen wird, startet an der echten Handposition: Pose vor dem Loslassen setzen, `hand()` auslesen, dann erst die neue Pose. Die ersten 5 Bilder danach einzeln ansehen (ein Einzelbild-Hüpfer fiel dem Ausreißer-Scan nicht auf).
 - LEHRE: Schuhe von sitzenden Häusern mit der Sohle nach vorn sehen aus wie Grabsteine. Bei ernsten Themen auf solche Lesarten achten.
 - LEHRE: Punktlicht nah an der Figur (Laterne) mit kleiner Stärke (5 bis 9), sonst wird das Gesicht weiß. Große Kugeln in der Wolkenwand wirken wie Felsen, kleine mit Farbverlauf wie Wolken.
 - LEHRE: Gags vom Anfang am Ende zurückbringen (Toast beim Hund, Briefkasten feiert mit).
+- Geliefert 26.12.2026: 38,3 s, 1150 Bilder, 87/87 Wörter, -16 LUFS. Endfassung (Augen im Dunkeln, helleres Licht) wurde den Geminis nicht noch einmal gezeigt.
