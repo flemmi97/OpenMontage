@@ -419,3 +419,15 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Cover: nicht den Blinzel-/Seufzer-Moment nehmen, sondern aufgerissene Augen.
 - Geminis (Fassung vor der Korrektur): beide 8/10, beide verstanden die Geschichte. Beide: drei Moebelstuecke hintereinander (0:09–0:14) koennten zu lang sein -> an der Bindungskurve pruefen. Falsch: „Haende im Sofa/Kissen“, „kein Moebelton vorhanden“ (war da, zu leise), „Schleife ruckt“ (Unterschied 0,6 von 255; Pro nannte sie fehlerlos).
 - 354 von 1.000 freigegebenen ElevenLabs-Credits.
+
+## 27.12. Folge „Every puddle shows how DEEP it is“ (Die Pfuetze, 34,2 s, 1026 Bilder, puddle/, PD.tsx + PDWorld.tsx + PDWords.ts)
+- **Zahlen im Bild nie am Rand oder Ton in Ton:** Hoch 9:16 zeigt nur 0,466 x Abstand in der Breite. Vor dem Bau rechnen: Schild + Figur muessen hineinpassen. Rote Zahl vor roter Tuer war unlesbar -> weisser Rand.
+- **Grosse Bewegung ganz ins Bild:** Das Monster sprang waehrend eines Schnitts und einer Kamerafahrt hinter Max; ein Gemini las es als „teleportiert“. Loesung: weite, ruhige Kamera, vorher ducken, Kamera faehrt erst nach der Landung.
+- **Tropfen:** Kugeln wirken wie Blasen und flogen durch den Koerper. `drops().add(..., Geschwindigkeit)` streckt sie in Flugrichtung; Start ausserhalb der Figur.
+- **Erstes Bild muss leben:** Blasen, Ringe und Blinzeln laufen ueber die Schleifengrenze (Zeit q = f - T im Schluss).
+- Gehaltenen Gegenstand so tief halten, dass der Mund frei bleibt (nur der Mund zeigt, wer spricht).
+- Hinweis nur dort verstecken, wo er zur Logik passt: Augen IN der Pfuetze, nicht ein zweites Monster hinter dem Haus.
+- Gesicht „gasp“ hat geschlossene Augen (Niesen!). Zum Staunen „oops“ oder „shock“.
+- Standbilder: Bildnummern mit KOMMA trennen (`st.sh a "0,40,80"`).
+- Geminis (Fassung vor der Korrektur): 8/10 und 4/10; beide verstanden alles und lobten die Schleife. Kritik an 0:03–0:05 (zwei flache Pfuetzen) -> an der Bindungskurve pruefen.
+- 340 von 1.000 freigegebenen ElevenLabs-Credits.

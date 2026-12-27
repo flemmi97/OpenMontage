@@ -268,3 +268,6 @@ Quellen: house/ (Stimme, Toene, Render- und Pruefskripte) und phone_src/HS*.tsx.
 
 ## Stand 26.12. spaeter Nachmittag: „Es klopft“ fertig
 Datei `ausgabe/knock/every_door_tells_when_someone_knocks_musik.mp4` (37,1 s, 12,7 MB), Cover „WHO'S KNOCKING?“, Texte. Quellen: knock/ und phone_src/KN*.tsx/ts. Vorlage fuer die naechste Folge: knock/ (neuer Mix mit lauteren Toenen).
+
+## Stand 27.12.: „Die Pfuetze“ fertig
+Datei `ausgabe/puddle/every_puddle_shows_how_deep_musik.mp4` (34,2 s), Cover „36,000 FT DEEP?!“, Texte. Quellen: puddle/ und phone_src/PD*.ts(x). Neu wiederverwendbar in PDWorld.tsx: `monster()` (6,2 hoch, Maul, Brauen, Blick, Arme), `sign()` (Leuchtzahl zur Kamera), `drops()`, `breakage()` (Risse + Asphaltbrocken), `under()` (Schacht unter Wasser).

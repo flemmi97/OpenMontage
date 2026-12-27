@@ -31,6 +31,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | 5 | When You Hide Something, It GROWS | 34,4 s | Eine Erzählstimme + wachsendes Geheimnis + Schleife | 26.12. | offen | offen |
 | 6 | Every House Shows How Many People Are INSIDE | 35,1 s | Eine Erzählstimme + Zahl im Bild stimmt nicht + Doppelgängerin + Schleife | 26.12. | offen / offen / 4.959 (in der 48-h-Ansicht) | offen |
 | 7 | Every Door Tells You When Someone Will KNOCK | 37,1 s | Eine Erzählstimme + Countdown im Bild + Klopfen von innen + Zeitschleife | 26.12. | offen | offen |
+| 8 | Every Puddle Shows How DEEP It Is | 34,2 s | Zahl im ersten Bild + Countdown + großes Monster + Schleife mit offener Frage | 27.12. | offen | offen |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
 - **Wir:** 27 Videos, Median 318. Letzte vier (25.12.): 227 / 217 / 227 / 223 = praktisch gleich, bleiben nach der ersten Testgruppe stehen (nur Stunden alt). Likes dort 8–15 % (gut), geteilt 0–2.
