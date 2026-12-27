@@ -606,3 +606,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - `ffprobe`-Dauer allein genügt nicht: die Datei war lang genug, aber stumm.
 - Teaser im Hochformat aus einer Querformat-Folge: `MapTeaser` in `MapEp.tsx` (Zeitkarte `TSEG`, Kamera pro Szene `TC`), `teaser_render.sh`, `teaser_mix.py`, `teaser_fin.sh`. Rund 25 Min Render, keine neuen Credits.
 - Gemini Pro meldete zweimal „läuft durchs Tor“, an Einzelbildern widerlegt. Behauptungen immer am Bild prüfen.
+
+## 27.12.2026 – Info vom Chat funny-meitner (Folge „Don't Speak Or You Sink!“, nicht doppelt bauen)
+- Wirkung direkt aus den Wortzeiten berechnen. Pausen in der Stimme kürzen statt Bild schneiden.
+- Fallen nie nur von oben filmen (wirkt wie „hochgeschossen“); seitlich, Füße zuerst.
+- `shock`/`oops` ohne `~0` hat offenen Mund, außerhalb der Wörter `~0` setzen.
