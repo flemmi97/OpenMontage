@@ -1,0 +1,44 @@
+##### gemini-3.8-flash
+### A) Critique of Your Ideas
+
+* **1. DELETE — 4/10**
+  * **Weakness:** Far too complex for 40 seconds. Deleting broccoli, mom, self, exploring the bin, and Grandpa's secret is a 5-minute plot. A 7-year-old will get lost by second 15.
+* **2. STEPS — 8.5/10**
+  * **Weakness:** The handstand twist is a bit goofy/anticlimactic rather than emotionally satisfying or clever, but the core premise and visual of frozen adults are gold.
+* **3. ZOOM — 6/10**
+  * **Weakness:** Missing the “ONE NUMBER” metric you identified as your hit formula; "two free fingers" feels clunky rather than high-stakes.
+* **4. VOLUME — 5/10**
+  * **Weakness:** Half-baked. What does volume actually control? Sound? Size? Gravity? Without clear rules, the danger feels arbitrary.
+
+---
+
+### B) 3 New Ideas (Phone + Number)
+
+**1. Wi-Fi Bars = Gravity (0–4)**
+* **Rule:** Your signal bars control your gravity: 4 bars is normal, 0 is zero-gravity into space.
+* **First Frame:** Boy tied to a lamppost, watching cows and mailboxes float into the sky.
+* **Turn:** Router dies; he floats toward space, spotting his lost cat stuck on a cloud. 
+* **Loop Ending:** Cat pushes phone back near the antenna; bars hit 4, slamming him down into the opening shot: *"In this town..."*
+
+**2. Temperature = Weather Around You (Degrees °F/°C)**
+* **Rule:** The weather app's number dictates the 2-meter bubble around you.
+* **First Frame:** Boy shivering in a blizzard inside a sunny, burning-hot school playground.
+* **Turn:** School catches fire; he hacks the weather widget down to -20° to freeze the flames, but traps himself.
+* **Loop Ending:** Ice cracks open to reveal the scorched ground from frame one: *"In this town..."*
+
+**3. Brightness % = Daylight Left (0–100%)**
+* **Rule:** Brightness percentage is your personal sunlight; at 0%, complete monster-filled darkness swallows you.
+* **First Frame:** Boy walking in a crisp spotlight of noon, surrounded by pitch-black void.
+* **Turn:** He has 2% left, but uses his slider to light up a trapped dog in the dark.
+* **Loop Ending:** Battery saver dims it to 1%, plunging the camera black until the first spotlight reappears: *"In this town..."*
+
+---
+
+### C) TOP 3 Selection
+
+1. **STEPS (Your Idea #2):** Best instant visual. A town of frozen adults eating lunch like statues is pure blocky-animation gold. *(Fix the twist: instead of hand-walking, he takes off his shoes and slides in socks).*
+   * *Existing viral:* Common "10,000 steps to live" TikTok POVs exist, but the physical shoe-freeze is visually distinct.
+2. **Wi-Fi Bars = Gravity (Idea B1):** Hits every metric: phone icon, simple number (0-4), massive visual playground (floating town), TV-friendly spectacle.
+   * *Existing viral:* No direct animated Short equivalent with Wi-Fi bars controlling literal physical weight.
+3. **Brightness % (Idea B3):** Relatable to every kid who gets told "turn down your screen." High contrast works exceptionally well on living room TVs.
+   * *Existing viral:* Similar to "flashlight battery" horror tropes, but the phone UI slider makes it fresh.

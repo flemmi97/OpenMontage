@@ -557,3 +557,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - TikTok „Handy-Akku“ (175 s): im Schnitt nur 8,7 s gesehen, 2,06 % bis zum Ende, 3 Follower. TikTok gesamt 34 Follower, 95 % über „Für dich“.
 - TikTok-Suche (nur 2,7 % der Aufrufe): „in this world my phone battery is my power“ 35,9 %, „in this town part 2 roblox story phone battery“ 8,2 %.
 - LEHRE: Thema HANDY mit einer Zahl auf dem Bildschirm ist auf beiden Plattformen vorne. Länge 35 bis 45 s. Details groß genug und auch am Fernseher schön. Neue eigenständige Handy-Folgen, keine „Teil 2“.
+
+## Handy-Ideen, Runde 27.12.2026 (`handy/h1_*`, `h2_*`), wartet auf Wahl des Nutzers
+- 1 SCHRITTE (Favorit aller drei, 9,5 / 9,5): Handy zählt Schritte runter, bei 0 kleben die Schuhe bis Mitternacht fest. Junge hat noch 3, kleiner Bruder in Gefahr. Wendung: Oma sitzt seit 1987 im Sessel, 4.000.000 gespart, sie rennt mit Überschall. Schleife (eigener Vorschlag): am nächsten Tag Wettrennen gegen Oma, darum wieder nur 3.
+- 2 SIGNAL (8,5 / 8,5): kein Netz = keine Schwerkraft; Hund schwebt weg, Junge schaltet absichtlich den Flugmodus ein.
+- 3 GELÖSCHT (6 / 5): gelöschtes Foto = in echt weg; Mama war im Hintergrund.
+- Verworfen: Zoom, Lautstärke, Helligkeit (zu nah am Akku, schwarzes Bild), Wetterblase, Socken-Trick (bricht die Regel), fallendes Klavier (Pro; Schwerkraft ist nicht eingefroren).
