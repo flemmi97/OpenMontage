@@ -583,3 +583,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Während eines Renders keine Testbilder rendern:** dadurch sind zweimal Stücke mit 33-s-Timeout ausgefallen. Nach SEGDONE immer die Anzahl prüfen.
 - Dampf/Rauch aus dichten Kugeln sieht aus wie Hörner; besser versetzte, wachsende Wolken. Cover-Text in den Himmel, nicht über Figuren.
 - **Plan langes Video (5 Min, Querformat offen):** Nutzer will eine echte Geschichte: „The Town That Isn't On Any Map“ (jeden Abend um 9 verschwindet ein Haus, nur ein Junge schreibt alles auf, vergessener Bruder Sam). Figuren reden selbst. Stimmen gewählt: Junge Aaron `B6uUx2p7cRgxseOUyP6P`, Bruder Kryuu `T7TOOaZZ6tdlmJhBoEjH`, Mutter Blue Sunshine `JvgEoGZTM0liBoRIpear`, alle im Stil von G1 (eleven_v3, stability 0.0, similarity 0.8, speed 1.15); vom Nutzer freigegeben („Passt so“). Budget (~6.000 Credits) noch nicht freigegeben. Skript `map/skript.txt` („The Town That Fell UP“), beide Geminis 9,5 „RECORD“, wartet auf Freigabe durch den Nutzer. Lehre: Regeln der Welt gegen JEDE Dialogzeile prüfen (Name laut sagen hätte Sam und Mr. Finch schon gerettet).
+
+## 27.12.2026 – Info vom Chat funny-meitner (Folge „NEVER touch a snow globe“, nicht doppelt bauen)
+- Was der Text behauptet, muss man sehen. Kein doppeltes Landen: letztes und erstes Bild jedes Schnitts vergleichen.
+- Riese im Hintergrund: dunkle Silhouette mit leuchtenden Augen, nicht hell (sieht sonst aus wie eine Wolke).
+- Fliegende Sachen hinter die Hauptfigur legen. Schleifensprung mit normalen Nachbarbildern vergleichen, nicht mit festem Grenzwert.
