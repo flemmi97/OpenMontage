@@ -1,0 +1,12 @@
+DIE PFUETZE – Skript v2 nach zwei Gemini-Runden (Bewertung v1: Pro 8,7 / Flash 8,9; Monster-Handy = 8,5). v2-Aenderungen von Claude, den Geminis noch nicht gezeigt. NOCH NICHT FREIGEGEBEN. Ziel ca. 35 s, eine Erzaehlstimme (Max).
+[0-3]   In this town, every puddle shows how DEEP it is. (Bild 1: Blick auf schwarze Pfuetze, 36,000 FT; versteckter Hinweis: zwei riesige aengstliche Augen hinter einem Haus)
+[3-6]   This one? Two inches. (platsch) That one? Four.
+[6-10]  And this one? THIRTY-SIX THOUSAND FEET. Deeper than the OCEAN.
+[10-12] So of course... I dropped my BALL in it.
+[12-16] Then the number went DOWN. Fast. (30,000 ... 5,000; Wasser bleibt randvoll, brodelt)
+[16-19] The BOTTOM was coming UP.
+[19-22] Five hundred. Fifty. TEN. (Strasse bebt und reisst, andere Pfuetzen huepfen)
+[22-26] And the bottom... had TEETH. (Monster zwaengt sich heraus, Strasse bricht auf)
+[26-29] It gave me my ball back. Then it hid behind ME.
+[29-35] Wait. If it's running away... what's coming NEXT? (Zahl springt auf 36,000 und faellt wieder) -> Schleife auf Bild 1
+Loesungen: Tiefe = bis zum Boden, und der "Boden" ist das Monster (Logikloch Flash). Strasse bricht auf (Logikloch Groesse, beide). "drying up" gestrichen (Flash). "Deeper than the OCEAN" fuer Kinder (Flash wollte Vergleich).

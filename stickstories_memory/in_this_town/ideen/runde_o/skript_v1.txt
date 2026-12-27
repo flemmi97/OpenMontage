@@ -1,0 +1,10 @@
+[0-3]   In this town, every puddle shows how DEEP it is. (Frame 1: black puddle, glowing 36,000 FT. Hidden hint: two giant scared eyes behind a house in the background)
+[3-6]   This one? Two inches. (splash) That one? Four.
+[6-9]   And this one? THIRTY-SIX THOUSAND FEET.
+[9-11]  So of course... I dropped my BALL in it. (plop, sinks into black)
+[11-16] Then the number went down. Thirty thousand. Twenty thousand. "Nice! It's drying up!"
+[16-20] But the water was still FULL. ...Something was coming UP.
+[20-24] Five thousand. Five hundred. TEN. (ground shakes, other puddles jump)
+[24-28] Eyes. TEETH. And it gave me... my ball back?
+[28-31] Then the giant monster hid behind ME.
+[31-36] Wait. What is a MONSTER scared of? (the number jumps back to 36,000 and starts to fall again) -> loop
