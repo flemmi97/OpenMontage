@@ -89,3 +89,9 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - **Metricool YouTube je Video weiter leer** (Titel da, Aufrufe/Sehdauer/Likes leer), Quellen leer. Tageswerte jetzt bis 24.12.: 21.12. 207 / 22.12. 3.748 / 23.12. 2.483 / 24.12. 4.796. Abos 26.12. 68, 27.12. 120. TikTok-Sehdauer leer. Naechste Pruefung 30.12.
 - **TikTok oeffentlich, neueste zuerst** (Aufrufe / Likes / geteilt): Pfuetze 383/16/0 (ca. 14 h), Es klopft 241/23/1, „tiny light in the dark“ (38 s) 306/14/0, „fell through the ceiling“ (60 s) 342/26/0, Hausschild 358/24/0, Schatten 241/31/0, Monster-Handy 266/18/0, Raumschiff 227/26/2, Presents Run Away 243/34/0.
 - Einordnung: die drei bekannten Ein-Stimmen-Folgen der Testreihe liegen bei 241–383, die vier vom 25.12. bei 227–266. Etwas mehr, aber zu klein und unterschiedlich alt -> kein Beweis. Likes je Aufruf bei Pfuetze niedriger (4 % gegen 7–14 %).
+
+## Stand 27.12., 23:21 (Screenshot YouTube-Kanalseite vom Nutzer)
+- Aufrufe, neueste zuerst: Don't Speak Or You Sink gerade hochgeladen (0) / Schneekugel 1.086 / Hund bellt 1.032 / Pfuetze 2.088 / **Laufband-Zunge (anderer Chat) 14.728** / Es klopft 5.477 / Our Houses Run 4.144 / Backrooms 1.729.
+- Achtung: Folgen sind verschieden alt, Schneekugel und Hund erst Stunden online -> noch nicht beurteilen.
+- Muster (Vermutung, noch kein Beweis): Die zwei groessten Folgen (Monster-Handy 30.047, Laufband-Zunge 14.728) haben BEIDE Monster + Zahl, die herunterzaehlt + eigene Gefahr + Alltagsding. „Es klopft“ (5.477) und „INSIDE“ (4.904) haben ebenfalls eine Zahl im Bild. Pfuetze hatte Zahl und Monster, aber nur 2.088 (Monster kommt erst spaet).
+- Naechste Folge: Monster schon im ERSTEN Bild + Zahl zaehlt herunter.

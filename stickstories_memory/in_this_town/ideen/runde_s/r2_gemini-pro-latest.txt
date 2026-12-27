@@ -1,0 +1,33 @@
+**1 Scores & Selection**
+*   **Merged Script:** 8.5. 
+*   **Shadow Compass:** 7.0. 
+*   **Produce:** The Merged Script. A glowing countdown directly tied to a light switch creates immediate, escalating visual tension. Reading shadow angles is too passive and slow for a 28s short; flipping a switch is visceral. 
+
+**2 Logic Holes & Smallest Fixes**
+*   **Hole:** Max turning the light off in Scene 1 just to explain the rule makes him look stupid.
+    *   **Fix:** Max doesn't touch it. The long hand flicks it off from off-screen; Max just sighs. 
+*   **Hole:** If the dog’s tail causes the 3-2-1 drop, the hand in the wardrobe loses its agency as the primary antagonist. 
+    *   **Fix:** The dog barks at the wardrobe; the thin hand quickly flicks the switch three times. 
+*   **Hole:** If the bulb dies in Scene 4, it can’t turn back on for Scene 5. 
+    *   **Fix:** Max covers the switch, but the hand unplugs the lamp from the wall. In Scene 5, the monster plugs it back in.
+
+**3 The Tone Switch**
+The switch from a cute hug to the creepy hand is excellent. Keep it. It perfectly matches the audience’s love for mascot-horror tropes. A double-twist (the big monster is harmless -> the real threat was hidden all along) hits much harder than a predictable jumpscare. 
+
+**4 Weakest Second & Cuts**
+**Scene 2 is the weakest.** Cut the neighbor and grandma entirely. Leaving the bedroom breaks the claustrophobic tension and ruins the pacing. Keeping the camera trapped in the bedroom makes the countdown feel relentless and guarantees a seamless visual loop. 
+
+**5 Narration Rewrite (45 words)**
+Every time the room goes dark... your monster takes one step closer. 
+I only have four left! 
+Hey, what are you barking at? 
+No, stop turning it! 
+Okay. Nobody touches the power. 
+Wait... you’re scared of the dark too? 
+Then who keeps turning it... OFF?
+
+*(Loop to frame 1: CLICK, dark)*
+
+**6 Title and Cover**
+*   **Title:** My Monster is Scared! (21 chars)
+*   **Cover Text:** 0 STEPS LEFT!

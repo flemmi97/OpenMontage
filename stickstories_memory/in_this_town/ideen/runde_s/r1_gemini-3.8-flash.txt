@@ -1,0 +1,41 @@
+### 1. Harsh Candidate Scoring (1–10)
+
+* **A (Fear Size): 6.5** — Tropes: "Monster is actually a protector" ruins genuine creepiness; number-above-head is carried by previous hits.  
+* **B (Feed It): 6.0** — Tropes: Gremlins rehash; nested-monster twist lacks personal urgency for the viewer.  
+* **C (Reversed): 5.0** — Tropes: Peak Pixar *Monsters, Inc.* cliché; zero dread, impossible to sustain escalation.  
+* **D (Egg / Danger Score): 7.0** — Tropes: "Egg is just a tooth" is a tired cartoon gag, but the birthday + giant UI number works great on TVs.  
+* **E (Don't Count): 7.5** — Tropes: "It’s right behind you" creepypasta; simple, highly effective tension, though lacks a fresh visual gimmick.  
+* **F (Monster Tag): 4.0** — Violates your prompt: "Viewer/narrator becomes monster" is already burned; tag trope is juvenile.
+
+---
+
+### 2. Two Original Concepts
+
+**Idea 1: The Light Switch Counter (Score: 8.8)**  
+* **Rule:** "In this town, every light switch flip brings your monster one room closer."  
+* **First Frame:** Max’s blocky hand on a switch; giant red digital UI on the wall reads **"ROOMS AWAY: 1"**.  
+* **Twist:** Max hits the switch in panic to hide in the dark; a massive claw reaches out, flips the switch *back on* (counter hits 0), revealing the monster just wants the lights on—because something worse hunts in the dark.  
+* **Loop:** The monster’s finger flicks the switch down; audio clicks back to frame one.
+
+**Idea 2: The Hallway Peephole (Score: 8.2)**  
+* **Rule:** "In this town, never check your front door peephole twice."  
+* **First Frame:** Fish-eye lens view of an empty blocky hallway, clock ticking.  
+* **Twist:** Max looks a second time; the hallway is inverted. The fish-eye lens isn’t the front door—it's the pupil of a monster looking *into* his bedroom from inside the closet.  
+* **Loop:** Match-cut from the monster’s pupil back to the circular peephole.
+
+---
+
+### 3. Best Idea: "The Light Switch Counter"
+
+* **First Frame:** Max’s hand hovering over a bright red switch. Giant TV-readable HUD: **"ROOMS AWAY: 1"** and heavy thumping footsteps.  
+* **Escalating Middle:** Max frantically tests other lights; every switch flip triggers an echoing boom. 3... 2... 1. Shadows warp across the blocky ceiling.  
+* **Twist for Rewatch:** Max slams the lights off to hide. Silence. A massive claw gently reaches over his shoulder, flicks the switch *back on*, saving him from an enormous shadow predator lurking behind them.  
+* **Loop:** The monster's claw clicks the switch down, immediately restarting Max's line: *"In this town..."* with the same snap sound.  
+* **Shareability:** Gamified mechanic + relatable everyday object (light switches) prompts comments: *"I’m never turning my lights off again."*
+
+---
+
+### 4. Biggest Risk & Fix
+
+* **Risk:** Visual clutter in blocky 3D making the spatial movement (rooms away) hard to read on phone/TV.  
+* **Fix:** Use loud directional audio (footstep thuds pan left-to-right) paired with an unmistakable high-contrast wall number that ticks down.

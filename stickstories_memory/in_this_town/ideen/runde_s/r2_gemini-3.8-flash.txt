@@ -1,0 +1,46 @@
+### 1. Scores & Pick
+* **"Never Turn Off The Light": 6.0/10.** Too many conflicting mechanics: dog gag, bulb dying, monster hug, secret hand. It trips over itself.
+* **"Shadow Compass": 8.0/10.** Instantly readable, visually driving, zero logic friction. 
+* **Decision:** Produce **Shadow Compass**. It leverages blocky 3D lighting natively without needing contrived switch gags.
+
+---
+
+### 2. Logic Holes & Fixes
+1. **The Bulb vs. Switch:** In Scene 4, the bulb dies, but the rule is "turn OFF the light" (switch-based). If the bulb burns out, how does light return in Scene 5?  
+   *Fix:* Don't kill the bulb. A shadow simply pulls the wall switch down to hit 0.
+2. **The Hand Twist vs. Dog:** If the dog flipped 3, 2, and 1, the reveal that "someone else is turning it off" falls flat.  
+   *Fix:* Dog causes steps 3 and 2. Max physically holds the dog back. The switch clicks to 1 and 0 *on its own*.
+3. **Loop Continuity:** Frame 1 has Max toggling, yet the ending implies the hidden hand did it.  
+   *Fix:* Frame 1 must show the thin grey hand flicking the switch from the edge of the frame, not Max.
+
+---
+
+### 3. Tone Switch (Hug vs. Hand)
+**It weakens the short.** Whiplash from horror to cute hug to creepy hand in 4 seconds kills all dread.  
+**Stronger Ending:** Monster reaches 0, lunges at Max, but slams the light switch back ON to protect them both. It points upward, shaking.  
+*"Wait... you’re not breaking in. You're locking it out."*  
+A massive claw wraps around the window frame. CLICK.
+
+---
+
+### 4. Weakest Second & Cuts
+* **Cut Scene 2 (Grandma/Neighbor):** Total pacing killer. Wastes 6 seconds of a 28s short on worldbuilding jokes that derail claustrophobic bedroom tension. TV viewers will swipe. Jump straight from the rule to the dog hitting the switch.
+
+---
+
+### 5. Narration Rewrite (52 words)
+"Every time the light flips off... *it* takes one step closer.  
+Five steps left.  
+No, Buster, STOP!  
+Three. Two.  
+I’ve got the dog. Nobody touch the switch!  
+Wait.  
+If the monster is right here with me...  
+...then whose hand is on the wall?"  
+*(CLICK)*
+
+---
+
+### 6. Title & Cover Text
+* **Title:** Don't Flip The Switch! (23 chars)
+* **Cover Text:** COUNTDOWN TO ZERO (3 words)

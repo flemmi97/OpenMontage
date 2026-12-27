@@ -1,0 +1,19 @@
+Same channel and same calibration as before: blocky toy-like 3D animation, one energetic boy narrator (Max, the only voice; monsters and dogs never speak), English, about 28 s, seamless loop, kids/teens/families, 42% TV. Our hit "your phone shows how close your MONSTER is" (30,047 views in 29 h, 79% stayed) = 8.5; most others = 6. No inflated scores.
+Round 1: one of you proposed "Shadow Compass" (shadows point to the nearest monster), the other "Light Switch Counter". I merged it into this script. Every sentence must match the picture, the narration never retells what was already seen, the reveal must land exactly on the punch word.
+SCRIPT "Never Turn Off The Light"
+Rule: every time the light goes off, YOUR monster comes one step closer. A glowing number next to the switch = steps left.
+1 First frame: bedroom, giant glowing 5 at the switch, a big monster stands far back in the hallway. CLICK dark (only its eyes glow), CLICK light: it is closer, number 4. "In this town, every time you turn OFF the light... your monster takes ONE step closer!"
+2 Street: neighbor's house covered in 400 lamps, number 9,000: "My neighbor has nine thousand steps left." Next window, grandma with sunglasses in blinding light: "Grandma hasn't slept since 1987."
+3 Back: "I only have four." The dog wags its tail, the tail hits the switch: click click click. Each time the light is back the monster is nearer: 3, 2, 1. "NO! Bad dog!"
+4 Max covers the switch with both hands: "Okay. Nobody... touches... the light." Silence. The bulb flickers and dies. Number 0.
+5 Light: the monster stands right in front of him. It trembles, hugs Max and holds the switch ON itself. "Wait... you're scared of the dark TOO?"
+6 "Then who..." camera pans to the switch: a long thin hand slides out from behind the wardrobe. "...keeps turning it OFF?" CLICK, dark.
+7 Loop: CLICK light = first frame, number 5. The hand was visible at the edge of the picture from the first frame on.
+TASKS
+1 Score 1-10 for the script, and separately for "Shadow Compass" in the same format. Which one would you produce and why?
+2 List every logic hole (e.g. who turned the light off in scenes 1, 3 and 4 and does the hand twist survive the dog and the bulb?). Give the smallest fix for each.
+3 Is the switch between the cute hug and the creepy hand good or does it weaken? Suggest a stronger ending only if you are sure it is stronger.
+4 Weakest second and what to cut. Is scene 2 needed?
+5 Rewrite the full narration, max 60 words, simple English, same beats.
+6 Best title (max 45 characters) and cover text (max 3 words).
+Max 420 words. Be harsh.

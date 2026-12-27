@@ -1,0 +1,30 @@
+**1 CANDIDATE SCORES (Harsh)**
+**A (7.0):** Visual scale is fun, but "fear" is abstract, and "quiet kid's giant protector" is a tired anime/TikTok trope. 
+**B (7.5):** Good relatable chore hook, but "there's a bigger monster underneath" is a predictable nested trope.
+**C (6.5):** *Monsters Inc.* reversed. An overused meme trope that lacks narrative escalation.
+**D (7.0):** Floating numbers work, but "the egg is actually a tooth/eye" is a cliché visual gag.
+**E (7.5):** Great creepy math, but lacks a bright, killer visual hook for TV audiences; too subtle.
+**F (6.0):** "You become the monster" violates your excluded list and is a basic playground trope. None of these beat your 8.5 hit.
+
+**2 ORIGINAL IDEAS (Scale: 8.5 - 9.0)**
+**Idea 1: SHADOW COMPASS (Score 9.0)**
+*Rule:* Shadows don’t follow the sun; they point directly toward the nearest monster. 
+*First frame:* High-angle of the blocky town. Shadows are stark black but point in wildly different, intersecting directions.
+*Twist:* Max follows his shadow into his empty room. It points dead center at the camera.
+*Loop:* Max whispers, "Wait, what's right behind you?" -> [Loop: "In this town..."]
+
+**Idea 2: THE RED DOT (Score 8.5)**
+*Rule:* A floating red dot isn’t a laser pointer; it’s where an invisible ceiling monster is aiming its tongue.
+*First frame:* Max laughing, recording his dog chasing a red dot on the floor.
+*Twist:* Max realizes the dog is chasing a *bug*. The red dot is actually on Max’s chest, rapidly sliding up to his forehead.
+*Loop:* Max looks up: "Oh, it's..." -> [Loop: "In this town..."]
+
+**3 BEST IDEA OVERALL: SHADOW COMPASS**
+*First Frame:* Bright sunny street. Max walks, but his sharp black shadow points *toward* the sun, instantly causing visual cognitive dissonance. 
+*Escalating Middle:* Max explains the rule energetically. We see a mailman run as his shadow rapidly spins toward a sewer grate. Max boasts his shadow points safely to the woods. He enters his bedroom.
+*Twist & Loop:* The camera sits in the corner. Max's shadow points directly at the lens. Max stares at the viewer, horrified. "Wait... what's right behind you?" BAM -> "In this town..." The last frame makes the viewer the target, re-contextualizing the loop perfectly.
+*Shareability:* It turns a universal, everyday visual (shadows) into a threat. Kids will send it to friends just for the "look behind you" scare at the end.
+
+**4 BIGGEST RISK & MITIGATION**
+*Risk:* In blocky 3D animation, unnatural shadows can easily look like a rendering glitch or become a chaotic, unreadable mess on small phone screens, killing retention in the first 3 seconds.
+*Mitigation:* Use extreme contrast. Build a stark, minimalist environment (light grey concrete, pastel walls) with pitch-black, razor-sharp shadows. Put a massive, bright cartoon sun in the sky so the broken physics are unmistakably intentional.
