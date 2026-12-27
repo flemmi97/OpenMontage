@@ -274,3 +274,6 @@ Datei `ausgabe/puddle/every_puddle_shows_how_deep_musik.mp4` (34,2 s), Cover „
 
 ## Stand 27.12.: „Der Hund bellt DICH an“ fertig
 Datei `ausgabe/bark/every_bark_shows_how_dangerous_musik.mp4` (27,7 s), Cover „100% / HE BARKS AT YOU!“, Texte (auch in bark/). Quellen: bark/ und phone_src/BK*.ts(x). Neu wiederverwendbar in BKWorld.tsx: `giant()` (Riese aus Wasser, sichtbar per Schnittebene), `bkDog()` (Hund mit Brauen), `cat()`, `gnome()`, `mailBits()`, `yard()` (Garten mit fallendem Zaun), `nozzle()`; in BK.tsx `jet()`/`hoseTo()` (Wasserstrahl, Schlauch) und Overlay `Target` (Zuschauer ist das Ziel). `bark/cut.py` schneidet Leerlauf nachtraeglich.
+
+## Stand 27.12.: „Die Schneekugel“ fertig
+Datei `ausgabe/globe/never_touch_this_snow_globe_musik.mp4` (23,8 s), Cover „WE'RE INSIDE IT!“, Texte (auch in globe/). Quellen: globe/ und phone_src/SG*.ts(x). Wiederverwendbar in SGWorld.tsx: `town()` (kleine verschneite Stadt), `globe()`, `skyHand()`/`finger()` (Riesenhand), `puffs()` (Wolken), `copyPose()`; in SG.tsx `reach()` (Haende an einen Gegenstand).

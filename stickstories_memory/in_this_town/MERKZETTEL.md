@@ -443,3 +443,15 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Knurren/Schritte unter der Pointe leiser als die Stimme halten (Ziel: mindestens 5 dB darunter, mit cut-Pegeln messen).
 - Geminis (Fassung vor der Korrektur): beide 7,5/10, beide verstanden alles, Schluss „brilliant/fantastic“. Berechtigt: Leerlauf 0:11–0:21, Strahl, Zaun, zu schwache Toene. Falsch: „harte Schleife“ (Unterschied 0,7 von 255; Pro nannte sie nahtlos). Offen: Gnom + Postbote (0:02–0:06) evtl. lang -> Bindungskurve.
 - 297 von 1.000 freigegebenen ElevenLabs-Credits.
+
+## 27.12. Folge „NEVER touch a snow globe“ (Die Schneekugel, 23,8 s, 714 Bilder, globe/, SG.tsx + SGWorld.tsx + SGWords.ts)
+- **Welt in der Welt:** kleiner Max, Max und Riese kopieren in jedem Bild dieselbe Haltung (`copyPose`), Massstab S = 24. Dadurch versteht man die Logik ohne Erklaerung.
+- **Kamera durch die Kugel:** Endkamera in der Kugel = Startkamera ueber der echten Stadt, geteilt durch S, dazu ein kurzer weisser Blitz. So geht die Schleife ohne sichtbaren Schnitt auf.
+- **Der Text braucht eine sichtbare Ursache:** „BAD DOG!“ wirkte falsch, weil der Hund im Sturm nur mitflog (Hinweis von Gemini pro, berechtigt). Jetzt beisst der Hund in die Kugel und schuettelt sie.
+- **Kein doppeltes Landen:** Max stand am Ende des Sturms schon am Boden und fiel nach dem Schnitt nochmal. Bilder vor dem Schnitt weglassen (cut.py), sodass Fallen in Fallen uebergeht. Letztes und erstes Bild jedes Schnitts vergleichen.
+- **Riese hinter dem Riesen:** helle Silhouette sah aus wie eine Wolke. Dunkle Silhouette + zwei leuchtende Augen, die genau auf dem Pointenwort aufgehen, liest man sofort.
+- **Nahaufnahme durch Glas:** Gegenstand nicht mit dem Koerper verdecken und nicht vors Gesicht; Hoehe der Kugel so waehlen, dass das Gesicht UEBER dem kleinen Haus steht.
+- Fliegende Sachen im Sturm hinter die Hauptfigur legen (z -1.6), sonst fliegen Autos durch Koerper und Laterne.
+- Schleife messen: Unterschied letztes->erstes Bild mit dem zwischen zwei normalen Nachbarbildern vergleichen (hier 8,8 gegen 7,5 bis 10,1), nicht mit einem festen Grenzwert.
+- Geminis (Fassung vor der Korrektur): beide 8/10, beide verstanden die Idee und lobten die Schleife. Offen: Mitte 0:13-0:18 evtl. langsam -> an der Bindungskurve pruefen.
+- 280 von 1.000 freigegebenen ElevenLabs-Credits.

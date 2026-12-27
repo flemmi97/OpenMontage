@@ -33,6 +33,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | 7 | Every Door Tells You When Someone Will KNOCK | 37,1 s | Eine Erzählstimme + Countdown im Bild + Klopfen von innen + Zeitschleife | 26.12. | offen | offen |
 | 8 | Every Puddle Shows How DEEP It Is | 34,2 s | Zahl im ersten Bild + Countdown + großes Monster + Schleife mit offener Frage | 27.12. | offen | offen |
 | 9 | Every Bark Shows How DANGEROUS Something Is | 27,7 s | Zuschauer ist ab Bild 1 das Ziel + Zahl im Bild + unsichtbarer Riese + Schleife | 27.12. | offen | offen |
+| 10 | Never Touch This Snow Globe | 23,8 s | Riesenfinger ab Bild 1 + Welt in der Welt + Doppel-Enthuellung (Riese, dann Schatten dahinter) + Kamera taucht durch die Kugel in die Schleife | 27.12. | offen | offen |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
 - **Wir:** 27 Videos, Median 318. Letzte vier (25.12.): 227 / 217 / 227 / 223 = praktisch gleich, bleiben nach der ersten Testgruppe stehen (nur Stunden alt). Likes dort 8–15 % (gut), geteilt 0–2.
