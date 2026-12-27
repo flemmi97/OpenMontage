@@ -1,0 +1,9 @@
+"Every bark shows how DANGEROUS something is" (ca. 34 s, nur Max spricht)
+[0-3] Bild 1: Max' kleiner Hund bellt direkt in die Kamera, oben riesig 100 %, Bildrand leuchtet rot (WIR sind das Ziel). "In this town, every bark shows how DANGEROUS something is."
+[3-6] Postbote 2 %, Katze 9 % (Zahl schwebt ueber dem Ziel). "The mailman? Two percent. The cat? NINE."
+[6-9] Max giesst mit dem Gartenschlauch Blumen. Hund bellt ihn an, 100 % ueber seinem Kopf. "Then my dog barked at ME. A HUNDRED percent!"
+[9-14] Max geht zur Seite, die Zahl bleibt in der leeren Luft, hebt und senkt sich wie Atmen. "Wait. I moved... and the number DIDN'T."
+[14-20] Max stoesst gegen etwas Unsichtbares, spritzt mit dem Schlauch: Wasser laeuft ueber eine riesige Gestalt. "So I sprayed the air. And the air... BLINKED."
+[20-27] Der kleine Hund rennt los, das Riesenwesen flieht: Zaun kippt, nasse Fussabdruecke, Zahl 80, 40, 5, 0. "But my dog wasn't scared. Fifty. Five. ZERO. Good boy!"
+[27-34] Stille. Hund dreht sich langsam um, schaut in die Kamera, knurrt. "Uh... why is he looking at YOU?" -> Bellen, 100 % = Bild 1, Schleife.
+Bewertung Runde 2 (v1): gemini-pro-latest 9,0 / gemini-3.8-flash 8,9. Eingebaut: atmende Zahl, Anstossen, Schlauch statt Rasensprenger, Zahl oben am Bildschirmrand, Schmetterlingssatz gestrichen.

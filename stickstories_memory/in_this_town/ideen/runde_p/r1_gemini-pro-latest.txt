@@ -1,0 +1,27 @@
+**1. CANDIDATE SCORES & HARSH CALIBRATION**
+*   **A (DOG): 8.5.** Hits your strong dog theme, floating percentages are highly visual, and the personal threat is instant.
+*   **B (SCALE): 4.** Boring. Tiny digital screens require zooming, which ruins the visual flow for TV viewers.
+*   **C (SNOWMAN): 7.5.** Good tension, but tracking distance with floating numbers lacks a clear, anchored everyday object UI. 
+*   **D (BED): 6.** UI nightmare. Explaining "in" vs. "under" visually to a 7-year-old without sound is too complicated.
+*   **E (SHOWER/BATH): 4.** Visually contradicts basic 3D logic; you can't easily show a "90-foot" threat inside a standard tub without it looking like an error.
+*   **F (BACKPACK): 5.** Backpacks are small on screen, and starting with a "0" lacks the immediate visual punch needed for Frame 1.
+
+**2. TWO BETTER IDEAS**
+*   **Idea 1 (TV Eyes): 8.5.** 
+    *   *Rule:* TVs display a giant number showing how many EYES are open in the room. 
+    *   *Number:* Max is alone. TV shows a giant "2". 
+    *   *Twist:* TV jumps to "8". Max turns around—nothing. He looks back at the TV, which now shows "100" as the wall behind him opens its eyes.
+    *   *Loop:* Max covers his eyes. First frame: Max standing normally, but now we know the walls are watching.
+*   **Idea 2 (Balloons): 8.0.** 
+    *   *Rule:* Balloon strings show how many POUNDS they will lift into the sky. 
+    *   *Number:* Normal balloon = 0.5. 
+    *   *Twist:* A black balloon floats in showing "5,000". The string wraps around Max's house. 
+    *   *Loop:* The house rips upward. First frame: Max happily standing in his yard (which is actually mid-air). 
+
+**3. BEST IDEA OVERALL: A (DOG)**
+Capitalize on your proven dog theme. 
+*   **Strongest Twist:** The dog barks at the mailman (2%), then at Max (100%). Max steps aside, but the dog tracks *him*. Max looks down at his blocky hands—they are glitching into monster claws. The dog isn’t warning Max; it’s warning the audience *about* Max. 
+*   **The Loop:** Max (now mostly monster) lunges at the camera. The screen goes black. Frame 1: The video starts with the dog barking angrily directly at the camera (POV). *New meaning:* We realize Frame 1 was Max’s monster POV all along.
+
+**4. BIGGEST RISK**
+Without sound, a dog barking is just a dog with an open mouth. If the 7-year-old doesn't instantly realize the percentage is a "threat meter" for whatever the dog is pointing at, the entire premise falls flat.

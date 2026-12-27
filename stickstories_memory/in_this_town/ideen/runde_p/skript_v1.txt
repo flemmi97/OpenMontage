@@ -1,0 +1,8 @@
+RULE: when a dog barks at something, a big glowing number shows above that thing: how DANGEROUS it is.
+[0-3] Frame 1: Max's small dog barks straight into the camera, huge glowing 100% in the picture. "In this town, every bark shows how DANGEROUS something is."
+[3-7] A dog barks at the mailman: 2%. At a grumpy cat: 9%. "The mailman? Two percent. The cat? NINE."
+[7-10] Max in his garden, happy. His dog barks at him, 100% pops up right above his head. "Then my dog barked at ME. A HUNDRED percent."
+[10-16] "Me?! I'm scared of BUTTERFLIES!" Max steps to the side. The number does NOT follow him. It stays in the empty air, high up. "So I stepped aside... and the number STAYED."
+[16-22] "There was NOTHING there. So I turned on the sprinkler." Water runs over a giant invisible shape, it becomes visible by the drops, towering over Max. "Okay. There was SOMETHING there."
+[22-28] The tiny dog runs at it, barking. The giant stumbles back, runs away, crushing fences and leaving big wet footprints. Number falls: 80, 40, 5, 0. "But my dog? Not scared at all. FIVE percent. ZERO. Good boy!"
+[28-34] Silence. The dog slowly turns around and looks straight into the camera. Growls. "Wait... why is he looking at YOU?" The dog barks at the viewer: 100% = exactly frame 1. Loop.

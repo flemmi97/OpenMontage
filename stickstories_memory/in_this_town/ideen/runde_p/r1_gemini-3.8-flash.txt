@@ -1,0 +1,37 @@
+### 1. Harsh Calibration Scores
+
+* **A (DOG): 8.5** — Hits your second-strongest theme; bold overhead HUD percentages give instant, sound-off readability and high personal stakes.
+* **B (SCALE): 7.0** — High visual clarity on the dial, but a bathroom setting is static and lacks kinetic chase energy.
+* **C (SNOWMAN): 6.0** — Highly seasonal; blinking distance countdown feels like a direct copy of your monster-phone hit.
+* **D (BED): 5.5** — "0 while still in it" is conceptually confusing for a 7-year-old watching on mute on a TV.
+* **E (BATH): 5.0** — "90 feet in a 5-foot tub" breaks physical spatial logic awkwardly rather than creating genuine dread.
+* **F (BACKPACK): 6.5** — Relatable school item, but a closed zipper delays visual payoff too long for a 3-second hook.
+
+---
+
+### 2. Two Original Ideas
+
+1. **DOG LEASH TENSION (Score: 8.0)**  
+   * **Rule:** Every dog leash handle has a digital scale showing how many pounds are pulling.  
+   * **Number:** Puppy = 5 lbs. Big dog = 50 lbs.  
+   * **Twist:** Max drops the ball into dark bushes. The blocky leash snaps taut: **850 LBS**. Max is dragged into the bushes.  
+   * **Loop:** Max flies back out the front gate, gasping: *"In this town, your leash shows what’s pulling..."*
+
+2. **SCHOOL LOCKER (Score: 7.5)**  
+   * **Rule:** Locker dials display how many eyes are staring at you from the vent slots.  
+   * **Number:** Empty hallway: 0. Cute crush: 2. Max opens his locker: dial spins from 0 to **44**.  
+   * **Twist:** Dozens of glowing blocky eyes blink from inside his locker coat.  
+   * **Loop:** Locker slams shut, shaking camera back to locker #1: *"In this town..."*
+
+---
+
+### 3. Best Idea Overall: Candidate A (Dog Danger %)
+
+* **The Twist:** Max is terrified because the dog barks at him (100% Danger). Max frantically pats his chest, thinking he's turning evil. He catches his reflection in the dog's metallic water bowl: a pitch-black, multi-eyed parasite is latched onto Max’s back, mimicking his blocky movements. The dog isn’t barking *at* Max; it’s barking at his back.
+* **The Loop:** In terror, Max sprints backwards out the front door into the yard to escape it, dog in tow barking furiously at the camera, looping right into: *"In this town, above every barking dog you see how DANGEROUS the thing it barks at is..."*
+
+---
+
+### 4. Biggest Risk
+
+**Visual Confusion on Frame 3:** If the viewer thinks Max *is* the monster because the 100% sits near him, empathy breaks instantly. The UI marker must clearly target the space directly over his shoulder, not his own head.
