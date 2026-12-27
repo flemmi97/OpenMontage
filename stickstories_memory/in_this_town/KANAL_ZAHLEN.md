@@ -25,11 +25,11 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | Nr. | Folge | Länge | Art | geliefert | YouTube angesehen / Schnitt % / Aufrufe | TikTok Aufrufe / geteilt |
 |---|---|---|---|---|---|---|
 | 1 | Presents Run Away… Except Mine | 40,9 s | Verfolgung + Hund + Schleife | 25.12. | offen | offen |
-| 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | 79,1 % / 91,0 % / 11.224 (15 h) | 231 / 0 |
+| 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | 79,3 % / 92,1 % / 30.047 (29 h) | 237 / 0 |
 | 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | ? / 96,6 % / 1.020 (13 h) | 228 / 0 |
 | 4 | Your Mirror Is Five Seconds Ahead | 35,0 s | Spiegel verrät die Zukunft + Countdown im Bild + Geheimnis bleibt offen + Schleife | 26.12. | offen | offen |
 | 5 | When You Hide Something, It GROWS | 34,4 s | Eine Erzählstimme + wachsendes Geheimnis + Schleife | 26.12. | offen | offen |
-| 6 | Every House Shows How Many People Are INSIDE | 35,1 s | Eine Erzählstimme + Zahl im Bild stimmt nicht + Doppelgängerin + Schleife | 26.12. | offen | offen |
+| 6 | Every House Shows How Many People Are INSIDE | 35,1 s | Eine Erzählstimme + Zahl im Bild stimmt nicht + Doppelgängerin + Schleife | 26.12. | offen / offen / 4.959 (in der 48-h-Ansicht) | offen |
 | 7 | Every Door Tells You When Someone Will KNOCK | 37,1 s | Eine Erzählstimme + Countdown im Bild + Klopfen von innen + Zeitschleife | 26.12. | offen | offen |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
@@ -71,3 +71,12 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Schatten-Folge (mehrere Stimmen): 1.020 nach 13 h, 96,6 % angesehen-Dauer, Rang 9 von 10. Durchschnittsdauer allein erklaert also nicht den Erfolg; ihr Wischwert fehlt noch.
 - Weitere (Kanalansicht): Geschenk 3.537, Raumschiff 2.708 (Studio 3.313), Presents Run Away 1.369, Nicht hochschauen 465.
 - Zwei Gemini-Runden (ideen/runde_l): keine direkte Fortsetzung, sondern gleicher Bauplan: Alltagsding + grosse Zahl im Bild + persoenliche Gefahr + Wendung + Schleife.
+
+## Stand 27.12., 03:37 (Studio-Aufnahme des Nutzers, ausgewertet im Chat blissful-cerf, Commit 823b8e3; dazu Metricool)
+- **Monster-Handy YouTube: 30.047 Aufrufe in 29 h**, 79,3 % geblieben, 92,1 % angesehen, +29 Abos. TikTok gleiche Folge: 237.
+- Kanal YouTube: 115 Abos (25.12.: 56), 53.144 Aufrufe in 48 h. Raumschiff 9.625, Hausschild 4.959, Geschenk 2.475, Backrooms 1.658 (12 h), Our Houses Run 1.238 (5 h, 74,1 % angesehen).
+- Bleibequote: Luegen 78,4 / Monster-Handy 73,8 (Stand 25.12.) / Raumschiff 72,9 / Geschenk 70,4 / Hund 69,5 %; Kanal 67,7 %.
+- Sehzeit: TV 41,6, Handy 39,5, Tablet 16,1 %. DE 27,4, USA 21,9, PH 9,1 %. Aktivste Zeit Sa/So ca. 11-17 Uhr.
+- TikTok: 34 Follower. Tueren-Folge 12.953 = sehr wahrscheinlich die Werbung (Promote 14,6K Aufrufe, 15 Likes); Akku 13.806 = Suchtreffer. Beide NICHT als Themenbeweis nehmen, Nutzer nicht nochmal danach fragen.
+- Metricool: YouTube-Tageswerte bis 23.12., Werte je YouTube-Video und TikTok-Sehdauer leer.
+- Der andere Chat plant Handy-Folge "SCHRITTE" (wartet auf Wahl des Nutzers) -> hier nicht doppelt bauen.
