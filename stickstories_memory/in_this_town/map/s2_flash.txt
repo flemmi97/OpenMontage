@@ -1,0 +1,24 @@
+##### gemini-3.8-flash
+**A) Real logic hole:**
+In [5], Walter never says his name, so Max can't shout it in [10].
+*Quote [5]:*
+`MAX: Quick! What's your NAME?`
+`NARRATOR: Then the clock struck nine.`
+*Replacement:*
+`MAX: Quick! What's your NAME?`
+`WALTER: Walter! Why?`
+`NARRATOR: Then the clock struck nine.`
+
+**B) Slowest place & fix:**
+Scene 4 drags with diary recitation. 
+*Fix:* Cut the setup fluff. Combine:
+`MAX: "I was mad at Sam. Didn't talk to him all day." It takes the quiet ones! The houses nobody talked to!`
+
+**C) Last line: "Do YOU?":**
+Change it. "Do YOU?" feels like *Dora the Explorer* for a 13-year-old. 
+*Better:* 
+`NARRATOR: Check your street tonight. Who haven't you talked to?` 
+(Leaves an eerie chill, perfect for TV screens in dark living rooms).
+
+**D) Score: 9.5/10. RECORD.**
+Patch Walter's line and record immediately. Title: **"The Town That Fell UP"** is a 10/10 hook—pure, irresistible high-concept clickbait for the blocky/Minecraft audience.

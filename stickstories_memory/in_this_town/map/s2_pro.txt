@@ -1,0 +1,25 @@
+##### gemini-3.1-pro-preview
+**A) Remaining real logic holes**
+Max knows the old man's name in Scene 10, but he never actually learned it in Scene 5! 
+*Quote:* "MAX: WALTER! Your name is WALTER!"
+*Replacement:* In [5 NINE O'CLOCK], change:
+"MAX: Quick! What's your NAME?
+NARRATOR: Then the clock struck nine."
+*TO:*
+"MAX: Quick! What's your NAME?
+OLD MAN: Walter...
+NARRATOR: Then the clock struck nine."
+
+**B) The one slowest place**
+[4 THE RULE]. Max explaining the mechanics aloud is slightly clunky exposition. 
+*Fix:* Trim the realization. 
+Change: "MAX: It takes the QUIET one! The one nobody talked to! NARRATOR: He looked out of the window." 
+To: "MAX: It takes the quiet ones! NARRATOR: He looked out the window." Let the visual of the lonely man do the heavy lifting.
+
+**C) Last line "Do YOU?"**
+Cut it. For an 8-16 demographic, direct fourth-wall questions feel a bit "Dora the Explorer" or childish. Ending on the preceding line—"Nobody down here knows that name."—is much eerier, leaves a lingering mystery, and fits the *Twilight Zone* vibe perfectly.
+
+**D) Score, Verdict & Title**
+**Score:** 9.5/10. 
+**Verdict:** RECORD (with these micro-tweaks). 
+**Title:** "The Town That Fell UP" is fantastic. It's highly visual, intriguing, and great for YouTube CTR. Excellent script!

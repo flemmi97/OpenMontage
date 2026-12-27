@@ -1,0 +1,27 @@
+##### gemini-3.1-pro-preview
+**A) Logic holes a 12-year-old would notice:**
+1. *"And the pen had ink for just one name."* Kids will hate this fake drama. Max already found Sam's name written in the notebook in Scene 2! He just needs to drop *that* existing page. 
+2. *"MOM: Who's Mr. Finch? NARRATOR: It was eight fifty-eight."* If Mom says his name at 8:58, he is safe! The rule is "whose name nobody said all day." Her saying it ruins the plot because the house shouldn't fall at 9:00.
+
+**B) Where viewers leave & Rewrites:**
+I agree with Claude: Scene 3 (Breakfast) and Scene 4 (The Rule) are too talky. TV viewers will click away during the heavy narrator explanations. Let's fix the pacing and the Mr. Finch logic hole. 
+*   *Rewrite 1 (Scene 3):* MOM: "Sam? You never had a brother!" NARRATOR: "But three chairs sat at the table. And outside, a ladder went up to nothing."
+*   *Rewrite 2 (Scene 4):* MAX: "It takes the quietest house! The one nobody talks about!"
+*   *Rewrite 3 (Scene 4):* NARRATOR: "It was eight fifty-eight."
+*   *Rewrite 4 (Scene 4):* MAX: "I have to warn Mr. Finch!"
+
+*Note:* I disagree with Claude's second worry. Scene 7 perfectly explains why houses return ("say your name... then you fall home"). It is very clear.
+
+**C) Is the end strong?**
+Claude is right; the current ending sounds like a school PSA or a preachy commercial. Make it mysterious and active.
+*   *Better last line:* NARRATOR: "Nobody knows. But Max already has his pen ready."
+
+**D) Too close to a known film/series?**
+*   *Stranger Things* (a mirror-town hanging upside down in the sky).
+*   *Coco* (people disappearing into nothing when the living forget them).
+*   *Up* (an old man's house floating into the sky). 
+
+**E) Title, Thumbnail & Scores:**
+*   **Title:** The Town That Fell UP (21 chars)
+*   **Thumbnail:** A blocky 3D house falling upwards toward a starry sky. Below, Max looks out of a glowing bedroom window. 
+*   **Scores:** Idea: 9/10. Script: 8/10 (needs the logic fixes, but the visual of houses falling *up* is fantastic for 3D animation).

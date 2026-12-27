@@ -1,0 +1,32 @@
+##### gemini-3.8-flash
+**A) Logic Holes a 12-Year-Old Will Call Out**
+1. *"I got mad at Sam today. I didn't say his name. Not once."*
+Did Mom ignore her own kid for 24 hours too? A 12-year-old will immediately ask: "Wait, Mom didn't talk to her own son all day either?"
+2. *"And the pen had ink for just one name."*
+Huge hole! Scene 2 literally says: *"There's a name in my notebook! Sam."* Max **already** had Sam’s page written in ink. Why write it again?
+
+**B) Drop-Off Points & Fixes (Claude was right: 0:35–1:20 drags)**
+Viewers will leave during the Mom dialogue and the slow realization. Cut the talk; make it visual action:
+
+*Replace lines in Scenes 3 & 4:*
+* **MOM:** "Honey, you never had a brother."
+* **MAX:** "Then why are there three plates?"
+* **NARRATOR:** "Max flipped through the pages. Every single person had been forgotten."
+* **MAX:** "It takes the quietest house. The one nobody talks to."
+* **MAX:** "Mr. Finch hasn't spoken to anyone all week!"
+
+**C) The Ending**
+Claude is 100% right: the current ending sounds like an awkward anti-bullying PSA. Kids hate being preached to. Keep the chills.
+
+*Better last line:*
+**NARRATOR:** "One house is still up there, waiting. Don't stay quiet tonight."
+
+**D) Too Close to Another Film?**
+Yes: Pixar’s *Coco* (disappearing/dying permanently when living people stop remembering or saying your name), mixed with the upside-down aesthetic of *Patema Inverted*. But the "town in the sky" + falling upward keeps it fresh enough for YouTube.
+
+**E) Title, Thumbnail & Scores**
+* **Title (33 chars):** The Town That Fell Into The Sky
+* **Thumbnail Idea:** Max clinging to an upside-down chimney in the clouds, looking down at Earth below, with glowing blocky windows floating all around him. Bold text: **DON'T FORGET.**
+* **Score:**
+  * **Core Idea:** 9/10 (High concept, visually insane for a blocky 3D style, killer TV screen potential).
+  * **Current Script:** 7/10 (Fix the pacing lull at minute 1:00 and remove the pen plot hole, and it’s a 9/10).
