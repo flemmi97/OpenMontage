@@ -566,3 +566,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Nutzer 27.12. wählt 1 (SCHRITTE), aber „noch etwas heftiger … wo man absolut nicht hin möchte“. Mit beiden Geminis (`handy/h3_*`): DAS LAUFBAND (9,5 / 9,5): bei 0 rasten die Schuhe ein und laufen von selbst zum schwarzen Tor, darunter ein endloses Laufband im Dunkeln. Verworfen: Wartezimmer (5/6), Schuhsammler (7/7). Skript `handy/skript_v2.txt` wartet auf Freigabe. Übernommen: Schuhe rasten ein (sonst zieht man sie aus), kein Hüpfen (zählt als Schritt), Maschine wird repariert (sonst gäbe es die Regel in der Schleife nicht mehr).
 - Nutzer 27.12.: „Ginge etwas wieder mit Monster? … der viewer war das ja selbst“ → `handy/skript_v4.txt`: das Laufband ist die ZUNGE eines Riesenmonsters, die Höhle sein Maul, der Zuschauer ist das Monster (Zähne am Bildrand in Bild 0 und im letzten Bild, „YOU got hungry again“). Beide Geminis 9,8 (`h4_*`). Eigene Entscheidung: Pointe bleibt gezeigt statt erzählt; „Spicy enough?“ → „Hot enough for you?“ (Flash: scharf verwirrt). Titel „Never Let Your Phone Hit ZERO Steps“. Wartet auf Freigabe.
 - Baupflicht: Zähne am Rand müssen sich im Schlussbild wie ein Kiefer bewegen, sonst versteht man die Wendung nicht (beide Geminis).
+
+## YouTube-Stand 27.12. 04:21 (Kanalseite, vom Nutzer gefilmt)
+- 28 Shorts, zusammen 80.625 Aufrufe, 115 Abos, erste Uploads 16.12. Mittlerer Wert (Median) 1.375. Oben: Monster-Handy 29.779, Raumschiff 9.592, „INSIDE“ 4.904, Geschenk 4.087, Lügen-Folge o. ä. 2.982. „Our Houses Run“ 1.195, Backrooms 1.654.
+- Metricool hängt bei YouTube hinterher (Aufrufe nur bis 23.12.) → für aktuelle Zahlen Kanalseite/Studio nehmen.
+- Nutzer-Ziel: 3 Mio. Shorts-Aufrufe in 90 Tagen (Partnerprogramm Stufe 1, dazu 500 Abos).
