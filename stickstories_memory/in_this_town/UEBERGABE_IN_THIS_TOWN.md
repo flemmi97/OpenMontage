@@ -280,3 +280,6 @@ Datei `ausgabe/globe/never_touch_this_snow_globe_musik.mp4` (23,8 s), Cover „W
 
 ## Stand 27.12.: „Don't Speak Or You Sink!“ fertig
 Datei `ausgabe/talk/dont_speak_or_you_sink_musik.mp4` (23,5 s), Cover „STOP TALKING!“, Texte (auch in talk/). Quellen: talk/ und phone_src/TK*.ts(x). Wiederverwendbar in TKWorld.tsx: `jelly()`/`plaza()` (weicher Boden mit Wellen), `square()` (Stadtplatz), `board()` (Schild mit Wechseltext), `bubble()` (Sprechblase), `bigWord()` (Riesenschrift), `zipper()` (Reissverschluss am Mund), `skyHole()` (Wolke, aus der Figuren fallen); in TK.tsx Seil mit Schwung (`mailRope`).
+
+## Stand 27.12.: „Never Turn Off The Light!“ fertig
+Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 STEPS LEFT!“, Texte (auch in light/). Quellen: light/ und phone_src/LT*.ts(x). Wiederverwendbar in LTWorld.tsx: `furry()` (Fellmonster 3,7 hoch, Brauen, Augen leuchten im Dunkeln), `room()` (Kinderzimmer mit langem Flur, Schalter, Zahlentafel), `wardrobe()` (Schrank mit Augen), `longArm()` (langer duenner Arm mit Hand), `plug()`, `granny()` (Haus mit Lichterketten). Offen: Gemini-Guthaben leer.

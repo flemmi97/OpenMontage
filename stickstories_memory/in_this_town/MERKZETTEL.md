@@ -466,3 +466,14 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Unsichtbare Figuren in jeder Szene ausdruecklich ausblenden (Hund stand sonst mitten im Bild).
 - Geminis (Fassung VOR der Korrektur): 6,5 und 7/10. Berechtigt: Schluss, langsames „stop talking now“, steifes Seil, Apfel, Schildwechsel. Falsch: „Hund sinkt nicht“. Offen: Lehrerin 0:08-0:11 evtl. langsam -> Bindungskurve.
 - 200 von 1.000 freigegebenen ElevenLabs-Credits.
+
+## 27.12. Folge „Never Turn Off The Light!“ (Licht aus = Monster naeher, 23,2 s, 696 Bilder, light/, LT.tsx + LTWorld.tsx + LTWords.ts)
+- **Eine Klickliste steuert alles:** `DK` (dunkel von-bis), `NUM` (Zahl), `MZ` (Platz des Monsters). Bild und Toene haengen an denselben Bildern.
+- **Kamera hoch (y 3,4-3,8), wenn hinten etwas Wichtiges steht:** Bei Augenhoehe verdeckte Max' Kopf das Monster in jeder Einstellung.
+- **Dunkel heisst nicht schwarz:** Augen und Zahl leuchten, Restlicht so hoch, dass Umrisse sichtbar bleiben (hemi 0,15). Sonst sieht man auf dem Handy nichts.
+- **Tuer breiter als die Figur bauen** (Fellmonster 2,6 breit), sonst geht es durch den Rahmen.
+- **Nahaufnahme mit grosser Figur:** erst den vorderen Arm aus dem Bild drehen; Kamera nie rechts vom Schrank (verdeckt die Steckdose).
+- **Untertitel enden vor dem Szenenschnitt** (Regel in `Word`: Wort mit weniger als 5 Bildern Rest nach dem Schnitt wird dort ausgeblendet). Gerne uebernehmen.
+- **Namen in Root.tsx:** `LT_T` gehoert schon LookTest, deshalb heisst die Komposition `LTO` / `LTOCover`.
+- **Gemini-Guthaben ist leer (Fehler 402, 27.12.)**: fertiges Video wurde NICHT von den Geminis bewertet, nur das Skript davor.
+- 242 von 1.000 freigegebenen ElevenLabs-Credits.
