@@ -571,3 +571,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 28 Shorts, zusammen 80.625 Aufrufe, 115 Abos, erste Uploads 16.12. Mittlerer Wert (Median) 1.375. Oben: Monster-Handy 29.779, Raumschiff 9.592, „INSIDE“ 4.904, Geschenk 4.087, Lügen-Folge o. ä. 2.982. „Our Houses Run“ 1.195, Backrooms 1.654.
 - Metricool hängt bei YouTube hinterher (Aufrufe nur bis 23.12.) → für aktuelle Zahlen Kanalseite/Studio nehmen.
 - Nutzer-Ziel: 3 Mio. Shorts-Aufrufe in 90 Tagen (Partnerprogramm Stufe 1, dazu 500 Abos).
+
+## Lehren Schritte-Folge (27.12.)
+- `face4` „gasp“ hat geschlossene Augen (Hinweis vom Chat funny-meitner, an Bildern bestätigt) → bei Angst/Staunen „shock“ oder „oops“.
+- Zäpfchen im Rachen (Stiel mit Kugel) weglassen: sieht für ein junges Publikum unpassend aus. Runde Stiel-Formen immer am Standbild gegenprüfen.
+- Kein zweites Mal bauen: „Every puddle shows how DEEP it is“ (Chat funny-meitner).
