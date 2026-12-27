@@ -83,3 +83,8 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - TikTok: 34 Follower. Tueren-Folge 12.953 = sehr wahrscheinlich die Werbung (Promote 14,6K Aufrufe, 15 Likes); Akku 13.806 = Suchtreffer. Beide NICHT als Themenbeweis nehmen, Nutzer nicht nochmal danach fragen.
 - Metricool: YouTube-Tageswerte bis 23.12., Werte je YouTube-Video und TikTok-Sehdauer leer.
 - Der andere Chat plant Handy-Folge "SCHRITTE" (wartet auf Wahl des Nutzers) -> hier nicht doppelt bauen.
+
+## Stand 27.12., 19:13 (Metricool + oeffentliche TikTok-Zahlen)
+- **Metricool YouTube je Video weiter leer** (Titel da, Aufrufe/Sehdauer/Likes leer), Quellen leer. Tageswerte jetzt bis 24.12.: 21.12. 207 / 22.12. 3.748 / 23.12. 2.483 / 24.12. 4.796. Abos 26.12. 68, 27.12. 120. TikTok-Sehdauer leer. Naechste Pruefung 30.12.
+- **TikTok oeffentlich, neueste zuerst** (Aufrufe / Likes / geteilt): Pfuetze 383/16/0 (ca. 14 h), Es klopft 241/23/1, „tiny light in the dark“ (38 s) 306/14/0, „fell through the ceiling“ (60 s) 342/26/0, Hausschild 358/24/0, Schatten 241/31/0, Monster-Handy 266/18/0, Raumschiff 227/26/2, Presents Run Away 243/34/0.
+- Einordnung: die drei bekannten Ein-Stimmen-Folgen der Testreihe liegen bei 241–383, die vier vom 25.12. bei 227–266. Etwas mehr, aber zu klein und unterschiedlich alt -> kein Beweis. Likes je Aufruf bei Pfuetze niedriger (4 % gegen 7–14 %).
