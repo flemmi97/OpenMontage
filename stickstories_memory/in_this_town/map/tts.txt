@@ -1,0 +1,62 @@
+01 N [mysterious][speaking fast] In this town, every night at nine, one house disappears. No noise. No smoke. [whispers] Just an empty lawn.
+02 N [mysterious][speaking fast] And in the morning, nobody remembers it was ever there. [excited] Nobody except MAX.
+03 N [curious][speaking fast] Because Max writes them down. The name, and one little thing about them.
+04 N [happy][speaking fast] Rosa. Bakes bread that looks like cats. The twins. Always race to school. Two hundred and fourteen houses!
+05 N [speaking fast] And every morning he reads them all again. That's how he remembers.
+06 N [mysterious] But one evening, two pages were stuck together. He peeled them apart.
+07 X [curious] There's a name in here I don't know. Sam!
+08 N [surprised] And under it, in his OWN handwriting: "My brother. Always leaves the light on."
+09 M [happy] Dinner is ready!
+10 X [nervous] Mom... who is SAM? My brother!
+11 M [laughs] Honey, you never HAD a brother!
+12 X [confused] Then why are there THREE chairs?
+13 N [nervous] Mom looked at the chairs. [whispers] She didn't know.
+14 N [mysterious][speaking fast] And on the door frame, two rows of marks. And in the yard, a ladder that went up a tree... to NOTHING.
+15 N [speaking fast] Max turned the page over.
+16 X [sad] "Mom's away. I'm mad at Sam. Didn't talk to him ALL day." [shocked] It takes the QUIET ones! The ones nobody talked to!
+17 N [speaking fast] He looked out of the window. Across the street, one small lamp. One old man. [sad] All alone.
+18 X [urgent] Mom! What's his name?
+19 M [confused] You know... I have no idea.
+20 N [nervous] It was eight fifty-eight.
+21 N [excited][speaking fast] Max RAN! Over the street, through the gate, right through the door!
+22 N [speaking fast] The old man looked up from his soup. Nobody had visited him in six years.
+23 X [urgent] Quick! What's your NAME?
+24 N [mysterious] "Walter," he said. And the clock struck nine. [whispers] And his soup started floating.
+25 N [excited] The house didn't disappear. It FELL. UP!
+26 N [excited][speaking fast] Past the rooftops! Past the clouds! Straight at the STARS!
+27 X [amazed] Those aren't stars. They're WINDOWS!
+28 N [amazed] Every light in the sky was a house somebody forgot. A whole town, hanging upside down over ours.
+29 N [happy][speaking fast] Rosa was up here, still baking cats. The twins were racing along the laundry lines.
+30 N [softly] And on the very last rope hung a little tree house. With its light on.
+31 S [excited] You came!
+32 X [amazed] Sam?
+33 S [excited][speaking fast] Nobody ever comes here on PURPOSE! [softly] I left the light on. Every night. So you'd look up!
+34 N [softly] And Max HAD looked up. Every single night. He just thought it was a star.
+35 S [scared][speaking fast] Quick, before they forget YOU too!
+36 N [nervous] Max looked at his hands. He could see right THROUGH them.
+37 N [nervous][speaking fast] Down there, Mom was already carrying the third chair to the attic.
+38 X [scared] How do we get back?
+39 S [serious] Somebody down there has to REMEMBER you.
+40 N [curious][speaking fast] Max looked at his notebook. Two hundred and fourteen names. And one little thing about each of them.
+41 N [excited] He tore out the first page, and let go. [amazed] That night, it rained PAPER.
+42 N [speaking fast] People came out in their pajamas. And they started to read.
+43 M [curious] "Bakes bread that looks like..." [shouts] ROSA!
+44 N [excited] BOOM! The bakery landed right back on its lawn!
+45 N [excited][speaking fast] Then the twins! Then the next one! Then ALL of them!
+46 N [softly] Until only one page was left.
+47 S [worried] That's mine. Max... where's YOURS?
+48 N [sad] Max had written down everybody. Except himself. [softly] He let go anyway.
+49 M [softly] "Always leaves the light on." [crying] ... SAM!
+50 N [happy][speaking fast] The tree house crashed back into its tree! And Mom held him so tight he couldn't breathe.
+51 S [urgent] Mom! We have to get Max!
+52 M [confused] Who's Max?
+53 N [nervous] Up in the sky, one light started to flicker.
+54 N [speaking fast] But Sam pulled her to the door frame. To the second row of marks. [softly] Mom had drawn every single one of them herself.
+55 N [softly] She put her finger on the highest one.
+56 M [gasps] MAX!!
+57 N [excited][speaking fast] And Max fell HOME! Right through the roof! Right into the third chair!
+58 N [happy][speaking fast] He didn't even say hello. He ran to the window.
+59 X [shouts] WALTER! Your name is WALTER! And you owe me SOUP!
+60 N [excited] BOOM! Right across the street!
+61 N [happy][speaking fast] Now it's the loudest town in the world. And nothing has disappeared since.
+62 N [mysterious] But last night, Max looked up. And there's still one light. [whispers] Nobody down here knows that name... Not yet.
