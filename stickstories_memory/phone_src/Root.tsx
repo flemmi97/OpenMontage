@@ -4,6 +4,7 @@ import { HS, HSCover, HS_T } from "./HS";
 import { KN, KNCover, KN_T } from "./KN";
 import { PD, PDCover, PD_T } from "./PD";
 import { BK, BKCover, BK_T } from "./BK";
+import { SG, SGCover, SG_T } from "./SG";
 import { RA, RACover, RA_T } from "./RA";
 import { SD, SDCover, SD_T } from "./SD";
 import { FT, FTCover, FT_T, FX, FX_T } from "./FT";
@@ -75,6 +76,8 @@ export const Root: React.FC = () => (<>
   <Composition id="WG" component={WG} durationInFrames={WG_T} fps={30} width={1080} height={1920} />
   <Composition id="WGCover" component={WGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HS" component={HS} durationInFrames={HS_T} fps={30} width={1080} height={1920} />
+  <Composition id="SG" component={SG} durationInFrames={SG_T} fps={30} width={1080} height={1920} />
+  <Composition id="SGCover" component={SGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="BK" component={BK} durationInFrames={BK_T} fps={30} width={1080} height={1920} />
   <Composition id="BKCover" component={BKCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="PD" component={PD} durationInFrames={PD_T} fps={30} width={1080} height={1920} />
