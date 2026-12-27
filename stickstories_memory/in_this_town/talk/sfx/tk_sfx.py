@@ -2,7 +2,7 @@
 import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from sfxlib import *
-T=720; m=Mix(T)
+T=732; m=Mix(T)
 def ns(d): return rng.normal(0,1,int(SR*d))
 def sweep(a,f0,f1,d,g,pan=0): x=tt(d); m.add(np.sin(2*np.pi*np.cumsum(f0*(f1/f0)**(x/d))/SR)*np.sin(np.pi*x/d)**0.6*g,a,1,pan)
 def whoosh(a,g,d,lo=300,hi=3500,pan=0): x=tt(d); m.add(bp(ns(d),lo,hi)*np.sin(np.pi*x/d)**2*g,a,1,pan)
@@ -100,11 +100,12 @@ for i,(f,p) in enumerate(((408,0),(417,0),(427,0))): S('bark_a',f-1,0.9,0,0.3,1.
 sweep(431,300,900,0.2,0.08,0.4); [whoosh(f,0.03,0.12,600,2500,0.4) for f in range(438,532,8)]
 for i,a in zip(range(33,38),(.15,.08,.1,.18,.5)): glub(w0(i)+(4 if i==37 else 2),a)
 S('zip_a',537,0.8,0,0.6); ding(m,553,0.05,2093)
-steps([568,573,578,583,588],0.25); whoosh(584,0.12,0.4,300,2500,0.3); S('pop_a',593,0.4); ding(m,598,0.06,1568); creak(602,160,0.35,0.05)
+steps([573,576,579],0.25); whoosh(578,0.12,0.4,300,2500,0.3); S('pop_a',588,0.4); ding(m,589,0.06,1568); creak(602,160,0.35,0.05)
 for f in (618,626,640): whoosh(f,0.09,0.18,500,3000)
 heart(628,0.2); heart(645,0.22)
 f=w0(38); S('blub_a',f+2,0.9,0,0.8,1.4); boom(f+3,0.6); S('gulp_a',f+15,0.8,0,0.8); glub(f+17,0.6)
 sweep(674,250,700,0.35,0.05); S('pop_a',687,1.0); S('sting_a',674,0.18,0,0.7)
-S('whoosh_a',692,0.45,0,0.6); whoosh(691,0.45,0.95,250,3500); sweep(692,1500,420,0.93,0.08)
+S('pop_a',697,0.9); S('blub_a',697,0.6,0,0.6); boom(698,0.35); S('whoosh_a',699,0.5,0,0.7); whoosh(698,0.45,1.1,250,3500); sweep(698,1700,380,1.1,0.1); [S('pop_a',f,0.3,0,0.2) for f in (699,701,702,705)]
+whoosh(682,0.08,0.15,600,3000)
 m.out=np.tanh(m.out*1.5)
 m.save('/tmp/claude-0/s/756142612128/scratchpad/tk/sfx.wav')

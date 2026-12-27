@@ -1,0 +1,28 @@
+**1. Story retell & clarity**
+In a town where speaking makes you sink, a boy explains that bigger words sink you faster. After watching his teacher and dog disappear beneath the ground, he zips his mouth shut. A rescuer offers a rope but demands he "Say please!", causing him to sink entirely when he tries, before everyone erupts into the sky. 
+*Unclear:* Why everyone suddenly shoots out of the ground at 00:23, and how that relates to the rule.
+
+**2. First 3 seconds**
+Yes. The hook is instant, visual, and clearly introduces a fun game-like rule ("every word you say makes you sink").
+
+**3. Swipe-away timestamps**
+* **00:08.5 – 00:10.5:** The cut to the teacher feels like filler exposition that slows down pacing.
+* **00:15.0 – 00:17.5:** The boy repeatedly saying "I'll stop talking now" drags out a joke that should hit in half the time.
+
+**4. Concrete mistakes**
+* **00:08.5** (sure): The floating apple and book have no physical interaction or reason to hover awkwardly.
+* **00:13.6** (sure): Dog sinks in two choppy frames with harsh clipping rather than smooth displacement.
+* **00:19.5 – 00:21.0** (sure): The rope held by the rescuer is completely rigid like a bent breadstick, with zero rope physics.
+* **00:22.8** (sure): Rescuer’s sign instantly switches text to "OOPS!" with no flip/transition animation.
+
+**5. Voices & sound**
+Voiceover is crisp, intelligible, and well-mixed. However, the final explosion/launch at 00:23 lacks a powerful comic "boing" or blast sound effect to sell the sudden ejection.
+
+**6. Ending & loop**
+The loop fails. Launching them into the sky at 00:23 implies they should rain down to start the video, but at 00:00 the boy is already grounded and sinking peacefully. The visual continuity between tail and head is broken.
+
+**7. Score & #1 change**
+**6.5/10.** 
+*The ONE change:* Cut the 2-second delay at 00:15–00:17 so the boy zips his mouth instantly, and fix the loop transition by showing him slam down from the sky at 00:00.
+
+VERBRAUCH {"promptTokenCount": 5578, "candidatesTokenCount": 566, "totalTokenCount": 6783, "promptTokensDetails": [{"modality": "VIDEO", "tokenCount": 5352}, {"modality": "TEXT", "tokenCount": 226}], "thoughtsTokenCount": 639, "serviceTier": "standard"} STOP

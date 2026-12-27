@@ -1,15 +1,16 @@
 # Zeilen setzen -> vo.wav, TKWords.ts  (30 fps)
 import json,subprocess,re,os,numpy as np,soundfile as sf
 from scipy import signal as ss
-H=os.path.dirname(os.path.abspath(__file__)); SR=48000; fr=1600; T=720
+H=os.path.dirname(os.path.abspath(__file__)); SR=48000; fr=1600; T=732
 # Datei, Startbild, Sprecher, Woerter
-P=[('n01_a', 4, '', 'In this town, every word you say... makes you SINK!'), ('n02_a', 126, '', 'Small words are okay. Hi.'), ('n03_a', 182, '', 'But never say... SPAGHETTI!'), ('n04_a', 250, '', "That's my teacher. She talks a LOT."), ('n05_a', 336, '', 'Be like my dog. He never talks.'), ('n06_a', 448, '', "Okay! I'll stop... talking... NOW!"), ('n07_a', 654, '', 'Pl-')]
+P=[('n01_a', 4, '', 'In this town, every word you say... makes you SINK!'), ('n02_a', 126, '', 'Small words are okay. Hi.'), ('n03_a', 182, '', 'But never say... SPAGHETTI!'), ('n04_a', 250, '', "That's my teacher. She talks a LOT."), ('n05_a', 336, '', 'Be like my dog. He never talks.'), ('n06_a', 464, '', "Okay! I'll stop... talking... NOW!"), ('n07_a', 654, '', 'Pl-')]
 from faster_whisper import WhisperModel
 M=WhisperModel('small.en',compute_type='int8',cpu_threads=4); FIX=json.load(open(H+'/fix.json')) if os.path.exists(H+'/fix.json') else {}
 def load(n): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/../raw/{n}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
 out=np.zeros(T*fr); W=[]
 for n,at,who,txt in P:
     x=load(n); e=np.array([np.sqrt(np.mean(x[i:i+480]**2)) for i in range(0,len(x)-480,480)]); on=np.where(e>.03)[0]; s=max(0,on[0]*480-480); t=min(len(x),(on[-1]+5)*480); y=x[s:t].copy(); y[-960:]*=np.linspace(1,0,len(y[-960:]))
+    if n=='n06_a': y=np.concatenate([y[int(a*SR/30):int(b*SR/30)] for a,b in ((0,13),(18,39),(44,64),(70,999))])
     if n=='n07_a': y=y[:int(.17*SR)]; y[-1200:]*=np.linspace(1,0,1200)
     y*=(0.12 if n=='11_B' else 0.13 if n=='08_c' else 0.17)/np.sqrt(np.mean(y[np.abs(y)>.02]**2))
     if who=='r':  # Schatten: leichter Hall/Verdopplung, damit sie anders klingen als Menschen
