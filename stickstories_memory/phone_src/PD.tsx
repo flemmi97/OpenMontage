@@ -118,6 +118,6 @@ const Word: React.FC<{ f: number }> = ({ f }) => { let i = -1; for (let q = 0; q
 export const PDEp: React.FC<{ still?: number; cover?: boolean }> = ({ still, cover }) => { const ok = useFonts4(); const fr = useCurrentFrame(), f = still ?? fr;
   return (<AbsoluteFill style={{ background: "#9AD8FF" }}>{ok ? <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 50, near: 0.15, far: 900 }} gl={{ antialias: false }}><Scene f={f} /></ThreeCanvas> : null}
     {ok && !cover ? <Word f={f} /> : null}
-    {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 1290, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 170, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #E3243F" }}>36,000 FT<br />DEEP?!</div> : null}</AbsoluteFill>); };
+    {cover ? <div style={{ position: "absolute", left: 0, right: 0, top: 270, textAlign: "center", transform: "rotate(-4deg)", fontFamily: CAPF, fontSize: 170, lineHeight: 1, color: "#FFE11F", WebkitTextStroke: "26px #1A1420", ...OUT, textShadow: "0 12px 0 #E3243F" }}>36,000 FT<br />DEEP?!</div> : null}</AbsoluteFill>); };
 export const PD: React.FC = () => <PDEp />;
 export const PDCover: React.FC<{ fr?: number }> = ({ fr }) => <PDEp still={fr ?? 706} cover />;
