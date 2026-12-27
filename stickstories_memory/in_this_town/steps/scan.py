@@ -3,7 +3,7 @@ L='/tmp/claude-0/s/440889570514/scratchpad/br/'
 W,H=90,160
 raw=subprocess.run(['ffmpeg','-v','error','-i',__import__('sys').argv[1],'-vf',f'scale={W}:{H}','-pix_fmt','gray','-f','rawvideo','-'],capture_output=True).stdout
 v=np.frombuffer(raw,np.uint8).reshape(-1,H,W).astype(np.float32)
-cuts=[int(b) for a,b in re.findall(r'\["(\w+)", (\d+)\]',re.search(r'const SH[^=]*=(.*?);',open('/home/user/OpenMontage/remotion-composer/projects/phone/NightEp.tsx').read(),re.S).group(1))]+[612,664]
+cuts=[int(b) for a,b in re.findall(r'\["(\w+)", (\d+)\]',re.search(r'const SH[^=]*=(.*?);',open('/home/user/OpenMontage/remotion-composer/projects/phone/StepEp.tsx').read(),re.S).group(1))]
 d=np.abs(v[1:]-v[:-1]).mean((1,2)); n=len(v); out=[]
 for i in range(1,n-1):
     if i in cuts or i+1 in cuts: continue
