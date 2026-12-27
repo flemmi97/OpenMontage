@@ -616,3 +616,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Nutzer: Man soll am Anfang sofort sehen, dass es ein langes Video gibt. Lösung: `MapTeaser2` mit „TRAILER“ + rotem Schild „FULL MOVIE: 4 MIN“ ab Bild 0, G1 sagt „This is only the trailer! The full movie is four minutes long!“ (174 Credits), kleines Schild bleibt, Ende „WATCH THE FULL MOVIE“.
 - Nur neue Teile gerendert, Schild per ffmpeg über das alte Mittelstück gelegt (`teaser2_fin.sh`). Wenige Minuten statt 25.
 - Gemini-Guthaben ist leer (Fehler 402). Diese Fassung ist ohne Gemini-Meinung geliefert.
+
+## 27.12.2026 – Info vom Chat funny-meitner (Folge „Never Turn Off The Light!“, Licht aus = Monster näher, nicht doppelt bauen)
+- Eine einzige Klickliste steuert Licht, Zahl, Monsterplatz und Töne.
+- Kamera hoch (y 3,4–3,8), wenn hinten etwas Wichtiges steht. Dunkel nie ganz schwarz, Umrisse sichtbar.
+- Untertitel vor dem Szenenschnitt beenden. Türen breiter als die Figur bauen.
