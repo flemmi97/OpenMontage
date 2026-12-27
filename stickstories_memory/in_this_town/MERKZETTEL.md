@@ -611,3 +611,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Wirkung direkt aus den Wortzeiten berechnen. Pausen in der Stimme kürzen statt Bild schneiden.
 - Fallen nie nur von oben filmen (wirkt wie „hochgeschossen“); seitlich, Füße zuerst.
 - `shock`/`oops` ohne `~0` hat offenen Mund, außerhalb der Wörter `~0` setzen.
+
+## 27.12.2026 – Trailer zum langen Video (zweite Fassung)
+- Nutzer: Man soll am Anfang sofort sehen, dass es ein langes Video gibt. Lösung: `MapTeaser2` mit „TRAILER“ + rotem Schild „FULL MOVIE: 4 MIN“ ab Bild 0, G1 sagt „This is only the trailer! The full movie is four minutes long!“ (174 Credits), kleines Schild bleibt, Ende „WATCH THE FULL MOVIE“.
+- Nur neue Teile gerendert, Schild per ffmpeg über das alte Mittelstück gelegt (`teaser2_fin.sh`). Wenige Minuten statt 25.
+- Gemini-Guthaben ist leer (Fehler 402). Diese Fassung ist ohne Gemini-Meinung geliefert.
