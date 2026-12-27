@@ -547,3 +547,13 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Geteilt fast immer 0 (höchstens 2). Kommentare: am meisten bei den Folgen mit Häusern aus Kommentaren (9, 8, 5).
 - YouTube: 68 Abonnenten (26.12.); Aufrufe 20. bis 23.12.: 1.531, 207, 3.748, 2.483; in den 4 Tagen +15/−5 Abos.
 - Noch leer: TikTok ganz gesehen (TKPO13) und Schnitt-Sehdauer (TKPO15), alle YouTube-Zahlen pro Video, YouTube-Tageswerte ab 24.12.
+
+## Echte Studio-Zahlen vom Nutzer (Bildschirmaufnahme 27.12.2026, 03:37 Uhr)
+- **KORREKTUR:** TikTok „Promote“ (bezahlte Werbung) brachte vom 21. bis 27.12. 14,6 Tsd. Aufrufe und nur 15 Likes, Spitze 23./24.12. Das passt genau zum Sprung von „He just needed the bathroom“ (12.953 Aufrufe, 36 Likes). Diese Folge gilt darum NICHT als Beweis für ein gutes Thema (welches Video beworben wurde, war nicht zu sehen).
+- **Größter echter Hit: YouTube „your phone shows how close your MONSTER is“** (41 s, vom Chat funny-meitner): 30.047 Aufrufe in 29 Stunden, 79,3 % geblieben / 20,7 % weggewischt, im Schnitt 92,1 % gesehen (0:38), +29 Abos.
+- YouTube gesamt: 115 Abos, 53.144 Aufrufe in 48 Stunden, 28 Tage 37.743 Aufrufe und 420 Stunden; 67,7 % bleiben. Bleibe-Quote: Lügen 78,4, Monster-Handy 73,8 (Stand 25.12.), Raumschiff 72,9, Geschenk 70,4, Hund 69,5.
+- YouTube 48 Stunden: Raumschiff 9.625, Häuser zeigen Personen 4.959, Geschenk 2.475, Backrooms 1.658 (erste 12 Std.), „Our Houses Run“ 1.238 in 5 Std. mit 74,1 % Wiedergabe, Platz 7 von 10.
+- YouTube-Zuschauer: 41,6 % der Sehzeit am FERNSEHER (1,49 Personen je Gerät), Handy 39,5 %, Tablet 16,1 %. Deutschland 27,4 %, USA 21,9 %, Philippinen 9,1 %. 55 % weiblich. Am aktivsten Samstag und Sonntag etwa 11 bis 17 Uhr deutscher Zeit. 99,7 % neue Zuschauer.
+- TikTok „Handy-Akku“ (175 s): im Schnitt nur 8,7 s gesehen, 2,06 % bis zum Ende, 3 Follower. TikTok gesamt 34 Follower, 95 % über „Für dich“.
+- TikTok-Suche (nur 2,7 % der Aufrufe): „in this world my phone battery is my power“ 35,9 %, „in this town part 2 roblox story phone battery“ 8,2 %.
+- LEHRE: Thema HANDY mit einer Zahl auf dem Bildschirm ist auf beiden Plattformen vorne. Länge 35 bis 45 s. Details groß genug und auch am Fernseher schön. Neue eigenständige Handy-Folgen, keine „Teil 2“.
