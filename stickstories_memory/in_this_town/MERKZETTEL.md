@@ -576,3 +576,10 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - `face4` „gasp“ hat geschlossene Augen (Hinweis vom Chat funny-meitner, an Bildern bestätigt) → bei Angst/Staunen „shock“ oder „oops“.
 - Zäpfchen im Rachen (Stiel mit Kugel) weglassen: sieht für ein junges Publikum unpassend aus. Runde Stiel-Formen immer am Standbild gegenprüfen.
 - Kein zweites Mal bauen: „Every puddle shows how DEEP it is“ (Chat funny-meitner).
+
+## 27.12.2026 – „Never Let Your Phone Hit ZERO Steps“ fertig (steps/)
+- 50,9 s, G1, beide Geminis: keine sichtbaren Fehler; Flash 9,5 „posten“, Pro 8 (Dusch-Szene kürzen). Entscheidung: Szene bleibt (Skript vom Nutzer freigegeben, bester Witz).
+- **Leise Endlaute (th, s, f):** Schnitt bei −38 dB kappt sie. `steps/audio/build.py` lässt die Aufnahmen jetzt ausklingen; Vorlage für neue Folgen. Letztes Wort jeder Aufnahme mit Whisper im fertigen Mix prüfen.
+- **Während eines Renders keine Testbilder rendern:** dadurch sind zweimal Stücke mit 33-s-Timeout ausgefallen. Nach SEGDONE immer die Anzahl prüfen.
+- Dampf/Rauch aus dichten Kugeln sieht aus wie Hörner; besser versetzte, wachsende Wolken. Cover-Text in den Himmel, nicht über Figuren.
+- **Plan langes Video (5 Min, Querformat offen):** Nutzer will eine echte Geschichte: „The Town That Isn't On Any Map“ (jeden Abend um 9 verschwindet ein Haus, nur ein Junge schreibt alles auf, vergessener Bruder Sam). Figuren reden selbst. Stimmen gewählt: Junge Aaron `B6uUx2p7cRgxseOUyP6P`, Bruder Kryuu `T7TOOaZZ6tdlmJhBoEjH`, Mutter Blue Sunshine `JvgEoGZTM0liBoRIpear`, alle im Stil von G1 (eleven_v3, stability 0.0, similarity 0.8, speed 1.15); Hörproben im G1-Stil geschickt, Freigabe steht aus. Budget (~6.000 Credits) noch nicht freigegeben. Nächster Schritt: Skript, mit beiden Geminis besprechen.

@@ -7,6 +7,8 @@ sr=48000; o=np.zeros(int(T/30*sr),np.float32); H=[]; m=WhisperModel('small.en',c
 for i,s in enumerate(S):
     a=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f'raw/t{i}_{TK[i]}.mp3','-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,np.float32).copy()
     d=np.array([20*np.log10(np.sqrt((a[k*480:(k+1)*480]**2).mean()+1e-9)) for k in range(len(a)//480)]); q=d<-38; on=np.where(~q)[0]; t0=max(0,on[0]-2)/100; t1=min(len(d),on[-1]+6)/100
+    r=np.where(d[on[-1]:on[-1]+35]>-60)[0]; nx=(S+[T])[i+1]; tE=max(t1,min(len(d)/100,(on[-1]+r[-1]+5)/100,t0+(nx-s)/30-0.03))  # soft end sounds (th, s, f) fade out, never into the next take
+    print('tail',i,round(tE-t1,2),[int(v) for v in d[on[-1]:on[-1]+35:3]])
     g=[];k=0
     while k<len(q):
         if q[k]:
@@ -18,7 +20,9 @@ for i,s in enumerate(S):
     x=np.interp(np.arange(0,len(a),3),np.arange(len(a)),a).astype(np.float32); w=[z.start for sg in m.transcribe(x,language='en',word_timestamps=True,initial_prompt=' '.join(W[i]))[0] for z in sg.words]
     if len(w)!=len(W[i]): print('COUNT',i,len(w),len(W[i])); w=(w+[w[-1]]*9)[:len(W[i])]
     w=[next((e for b,e in g if b-0.12<=z<e and e-b<0.6),z) for z in w]; w[0]=t0
-    a=a[int(t0*sr):int(t1*sr)].copy(); a[-600:]*=np.linspace(1,0,600); p=int(s/30*sr); a=a[:len(o)-p]; o[p:p+len(a)]+=a; e=s+(t1-t0)*30-1
+    a=a[int(t0*sr):int(tE*sr)].copy(); a[-1500:]*=np.linspace(1,0,1500)
+    if i==7: k=int((len(d)/100-0.14-t0)*sr); a[k:k+240]*=np.linspace(1,6,240); a[k+240:]*=6  # soft 'th' of TEETH was masked
+    p=int(s/30*sr); a=a[:len(o)-p]; o[p:p+len(a)]+=a; e=s+(t1-t0)*30-1
     F=[int(round(s+(z-t0)*30)) for z in w]
     for k,v in FX.get(str(i),{}).items(): F[int(k)]=s+v
     for k,t in enumerate(W[i]): H.append([t,F[k],F[k+1] if k+1<len(F) else int(e)])
