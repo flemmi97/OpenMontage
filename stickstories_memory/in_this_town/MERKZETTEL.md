@@ -455,3 +455,14 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Schleife messen: Unterschied letztes->erstes Bild mit dem zwischen zwei normalen Nachbarbildern vergleichen (hier 8,8 gegen 7,5 bis 10,1), nicht mit einem festen Grenzwert.
 - Geminis (Fassung vor der Korrektur): beide 8/10, beide verstanden die Idee und lobten die Schleife. Offen: Mitte 0:13-0:18 evtl. langsam -> an der Bindungskurve pruefen.
 - 280 von 1.000 freigegebenen ElevenLabs-Credits.
+
+## 27.12. Folge „Don't Speak Or You Sink!“ (Sprechen = Sinken, 23,5 s, 704 Bilder, talk/, TK.tsx + TKWorld.tsx + TKWords.ts)
+- **Regel haengt an den Wortzeiten:** die Einsinktiefe wird aus TKWords berechnet (`EV`, `depth`), Bild, Wellen, Spritzer und Toene laufen dadurch genau auf dem Wort.
+- **Index-Falle:** Wortnummern in Code immer gegen TKWords zaehlen (SPAGHETTI war um 1 verschoben).
+- **Boden als Wackelpudding:** `jelly()` + `plaza()` (Hoehenfeld mit Delle, Rand und Wellen); alle Fuesse und Gegenstaende nehmen ihre Hoehe aus derselben Funktion `H(x,z)`.
+- **Schluss muss die Richtung zeigen:** Fallen von oben gefilmt lasen BEIDE Geminis als „in die Luft geschossen“. Von der Seite, Fuesse zuerst aus einer Wolke = sofort klar.
+- **Pausen in der Stimme kuerzen statt Bild schneiden:** Stille in bau.py herausnehmen, Satz spaeter beginnen, leere Bilder vor dem harten Schnitt mit CUT entfernen.
+- **Mund zu als Standard:** Gesicht „shock/oops“ ohne ~0 hat einen offenen Mund. Hauptfigur ausserhalb der Woerter immer `~0`.
+- Unsichtbare Figuren in jeder Szene ausdruecklich ausblenden (Hund stand sonst mitten im Bild).
+- Geminis (Fassung VOR der Korrektur): 6,5 und 7/10. Berechtigt: Schluss, langsames „stop talking now“, steifes Seil, Apfel, Schildwechsel. Falsch: „Hund sinkt nicht“. Offen: Lehrerin 0:08-0:11 evtl. langsam -> Bindungskurve.
+- 200 von 1.000 freigegebenen ElevenLabs-Credits.

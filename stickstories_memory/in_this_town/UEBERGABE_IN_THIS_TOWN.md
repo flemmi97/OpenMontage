@@ -277,3 +277,6 @@ Datei `ausgabe/bark/every_bark_shows_how_dangerous_musik.mp4` (27,7 s), Cover �
 
 ## Stand 27.12.: „Die Schneekugel“ fertig
 Datei `ausgabe/globe/never_touch_this_snow_globe_musik.mp4` (23,8 s), Cover „WE'RE INSIDE IT!“, Texte (auch in globe/). Quellen: globe/ und phone_src/SG*.ts(x). Wiederverwendbar in SGWorld.tsx: `town()` (kleine verschneite Stadt), `globe()`, `skyHand()`/`finger()` (Riesenhand), `puffs()` (Wolken), `copyPose()`; in SG.tsx `reach()` (Haende an einen Gegenstand).
+
+## Stand 27.12.: „Don't Speak Or You Sink!“ fertig
+Datei `ausgabe/talk/dont_speak_or_you_sink_musik.mp4` (23,5 s), Cover „STOP TALKING!“, Texte (auch in talk/). Quellen: talk/ und phone_src/TK*.ts(x). Wiederverwendbar in TKWorld.tsx: `jelly()`/`plaza()` (weicher Boden mit Wellen), `square()` (Stadtplatz), `board()` (Schild mit Wechseltext), `bubble()` (Sprechblase), `bigWord()` (Riesenschrift), `zipper()` (Reissverschluss am Mund), `skyHole()` (Wolke, aus der Figuren fallen); in TK.tsx Seil mit Schwung (`mailRope`).
