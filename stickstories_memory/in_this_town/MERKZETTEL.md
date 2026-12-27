@@ -541,3 +541,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - LEHRE: Punktlicht nah an der Figur (Laterne) mit kleiner Stärke (5 bis 9), sonst wird das Gesicht weiß. Große Kugeln in der Wolkenwand wirken wie Felsen, kleine mit Farbverlauf wie Wolken.
 - LEHRE: Gags vom Anfang am Ende zurückbringen (Toast beim Hund, Briefkasten feiert mit).
 - Geliefert 26.12.2026: 38,3 s, 1150 Bilder, 87/87 Wörter, -16 LUFS. Endfassung (Augen im Dunkeln, helleres Licht) wurde den Geminis nicht noch einmal gezeigt.
+
+## Metricool-Zahlen, abgerufen 27.12.2026 (Verbindung geht, nur lesen)
+- TikTok, 27 Videos seit 16.12.: Handy-Akku 13.806 Aufrufe, „He just needed the bathroom“ 12.953, Dinos hinter dem Zaun 2.077, Lügen und sprechender Hund je 948. Die 7 Videos vom 24./25.12. liegen alle bei 226 bis 347.
+- Geteilt fast immer 0 (höchstens 2). Kommentare: am meisten bei den Folgen mit Häusern aus Kommentaren (9, 8, 5).
+- YouTube: 68 Abonnenten (26.12.); Aufrufe 20. bis 23.12.: 1.531, 207, 3.748, 2.483; in den 4 Tagen +15/−5 Abos.
+- Noch leer: TikTok ganz gesehen (TKPO13) und Schnitt-Sehdauer (TKPO15), alle YouTube-Zahlen pro Video, YouTube-Tageswerte ab 24.12.
