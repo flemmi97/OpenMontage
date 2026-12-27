@@ -1,0 +1,16 @@
+t0 [mysterious][speaking fast] In this town your phone counts down your steps. [nervous] Mine says THREE.
+t1 [scared][speaking fast] Hit zero, and your shoes LOCK. Then they walk without you.
+t2 [mysterious][speaking fast] All to the same cave. [whispers] Only, it's not a cave.
+t3 [scared] It's a MOUTH!
+t4 [scared][speaking fast] And the floor is a TONGUE. It never stops rolling. So YOU never stop running.
+t5 [sad] Dad's been in there since Tuesday.
+t6 [happy][speaking fast] So out here, we ROLL! Mr. Peters even showers on his skateboard.
+t7 [worried][speaking fast] Then my baby brother chased his ball. [scared] Right to the TEETH.
+t8 [determined] Three! Two! One! [excited] Got him!
+t9 [gulps] ... Zero.
+t10 [curious][speaking fast] But steps you don't use get SAVED. And Grandma hasn't left her chair since nineteen eighty-seven.
+t11 [amazed] Four. MILLION. Steps!
+t12 [excited] She didn't pull me out. She got ON!
+t13 [mischievous] "Hot enough for you?" she yelled.
+t14 [happy][speaking fast] Everyone came home. Even Dad!
+t15 [nervous][speaking fast] But this morning, [whispers] YOU got hungry again.
