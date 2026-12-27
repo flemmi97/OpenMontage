@@ -431,3 +431,15 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Standbilder: Bildnummern mit KOMMA trennen (`st.sh a "0,40,80"`).
 - Geminis (Fassung vor der Korrektur): 8/10 und 4/10; beide verstanden alles und lobten die Schleife. Kritik an 0:03–0:05 (zwei flache Pfuetzen) -> an der Bindungskurve pruefen.
 - 340 von 1.000 freigegebenen ElevenLabs-Credits.
+
+## 27.12. Folge „Every bark shows how DANGEROUS something is“ (Der Hund bellt DICH an, 27,7 s, 830 Bilder, bark/, BK.tsx + BKWorld.tsx + BKWords.ts)
+- **Leerlauf nachtraeglich schneiden ohne Neurendern:** `bark/cut.py` (Liste CUT) nimmt Bilder direkt vor harten Schnitten aus Stimme, Toenen und Bild (`join.py` liest dieselbe Liste). Vorher Pegel der Stimme im Schnittbereich ausgeben lassen, sonst wird ein Wort gekappt (ZERO endete spaeter als gedacht). 1,3 s gespart.
+- **Stimme am Satzende pruefen:** n06 hatte 0,2 s nach dem letzten Wort einen Stoerlaut. Energiekurve bis zum Schluss ansehen.
+- **Muetze/Hut am Kopf:** an `r.curls` haengen und um y = -0.62 verschieben (Koordinaten wie hair4), sonst schwebt sie.
+- **Hand auf Tier:** Armwinkel in einer Schleife suchen, bis die Handhoehe zum Kopf passt, dann die ganze Figur in x/z nachruecken (Szene GOOD).
+- **Wasserstrahl muss die Oberflaeche treffen:** Zielpunkt aus dem Koerperradius `gr(y)` berechnen, nicht fest davor setzen.
+- **Durchsichtiger Riese:** zwei Durchgaenge (erst nur Tiefe, dann Farbe mit Randleuchten) + Schnittebene, damit er von oben nach unten sichtbar wird. Sonst sieht man innere Kanten.
+- Seitlicher Schritt: `walkP(f * 0.38)` bei 2 Einheiten in 18 Bildern; 0.6 rutscht.
+- Knurren/Schritte unter der Pointe leiser als die Stimme halten (Ziel: mindestens 5 dB darunter, mit cut-Pegeln messen).
+- Geminis (Fassung vor der Korrektur): beide 7,5/10, beide verstanden alles, Schluss „brilliant/fantastic“. Berechtigt: Leerlauf 0:11–0:21, Strahl, Zaun, zu schwache Toene. Falsch: „harte Schleife“ (Unterschied 0,7 von 255; Pro nannte sie nahtlos). Offen: Gnom + Postbote (0:02–0:06) evtl. lang -> Bindungskurve.
+- 297 von 1.000 freigegebenen ElevenLabs-Credits.

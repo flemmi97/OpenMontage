@@ -271,3 +271,6 @@ Datei `ausgabe/knock/every_door_tells_when_someone_knocks_musik.mp4` (37,1 s, 12
 
 ## Stand 27.12.: „Die Pfuetze“ fertig
 Datei `ausgabe/puddle/every_puddle_shows_how_deep_musik.mp4` (34,2 s), Cover „36,000 FT DEEP?!“, Texte. Quellen: puddle/ und phone_src/PD*.ts(x). Neu wiederverwendbar in PDWorld.tsx: `monster()` (6,2 hoch, Maul, Brauen, Blick, Arme), `sign()` (Leuchtzahl zur Kamera), `drops()`, `breakage()` (Risse + Asphaltbrocken), `under()` (Schacht unter Wasser).
+
+## Stand 27.12.: „Der Hund bellt DICH an“ fertig
+Datei `ausgabe/bark/every_bark_shows_how_dangerous_musik.mp4` (27,7 s), Cover „100% / HE BARKS AT YOU!“, Texte (auch in bark/). Quellen: bark/ und phone_src/BK*.ts(x). Neu wiederverwendbar in BKWorld.tsx: `giant()` (Riese aus Wasser, sichtbar per Schnittebene), `bkDog()` (Hund mit Brauen), `cat()`, `gnome()`, `mailBits()`, `yard()` (Garten mit fallendem Zaun), `nozzle()`; in BK.tsx `jet()`/`hoseTo()` (Wasserstrahl, Schlauch) und Overlay `Target` (Zuschauer ist das Ziel). `bark/cut.py` schneidet Leerlauf nachtraeglich.
