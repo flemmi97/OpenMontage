@@ -1,0 +1,7 @@
+set -e
+S=/tmp/claude-0/s/440889570514/scratchpad; N=/home/user/OpenMontage/stickstories_memory/in_this_town/map; cd $S/map; T=247.633
+python3 $N/sfx.py .; python3 $N/music.py .
+# loud parts of the channel track: start frame, end frame, start inside the track
+P() { echo "[$1:a]atrim=$4:$(python3 -c "print($4+($3-$2)/30)"),asetpts=PTS-STARTPTS,afade=t=in:d=0.35,afade=t=out:st=$(python3 -c "print(($3-$2)/30-0.7)"):d=0.7,adelay=$(python3 -c "print(int($2*1000/30))"):all=1[t$1];"; }
+ffmpeg -loglevel error -y -i $N/audio/vo.wav -i sfx.wav -i score.wav -i $S/music_full.wav -i $S/music_full.wav -i $S/music_full.wav -filter_complex "$(P 3 404 800 0)$(P 4 4828 5396 13.2)$(P 5 6546 7150 0)[t3][t4][t5]amix=inputs=3:normalize=0:duration=longest,volume=0.30[loud];[2:a]volume=0.75[q];[loud][q]amix=inputs=2:normalize=0:duration=longest[mu];[0:a]pan=stereo|c0=c0|c1=c0,loudnorm=I=-16:TP=-2,asplit=3[v][s1][s2];[1:a]volume=0.9[s];[s][s1]sidechaincompress=threshold=0.05:ratio=2.5:release=180[sd];[mu][s2]sidechaincompress=threshold=0.02:ratio=4:release=250[md];[v][sd][md]amix=inputs=3:normalize=0:duration=longest,apad=whole_dur=$T,atrim=0:$T,afade=t=out:st=246.6:d=1.0,loudnorm=I=-15:TP=-1.5" -ar 48000 mix_music.wav
+ffmpeg -hide_banner -i mix_music.wav -af ebur128=peak=true -f null - 2>&1 | grep -A14 "Integrated" | grep "I:\|LRA:\|Peak:"; ffprobe -v error -show_entries format=duration -of csv=p=0 mix_music.wav
