@@ -10,12 +10,12 @@ NARRATOR: Nobody except Max.
 NARRATOR: Because Max writes them down. The name, and one little thing about them.
 NARRATOR: Rosa. Bakes bread that looks like cats. The twins. Always race to school. Two hundred and fourteen houses.
 NARRATOR: And every morning he reads them all again. That's how he remembers.
-NARRATOR: But one night, two pages were stuck together. He peeled them apart.
+NARRATOR: But one evening, two pages were stuck together. He peeled them apart.
 MAX: There's a name in here I don't know. Sam!
 NARRATOR: And under it, in his own handwriting: "My brother. Always leaves the light on."
 
-[3 BREAKFAST]
-MOM: Breakfast is ready!
+[3 DINNER]
+MOM: Dinner is ready!
 MAX: Mom... who is SAM?
 MOM: Honey, you never HAD a brother!
 MAX: Then why are there THREE chairs?
