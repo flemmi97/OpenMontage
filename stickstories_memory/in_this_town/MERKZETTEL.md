@@ -600,3 +600,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Durchsichtige Figur nicht vor Türpfosten oder Lampen stellen.
 - `pgrep -f name` in einer Warteschleife findet sich selbst; auf das Fertig-Wort im Log warten.
 - Gemini bei langen Videos mit 1 Bild/s (`map/vid.py`). Bewertung: Flash 9 „posten“, Pro 8 (Tor, ist behoben). Beide wollten Tür-Striche/Leiter kürzen; bleibt drin, weil Leiter und Striche später gebraucht werden und das Skript freigegeben ist.
+
+## 27.12.2026 – Teaser-Short zum langen Video + Tonfehler
+- **Tonfehler im hochgeladenen langen Video:** die letzten 2,9 s waren stumm (Musik fehlte, Sprache vollständig). Ursache: `loudnorm` auf der Sprachspur kappt in Kombination mit `asplit`/`sidechaincompress` das Ende. Behoben mit `apad=pad_dur=6` vor `loudnorm` (`map/mix.sh`, `map/teaser_mix.py`). **Pflicht ab jetzt: nach jedem Mix die Stille am Ende messen** und das letzte Wort im fertigen Video transkribieren.
+- `ffprobe`-Dauer allein genügt nicht: die Datei war lang genug, aber stumm.
+- Teaser im Hochformat aus einer Querformat-Folge: `MapTeaser` in `MapEp.tsx` (Zeitkarte `TSEG`, Kamera pro Szene `TC`), `teaser_render.sh`, `teaser_mix.py`, `teaser_fin.sh`. Rund 25 Min Render, keine neuen Credits.
+- Gemini Pro meldete zweimal „läuft durchs Tor“, an Einzelbildern widerlegt. Behauptungen immer am Bild prüfen.
