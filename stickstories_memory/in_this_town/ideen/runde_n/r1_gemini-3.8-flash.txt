@@ -1,0 +1,45 @@
+### 1. Candidate Scores (Harsh, 1–10)
+*Criteria: 3s Clarity / Danger / Shareable Twist / TV Visuals*
+
+*   **A (Watch):** 9 / 9 / 8 / 7. Instant hook, great tension. TV visual is slightly low-scale (bedroom), but fading character pops well.
+*   **B (Lamp):** 8 / 7 / 4 / 9. High visual contrast for TV (glowing eyes in dark). The twist is messy and overcomplicated.
+*   **C (Bed):** 5 / 3 / 2 / 3. Drop it. Too abstract; zero immediate physical threat.
+*   **D (Umbrella):** 7 / 6 / 7 / 8. Highly cinematic, but the physical threat feels slapstick rather than urgent.
+
+---
+
+### 2. Three Stronger Ideas
+
+1.  **THE BATHROOM SCALE**
+    *   **Rule:** Your scale doesn’t show weight; it shows the number of souls inside your body.
+    *   **Danger:** Boy steps on: it reads **"2"**. He steps off, it reads **"1"**.
+    *   **Twist:** His reflection smiles and steps out of the mirror onto the scale. Scale hits **"0"**. 
+    *   **Loop:** Boy is now trapped behind the glass shouting the opening line.
+
+2.  **THE HOME THERMOSTAT**
+    *   **Rule:** Your wall thermostat shows town temperature, dropping fast: **5°… 2°… 0°… -40°**. 
+    *   **Danger:** Frost races across the room, freezing everything solid.
+    *   **Twist:** It’s not degrees. It’s the number of living heartbeats remaining in town. It drops to **"1"**. 
+    *   **Loop:** His teeth chatter out the opening warning.
+
+3.  **THE CAR TIRE GAUGE**
+    *   **Rule:** The PSI on your bike/car tire shows how many minutes of road exist ahead before the world ends.
+    *   **Danger:** Boy riding home, meter drops: **4… 2… 1**. Asphalt collapses into an abyss.
+    *   **Twist:** He skids to a halt at a cliff edge; his meter jumps to **"999"**—the road continues *only* straight down. 
+    *   **Loop:** Plunging into the dark loops to the start.
+
+---
+
+### 3. Winner & Fix
+
+**Winner: Candidate A (Watch).** Highest emotional stakes and direct engagement.  
+*   **Weakest Second:** Seconds 20–25 (checking teacher, friend, dog). It stalls momentum and feels like a grocery list.  
+*   **The Fix:** Cut them completely. Mom forgets him, his legs vanish, meter drops directly to **1**. He sprints outside: the entire town is a ghost town. Cut to: *"Wait... who's left?"* -> Turns to screen.
+
+---
+
+### 4. Candidate A: Logic Hole & The Fourth Wall
+
+*   **Logic Hole:** If the viewer already remembers him, the counter shouldn't tick down to 1 *while* we are watching. 
+*   **Verdict:** The fourth-wall break is an elite comment-driver, **BUT** "Don't scroll" fails on the **42% TV audience** (remotes don't scroll). 
+*   **Fix:** Change the line to: *"Wait... it's YOU. Don't look away."* This works seamlessly on both phones and living-room TVs.

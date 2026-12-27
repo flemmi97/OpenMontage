@@ -1,0 +1,10 @@
+[0-4]   (Close-up: shirt with a big glowing 1, boy a bit see-through. Fast pull-out, whip to the sunny town.) In this town, your shirt shows how many people REMEMBER you.
+[4-8]   The mayor? Nine thousand. This baby? Two. (mom + dad)
+[8-10]  But at ZERO... you're gone. (a shirt falls empty to the floor)
+[10-15] I had two hundred. Then I broke Mom's vase. And I said: "Just FORGET it was me!"
+[15-19] Big mistake. (200, 140, 60, 9) My best friend walked right THROUGH me.
+[19-22] And Mom said: "Aww. Who are YOU?"
+[22-26] Three. Two. No no no... my DOG! (dog tilts head, walks off) ONE.
+[26-30] And then... it stopped. One. But the whole street is empty. So who still remembers me?
+[30-33] (slowly turns to the camera, comes close) ...Oh. It's YOU.
+[33-36] Please don't look away. I'll tell you everything again. -> loop, last frame = first frame (shirt with 1)

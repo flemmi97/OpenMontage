@@ -1,0 +1,13 @@
+VERGESSEN – Skript v2 nach zwei Gemini-Runden (Schlussfassung von Claude, den Geminis noch nicht gezeigt). NOCH NICHT FREIGEGEBEN. Ziel ca. 36 s, eine Erzaehlstimme (Max).
+[0-4]   In this town, your shirt shows how many people REMEMBER you. (Bild 1: Shirt mit leuchtender 1, Max halb durchsichtig = versteckter Hinweis; dann Stadt)
+[4-8]   The mayor? Nine thousand. This baby? TWO.
+[8-10]  And at ZERO... you vanish. (leeres Shirt faellt zu Boden)
+[10-16] I had two hundred. Then I fell into the mayor's CAKE. Everybody laughed. So I yelled: "Just FORGET me!"
+[16-19] And they DID. (200 ... 90 ... 9)
+[19-23] My best friend walked right THROUGH me. Mom said: "Aww. Who are YOU?"
+[23-26] Three. Two. No, no, not my DOG! ...ONE.
+[26-30] Then it stopped. One. But the street is empty. So who still remembers me?
+[30-33] (dreht sich langsam zur Kamera) ...Oh. It's YOU.
+[33-36] Please don't look away. Let me start over. -> Schleife auf Bild 1
+Uebernommen: klarer Wunsch statt "forget it was me" (beide), "Let me start over" (Pro), kein "schick es weiter".
+Nicht uebernommen: Pro will "In this town" streichen (Serienname), Flash will nicht mit der 1 starten (ist unser versteckter Hinweis + Schleife).
