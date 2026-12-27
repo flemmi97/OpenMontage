@@ -1,0 +1,14 @@
+##### gemini-3.8-flash
+**A) Mistakes:**
+* **0:21:** Audio says "Two hundred and fourteen houses", but the text overlay erroneously shows **"141"** before correcting to 214 a fraction later.
+* **0:30–0:33:** Audio/VO for Max says *"There's a name in here I don't know... Sam"*, but at **0:31** the visual notebook page shown on the desk is upside down compared to his view, and the text is visible before he reads it.
+
+**B) Claude’s Risk:**
+**Partially agree.** The investigation builds emotional stakes for the 8–16 demographic; completely flattening it hurts the climax. However, **0:53–0:58 (doorframe marks & yard tree)** drags because we revisit the exact same doorframe later at 3:28. **Recommendation:** Trim 0:53–0:58 (jump straight from Mom's confusion at dinner to Max turning the page at 0:59). Keeps the mystery brisk without losing context.
+
+**C) Score & Verdict:**
+**9/10 — PUBLISH.** (Fix the "141" typo at 0:21 if feasible before upload, but pacing and concept are stellar).
+
+**D) Title & Thumbnail:**
+* **Best Title:** **#2: "In This Town, Houses Don't Disappear... They Fall UP"** (Immediate intrigue, perfect pacing hook for YouTube).
+* **Thumbnail:** **Concept is 10/10.** A floating chunk of earth/house drifting upside down into the starry sky with text *"IT FELL UP!"* in high-contrast yellow/white will pull huge CTR on both mobile and TV.

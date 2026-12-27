@@ -588,3 +588,15 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Was der Text behauptet, muss man sehen. Kein doppeltes Landen: letztes und erstes Bild jedes Schnitts vergleichen.
 - Riese im Hintergrund: dunkle Silhouette mit leuchtenden Augen, nicht hell (sieht sonst aus wie eine Wolke).
 - Fliegende Sachen hinter die Hauptfigur legen. Schleifensprung mit normalen Nachbarbildern vergleichen, nicht mit festem Grenzwert.
+
+## 27.12.2026 – Erstes langes Video „The Town That Fell UP“ fertig (map/), 4:08, 1920×1080
+- Eigene Stimmen: Erzähler G1, dazu Max, Sam, Mama. Quellen `phone_src/MapEp.tsx`, `MapWorld.tsx`, `MapRooms.tsx`, `MapWords.ts`; Skripte in `map/`.
+- **Ablauf für lange Videos:** `seg.sh` (83 Stücke, 4 gleichzeitig, rund 1 Std 45 Min), dann nur die fehlerhaften Szenen mit `patch.sh "a-b a-b"` neu und mit `join.py` bildgenau einsetzen. Kein zweiter voller Render nötig.
+- Musik: `music.py` baut eine eigene Spieluhr-Melodie für leise Szenen, Kanalmusik nur in den lauten Teilen.
+- **Umarmung nie von hinten auf den Kleineren filmen:** Haare vor dem Kinn der anderen Figur sehen aus wie ein Bart. Von der Seite filmen.
+- Arm, der nach oben zeigt, ist immer der kameraferne Arm, sonst verdeckt er das redende Gesicht.
+- Kamera, die mitläuft, an den Straßenrand begrenzen (lief in ein Haus). Herabfallende Häuser und Blätter um die Kamera herum aussparen.
+- Tor/Tür, durch die jemand rennt: Kamera so hoch, dass man das Aufschwingen sieht, sonst wirkt es wie Durchlaufen.
+- Durchsichtige Figur nicht vor Türpfosten oder Lampen stellen.
+- `pgrep -f name` in einer Warteschleife findet sich selbst; auf das Fertig-Wort im Log warten.
+- Gemini bei langen Videos mit 1 Bild/s (`map/vid.py`). Bewertung: Flash 9 „posten“, Pro 8 (Tor, ist behoben). Beide wollten Tür-Striche/Leiter kürzen; bleibt drin, weil Leiter und Striche später gebraucht werden und das Skript freigegeben ist.
