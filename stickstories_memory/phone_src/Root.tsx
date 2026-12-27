@@ -1,4 +1,4 @@
-import { MapLong, MapCover } from "./MapEp"; import { MAP_T as MAPL_T } from "./MapWords";
+import { MapLong, MapCover, MapTeaser, TEAS_T } from "./MapEp"; import { MAP_T as MAPL_T } from "./MapWords";
 import React from "react";
 import { Composition } from "remotion";
 import { Battle3D, BATTLE_T } from "./Battle";
@@ -102,6 +102,7 @@ export const Root: React.FC = () => (<>
   <Composition id="HussCover" component={HussCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Steps" component={Steps} durationInFrames={ST_T} fps={30} width={1080} height={1920} />
   <Composition id="MapLong" component={MapLong} durationInFrames={MAPL_T} fps={30} width={1920} height={1080} />
+  <Composition id="MapTeaser" component={MapTeaser} durationInFrames={TEAS_T} fps={30} width={1080} height={1920} />
   <Composition id="MapCover" component={MapCover} durationInFrames={1} fps={30} width={1920} height={1080} />
   <Composition id="StepsCover" component={StepsCover} durationInFrames={1} fps={30} width={1080} height={1920} />
 </>);
