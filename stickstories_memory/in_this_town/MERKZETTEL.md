@@ -630,3 +630,14 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 4 RIESE (otherworldly): Stadt auf einem schlafenden Riesen, sein Puls steht am Himmel, über 100 wacht er auf. Wendung: er tut nur so, als ob er schläft.
 - Nachtrag: Gemini-Guthaben geht wieder. Runde 1 (`ideen_2026-12-28/`): KÜHLSCHRANK Pro 9, Flash 8; DER GRÖSSTE Pro 6, Flash 9; RIESE 7/5; SILVESTER 4/3. Übernommen: Zahl am Kühlschrank ist in Wahrheit die Stärke des Käfigs; beim GRÖSSTEN wird der Junge selbst der nächste Riese (natürliche Schleife). Streitpunkt Brokkoli-Witz: bleibt (eigene Meinung).
 - Nicht doppelt bauen (funny-meitner): „2 HEARTS“ (Uhr zählt Herzen im Zimmer, das Bett ist das Monster). Lehren von dort: kein Ortswechsel mitten in der Spannung; Schleife darf die Regel nicht brechen.
+
+## Folge „Never Let Your FRIDGE Hit ZERO“ (28.12.2026, 51,5 s, Stimme G1, 1.041 Credits)
+- **Bauweise:** Monster + Zahl zaehlt herunter + Alltagsding + persoenliche Gefahr. Doppelter Boden: Zahl = Staerke, nicht Hunger. Der Witz (Brokkoli) ist gleichzeitig die Loesung. Schleife: Zahl faellt am Ende auf 5, Bild 0 beginnt bei 5.
+- **Wichtiges Ding nie hinter Vordergrund-Teilen:** Brokkoli war hinter den Kuehlschrank-Zaehnen versteckt. Loesung: Oscar springt heraus und steht davor.
+- **Nie mit der Kamera in eine helle Flaeche fahren:** Beim „YOU“ war das Bild 12 Bilder lang weiss. Jetzt wird es schwarz („verschluckt“).
+- **Augenlider muessen dicker sein als die Pupille vorsteht**, sonst wirken geschlossene Augen wie Glas und flackern.
+- **Mengen auf Strassen:** pro Spur gleichmaessige Abstaende und gleiches Tempo, nie zufaellige Startpunkte (Wagen fuhren ineinander).
+- **Untertitel (Hoehe 1480) nicht auf den Mund:** Kamera tiefer zielen lassen oder Figur weiter hinten.
+- **Dunkle Szenen:** rotes Licht mit Staerke 34 faerbt die ganze Wand orange; 7–13 reicht.
+- **Gemini:** Pro („Arme durch den Kopf“) und Flash („NUMBER fehlt“) lagen beide falsch, an den Bildern widerlegt. Weisses Bild und Wagen hatten wir vorher selbst gefunden, den versteckten Brokkoli nannte keiner von beiden. Eigene Bogen-Pruefung bleibt Pflicht.
+- **Wiederverwendbar:** `phone_src/FridgeWorld.tsx` (lebender Kuehlschrank, dreiaeugiges Monster, Kueche mit Loch, Terrassenstadt).
