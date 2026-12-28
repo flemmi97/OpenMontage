@@ -628,3 +628,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - 2 DER GRÖSSTE: das Monster holt nachts das größte Kind, alle machen sich klein; Held ist 1 cm gewachsen. Wendung: es sucht sein eigenes Kind.
 - 3 SILVESTER (nur bis 31.12.): das alte Jahr ist ein Riesenmonster, der Countdown ist seine Fütterungszeit.
 - 4 RIESE (otherworldly): Stadt auf einem schlafenden Riesen, sein Puls steht am Himmel, über 100 wacht er auf. Wendung: er tut nur so, als ob er schläft.
+- Nachtrag: Gemini-Guthaben geht wieder. Runde 1 (`ideen_2026-12-28/`): KÜHLSCHRANK Pro 9, Flash 8; DER GRÖSSTE Pro 6, Flash 9; RIESE 7/5; SILVESTER 4/3. Übernommen: Zahl am Kühlschrank ist in Wahrheit die Stärke des Käfigs; beim GRÖSSTEN wird der Junge selbst der nächste Riese (natürliche Schleife). Streitpunkt Brokkoli-Witz: bleibt (eigene Meinung).
+- Nicht doppelt bauen (funny-meitner): „2 HEARTS“ (Uhr zählt Herzen im Zimmer, das Bett ist das Monster). Lehren von dort: kein Ortswechsel mitten in der Spannung; Schleife darf die Regel nicht brechen.
