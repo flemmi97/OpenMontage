@@ -3,7 +3,7 @@ import json,sys,urllib.request,urllib.error,concurrent.futures as cf
 V='8JuLid2mXzvEilCdaW22'
 L={'01':"[mysterious, energetic, storytelling] In this town, your clock counts every HEART in your room.",
 '02':"[nervous] Mine says TWO... [scared, loud] and I'm ALONE!",
-'03':"[relieved sigh] Oh! It's just my dog.",
+'03':"[relieved, happy] Oh, it's just my DOG!",
 '04':"[worried, quiet] Or not.",
 '05':"[suspicious, relieved] Nobody UNDER my bed...",
 '06':"[slow, realizing, whispering] It's not UNDER my bed... [screaming in panic] It IS my bed!"}

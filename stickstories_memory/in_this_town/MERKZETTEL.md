@@ -478,3 +478,13 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - **Gemini-Guthaben ist leer (Fehler 402, 27.12.)**: fertiges Video wurde NICHT von den Geminis bewertet, nur das Skript davor.
 - 242 von 1.000 freigegebenen ElevenLabs-Credits.
 - **Nachtrag 28.12. (Gemini wieder aufgeladen):** Fertiges Video 7 (Flash) und 5 (Pro). Beide: Oma-Szene bricht die Spannung, steigende Zahl am Ende widerspricht der Regel, Bellen zu leise. -> Neue Fassung `..._ohne_oma_musik.mp4` (20,5 s): Oma raus (CUT 138-218), Arm leuchtet beim Wegziehen, Bellen lauter. Falsch: „kein Bellen“ (war da, aber leise). **Lehre: Wenn beide Geminis eine Szene schon im Skript streichen wollen, streichen. Kein Ortswechsel mitten in der Spannung.**
+
+## 28.12. Folge „Why Are There 2 HEARTS In My Room?!“ (Bett ist das Monster, 17,1 s, 513 Bilder, hearts/, BH.tsx + BHWorld.tsx + BHWords.ts)
+- **Beide Geminis (fertiges Video 1. Fassung: Flash 6,5 / Pro 5) wollten das Ausspucken am Ende weg**, obwohl beide das Skript mit 8,5 bewertet hatten. Ruelpser + Flug ist raus. Neu: Maul schnappt zu, gezackte Kiefer schliessen sich ueber dem Bildschirm (`Jaws`), 5 Bilder schwarz, Schleife. Neue Fassung nicht noch einmal bewertet.
+- **Bewegung muss den naechsten Ort erklaeren:** Erst sprang Max hoch, landete wieder im Bett und lag dann ploetzlich darunter. Jetzt wirft ihn der Rums vom Bett auf den Boden.
+- **Figur wird verschluckt:** erst nach hinten kippen, dann Kopf voran hinein, dann absenken, erst danach Deckel zu. Sonst geht der Kopf durch den Deckel.
+- **Wer auf einer Decke sitzt, die sich woelbt, muss mit hoch** (y haengt an derselben Zahl wie die Decke).
+- **Blick unter das Bett:** Kamera unter dem Bett (y 0,26), Kopf der Figur per `neck.getWorldPosition` an die Wunschstelle schieben statt Drehung raten.
+- **„[relieved, laughing] Oh!“ wurde zu „Ho ho ho“, „[relieved sigh]“ zu „Ugh“.** „[relieved, happy] Oh, it's just ...“ in einem Atemzug klappt.
+- **join.py: Schnitt (CUT) nicht genau 1 Bild neben eine Abschnittsgrenze legen**, das Einzelbild geht verloren und der Ton ist versetzt. Immer Bildzahl von raw.mp4 mit dem Ton vergleichen.
+- Wiederverwendbar: `bed()` (Augen, Lider, Maul, Zunge, Beule), `room()`, Anzeige `clkMat(w)`, `Jaws`. 267 von 1.000 freigegebenen ElevenLabs-Credits.

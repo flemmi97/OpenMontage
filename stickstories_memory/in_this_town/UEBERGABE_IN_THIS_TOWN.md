@@ -283,3 +283,6 @@ Datei `ausgabe/talk/dont_speak_or_you_sink_musik.mp4` (23,5 s), Cover „STOP TA
 
 ## Stand 27.12.: „Never Turn Off The Light!“ fertig
 Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 STEPS LEFT!“, Texte (auch in light/). Quellen: light/ und phone_src/LT*.ts(x). Wiederverwendbar in LTWorld.tsx: `furry()` (Fellmonster 3,7 hoch, Brauen, Augen leuchten im Dunkeln), `room()` (Kinderzimmer mit langem Flur, Schalter, Zahlentafel), `wardrobe()` (Schrank mit Augen), `longArm()` (langer duenner Arm mit Hand), `plug()`, `granny()` (Haus mit Lichterketten). Offen: Gemini-Guthaben leer.
+
+## Stand 28.12.: „Why Are There 2 HEARTS In My Room?!“ fertig
+17,1 s, `ausgabe/hearts/two_hearts_in_my_room_musik.mp4` + cover.jpg + Texte. Quellen `hearts/`, `phone_src/BH*`, Kompositionen `BH` / `BHCover`. Ende gegenueber dem freigegebenen Skript geaendert (kein Ausspucken, beide Geminis dagegen), dem Nutzer bei der Abgabe gesagt. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 13.

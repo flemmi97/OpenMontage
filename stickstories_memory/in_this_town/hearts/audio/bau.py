@@ -1,16 +1,15 @@
 # Zeilen setzen -> vo.wav, BHWords.ts  (30 fps)
 import json,subprocess,re,os,numpy as np,soundfile as sf
 from scipy import signal as ss
-H=os.path.dirname(os.path.abspath(__file__)); SR=48000; fr=1600; T=576
+H=os.path.dirname(os.path.abspath(__file__)); SR=48000; fr=1600; T=521
 # Datei, Startbild, Sprecher, Woerter
-P=[('n01_a', 3, '', 'In this town, your clock counts every HEART in your room.'), ('n02_a', 101, '', "Mine says TWO... and I'm ALONE!"), ('n03_b', 200, '', "Oh! It's just my dog."), ('n04_a', 286, '', '...Or not.'), ('n05_a', 346, '', 'Nobody UNDER my bed...'), ('n06_a', 398, '', "It's not UNDER my bed... It IS my bed!")]
+P=[('n01_a', 3, '', 'In this town, your clock counts every HEART in your room.'), ('n02_a', 101, '', "Mine says TWO... and I'm ALONE!"), ('n03_c', 200, '', "Oh, it's just my dog."), ('n04_a', 286, '', '...Or not.'), ('n05_a', 346, '', 'Nobody UNDER my bed...'), ('n06_a', 398, '', "It's not UNDER my bed... It IS my bed!")]
 from faster_whisper import WhisperModel
 M=WhisperModel('small.en',compute_type='int8',cpu_threads=4); FIX=json.load(open(H+'/fix.json')) if os.path.exists(H+'/fix.json') else {}
 def load(n): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/../raw/{n}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
 out=np.zeros(T*fr); W=[]
 for n,at,who,txt in P:
     x=load(n); e=np.array([np.sqrt(np.mean(x[i:i+480]**2)) for i in range(0,len(x)-480,480)]); on=np.where(e>.03)[0]; s=max(0,on[0]*480-480); t=min(len(x),(on[-1]+5)*480); y=x[s:t].copy(); y[-960:]*=np.linspace(1,0,len(y[-960:]))
-    if n=='n03_b': y=np.concatenate([y[:int(12*SR/30)],y[int(27*SR/30):]])
     y*=(0.12 if n=='11_B' else 0.13 if n=='08_c' else 0.17)/np.sqrt(np.mean(y[np.abs(y)>.02]**2))
     if who=='r':  # Schatten: leichter Hall/Verdopplung, damit sie anders klingen als Menschen
         z=np.concatenate([y,np.zeros(int(.12*SR))]); w=z.copy()

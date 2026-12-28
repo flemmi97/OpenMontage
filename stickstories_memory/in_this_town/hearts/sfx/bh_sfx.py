@@ -2,7 +2,7 @@
 import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from sfxlib import *
-T=576; m=Mix(T)
+T=521; m=Mix(T)
 def ns(d): return rng.normal(0,1,int(SR*d))
 def sweep(a,f0,f1,d,g,pan=0): x=tt(d); m.add(np.sin(2*np.pi*np.cumsum(f0*(f1/f0)**(x/d))/SR)*np.sin(np.pi*x/d)**0.6*g,a,1,pan)
 def whoosh(a,g,d,lo=300,hi=3500,pan=0): x=tt(d); m.add(bp(ns(d),lo,hi)*np.sin(np.pi*x/d)**2*g,a,1,pan)
@@ -84,18 +84,16 @@ def slide(f,q0,q1,d=0.35,g=0.06): sweep(f,q0,q1,d,g)   # Schatten bewegt sich
 def tick(f,q=880): beep(f,q,0.09,0.12); ding(m,f,0.06,q*2)
 def beat(f,g): S('heart_a',f,g,0,0.9,1.4); boom(f,0.5*g); thud(m,f,0.4*g)
 S('tension_a',0,0.12,0.5,2.2,0,0.02,0.3); S('spring_a',0,0.25,0.25,0.4)
-for f in range(0,570,24):
-    if not any(-14<f-t<20 for t in (118,312,384,440,514,524)): heart(f,0.20)
+for f in range(0,500,24):
+    if not any(-14<f-t<20 for t in (118,312,384,440)): heart(f,0.20)
 S('whoosh_a',100,0.2,0,0.3); beat(118,0.9); S('whimper_a',164,0.0) if 0 else None; S('sting_a',152,0.22,0,0.5)
 S('whoosh_a',185,0.22,0,0.3); tick(194,1175); tread([188,192,196,200,204,208],0.5); S('bark_a',212,0.9,0,0.35,1.5,pan=0.3); pant(216,236,0.07)
 S('whimper_a',246,0.7,0,0.55,1.2,pan=0.3); tread([261,264,267,270,273,276],0.6); whoosh(262,0.2,0.4,400,3000,0.5); tick(274,440)
 drone(276,311,52,0.08)
-beat(312,1.4); S('spring_a',312,1.1,0,0.7,1.4); whoosh(313,0.25,0.5); S('scared_a',315,0.45,0.1,0.45); S('spring_a',331,0.7,0,0.5,1.2); thud(m,331,0.5)
-whoosh(338,0.2,0.3); thud(m,349,0.3); S('pop_a',366,0.35,0,0.2); squeak(376,0.7,0.09); S('pop_a',378,0.3,0,0.2); beat(384,0.9)
+beat(312,1.4); S('spring_a',312,1.1,0,0.7,1.4); whoosh(313,0.25,0.5); S('scared_a',315,0.45,0.1,0.45); thud(m,331,1.0); boom(331,0.35); S('drag_a',336,0.6,0,0.4)
+whoosh(338,0.2,0.3); thud(m,349,0.3); S('pop_a',366,0.35,0,0.2); S('gulp_a',374,0.55,0,0.25,1.2); S('pop_a',375,0.5,0,0.2); beat(384,0.9)
 S('creak_a',415,0.5,0,0.6,1.2,pan=0.2); drone(410,454,48,0.10); growl(426,0.9,0.12,42); beat(440,0.9)
-S('bedroar_a',455,1.0,0,1.35,1.5); S('creak_a',456,0.6,0.1,0.8,1.3); boom(459,0.7); S('sting_a',459,0.45,0,0.7)
-S('scared_a',488,0.6,0,0.45); whoosh(494,0.35,0.35,300,4000); S('chomp_a',502,1.2,0,0.7,1.5); S('slam_a',505,0.8,0,0.4,1.3); boom(505,0.6); S('gulp_a',509,1.0,0,0.6,1.3)
-beat(514,0.55); beat(524,0.6); S('burp_a',528,1.3,0,1.1,1.5); boom(531,0.4); whoosh(536,0.35,0.6,400,4500); S('scared_a',540,0.4,0.2,0.5)
-S('spring_a',559,0.9,0,0.55,1.3); thud(m,560,0.6); S('creak_a',564,0.12,0.2,0.35)
+S('bedroar_a',455,1.4,0,1.35,2.0); growl(456,1.2,0.25,38); S('creak_a',456,0.6,0.1,0.8,1.3); boom(459,1.0); S('sting_a',459,0.45,0,0.7)
+S('scared_a',491,0.7,0,0.5); whoosh(494,0.4,0.45,300,4000); S('chomp_a',506,1.4,0,0.45,1.8); S('slam_a',507,1.1,0,0.4,1.4); boom(507,1.0); S('gulp_a',510,0.9,0,0.35,1.3); S('gasp_a',1,0.3,0,0.3)
 m.out=np.tanh(m.out*1.4)
 m.save('/tmp/claude-0/s/756142612128/scratchpad/bh/sfx.wav')
