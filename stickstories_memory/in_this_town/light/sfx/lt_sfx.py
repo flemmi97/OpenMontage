@@ -94,7 +94,7 @@ drone(100,137,55,0.08); S('grr_a',104,0.5,0,1.1,1.2,lo=60); growl(100,1.2,0.12,4
 for k,f in enumerate(range(140,216,3)): ding(m,f,0.018,[1568,1760,2093,2349][k%4])
 harp(m,140,0.05); S('whoosh_a',137,0.35,0,0.3); S('whoosh_a',217,0.3,0,0.3); heart(248,0.25)
 S('grr_a',264,0.9,0,0.75,1.3,pan=0.3); S('grr_a',298,0.8,0,0.5,1.3,pan=0.3)
-for f in (330,344,358): S('bark_a',f-1,0.6,0,0.3,1.4,pan=0.4)
+for f in (330,344,358): S('bark_a',f-1,1.5,0,0.35,1.6,pan=0.3)
 S('sting_a',386,0.45,0,0.5); S('gasp_a',388,0.45,0,0.4); S('grr_a',387,0.6,0,0.5,1.5)
 thud(m,401,0.3); seg(400,494,lambda x,d: (np.sin(2*np.pi*48*x)+0.5*np.sin(2*np.pi*51*x))*0.05)
 for f in (470,480): heart(f,0.4)
@@ -104,7 +104,7 @@ S('scared_a',513,0.55,0.1,0.45); S('plug_a',526,0.7,0,0.15); on(527,0.6); ding(m
 S('scared_a',538,0.55,0,1.95); S('scared_a',597,0.35,0.2,0.9)
 S('creak_a',624,0.9,0,0.9,1.2,pan=0.4); drone(624,665,52,0.10); S('rise_a',632,0.35,1.2,1.1); ding(m,637,0.05,370)
 [click(f,0.06) for f in range(642,662,4)]
-on(666,1.0); powerdown(666,0.35,0.08); S('drag_a',668,0.6,0,0.75) if os.path.exists(H+'/../raw/drag_a.mp3') else None
+on(666,1.0); powerdown(666,0.35,0.08); S('drag_a',668,1.0,0,0.75) if os.path.exists(H+'/../raw/drag_a.mp3') else None
 S('scared_a',668,0.45,0.5,0.7); [tick(f,q) for f,q in ((674,440),(678,494),(682,554),(686,622),(690,698))]; whoosh(688,0.15,0.2,400,3000,0.4)
 m.out=np.tanh(m.out*1.4)
 m.save('/tmp/claude-0/s/756142612128/scratchpad/lt/sfx.wav')

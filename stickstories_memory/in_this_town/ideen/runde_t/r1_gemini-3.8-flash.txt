@@ -1,0 +1,43 @@
+### 1. Candidate Scores & Critique
+
+*   **A (Monster Wi-Fi) — 7.5/10:** Strong visual hook and clear escalation, but the monster holding a phone asking "PASSWORD?" instantly kills terror for goofy comedy. *(Trope: 2012 creepypasta Wi-Fi names).*
+*   **B (Toys That Moved) — 5.5/10:** Breaking character identity ("Max was a toy all along") breaks channel continuity and trust. *(Tropes: Toy Story meets Annabelle/Weeping Angels; heavily overused).*
+*   **C (One Step Too Many) — 5.0/10:** Missing the calibration formula: no everyday tech UI, no huge number in frame 1, hard to read on TV screens across the room. *(Trope: SCP-087 / classic 13th step).*
+*   **D (Backpack) — 8.0/10:** Strongest premise. Everyday item for youth, huge number directly visible, natural claustrophobic dread. 
+*   **E (Last Seen Bed Display) — 6.0/10:** LED screens on bed frames feel contrived rather than a natural everyday object.
+
+---
+
+### 2. Two Original Ideas
+
+**1. The Smartwatch Heartbeats (Score: 8.5)**
+*   **Rule:** Smartwatches display the number of heartbeats detected in the bedroom.
+*   **First frame:** Giant smartwatch face filling the screen: **"HEARTS DETECTED: 2"**.
+*   **Twist:** Max checks his pulse, holds his breath, and freezes. Watch drops to **"HEARTS DETECTED: 1"**—meaning *his* heart stopped from fear, but the other one is still beating behind him.
+*   **Loop:** Audio cue thumps as the voiceover loops: *"In this town..."*
+
+**2. The Bathroom Scale (Score: 8.0)**
+*   **Rule:** Smart scales show total weight on the mat.
+*   **First frame:** Digital scale reads **"42 kg (YOU) + 110 kg (???)".**
+*   **Twist:** Max jumps backward off the scale in panic. The display doesn't drop to 110 kg—it instantly jumps to **"152 kg"** as feet land right where he was standing.
+*   **Loop:** Seamless cut back to the initial overhead step-on.
+
+---
+
+### 3. Best Idea Improved: Candidate D (Backpack)
+
+*   **First Frame:** Extreme close-up of a digital airport-style luggage tag on Max’s school backpack: bright red **"ALIVE INSIDE: 0"**.
+*   **Escalation Beats (One room, tight line of tension):**
+    *   *0:00–0:07:* Max drops the backpack on his bed. Sound of a heavy thud. Display flickers to **"ALIVE INSIDE: 1"**.
+    *   *0:08–0:15:* Max leans in: *"I don't have a pet."* Fabric twitches. Counter ticks: **"2"**... **"3"**. Scratching sound matches narration.
+    *   *0:16–0:22:* He grabs the zipper to dump it out. The zipper slowly pulls *itself* down from the inside.
+*   **The Twist (0:23–0:28):** Counter instantly drops to **"ALIVE INSIDE: 0"**. Max freezes: *"If it's zero... they're out."* Heavy breathing drops down from the ceiling right above him.
+*   **The Loop (0:29–0:30):** Max looks up, screen cuts black on his gasp straight into: *"In this town, your backpack..."*
+*   **Why It Spreads:** School-age viewers check their own bags immediately; triggers debate in comments: *"What hatched in there?"*
+
+---
+
+### 4. Biggest Risk & Fix
+
+*   **Risk:** Counter text on the backpack tag being illegible on small mobile screens or distant TV sets.
+*   **Fix:** Use a glowing, oversized industrial LED tag with high-contrast yellow/red digits taking up at least 35% of the frame width whenever shown.

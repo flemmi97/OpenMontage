@@ -477,3 +477,4 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - **Namen in Root.tsx:** `LT_T` gehoert schon LookTest, deshalb heisst die Komposition `LTO` / `LTOCover`.
 - **Gemini-Guthaben ist leer (Fehler 402, 27.12.)**: fertiges Video wurde NICHT von den Geminis bewertet, nur das Skript davor.
 - 242 von 1.000 freigegebenen ElevenLabs-Credits.
+- **Nachtrag 28.12. (Gemini wieder aufgeladen):** Fertiges Video 7 (Flash) und 5 (Pro). Beide: Oma-Szene bricht die Spannung, steigende Zahl am Ende widerspricht der Regel, Bellen zu leise. -> Neue Fassung `..._ohne_oma_musik.mp4` (20,5 s): Oma raus (CUT 138-218), Arm leuchtet beim Wegziehen, Bellen lauter. Falsch: „kein Bellen“ (war da, aber leise). **Lehre: Wenn beide Geminis eine Szene schon im Skript streichen wollen, streichen. Kein Ortswechsel mitten in der Spannung.**

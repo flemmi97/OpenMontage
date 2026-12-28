@@ -1,0 +1,43 @@
+### 1. Scores & Winner
+
+* **SCRIPT 1 ("2 HEARTS"): 8.5/10.** Clear hook, tight geography, brilliant tactile twist (the bed itself). The visual number logic makes sense instantly.
+* **SCRIPT 2 ("ALIVE INSIDE"): 6.0/10.** Cluttered. Backpack tags are too small for mobile feeds; the twist ("scared of lunchbox") is weak, unearned, and breaks tension.
+* **Winner:** **SCRIPT 1.**
+
+---
+
+### 2. Silent Comprehension Check (Script 1)
+
+* **Clear:** The big glowing red counter ("2" $\rightarrow$ "3" $\rightarrow$ "2") paired with an empty room instantly conveys the rule without audio. 
+* **Unclear:** 
+  1. Spitting him out at the end looks like a random glitch, not an intentional feeding loop.
+  2. The stick to open the wardrobe is messy visual clutter; mobile viewers won't track why he’s using a stick.
+
+---
+
+### 3. Concrete Changes & Rewrite
+
+* **Fixes:** Cut the wardrobe/stick entirely—keep focus 100% on the bed. Fix the loop: instead of swallowing and spitting him out (breaks camera anchor), the bed mouth snaps open behind him, he dives forward off-camera in panic, scrambles right back onto the mattress to hide from the floor, landing in Frame 1 posture. The bed settles.
+* **Title:** *My Bed Has A Heartbeat...* (Cover: *HEARTS: 2*)
+* **Narration (54 words, snappy pacing):**
+
+> "In my town, your clock counts every heart in your room. 
+> Mine says TWO. But I’m alone.
+> *(Dog enters: 3)*
+> Oh, buddy! 
+> *(Dog whimpers, runs out: 2)* 
+> Wait. Nobody’s under the bed... 
+> *(Mattress heaves: THUMP)* 
+> It's not *under* the bed. 
+> *(Headboard eyes open, jaws snap)* 
+> My bed IS the monster! 
+> *(Scrambles back onto mattress, freeze)*"
+
+*(Seamless loop back to: "In my town...")*
+
+---
+
+### 4. Swipe-Away Drop Point & Fix
+
+* **Drop Second:** **Second 8–10 (Beat 3).** Checking under the bed and opening the closet takes too long; checking two spots kills momentum.
+* **The Fix:** Delete the closet search entirely. The dog runs away at second 6; at second 8, the mattress instantly delivers a massive, violent heave under Max's butt that jolts him into the air. Physical impact keeps thumbs on the screen.

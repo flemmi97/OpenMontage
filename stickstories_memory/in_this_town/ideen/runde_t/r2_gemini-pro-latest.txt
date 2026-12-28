@@ -1,0 +1,25 @@
+**1. Scores & Winner**
+**Script 1 ("2 HEARTS"): 8.5.** God-tier loop. Being eaten and spat back into the exact starting pose gives a dark, hilarious new meaning to the loop. Perfect, simple visual math. 
+**Script 2 ("ALIVE INSIDE"): 6.0.** Clunky. "Backpacks count living things" is a massive stretch for a town rule. The jump from 12 to 0 is visually messy, and introducing a lunchbox/sister at the end violates the single-line-of-tension rule. 
+**Winner: Script 1.**
+
+**2. Visual Clarity (Silent Test for Script 1)**
+Yes, it works silently. The counter jumping to 3 when the dog enters, then back to 2 when it flees, perfectly explains the mechanic without a single word. 
+**Unclear:** Throwing the closet open with a stick. It will look like a messy tangent. Also, being spat out perfectly into Frame 1 might look like a cheap video edit/glitch rather than a physical action unless the bed distinctly "burps/spits" him out in an arc.
+
+**3. Concrete Changes & Rewrite**
+Cut the closet search entirely—it wastes precious seconds. Escalate straight from the dog fleeing to the bed thumping. The bed spits him out because he tastes bad, giving logical context to why this loop happens every night. 
+**Title:** "Why Are There 2 HEARTS In My Room?!"
+
+**Narration (33 words):**
+"In this town, your clock counts the beating HEARTS in your room. 
+Mine says TWO... but I’m ALONE!
+*(Dog enters)* Oh, just my dog. 
+*(Dog flees)* ...Or not.
+*(THUMP)* It’s not UNDER my bed... 
+It IS my bed!"
+*(CHOMP. Spits him out into Frame 1)*
+
+**4. The Swipe-Away & Fix**
+The mass swipe-away will happen exactly at **12-14 seconds** (original step 3) when he slowly hangs his head over the bed, then grabs a stick to poke the closet. It completely kills the momentum. 
+**The Fix:** Delete the closet and the slow peering. The literal second the counter drops back to 2, the mattress should violently launch him a few inches into the air with a massive THUMP. Keep the pacing relentless. Action over investigation.

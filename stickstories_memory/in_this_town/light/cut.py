@@ -1,6 +1,6 @@
 # schneidet Leerlauf aus Stimme und Toenen (Zeiten = Original-Bilder in LT.tsx, Schnitte liegen immer direkt vor einem Szenenschnitt)
 import numpy as np,soundfile as sf
-CUT=[]; W='/tmp/claude-0/s/756142612128/scratchpad/lt/'
+CUT=[(138,218)]; W='/tmp/claude-0/s/756142612128/scratchpad/lt/'
 def new(f): return f-sum(max(0,min(f,b)-a) for a,b in CUT)
 def cut(i,o):
     x,sr=sf.read(i); x=x if x.ndim>1 else x[:,None]; n=int(696*sr/30); x=np.vstack([x,np.zeros((max(0,n-len(x)),x.shape[1]))])[:n]; k=int(0.03*sr); out=None; p=0
