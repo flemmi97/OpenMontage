@@ -1,0 +1,16 @@
+**A) Logic Holes**
+1. If the fridge spat the broccoli onto the kitchen floor (Line 6), how does Oscar have it after being pulled inside the fridge (Line 8)? 
+2. Spatial contradiction: Oscar is locked *inside* the fridge (Line 8), but the monster's hole is *behind* the fridge (Line 10). If the fridge is protecting him, how is he facing the monster? 
+
+**B) Weakest Lines & Replacements**
+**Line 10:** "Because behind the fridge there was a hole. And something was climbing out."
+*Replacement:* "Its back wall was a dark tunnel. And something was crawling out." 
+
+**Line 12:** "Oscar only had one thing left. [the spat out broccoli]"
+*Replacement:* "Oscar still gripped the spat-out broccoli."
+
+**C) Score & Verdict**
+8/10. FIX. 
+
+**D) Title**
+Don't Let Your Fridge Hit Zero

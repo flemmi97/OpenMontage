@@ -1,0 +1,14 @@
+01 N [mysterious][speaking fast] In this world, every fridge has a NUMBER. And you never let it hit ZERO!
+02 N [whispers] They say at zero, [excited] it gets so hungry, it eats YOU!
+03 N [speaking fast] So the whole town feeds them. Every single night.
+04 N [nervous][speaking fast] But Oscar forgot. His was at THREE!
+05 N [excited][speaking fast] He threw in pizza. FOUR! He threw in cake. FIVE!
+06 N [speaking fast] He threw in broccoli. [disappointed] One.
+07 N [scared] Then the lights went out. [shouting] ZERO!
+08 N [shouting][speaking fast] The door flew open! It grabbed Oscar, pulled him IN, and slammed shut!
+09 N [whispers] But it didn't eat him. [amazed] It was HIDING him.
+10 N [scared][speaking fast] Because behind the fridge, there was a hole. And something was climbing OUT!
+11 N [amazed][speaking fast] The number was never hunger. It was STRENGTH. To keep that hole SHUT.
+12 N [curious][speaking fast] And Oscar still had broccoli on his head.
+13 N [laughs] Turns out, monsters hate broccoli too!
+14 N [mysterious][speaking fast] So check your number tonight. Because something behind it is checking too.
