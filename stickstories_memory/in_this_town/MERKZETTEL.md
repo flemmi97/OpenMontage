@@ -621,3 +621,10 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Eine einzige Klickliste steuert Licht, Zahl, Monsterplatz und Töne.
 - Kamera hoch (y 3,4–3,8), wenn hinten etwas Wichtiges steht. Dunkel nie ganz schwarz, Umrisse sichtbar.
 - Untertitel vor dem Szenenschnitt beenden. Türen breiter als die Figur bauen.
+
+## Ideenrunde 28.12.2026 (ohne Gemini, Guthaben leer), wartet auf Wahl des Nutzers
+- Bauplan aus den Zahlen (Monster-Handy 30.047, Laufband-Zunge 14.728): Monster im ersten Bild + Zahl zählt herunter + Alltagsding + eigene Gefahr.
+- 1 KÜHLSCHRANK (Favorit): Zahl an der Tür = wie satt er ist; bei 0 holt er dich. Wendung: er ist der Käfig, nicht das Monster.
+- 2 DER GRÖSSTE: das Monster holt nachts das größte Kind, alle machen sich klein; Held ist 1 cm gewachsen. Wendung: es sucht sein eigenes Kind.
+- 3 SILVESTER (nur bis 31.12.): das alte Jahr ist ein Riesenmonster, der Countdown ist seine Fütterungszeit.
+- 4 RIESE (otherworldly): Stadt auf einem schlafenden Riesen, sein Puls steht am Himmel, über 100 wacht er auf. Wendung: er tut nur so, als ob er schläft.
