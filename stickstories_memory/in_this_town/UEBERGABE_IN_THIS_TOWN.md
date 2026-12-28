@@ -266,3 +266,4 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 - Neueste fertige Folge: „Der Stöpsel im Meer“ (Noah und Toby), Vorlage für Wasser/Strudel, Kette, Wal, Riesenauge und eine Schleife mit Ursache: `phone_src/PlugEp.tsx`, `PlugWorld.tsx`. Fertige Videos immer zu dritt mit beiden Gemini-Modellen besprechen (`plug/vask.py`, Ablauf im MERKZETTEL).
 
 - 26.12.2026: Nach `fixcap.py` immer auch `backrooms/fixcap2.py` laufen lassen (Wörter in Sprechpausen) und mit Whisper vergleichen, vor dem vollen Rendern. Neueste Vorlage für Folgen: `phone_src/BackEp.tsx` + Ordner `backrooms/`.
+- 28.12.2026: Neueste fertige Folge: „Never Let Your FRIDGE Hit ZERO“ (Oscar). Neueste Vorlage: `phone_src/FridgeEp.tsx`, `FridgeWorld.tsx` + Ordner `fridge/` (sfx.py, mix.sh, seg.sh, fin.sh, vid.py). Einzelne Szene neu rendern: fertige Teile in neuen Ordner kopieren, nur das eine Teil weglassen, seg.sh starten (ca. 1 Minute).
