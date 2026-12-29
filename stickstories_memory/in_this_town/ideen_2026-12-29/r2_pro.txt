@@ -1,0 +1,19 @@
+##### gemini-3.1-pro-preview
+**A) Scores & Weakest Points**
+1. **TV (9/10):** Weakest point is the loop. A time loop dilutes the panic; 4th-wall breaks hit harder as abrupt endings. 
+2. **Scale (4/10):** Too thin. The hero doesn't make an active, escalating mistake to drive a 30-second plot.
+3. **WiFi (5/10):** The "lonely router just wants a friend" twist violates our ban on the "misunderstood/good monster" trope. It kills the horror.
+4. **Snooze (8/10):** Shifting the scene to math class requires a location and character change, wasting precious seconds in a 30s short. 
+
+**B) TV: MINUS ONE Ending**
+It absolutely works, especially since 43% of your audience is watching on a TV! 
+*Improvement:* Drop the loop. When the TV hits MINUS ONE, show the blocky monster reaching *out* of the hero's TV screen directly toward the camera, ending with a sudden screen crack. 
+
+**C) Build Order**
+1st: TV (Perfect visual escalation, zero location changes).
+2nd: Snooze (Highly relatable mistake, just needs to stay in the bedroom).
+3rd: WiFi (Great hook, but needs a total rewrite of the ending).
+
+**D) Winner (TV)**
+**Title:** NEVER Switch To Channel 0! *(26 chars)*
+**First sentence:** Channel three shows my street, but channel two shows my front door. *(12 words)*

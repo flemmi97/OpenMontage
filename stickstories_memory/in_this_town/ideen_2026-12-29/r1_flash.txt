@@ -1,0 +1,23 @@
+##### gemini-3.8-flash
+**A) Ranking**
+1. **TV (9.5/10):** Perfect meta-horror for your 43% TV audience; countdown mechanic drives unbeatable retention.
+2. **Scale (8.5/10):** Pure, sharp psychological dread with a killer double-twist that fits 25s perfectly.
+3. **Microwave (7.0/10):** Strong loop hook, but the burnt future-clone is too cluttered for a 30s short.
+4. **Stairs (5.0/10):** The tickle escape kills the fear instantly; alienates anyone over age 9.
+5. **Toilet Paper (4.0/10):** Bathroom humor ruins tension and destroys rewatch value. 
+
+**B) Top 2 Breakdown**
+* **#1 TV**
+  * *Weakness:* Brother sitting on the remote is goofy slapstick that deflates the dread.
+  * *Fix:* The remote buttons physically jam as the TV switches down on its own every time the narrator blinks.
+  * *Title:* NEVER Switch To Channel ZERO *(29 chars)*
+* **#2 Scale**
+  * *Weakness:* Too static visually; staring at a digital display drops viewer retention fast.
+  * *Fix:* Show invisible clawed feet slowly indenting the scale right beside his bare feet.
+  * *Title:* Your Scale Should NEVER Say 2 *(30 chars)*
+
+**C) Most Likes & Subscribers**
+**Idea 1 (TV).** The meta-hook directly targets family TV viewers. Close with: *"If your TV is on right now, subscribe before it hits zero."* Converting that 43% TV stat into an interactive survival prompt solves your 0.5% like problem.
+
+**D) Red Flags**
+**Stairs** is dangerously close to **SCP-087** mixed with the living-mouth trope from *Monster House*. Avoid.
