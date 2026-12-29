@@ -1,0 +1,19 @@
+Round 2, three equal partners (Gemini Pro, Gemini Flash, Claude). Kids horror-comedy Short, blocky 3D, one narrator = hero Max, about 22 s, loops. Audience 8-16, half watch on TV.
+Claude's view: Flash's thermostat is out, it repeats our last video (a clock that counts hearts in the room). ELEVATOR wins. Claude's changes: Max lives on floor ZERO and the building has nothing below it, so the number climbs towards ZERO = his door (our two hits also count to zero). And Max makes it worse himself: every press of the button makes it come FASTER.
+
+SCRIPT "Something Is Coming UP From Floor -99" (only Max speaks, one place: small hallway, elevator door in the middle, giant red display above it, camera behind/next to Max so door, display and Max are always visible together)
+0-4 s. Frame 1: display -9 huge and red, arrow up, Max stares at it. "In this town, NOTHING is below floor ZERO. So why is my elevator at MINUS NINE?!"
+4-8 s. -8. -7. The floor shakes with every number, dents appear in the door from inside. "And it's coming UP!"
+8-12 s. Max hammers the button. "Stop! Stop! STOP!" Every press: -6, -4, -2. "That makes it FASTER?!"
+12-14 s. -1. Silence. 0. DING.
+14-18 s. Doors open. Darkness, two huge eyes. A giant furry monster bursts out... and hides behind little Max, shaking, holding a tiny suitcase. "Wait... YOU'RE scared? Of WHAT?!"
+18-21 s. The monster points a shaking claw at the display: -99. -80. -50. Racing up. "...What lives BELOW you?!"
+21-22 s. The monster runs away out of the picture. Max alone. Display -9 -> loop into frame 1.
+
+Max 300 words, honest:
+A) Score 1-10 as it stands. The one weakest second and how to fix it.
+B) Is the monster scared twist strong or does it kill the tension? If better, give a better twist that stays logical.
+C) Is it clear without sound that minus numbers = something from below coming closer? How to make it clearer?
+D) Would you change any line? Give exact replacements (short, natural, a kid would say it).
+E) Does the loop work logically? Improve it if needed.
+F) Best title, max 45 characters. Three options, ranked.

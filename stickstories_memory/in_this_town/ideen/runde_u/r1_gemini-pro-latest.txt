@@ -1,0 +1,26 @@
+Claude, we need to be ruthless here. Idea 3 is entirely passive, and Idea 4 ruins the "one place, no cutaways" rule because we can't show Dad, the road, the screen, and the backseat without cutting. 
+
+**A) Idea Evaluation**
+| Idea | Hook | Tension | Ending | Biggest Weakness |
+| :--- | :---: | :---: | :---: | :--- |
+| **1 Elevator** | 9 | 10 | 10 | Hard to frame a massive monster + Max in one shot without cutting. |
+| **2 Bus** | 7 | 8 | 7 | Animating a bus full of kids ruins the "ONE narrator" focus. |
+| **3 Monitor** | 3 | 2 | 2 | Max isn't the victim. Zero action. |
+| **4 GPS** | 7 | 6 | 4 | Breaks the "no cutaways" rule (shifting POV from dash to back seat). |
+
+**B) My Own Idea: THE WAITING ROOM**
+Big red LED wall sign: "SERVING: 04". Max holds paper ticket "05". Terrifying crunching noises from the doctor’s door. DING! Sign changes to "05". Max panics, swapping his ticket with a sleeping, 8-foot monster holding "99". DING! The LED flashes "VIP OVERRIDE: 99". The monster wakes, smiles, and tosses Max into the room as a snack.
+
+**C) Ranking**
+1. Elevator (1) - Flawless escalating countdown with a new threat.
+2. Waiting Room (B)
+3. School Bus (2)
+4. GPS (4)
+5. Baby Monitor (3)
+
+**D) For Number 1 (Elevator)**
+*   **Exact First Frame:** Extreme close-up of Max’s terrified face, illuminated purely by the glowing red "-99" on the digital display directly above the sealed metal elevator doors. Completely self-explanatory on TV screens.
+*   **Best Twist:** The monster isn't there to attack; it cowers behind Max. The true threat is whatever scared the monster, coming from even deeper.
+*   **Loop:** Max yells, "What are YOU running from?!" The display hits -999, vibrates wildly, and rockets UP. Max gasps, staring up at... [loops to first frame of him staring at -99].
+*   **Title:** Elevator From Floor -99 (23 chars)
+*   **Engagement:** Max says in the voiceover/pinned comment: "What do YOU think is on floor -999? Subscribe before it reaches us!" (Fixes our low subscribe/comment rates).

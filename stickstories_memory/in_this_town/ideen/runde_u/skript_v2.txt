@@ -1,0 +1,8 @@
+AUFZUG "Why Is The Elevator Coming UP From Floor -99?!" (ca. 22 s, nur Max). Wartet auf Freigabe des Nutzers. Skript v1: Pro 8,5 / Flash 8,5.
+Regel: Unter Etage 0 gibt es nichts. Jeder Knopfdruck macht es schneller. Neben der Tuer leuchtet ein Schacht-Bild: Punkt steigt von tief unten zur 0; rotes Licht unter der Tuer wird heller.
+1 Bild 1: Anzeige -9 mit Pfeil hoch. "In this town, NOTHING is below floor ZERO. So why is my elevator at MINUS NINE?!"
+2 -8, -7, Boden bebt, Beulen in der Tuer. "And it's coming UP!"
+3 Max haemmert auf den Knopf: -6, -4, -2. "Stop! Stop! STOP! ...That makes it FASTER?!"
+4 -1. Stille. 0. DING.
+5 Riesiges Fellmonster stuermt heraus und versteckt sich zitternd hinter Max, winziger Koffer. "Wait... YOU'RE hiding? From WHAT?!"
+6 Es zeigt auf die Anzeige: -99, -60, -30, rast hoch. "What's BELOW you?!" Monster rennt weg, Zahl knallt auf -9 -> Schleife.

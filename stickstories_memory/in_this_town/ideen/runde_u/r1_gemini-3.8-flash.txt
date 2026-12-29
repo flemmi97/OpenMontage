@@ -1,0 +1,33 @@
+**A) Pitch Evaluation**
+
+| Idea | Hook | Tension | Ending | Biggest Weakness |
+| :--- | :---: | :---: | :---: | :--- |
+| **1. Elevator** | 9 | 9 | 8 | Suitcase monster risks being pure goofy cartoon instead of scary. |
+| **2. School Bus**| 8 | 7 | 5 | Claude loves psychological horror, but passive smiling kids lack a kinetic climax for 8-16s. |
+| **3. Baby Monitor**| 6 | 5 | 4 | Max isn’t the active agent; too slow for a 20s short. |
+| **4. Car GPS** | 8 | 8 | 6 | "It’s in the backseat" is predictable Creepypasta tier. |
+
+**B) My Idea: SMART THERMOSTAT ("LIVING BODIES: 1")**
+Max is alone in bed. The wall-mounted smart thermostat glows in giant blocky green LED: **"OCCUPANTS: 1"**. 
+A heavy floorboard creaks. 
+Display updates with a loud *BEEP*: **"OCCUPANTS: 2"**. 
+Max whispers: "I'm alone." 
+*BEEP*: **"OCCUPANTS: 3"**. Shadows stretch from the closet.
+*BEEP*: **"OCCUPANTS: 4"**. 
+Max panics, diving under the blanket. The room drops to freezing cold. 
+*BEEP*: **"OCCUPANTS: 0"**. 
+A chilling voice whispers from inside the blanket: *"Thanks for vacating."*
+
+**C) Ranking**
+1. **Smart Thermostat** (Clear TV-scale digits, claustrophobic single-room setting, intense escalate-and-trap beat).
+2. **Elevator** (High-energy visuals, excellent loop potential).
+3. **School Bus** (Needs an active jump-threat ending).
+4. **Car GPS** (Too cliché).
+5. **Baby Monitor** (Too slow).
+
+**D) Production Package for #1 (Smart Thermostat)**
+* **First Frame:** Giant glowing wall thermostat in extreme close-up showing **"OCCUPANTS: 1"**, instantly ticking to **"OCCUPANTS: 2"** with a red silhouette icon.
+* **The Twist:** Max hides under the blanket to disappear, but the number drops to **"0"** because *he* was just kicked off the bed by whatever took his place.
+* **The Loop:** The blanket is ripped off into blackness; sound of thermostat rebooting back to *"OCCUPANTS: 1"* in the bedroom.
+* **Title:** Never Let Your Thermostat Hit Zero (39 chars)
+* **Engagement Trigger:** Pin comment: *"What number does your room show right now? Don’t look up."* (Spurs likes and panic-subscribes).

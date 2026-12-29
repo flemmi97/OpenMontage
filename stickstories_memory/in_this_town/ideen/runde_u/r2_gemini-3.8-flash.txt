@@ -1,0 +1,25 @@
+**A) Score: 8.5/10.**  
+Weakest point: **Second 21–22.** Having the monster just "run away" while the display abruptly resets from -50 to -9 breaks visual logic.  
+*Fix:* At 21s, the display shoots up exponentially (–50… –20… –9). The monster bolts off-screen just as the counter slams into **-9**, perfectly freezing into Frame 1.
+
+**B) The Twist:**  
+It’s strong—the "bigger fish" trope trades immediate shock for escalating dread, which nails the 8–16 demographic. Do not drop it.
+
+**C) Sound-Off Clarity:**  
+Minus numbers alone won't read instantly on silent screens.  
+*Fix:* Add a visible subterranean graphic beside the display: a glowing red shaft extending deep underground with an animated elevator icon physically rising toward the floorline ("0").
+
+**D) Dialogue Tweaks (Punchier & natural):**  
+* **0–4s:** "My building ends at Ground Floor. So why is it at *MINUS NINE*?!"  
+* **10–12s:** "WAIT, IT SPEEDS IT UP?!"  
+* **16–18s:** "Wait... *you're* hiding?! From what?!"  
+* **19–21s:** "WHAT WAS BEHIND YOU?!"  
+
+**E) Loop Fix:**  
+The loop only works if the second threat *is* the thing arriving at -9.  
+*Logic:* Monster points at -99. The numbers blur upward: -80… -30… hitting **-9** at second 22. Max looks forward terrified -> loops to: *"So why is my elevator at MINUS NINE?!"* Max isn't meeting a new monster; he's trapped in a loop of deeper terrors.
+
+**F) Titles (Ranked):**  
+1. **Never Press Floor -99** (22 chars)  
+2. **Floor -99 Is Coming Up** (24 chars)  
+3. **There Is Nothing Below Floor 0** (32 chars)

@@ -97,3 +97,9 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Achtung: Folgen sind verschieden alt, Schneekugel und Hund erst Stunden online -> noch nicht beurteilen.
 - Muster (Vermutung, noch kein Beweis): Die zwei groessten Folgen (Monster-Handy 30.047, Laufband-Zunge 14.728) haben BEIDE Monster + Zahl, die herunterzaehlt + eigene Gefahr + Alltagsding. „Es klopft“ (5.477) und „INSIDE“ (4.904) haben ebenfalls eine Zahl im Bild. Pfuetze hatte Zahl und Monster, aber nur 2.088 (Monster kommt erst spaet).
 - Naechste Folge: Monster schon im ERSTEN Bild + Zahl zaehlt herunter.
+
+## Stand 29.12., 04:05 (Studio-Aufnahme des Nutzers, ausgewertet im Chat blissful-cerf, Commit 4bc4896)
+- 85.639 Aufrufe in 48 Std., 177 Abos. Handy-Monster-Abstand 30.172, Hausschild 21.716, Never Turn Off The Light 17.664 (nach 18 Std.), Handy ZERO Steps 15.138, Raumschiff 9.671, Kuehlschrank 1.870 (nach 8 Std.).
+- Muster: sichtbare Zahl an einem Alltagsding + Gefahr. 42,7 % der Wiedergabezeit am Fernseher, 71,2 % bleiben dran, nur ca. 0,5 % Likes, 99,6 % neue Zuschauer.
+- „2 HEARTS“ und „Light“ kamen nur ca. 30 Min nacheinander: kuenftig ein paar Stunden Abstand.
+- Vergeben: Fernseher Kanal 0, Snooze, Waage, Mikrowelle, WLAN (anderer Chat). Hier: Aufzug von Etage -99 (ideen/runde_u/).
