@@ -1,0 +1,20 @@
+**1. Story & Unclear parts:** Max explores his basement stairs, which magically grow a step for every lie his parents tell. The carved lies shift from harmless parenting excuses to a dark secret: he wasn't their first "Max." At the bottom, something knocks from inside a locked room just as his dad shouts a new lie from above, adding step 214 and opening the cell. *Unclear:* What exactly was trapped behind the door (a previous clone, a monster, a ghost)? 
+
+**2. First 3 seconds:** Yes, I'd definitely keep watching. The spoken premise ("every lie adds a step") paired with the visual of the mechanical counter flipping is an incredibly strong, high-retention hook that demands a payoff.
+
+**3. Swipe aways:** 00:14-00:18 (the shadow sequence slows the pacing slightly) or 00:34 (the pause before the knock drags a second too long for TikTok).
+
+**4. Mistakes:**
+*   00:08 (sure): No footstep audio despite heavy walking animations on wooden stairs.
+*   00:15 (sure): The shadow animations (eating, gift, family) jump/pop abruptly without smooth transitions.
+*   00:37 (sure): Dad's voice lacks spatial reverb; it sounds like standard VO right next to the mic, not distant from the top of a long staircase.
+*   00:40 (unsure): Cutting from Dad upstairs, to the counter, then back to Max downstairs feels spatially jarring and slightly breaks the tension.
+
+**5. Voices & Sound:** The voiceover is clear, well-mixed, and perfectly paced. However, the environmental audio is deeply lacking. It needs heavy, echoing footsteps on the wood, and the door knock (00:34) needs significantly more bass/impact to be scary.
+
+**6. Ending & Loop:** Fantastic. The dad's final lie triggering the counter (214) and blowing the door open is a brilliant narrative payoff. It loops seamlessly back to the opening shot of the 212 counter. 
+
+**7. Score & Change:** 8/10. 
+**ONE change:** Overhaul the foley and sound design. Add echoing footsteps, a heavy cinematic boom for the knock, and distance/reverb to the Dad's voice. The visuals are carrying the horror right now; the audio needs to match it.
+
+VERBRAUCH {"promptTokenCount": 9818, "candidatesTokenCount": 523, "totalTokenCount": 12209, "promptTokensDetails": [{"modality": "VIDEO", "tokenCount": 9589}, {"modality": "TEXT", "tokenCount": 229}], "thoughtsTokenCount": 1868, "serviceTier": "standard"} STOP

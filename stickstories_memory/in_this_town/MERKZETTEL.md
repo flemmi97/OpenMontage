@@ -507,3 +507,14 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Leere Sitze muessen eindeutig sein: alle anderen Reihen besetzen.
 - Geminis (Fassung 1): Flash 7,5, Pro 5. Richtig: Figuren ineinander, Gehhilfe schwebt, Gurtschloss zu leise, zu wenig Umgebung -> behoben. Falsch: „gleitet ohne Laufbewegung“. Nur Flash wollte die Kreidezeichnung streichen (bleibt, erklaert die Regel). Neue Fassung nicht noch einmal bewertet.
 - Stimme: 66 s waren zu lang -> Pausen auf 5 Bilder gekuerzt + atempo 1,07 (Tonhoehe gleich). Credits: 671 (555 Stimme + 116 Geraeusche) von max. 1.200.
+
+## 29.12. Folge „Never Count Your Basement Stairs!“ (41,8 s, 1253 Bilder, stairs/, KS.tsx + KSWorld.tsx + KSWords.ts) = Vorlage fuer den DUESTEREN, erwachseneren Stil
+- **Filmlicht**: hemi nur 0,12-0,4, environmentIntensity 0,02-0,05, FogExp2 0,055, EIN SpotLight als Taschenlampe (I 15-150, je naeher das Ziel desto weniger, sonst ueberstrahlt helles Papier/weisse Schuhe), schwaches blaues Fuell-Licht an der Kamera fuers Gesicht, Staubpunkte, sichtbarer Lichtkegel (ShaderMaterial). bloom 0,42, thr 0,95, vig 0,42.
+- **Treppen gehen**: `walk()` + Bein-IK mit Fussgelenk (Sohle immer waagerecht): Koerperhoehe = kleinste Hoehe, aus der beide Fuesse ihre Stufe erreichen. Schwungfuss erst nach vorn, dann runter (sonst durch die Stufenkante). Wiederverwendbar.
+- **Text auf Stufen**: nur vordere 2/3 der Stufe beschriften, Nachbarstufen leer, Kamera steil von oben. Text hoechstens 41 % der Stufenbreite.
+- **Zustand nie von der vorigen Szene erben** (Tuer stand je nach Render-Abschnitt anders -> Lichtsprung bei Bild 324). Jede Requisite am Anfang jedes Bildes auf Standard setzen.
+- Tuer schwingt von der Figur WEG, sonst geht die Hand durch die Tuer.
+- Schattenspiel an der Wand (`shadowPlay`) erzaehlt Gefuehle ohne Worte. Hinweise in den Requisiten: Riegel aussen, Messstriche nur bis 6, nasse Kinderfuesse nach OBEN.
+- Papas Ruf: Hall + Bandpass auf Max' Stimme (keine zweite Stimme noetig).
+- Geminis: beide 8/10 fuer Fassung 1. Umgesetzt: Pausen gekuerzt, Schritte und Klopfen lauter, Hall, klares Schlussbild (erster Max dreht sich zu uns). Neue Fassung nicht noch einmal bewertet.
+- Credits: 588 (396 Stimme + 192 Geraeusche) von max. 900.

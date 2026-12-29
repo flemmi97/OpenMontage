@@ -1,0 +1,27 @@
+**1. Story & Clarity**  
+In a town where every lie adds a step to your basement, Max’s stairs increase to 213, prompting him to inspect the carved lies his parents told him over the years. At the bottom, the final step chillingly reads “You are our first Max,” before a door marked “Max” knocks from the inside. When his dad yells that nothing is down there, the counter ticks to 214, proving the dad lied, and the door opens. The twist is clear, creepy, and effective.
+
+**2. First 3 Seconds**  
+**Yes.** The counter flip (212 to 213) combined with the high-concept hook (“every lie adds one step to your basement”) immediately establishes a curiosity gap that makes viewers stay.
+
+**3. Swipe-away Timestamps**  
+* **00:15–00:18:** The shadow-puppet flashback drags pacing and feels too wholesome, risking horror viewers swiping.  
+* **00:33–00:36:** The pause on the paper drawing before the knock lingers half a beat too long.
+
+**4. Concrete Mistakes**  
+* **00:27.6 (sure):** The flashlight framing cuts off the words on the step (“YOU AR / ST MAX”) before snapping into full view, making it momentarily hard to read before the voiceover finishes.  
+* **00:39.6–00:40.5 (sure):** Caption sync lag; captions flash “DOWN” / “THERE” awkwardly after the voiceover finishes the phrase.  
+* **00:42.0 (unsure):** The camera reveal inside the dark room lacks a visual payoff or silhouette inside before the cut.
+
+**5. Voices & Sound**  
+Voices are crisp and perfectly intelligible. Sound effects (flipping digits, hollow wooden footsteps, muffled knocks) are balanced well. No glaring audio issues.
+
+**6. Ending & Loop**  
+* **Ending:** Strong cliffhanger concept.  
+* **Loop:** **Does not work cleanly.** The video ends with the counter clicking to 214, but loops back to the start where the counter reads 212 flipping to 213.
+
+**7. Score & #1 Change**  
+**8/10.**  
+**The ONE change:** Show a terrifying silhouette or glowing eyes creeping out of the door at 00:42 instead of empty blackness to deliver a true visual punchline before cutting.
+
+VERBRAUCH {"promptTokenCount": 9818, "candidatesTokenCount": 546, "totalTokenCount": 11098, "promptTokensDetails": [{"modality": "VIDEO", "tokenCount": 9589}, {"modality": "TEXT", "tokenCount": 229}], "thoughtsTokenCount": 734, "serviceTier": "standard"} STOP

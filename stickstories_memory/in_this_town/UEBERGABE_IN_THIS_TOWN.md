@@ -292,3 +292,6 @@ Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 ST
 
 ## Stand 29.12.: „Never Be The 50th Kid On This Bus!“ fertig
 61,1 s, `ausgabe/bus/never_be_the_50th_kid_musik.mp4` + cover.jpg + Texte. Quellen `bus/`, `phone_src/SB*`, Kompositionen `SB` / `SBCover`. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 15 (Vergleich mit „ZERO Steps“, 50,9 s: lohnt sich laenger?).
+
+## Stand 29.12.: „Never Count Your Basement Stairs!“ fertig (neue, erwachsenere Richtung)
+41,8 s, `ausgabe/stairs/never_count_your_basement_stairs_musik.mp4` + cover.jpg + Texte. Quellen `stairs/`, `phone_src/KS*`, Kompositionen `KS` / `KSCover`. Nutzerwunsch: weniger kindlich, Mix fuer Kinder und Erwachsene. Offen: Zahlen in KANAL_ZAHLEN.md Zeile 16, Vergleich mit dem Bus (Zeile 15).
