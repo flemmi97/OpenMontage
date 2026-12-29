@@ -518,3 +518,5 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Papas Ruf: Hall + Bandpass auf Max' Stimme (keine zweite Stimme noetig).
 - Geminis: beide 8/10 fuer Fassung 1. Umgesetzt: Pausen gekuerzt, Schritte und Klopfen lauter, Hall, klares Schlussbild (erster Max dreht sich zu uns). Neue Fassung nicht noch einmal bewertet.
 - Credits: 588 (396 Stimme + 192 Geraeusche) von max. 900.
+- **Einzelbild-Blitzer**: In dunklen Szenen mit starker Lampe + Bloom kann EIN Bild einen hellen Fleck haben (hier 267 und 904). Auf Kontaktbogen jedes 3. Bild leicht zu uebersehen -> nach jedem Render `blitz.py <video>` laufen lassen, Treffer mit Bild davor/danach ansehen, Fix wie `stairs/blitz_fix.sh`.
+- Zaehltafel/Schilder: Endbild der Kamerafahrt pruefen, alle Ziffern muessen ganz im Bild bleiben. Lampe wird schwaecher, wenn sie auf helles Papier schwenkt.

@@ -1,0 +1,3 @@
+# nach join.py: Glanz-Blitzer in den Bildern 267 und 904 durch das Bild davor ersetzen (raw.mp4)
+cd /tmp/claude-0/s/756142612128/scratchpad/ks
+ffmpeg -v error -y -i raw.mp4 -filter_complex "[0:v]split=3[m][a][b];[a]tpad=start=1:start_mode=clone,crop=300:300:700:800,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*clip((145-hypot(X-150,Y-150))/45,0,1)'[p];[b]tpad=start=1:start_mode=clone[q];[m][p]overlay=700:800:enable='eq(n,267)':shortest=1[x];[x][q]overlay=enable='eq(n,904)':shortest=1[v]" -map '[v]' -frames:v 1253 -c:v libx264 -crf 10 -preset veryfast -pix_fmt yuv420p raw2.mp4 && mv raw2.mp4 raw.mp4
