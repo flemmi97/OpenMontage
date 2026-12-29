@@ -99,3 +99,13 @@ Nur **Bauweise** lernen. Faden, Krankenhaus/Koma, Bus, Figuren, Sätze **nicht**
 - [ ] Letzter Satz kurz und schlicht, danach 2–4 s Bild ohne Stimme.
 - [ ] Beim zweiten Ansehen muss alles aufgehen (keine Schummelei).
 - Junge Zuschauer: traurig ja, aber nicht grausam; bei uns lieber hoffnungsvoller Schluss oder offener Ausgang statt Tod eines Kindes.
+
+## 9. Referenz 29.12. („In this town, nobody never sleeps“, Kanal wayne.blox, 74 s)
+Nutzer 29.12.: „schauen, lernen“. Stand: 1,8 Mio. Aufrufe seit 26.11., 173.100 Likes (9,6 %), 20.400 geteilt (1,1 %), 11.606 gespeichert, 452 Kommentare.
+Nur **Bauweise** lernen. Schlaf-Regel, Doppelgänger, „Wakefield“, Sätze **nicht** nachbauen.
+- **Aufbau:** 0–2 Satz + Stadt von oben · 2–5 einzige Regel (auf einem Schild) · 5–12 so lebt die Stadt (Laden, Schule, Tageszähler) · 12–16 Held will wissen warum · 16–23 Sirene + Warnung · 23–33 Fall eines Nachbarn, leeres Haus · 33–45 Held forscht nach, Überwachungskameras: alle starren auf dasselbe Haus · 45–57 Licht aus, Schritte, Handy-Alarm · 57–70 Figur im Flur mit seinen Kleidern, kein Gesicht · 70–74 er schläft ein, schwarz.
+- **Warum es trägt:** (1) Regel = etwas, das jeder jeden Tag tut. (2) Uhrzeit als Spannungsleiter: 3:00 → 4:00 → 4:01 → 4:02, immer dieselbe rote Uhr. (3) Ein Satz kippt alles: „Someone in your house has fallen asleep – but I live alone.“ (4) Monster nur als Umriss ohne Gesicht, Kamera fährt langsam vom Schuh zum Kopf. (5) Der Held verliert ganz still, durch das, wovor am Anfang gewarnt wurde.
+- **Bild:** Farbe je Akt: Nacht blau mit gelben Fenstern → heller Morgen → fast schwarz mit EINER roten Lichtquelle (Uhr/Handy). Spiegelnder Boden. Wichtiges steht als leuchtende Schrift im Bild (Schild, Uhr, Handy, Kamerabild mit REC und Uhrzeit). Blick durch Überwachungskameras. Im Mittel höchstens 1,9 s je Einstellung (mind. 40 Schnitte erkannt, dunkle Schnitte fehlen evtl.).
+- **Schwächen, die wir besser machen:** Untertitel falsch („401:00am“) und über dem Handytext; Gesichter teils zu dunkel; Titel mit doppelter Verneinung; Rätsel „alle starren auf ein Haus“ wird nie aufgelöst.
+- **Kanal:** 12 neueste Videos alle 64–84 s, Aufrufe 6.000 bis 1,3 Mio. Stark: „expiration date“ für Beziehungen (1,3 Mio.), „left or right side“ (911.000). Schwach: Monster/Dämonen ohne Alltagsregel (6.000–85.000), Ausnahme El Silbón (193.000). Vermutung: Regel über Beziehungen/Alltag zieht mehr als Monster allein.
+- **Für uns:** 60–75 s testen statt immer ~44 s; ein Messgerät im Bild, das über das ganze Video weiterzählt; ein Kipp-Satz bei ~75 % der Laufzeit; dunkle Szenen mit nur einer Lichtquelle, Gesicht aber lesbar.
