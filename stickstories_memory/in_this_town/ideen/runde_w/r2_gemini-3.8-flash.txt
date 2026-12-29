@@ -1,0 +1,22 @@
+**1) Score: 7.5/10**
+* Hook: 9/10
+* Kids understand: 7/10
+* Adults moved: 9/10 
+* Logic: 4/10
+* Ending + loop: 9/10
+
+**2) Logic Holes**
+* **Stair chronology broken:** If lie #213 just appeared, the *bottom* step is the newest lie. The oldest lie ("first Max") would be step #1 at the top. *Fix:* Clarify that new steps build at the top, pushing the oldest lies deeper into the dark.
+* **Why now?** One click from 212 to 213 isn't enough motive to descend. He needs to know *he* didn't lie, so a parent did.
+* **The door:** If new steps push down or grow at the bottom, how does a fixed door exist? The door must be in the wall at the bottom landing, buried under 213 steps of dirt.
+
+**3) Exact Line Replacements**
+* *Line 2:* "We had 212. Last night, Dad said he was proud of me. The counter clicked: 213." *(Instant personal dread/motivation).*
+* *Line 6:* "Every lie pushes the older ones deeper. At the bottom, the wood was rotting."
+* *Line 7:* "Step one was buried in the dirt. It said: 'Max was an only child.'" *(Punchier, simpler for kids than 'first Max').*
+* *Line 8:* "Beneath it was a tiny cellar door. Locked from the outside."
+* *Line 10:* "Then Dad yelled from the kitchen: 'Max, don't look down there!'"
+* *Line 11:* "Behind me... *click.* Step 214." *(Counter clicks; cuts to black).*
+
+**4) Produce: YES.** 
+The parental sacrifice beat ("I already ate") gives it rare emotional weight, and the loop is lethal. Fix the stair growth physics and it’s gold.

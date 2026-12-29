@@ -109,3 +109,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 ## Ideenrunde V, 29.12. (Nutzer will wieder eine laengere Folge wie „ZERO Steps“, 45-55 s), wartet auf Freigabe
 - **SCHULBUS** (ideen/runde_v/skript_v3.txt): Zahl auf dem Bus zaehlt Kinder, bei 50 voll und weg fuer immer. Oma ist Nr. 51, der Bus platzt. Beide Geminis 9/10, „produzieren: ja“. Vorher geschlossen: warum der Bus Oma nicht nimmt (kids only), Erwachsener im Versteck (jetzt Leo), nur Max spricht.
 - Reserve: ZAHNBUERSTE (zeigt, wie viele Zaehne das Monster heute holt; Oma gibt ihr Gebiss), EISWAGEN („KIDS REMAINING: 5“), LAERMMESSER. Verworfen: ATEM (beide: zu nah am Niesen).
+
+## Neue Richtung, 29.12. (Nutzer zum Schulbus: „vielleicht wieder zu kindlich, etwas krasseres, guter Mix fuer Kinder, aber interessante Stories fuer Erwachsene“)
+- Regeln (beide Geminis + ich): 1. Licht wie im Film (Nacht, Taschenlampe, Nebel, Spiegelungen). 2. Keine Glubschaugen, Ruelpser, Boing-Toene. 3. Einfache Regel mit Zahl fuer Kinder, Bedeutung dahinter fuer Erwachsene (Familie, Schuld, Vertrauen). 4. Monster kaum zeigen. 5. Leises Ende mit Frage statt Gag.
+- Runde W (ideen/runde_w/): Sieger bei beiden LUEGENTREPPE (skript_v2.txt), wartet auf Freigabe. Reserve: Zahl „so oft siehst du deine Mama noch“, Haus gegenueber zeigt morgen, Laden nimmt Erinnerungen, 3 Uhr steht alles still, Thermostat (Flash), Fensterglas haelt noch X Pfund (Pro).

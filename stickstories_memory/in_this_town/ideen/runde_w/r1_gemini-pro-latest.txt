@@ -1,0 +1,29 @@
+**1. 5 Rules (Childish vs. Adult)**
+1. **Cinematic Lighting:** Use your engine’s fog, rain, and reflections to create dread. Simple blocky geometry feels incredibly mature and atmospheric when lit like a dark thriller.
+2. **Psychological Stakes:** Danger must threaten family bonds, sanity, or trust. Avoid slapstick, gross-outs (no burping), or goofy monster designs.
+3. **Layered Mechanics:** Kids need a strict, visible rule they can easily track (a ticking number). Adults need the existential or moral metaphor hidden *behind* that number. 
+4. **Diegetic Soundscapes:** Ban cartoony SFX (boings, slides). Rely on eerie ambient audio: a ticking clock, muffled rain, or the hum of a flickering neon sign.
+5. **The Haunting Cut:** End on a quiet, sudden realization or visual twist instead of a loud jump scare. Let the audience's brain connect the final dots.
+
+**2. Scores (Hook / Adult Pull / Kid Comprehension / Loop)**
+*   **A (Mom):** 8 / 10 / 6 / 8 *(A bit abstract for young kids)*
+*   **B (House):** 9 / 8 / 8 / 9
+*   **C (Shop):** 6 / 9 / 5 / 7 *(No literal "number", hard to show in 60s)*
+*   **D (Stairs):** 10 / 9 / 9 / 10 *(Perfectly hits the number + danger pattern)*
+*   **E (3:00):** 8 / 7 / 9 / 8
+
+**Weakest Logic Holes of Top Two (D & B):**
+*   **D (Stairs):** If a parent tells thousands of white lies over a lifetime, how does the physical architecture of a normal house hide a mile-deep staircase without collapsing into the earth?
+*   **B (House):** The time paradox. If they are looking at "tomorrow's family" looking back at them today, why didn't *they* look back at "yesterday's family" yesterday? 
+
+**3. Better Original Idea: "The Glass Limit"**
+Everyone's house windows have a glowing digital "weight limit" (e.g., 200 lbs). It shows exactly how much physical pressure the glass can take from *whatever* is standing outside in the fog. Max’s bedroom window always says 150 lbs. One rainy night, he hears a tap on the glass. The number rapidly drops: 120, 80, 15... Max has to wake his parents, but the numbers on the hallway windows are dropping, too. Kids love the countdown tension; adults feel the terror of a fragile safe space.
+
+**4. Final Pick**
+**Idea D (The Lie Stairs)** — It perfectly matches your proven "number + danger" formula while elevating the channel with a profound moral theme for co-viewing families.
+
+**First sentence:** 
+"In this town, every time you tell a lie, a new concrete stair is secretly added to the bottom of your basement."
+
+**Last sentence:** 
+"I’ve never lied, so my stairs just end at a blank wall, but tonight... I can hear heavy footsteps climbing up from dad’s."
