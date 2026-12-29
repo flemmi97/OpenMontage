@@ -32,6 +32,7 @@ import { BRR0, BRCover, BR_T } from "./BackEp";
 import { NI0, NICover, NI_T } from "./NightEp";
 import { Steps, StepsCover, ST_T } from "./StepEp";
 import { Fridge, FridgeCover, FR_T } from "./FridgeEp";
+import { Tv0, TvCover, TV_T } from "./TvEp";
 import { B3R0, B3Cover, B3_T } from "./Back3Ep";
 import { PLR0, PLCover, PL_T } from "./PlugEp";
 import { SP, SPCover, SP_T } from "./ShipEp";
@@ -103,6 +104,8 @@ export const Root: React.FC = () => (<>
   <Composition id="HussCover" component={HussCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Fridge" component={Fridge} durationInFrames={FR_T} fps={30} width={1080} height={1920} />
   <Composition id="FridgeCover" component={FridgeCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Tv0" component={Tv0} durationInFrames={TV_T} fps={30} width={1080} height={1920} />
+  <Composition id="TvCover" component={TvCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Steps" component={Steps} durationInFrames={ST_T} fps={30} width={1080} height={1920} />
   <Composition id="MapLong" component={MapLong} durationInFrames={MAPL_T} fps={30} width={1920} height={1080} />
   <Composition id="MapTeaser" component={MapTeaser} durationInFrames={TEAS_T} fps={30} width={1080} height={1920} />

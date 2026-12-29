@@ -1,0 +1,13 @@
+01 N [mysterious][speaking fast] In this town, your TV shows how close IT is.
+02 N [speaking fast] THREE is your street. TWO is your door. ONE is your ROOM. [whispers] And NOBODY goes to ZERO.
+03 N [mischievously] But I had to look.
+04 N [curious][speaking fast] THREE. Something stood under the streetlight. [nervous] It waved.
+05 N [nervous][speaking fast] TWO. It was ringing MY doorbell!
+06 N [scared][speaking fast] ONE. It was in my ROOM! But I could only see it on the TV!
+07 N [scared] So WHERE was it?!
+08 N [whispers] ZERO. Right... BEHIND... ME.
+09 N [shouting][speaking fast] I smashed channel UP! ONE! TWO! THREE!
+10 N [relieved, happy] GONE!
+11 N [nervous][speaking fast] Then the TV clicked. All by itself. [whispers] MINUS ONE.
+12 N [scared] It didn't run away. It went INSIDE.
+13 N [mysterious] So... which channel are YOU on?
