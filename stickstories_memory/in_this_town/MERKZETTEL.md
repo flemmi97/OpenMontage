@@ -488,3 +488,12 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - **„[relieved, laughing] Oh!“ wurde zu „Ho ho ho“, „[relieved sigh]“ zu „Ugh“.** „[relieved, happy] Oh, it's just ...“ in einem Atemzug klappt.
 - **join.py: Schnitt (CUT) nicht genau 1 Bild neben eine Abschnittsgrenze legen**, das Einzelbild geht verloren und der Ton ist versetzt. Immer Bildzahl von raw.mp4 mit dem Ton vergleichen.
 - Wiederverwendbar: `bed()` (Augen, Lider, Maul, Zunge, Beule), `room()`, Anzeige `clkMat(w)`, `Jaws`. 267 von 1.000 freigegebenen ElevenLabs-Credits.
+
+## 29.12. Folge „Why Is The Elevator Coming UP From Floor -99?!“ (18,9 s, 566 Bilder, elevator/, EV.tsx + EVWorld.tsx + EVWords.ts)
+- **Beide Geminis (fertiges Video, 1. Fassung): Flash 8, Pro 6.** Idee und Schleife gelobt. Umgesetzt: Alarmlicht, staerkeres Beben, lauterer Ton beim Hochrasen von -99; Pfote. Falsch: „Tueren bleiben offen“ (gehen bei 13,3 s zu, vom Monster verdeckt), „Mund bewegt sich nicht bei 8,5 s“ (Sprechpause). Neue Fassung nicht noch einmal bewertet.
+- **Umarmung/Festhalten nie mit geratenen Winkeln:** Die Kralle steckte in Max' Bauch. Jetzt loest `clingArm()` den Monsterarm auf einen festen Punkt auf der Schulter (Ellbogen vorn), `setArm()` klappt beim Wechsel erst den Ellbogen ein, damit die Pfote nicht durchs Gesicht wischt. Uebergaenge immer Bild fuer Bild ansehen.
+- **Zahl, die der Erzaehler nennt, muss genau auf dem Wort umspringen:** Start bei -12, damit „MINUS NINE“ exakt mit -9 zusammenfaellt.
+- **Schleife mit Licht:** letzter Lichtwert muss auf den Wert von Bild 0 zurueck (Glut unter der Tuer).
+- **Dellen als glatte Halbkugeln sehen wie Baelle aus** -> flacher Faustabdruck mit Knoecheln und Rissen. Delle ausblenden, wenn die Tuer aufgleitet.
+- **Skript-Ersetzungen:** nach dem Verschieben von Bildnummern (+6) immer pruefen, ob der Ersetzungslauf wirklich „ok“ meldet, bevor man Bilder beurteilt.
+- Wiederverwendbar: `hallway()` (Tueren, Dellen, Anzeige, Schachtbild, Knopf), `furry([5 Farben])`, `suitcase()`. 221 von 1.000 freigegebenen ElevenLabs-Credits.

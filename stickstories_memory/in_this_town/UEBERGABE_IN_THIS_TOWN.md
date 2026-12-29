@@ -286,3 +286,6 @@ Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 ST
 
 ## Stand 28.12.: „Why Are There 2 HEARTS In My Room?!“ fertig
 17,1 s, `ausgabe/hearts/two_hearts_in_my_room_musik.mp4` + cover.jpg + Texte. Quellen `hearts/`, `phone_src/BH*`, Kompositionen `BH` / `BHCover`. Ende gegenueber dem freigegebenen Skript geaendert (kein Ausspucken, beide Geminis dagegen), dem Nutzer bei der Abgabe gesagt. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 13.
+
+## Stand 29.12.: „Why Is The Elevator Coming UP From Floor -99?!“ fertig
+18,9 s, `ausgabe/elevator/elevator_from_floor_minus_99_musik.mp4` + cover.jpg + Texte. Quellen `elevator/`, `phone_src/EV*`, Kompositionen `EV` / `EVCover`. Abweichung vom Skript: Anzeige startet und endet bei -12 statt -9 (damit -9 genau auf dem Wort kommt), dem Nutzer bei der Abgabe gesagt. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 14.
