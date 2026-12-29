@@ -641,3 +641,9 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Dunkle Szenen:** rotes Licht mit Staerke 34 faerbt die ganze Wand orange; 7–13 reicht.
 - **Gemini:** Pro („Arme durch den Kopf“) und Flash („NUMBER fehlt“) lagen beide falsch, an den Bildern widerlegt. Weisses Bild und Wagen hatten wir vorher selbst gefunden, den versteckten Brokkoli nannte keiner von beiden. Eigene Bogen-Pruefung bleibt Pflicht.
 - **Wiederverwendbar:** `phone_src/FridgeWorld.tsx` (lebender Kuehlschrank, dreiaeugiges Monster, Kueche mit Loch, Terrassenstadt).
+
+## YouTube-Auswertung 29.12.2026 (Bildschirmaufnahme aus YouTube Studio)
+- **Was zieht:** Anzeige/Zahl an einem Alltagsding + Gefahr. Handy zeigt Monster-Abstand 30.172, Haus zeigt Personenzahl 21.716, „Never Turn Off The Light“ 17.664 (nach 18 Std.), Handy-Schritte ZERO 15.138. Kuehlschrank: 1.870 nach 8 Std., Platz 6 von 10, 67,7 % Wiedergabedauer.
+- **Publikum:** 42,7 % der Wiedergabezeit am Fernseher, 65 % der Aufrufe von Konten 25–44 (vermutlich Familienkonten). Also grosse Schrift und klare Bilder. Aktivste Zeit: Sa/So, mittags bis abends (deutsche Zeit).
+- **Wenig Likes** (rund 0,5 % der Aufrufe) und 99,6 % neue Zuschauer: Wiedererkennung und Grund zum Abonnieren staerken.
+- **Langes Video:** nur 4 Aufrufe. Vorerst bei Shorts bleiben.
