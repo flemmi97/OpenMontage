@@ -8,6 +8,7 @@ import { SG, SGCover, SG_T } from "./SG";
 import { TK, TKCover, TK_T } from "./TK";
 import { LT as LTO, LTCover as LTOCover, LT_T as LTO_T } from "./LT";
 import { BH, BHCover, BH_T } from "./BH";
+import { EV, EVCover, EV_T } from "./EV";
 import { RA, RACover, RA_T } from "./RA";
 import { SD, SDCover, SD_T } from "./SD";
 import { FT, FTCover, FT_T, FX, FX_T } from "./FT";
@@ -79,6 +80,8 @@ export const Root: React.FC = () => (<>
   <Composition id="WG" component={WG} durationInFrames={WG_T} fps={30} width={1080} height={1920} />
   <Composition id="WGCover" component={WGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HS" component={HS} durationInFrames={HS_T} fps={30} width={1080} height={1920} />
+  <Composition id="EV" component={EV} durationInFrames={EV_T} fps={30} width={1080} height={1920} />
+  <Composition id="EVCover" component={EVCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="BH" component={BH} durationInFrames={BH_T} fps={30} width={1080} height={1920} />
   <Composition id="BHCover" component={BHCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="LTO" component={LTO} durationInFrames={LTO_T} fps={30} width={1080} height={1920} />
