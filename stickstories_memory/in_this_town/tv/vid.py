@@ -1,3 +1,4 @@
+# Aufruf: python3 vid.py klein.mp4
 import sys; sys.path.insert(0,'../handy'); from vask import both
 P='''Three equal partners: Gemini Pro, Gemini Flash, Claude. 40 s YouTube Short "NEVER Switch To Channel ZERO" (blocky 3D, one narrator, audience 8-16). Rule: the channel number is how close IT is (3 street, 2 door, 1 room, 0 = ?). Twist: channel up drags IT away, but it did not run away, it went INSIDE the TV (channel minus one). The first frame already shows -1, so the end loops into the start.
 Claude's opinion: strongest are the first frame, "I could only see it on the TV" (19 s), channel ZERO (23-26 s) and the view out of the TV (34-36 s).

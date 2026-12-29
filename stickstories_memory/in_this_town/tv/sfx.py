@@ -28,6 +28,6 @@ drag(808, .6, .3); crash(828, .5); roar(810, .7, .3); fall(848, .6, .09); pop(m,
 cheer(m, 868, 1.0, .3); harp(m, 869, .09); pop(m, 869, .3); [thud(m, f, .3) for f in (882, 899)]; boing(m, 869, .12); boing(m, 884, .1)
 hum(905, 4, .05); relay(923, .9); clonk(923, .6); stat(923, 2.4, .1); drone(930, 3.2, .1); creak(955, .7, .08); beep(994, 0, .24); lowhit(994, 1.0); stat(990, .7, .08); drone(994, 3.6, .16)
 # inside, end
-wind(1024, 2.6, .07); hum(1024, 2.6, .05); [thud(m, f, .15) for f in (1033, 1040)]; grunt(1052, .16); creak(1050, .6, .14); snapS(1060, .4); knock(1060, .4); snapS(1066, .4); knock(1066, .5); lowhit(1066, .8); heart(1070, 1102, 12, .2); creak(1082, .7, .16)
+snapS(994, .5); stat(994, .25, .25); wind(1024, 2.6, .07); hum(1024, 2.6, .05); [thud(m, f, .15) for f in (1033, 1040)]; grunt(1052, .16); creak(1050, .6, .14); snapS(1060, .4); knock(1060, .4); snapS(1066, .4); knock(1066, .5); lowhit(1066, .8); heart(1070, 1102, 12, .2); creak(1082, .7, .16)
 hum(1104, 2.9, .05); drone(1104, 2.8, .13); creak(1112, .6, .12); tension(1112, .9, .07); whoosh(1136, .4, .4, 80, 2500); crash(1144, .55); lowhit(1144, 1.2); roar(1145, 1.3, .45); [squeak(f, .05) for f in (1160, 1172)]; stat(1145, 1.4, .06)
 m.save(WD + '/sfx.wav')

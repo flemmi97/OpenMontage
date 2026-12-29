@@ -647,3 +647,16 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Publikum:** 42,7 % der Wiedergabezeit am Fernseher, 65 % der Aufrufe von Konten 25–44 (vermutlich Familienkonten). Also grosse Schrift und klare Bilder. Aktivste Zeit: Sa/So, mittags bis abends (deutsche Zeit).
 - **Wenig Likes** (rund 0,5 % der Aufrufe) und 99,6 % neue Zuschauer: Wiedererkennung und Grund zum Abonnieren staerken.
 - **Langes Video:** nur 4 Aufrufe. Vorerst bei Shorts bleiben.
+
+## Folge „NEVER Switch To Channel ZERO“ (29.12.2026, 39,7 s, Stimme G1, 1.091 Credits)
+- **Idee:** Kanalnummer = wie nah ES ist (3 Strasse, 2 Tuer, 1 Zimmer, 0 = hinter dir). Wendung: Es flieht nicht, es geht IN den Fernseher (Kanal -1). Das erste Bild zeigt schon -1, also Schleife mit zweiter Bedeutung.
+- **Versteckter Hinweis:** Monster hat Fernsehantennen als Hoerner und Farbbalken an den Handgelenken.
+- **Bild im Fernseher ist echt:** zweite Kamera rendert dieselbe Szene in eine Textur (`rcam` in `TvEp.tsx`). So kann eine Figur nur auf dem Bildschirm sichtbar sein (`mon: "rt"`).
+- **Eine Welt in einer Linie:** Fernseher, Sofa, Haustuer, Laterne liegen auf einer Achse. Damit passen alle Kamerabilder zusammen.
+- **Anschluss pruefen:** Popcorn flog aus dem Eimer, im naechsten Bild war er wieder voll (Gemini Pro fand es, wir nicht). Bei jeder verschuetteten/verlorenen Sache alle spaeteren Szenen pruefen.
+- **Untertitel 1480 lag auf der Kanalanzeige:** Kamera rund 0,95 tiefer, dann ist beides frei.
+- **Ziffer 1 in „Lilita One“** sieht auf kleinen Anzeigen wie 7 aus. Fuer Anzeigen Schrift mit Fuss nehmen (DejaVu Sans Mono fett).
+- **handG hat den Daumen immer auf derselben Seite:** rechte Hand spiegeln (scale.x * -1). Zwei Daumenkrallen auf gleicher Hoehe wirken wie eine Fliege: Haende versetzen.
+- **Laterne neben heller Figur:** Lichtstaerke 46 ueberstrahlt das Fell, 17 reicht. Dach und Waende werfen keinen Schatten, sonst ist das Zimmer schwarz.
+- **Gemini:** Flash 9 (PUBLISH), Pro 7 (Popcorn = richtig; „Fernbedienung taucht auf“ = falsch, sie war im Bild).
+- **Wiederverwendbar:** `phone_src/TvWorld.tsx` (Fernseher mit Rauschen/Innenraum, Wohnzimmer, Strasse, Monster `itG` mit Fell und Gelenken, Fernbedienung, Fernsehstadt).
