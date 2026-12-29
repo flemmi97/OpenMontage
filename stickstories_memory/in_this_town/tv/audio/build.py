@@ -1,8 +1,8 @@
 # joins takes with fixed gaps, caps long silent gaps inside a take (only silence is cut), writes TvWords.ts: TK (start,end per take) + HW (word,start,end,speaker)
 import subprocess,json,re,numpy as np,soundfile as sf
 from faster_whisper import WhisperModel
-G=dict(zip(range(1,14),[4,4,6,6,6,6,4,8,6,8,14,8,10])); TAIL=26
-USE={'02':'b','06':'b'}; sr=48000; L=[l.split(' ',2) for l in open('../tts.txt').read().strip().split('\n')]
+G=dict(zip(range(1,14),[4,14,6,6,6,6,4,8,6,8,14,8,10])); TAIL=26
+USE={'01':'e','02':'b','06':'b'}; sr=48000; L=[l.split(' ',2) for l in open('../tts.txt').read().strip().split('\n')]
 m=WhisperModel('small.en',compute_type='int8',cpu_threads=4); o=np.zeros(sr*330,np.float32); H=[]; TK={}; t=0; rep=[]
 FX=json.load(open('fix.json')) if __import__('os').path.exists('fix.json') else {}
 for i,s,txt in L:

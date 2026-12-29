@@ -1,4 +1,4 @@
-01 N [mysterious][speaking fast] In this town, your TV shows how close IT is.
+01 N [mysterious][speaking fast] In this town, your TV shows how close it is.
 02 N [speaking fast] THREE is your street. TWO is your door. ONE is your ROOM. [whispers] And NOBODY goes to ZERO.
 03 N [mischievously] But I had to look.
 04 N [curious][speaking fast] THREE. Something stood under the streetlight. [nervous] It waved.

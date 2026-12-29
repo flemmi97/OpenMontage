@@ -660,3 +660,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - **Laterne neben heller Figur:** Lichtstaerke 46 ueberstrahlt das Fell, 17 reicht. Dach und Waende werfen keinen Schatten, sonst ist das Zimmer schwarz.
 - **Gemini:** Flash 9 (PUBLISH), Pro 7 (Popcorn = richtig; „Fernbedienung taucht auf“ = falsch, sie war im Bild).
 - **Wiederverwendbar:** `phone_src/TvWorld.tsx` (Fernseher mit Rauschen/Innenraum, Wohnzimmer, Strasse, Monster `itG` mit Fell und Gelenken, Fernbedienung, Fernsehstadt).
+- **Nie „IT“ gross in den Sprechtext schreiben** (Nutzer fand es im fertigen Video): Satz 1 wurde als Abkuerzung „Ei-Tie“ gesprochen. Kurze Woerter (it, us, who, am) im TTS-Text immer klein, Betonung ueber Tags oder Satzbau. **Warnzeichen:** Whisper schreibt beim Transkript „IT“ statt „it“. Pruefung: Klangbild zeigt bei „I.T.“ zwei Silben mit langem „ie“. Gemini ist dafuer unbrauchbar (nannte 7 von 8 Stellen falsch).
