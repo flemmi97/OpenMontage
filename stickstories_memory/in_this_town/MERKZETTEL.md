@@ -667,3 +667,15 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Umsetzung (Runde W dort + Runde hier, beide Geminis + ich): Licht wie im Film (Nebel, Nacht, Spiegelungen), keine Glubschaugen und Comic-Toene, Monster kaum oder gar nicht zeigen, einfache Regel mit Zahl fuer Kinder + zweite Bedeutung fuer Erwachsene, leises Ende mit Gaensehaut statt Gag.
 - Favorit: „The Sign Only Counts HUMANS“ (`ideen_ernst/skript_v2.txt`), Skript von Gemini Pro 9,5 und Flash 9,4. Wartet auf Freigabe. Reserve: Radio liest Namen vor/fuenfter Stuhl, Mond ist ein geschlossenes Auge.
 - Anderer Chat: Luegentreppe („Never Count Your Basement Stairs“) ist dort vergeben, dazu Schulbus und Aufzug.
+
+## Folge „The Sign Only Counts HUMANS“ (29.12.2026, Caleb, G1, 44 s)
+- Regel: wer „I'm fine“ als Lüge sagt, zählt nicht mehr (Augen leer, Atem weg, Grinsen, Winken im Takt). Erstes Bild = Ende (1 übrig = Mama, sie atmet in der Menge).
+- Bausteine: `SignWorld.tsx` = Zählschild (Zahl klappt um), Menschenmenge aus Instanzen mit echten Gelenken (150 Leute), Atemwolken, nasse Straße mit Spiegelung, Küche mit Fenster zur Straße.
+- Himmel schwarz? Himmelskugel hat Radius 450, Kamera-`far` muss größer sein (1000).
+- Straße lief durch den Küchenboden: Außenboden vor dem Haus enden lassen.
+- `runP` + Bodenkontakt ergibt einen Sprung pro Schritt, wenn die Figur nah an der Kamera ist: Körperhöhe über einen Schritt mitteln (siehe RUN in SignEp).
+- „spike“-Frisur: von oben schimmert Haut durch, Kappe in Haarfarbe darunterlegen.
+- Kapuze (hoodie) ragt neben dem Schal als roter Ball heraus: ausblenden, wenn ein Schal getragen wird.
+- Cover-Text darf Mund/Grinsen nicht verdecken.
+- `blitz.py` (vom anderen Chat) nach jedem Render: schnelle Arme/Läufe werden auch gemeldet, darum Treffer immer am Bild prüfen. Hier hat es den Lauf-Fehler gefunden.
+- Gemini Pro sah einen „Sprung nach draußen“ am Ende, den es nicht gibt (Fenster). Behauptungen weiter am Bild prüfen.
