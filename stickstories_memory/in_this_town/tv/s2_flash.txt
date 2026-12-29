@@ -1,0 +1,21 @@
+##### gemini-3.8-flash
+**A) Logic holes:**  
+1. The claw stealing popcorn (Beat 8) makes it look like a funny roommate, instantly killing the threat.  
+2. If Channel 1 is "your room," Channel 0 being "behind you" makes zero just a closer Channel 1. It should feel like an impossible space.
+
+**B) Two weakest lines & replacements:**  
+* **Line 7:** "So where WAS it? Only ZERO could tell me."  
+*Replace with:* "Invisible. I had to hit ZERO."  
+* **Line 8 (visual/action):** Popcorn claw.  
+*Replace line with:* "ZERO. Right... BEHIND... ME. [A shadow's jaws open over his head]"
+
+**C) Ending clarity:**  
+"It never left" contradicts the rewind in Line 9. Make the trap instant:  
+*Better Line 12:* "MINUS ONE. It isn't in my room. It's looking OUT."
+
+**D) Line to delete:**  
+**Line 10 ("Gone. It actually worked!")**  
+Delete completely. It kills high-tension pacing right before the twist. Go straight from smashing channel UP into the TV clicking by itself.
+
+**E) Score & Verdict:**  
+**7.5/10 — FIX.** (Tweak the popcorn gag and delete Line 10 to lock in maximum retention).

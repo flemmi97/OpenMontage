@@ -1,0 +1,20 @@
+##### gemini-3.1-pro-preview
+A) Logic holes a kid would notice:
+1. If pressing UP (Channel 3) physically forced the monster back outside to the street, how did it instantly skip channels 2, 1, and 0 to reach -1? 
+2. If Channel 1 is his room, why couldn't he see it standing right there in Line 6? (Invisibility isn't established).
+
+B) The two weakest lines:
+Line 3: "I just wanted to see."
+Replacement: "I broke the rule."
+
+Line 11: "It was GONE! I won!"
+Replacement: "I was safe!"
+
+C) Does the ending become clear at once? 
+No, the spatial flip takes a second to process. Kids might just think the camera angle changed. 
+Better Line 13: "It was inside the glass. Looking OUT."
+
+D) Line to delete:
+Delete Line 11. The visual of him cheering is enough; the spoken dialogue ruins the pacing and delays the final twist. 
+
+E) Score: 7/10. FIX.

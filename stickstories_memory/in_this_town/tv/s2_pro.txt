@@ -1,0 +1,19 @@
+##### gemini-3.1-pro-preview
+A) Logic holes a kid would notice: 
+If clicking channel UP pushes the monster away (1, 2, 3), why did Finn click DOWN (3, 2, 1) to bring it inside? Also, if he just clicked UP to 3, the TV jumping straight to MINUS ONE skips channels 2, 1, and 0. 
+
+B) Weakest lines:
+Line 3: "But I broke the rule." (He doesn’t break the ZERO rule until line 8; right now he’s just surfing).
+Replacement: "I had to look."
+
+Line 10: "Gone. It actually worked!" (Cliché, halts the panic).
+Replacement: "Safe. Or so I thought."
+
+C) Ending clarity: 
+The visual of fingers gripping the screen makes it clear, but line 12 over-explains and slows the punchline. 
+Better line 12: "It didn't rewind. It went INSIDE."
+
+D) Delete line 7: 
+"So where WAS it? Only ZERO could tell me." It ruins the rapid-fire countdown momentum. Cut it so the script jumps straight from the empty room in ONE to the terrifying reveal in ZERO. 
+
+E) 8/10. FIX.
