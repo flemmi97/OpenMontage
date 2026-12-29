@@ -1,0 +1,20 @@
+Final script check for the 3D animated short "In this town..." (narrator kid Max is the only voice, about 50 s). Your last notes were built in (eyes line removed, Grandma is refused: kids only since 1987, she wedges the closing door open with her walker; ends on 48 so it loops into line 1; last shot is from inside, on the empty seat). Bus is visibly alive from frame 1 (eyes instead of headlights, number display on its forehead). Script:
+1  In this town, the school bus counts its kids. Right now it says FORTY-EIGHT.
+2  Nobody has EVER gotten off.
+3  And when it hits FIFTY... it's full. Then it drives away. Forever.
+4  So every morning, we hide. Mr. Peters hides as a mailbox. He's really good at it.
+5  Only Grandma WANTS to get on. But the bus says: kids only. She's been mad since 1987.
+6  Then my baby brother saw a big yellow bus. "Beep beep!"
+7  Forty-nine.
+8  So I jumped in to get him out. And that... was a mistake.
+9  FIFTY.
+10 The doors locked. The seat belts grabbed us. And the bus started to smile.
+11 Then... knock, knock.
+12 "Room for ONE more?"
+13 Fifty... ONE?!
+14 The windows bulged. The wheels popped. And the bus went... BUUURP!
+15 Kids flew everywhere. Even the ones from 1987!
+16 And Grandma? She finally got her ride.
+17 But this morning, a NEW bus came. Forty-eight kids. Two empty seats.
+18 And one of them... is YOURS.
+Max 150 words: score 0-10, remaining logic hole if any, the ONE weakest line with exact replacement, and: produce yes/no?

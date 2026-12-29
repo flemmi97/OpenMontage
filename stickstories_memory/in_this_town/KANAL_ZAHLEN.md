@@ -104,3 +104,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Muster: sichtbare Zahl an einem Alltagsding + Gefahr. 42,7 % der Wiedergabezeit am Fernseher, 71,2 % bleiben dran, nur ca. 0,5 % Likes, 99,6 % neue Zuschauer.
 - „2 HEARTS“ und „Light“ kamen nur ca. 30 Min nacheinander: kuenftig ein paar Stunden Abstand.
 - Vergeben: Fernseher Kanal 0, Snooze, Waage, Mikrowelle, WLAN (anderer Chat). Hier: Aufzug von Etage -99 (ideen/runde_u/).
+
+## Ideenrunde V, 29.12. (Nutzer will wieder eine laengere Folge wie „ZERO Steps“, 45-55 s), wartet auf Freigabe
+- **SCHULBUS** (ideen/runde_v/skript_v3.txt): Zahl auf dem Bus zaehlt Kinder, bei 50 voll und weg fuer immer. Oma ist Nr. 51, der Bus platzt. Beide Geminis 9/10, „produzieren: ja“. Vorher geschlossen: warum der Bus Oma nicht nimmt (kids only), Erwachsener im Versteck (jetzt Leo), nur Max spricht.
+- Reserve: ZAHNBUERSTE (zeigt, wie viele Zaehne das Monster heute holt; Oma gibt ihr Gebiss), EISWAGEN („KIDS REMAINING: 5“), LAERMMESSER. Verworfen: ATEM (beide: zu nah am Niesen).
