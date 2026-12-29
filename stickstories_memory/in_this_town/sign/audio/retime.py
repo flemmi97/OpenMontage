@@ -1,0 +1,11 @@
+# exact word starts (medium model, frames in the first join) moved to the final gaps -> SignWords.ts
+import json,re
+M=[('In',1),('this',10),('town,',17),('the',38),('sign',43),('counts',49),('every',59),('HUMAN.',70),('Yesterday:',99),('four',113),('thousand.',122),('Today:',144),('two',152),('hundred.',159),('But',180),('nobody',185),('was',194),('missing.',202),('They',219),('all',225),('just',232),('kept',248),('smiling.',257),('Then',285),('I',290),('heard',294),('it.',299),('How',310),('are',315),('you?',321),("I'm",336),('fine.',341),('Click.',365),('One',383),('less.',391),('My',418),('teacher:',424),("I'm",444),('fine.',450),('Click.',472),('My',487),('best',491),('friend:',498),("I'm",516),('fine.',522),('Click.',543),('Two',566),('little',573),('words.',580),('And',600),('if',604),("they're",608),('a',615),('LIE...',619),("you're",641),('gone.',652),('So',673),('I',679),('RAN!',685),('They',709),("didn't",713),('chase',721),('me.',728),('They',742),('just',747),('waved.',754),('Closer.',777),('And',796),('closer.',806),('At',836),('home,',841),('the',858),('sign',863),('said',868),('TWO.',878),('Mom!',896),('Are',914),('you',918),('okay?!',923),('No,',957),('she',977),('cried.',982),("I'm",1004),('really',1011),('not.',1019),('Still',1047),('two.',1057),('We',1081),('were',1085),('safe.',1090),('Then',1118),('she',1125),('asked:',1131),('And',1151),('you,',1158),('honey?',1165),('And',1192),('I',1199),('said',1206),('what',1212),('I',1218),('always',1225),('say.',1236),("I'm",1260),('fine.',1268)]
+OLD=json.load(open('words_v1.json'))['TK']; N=json.load(open('words.json')); TK=N['TK']; H=[]
+txt=[l.split(' ',2) for l in open('../tts.txt').read().strip().split('\n')]; k=0
+for i,s,t in txt:
+    n=len([w for w in re.sub(r'\[.*?\]','',t).split() if w!='...']); g=M[k:k+n]; k+=n; d=TK[i][0]-OLD[i][0]
+    for a,(w,f) in enumerate(g): H.append([w,f+d,(g[a+1][1]+d) if a+1<n else TK[i][1],s])
+assert k==len(M),(k,len(M)); T=1320
+open('/home/user/OpenMontage/remotion-composer/projects/phone/SignWords.ts','w').write(f'export const SG_T = {T};\nexport const TK: Record<string, [number, number]> = {json.dumps(TK)};\nexport const HW: [string, number, number, string][] = {json.dumps(H)};\n')
+json.dump(dict(T=T,TK=TK,H=H),open('final.json','w')); print(T,N['T'],TK); print(' '.join(f'{w[0]}{w[1]}' for w in H))

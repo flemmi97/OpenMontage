@@ -1,0 +1,13 @@
+01 N [mysterious][speaking fast] In this town, the sign counts every HUMAN.
+02 N [speaking fast] Yesterday: four thousand. [nervous] Today: two hundred.
+03 N [nervous][speaking fast] But nobody was missing. They all just... [whispers] kept smiling.
+04 N [curious][speaking fast] Then I heard it. How are you? [flat, empty] I'm fine. [whispers] Click. One less.
+05 N [nervous][speaking fast] My teacher: [flat, empty] I'm fine. [nervous] Click. My best friend: [flat, empty] I'm fine. [scared] Click.
+06 N [serious] Two little words. And if they're a LIE... [whispers] you're gone.
+07 N [scared][speaking fast] So I RAN! They didn't chase me. They just waved. [whispers] Closer. And closer.
+08 N [out of breath][speaking fast] At home, the sign said TWO.
+09 N [scared, shouting] Mom! Are you okay?!
+10 N [softly, sad] No, she cried. I'm really not.
+11 N [relieved][softly] Still two. We were safe.
+12 N [softly] Then she asked: And you, honey?
+13 N [quietly] And I said what I always say. [flat, cheerful, empty] I'm fine.
