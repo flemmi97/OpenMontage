@@ -5,7 +5,7 @@ S=[(a,min(a+161,1288)) for a in range(0,1289,162)]; F=[]
 from cut import CUT
 own=[None]*T; 
 for a,b in S:
-    for f in range(a,min(b+1,T)): own[f]=(f'seg_v1_{a}-{b}',a)
+    for f in range(a,min(b+1,T)): own[f]=(f'seg_v2_{a}-{b}',a)
 for t,a,b in F:
     for f in range(a,b+1): own[f]=(f'seg_{t}_{a}-{b}',a)
 parts=[];s=0
