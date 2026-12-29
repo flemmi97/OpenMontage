@@ -1,0 +1,37 @@
+##### gemini-3.8-flash
+**1) Scores**  
+Hook: 9 | Suspense: 9 | Kids understand: 9 | Adults moved: 10 | Ending + loop: 10  
+**Overall: 9.4/10** (Masterclass in emotional horror).
+
+**2) Logic / Clarity Holes & Fixes**  
+*   **Hole:** Why did 3,800 people suddenly say it *today*?  
+    **Fix:** Establish it as the morning routine. Line 2 fix: "Every morning, neighbors greet each other."
+*   **Hole:** Clarify what happens when they lose humanity.  
+    **Fix:** When the click sounds, their pupils dilate instantly and lock forward, permanently smiling. 
+
+**3) Exact Line Replacements**  
+1. In this town, the sign counts every human.  
+2. Morning greeting: four thousand. By noon: twelve.  
+3. Nobody vanished. They just kept smiling.  
+4. Then I heard it: "How are you?" ... "I'm fine." *CLICK.*  
+5. The baker. My teacher. My best friend. *Click. Click.*  
+6. If you lie... you stop being human.  
+7. I sprinted home. The sign read: TWO.  
+8. "Mom! Are you okay?!"  
+9. She was crying. "No. I'm really not."  
+10. The sign stayed: TWO. Safe.  
+11. Then she asked: "And you, honey?"  
+12. Reflex won. "I'm fine."  
+*(CLICK. ONE.)*
+
+**4) Ending Verdict**  
+**Keep ONE.** It is devastating. Mom is now the final living soul trapped in a home with her own frozen, smiling son. 
+
+**5) Thrill Factor & Single Image**  
+For pure thriller fans, psychological dread needs a visceral beat:  
+*Image:* As Caleb says "I'm fine," his reflection in Mom's crying eyes instantly loses all color, his skin turning smooth as doll plastic while his neck twitches into the synchronized wave.
+
+**6) Title (<45 chars)**  
+*The Sign Only Counts Humans* (27 chars)
+
+**7) Produce: YES.** Outstanding concept.

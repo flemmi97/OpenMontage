@@ -1,0 +1,42 @@
+##### gemini-3.8-flash
+### 1) Scores (1–10)
+*Criteria: First 2s Hook / 5s Suspense Build / Adult Pull / Kid Understanding / Comments & Rewatch*
+
+* **A (Population Sign):** 10 / 9 / 9 / 10 / 10 — **48/50**
+* **B (Missing Poster 20 Yrs Old):** 8 / 8 / 9 / 6 / 8 — **39/50**
+* **C (Moon as an Eye):** 8 / 7 / 6 / 8 / 6 — **35/50**
+* **D (Radio Reads Names / Sister):** 8 / 10 / 10 / 8 / 9 — **45/50**
+* **E (Fading Family Photo):** 7 / 7 / 8 / 7 / 7 — **36/50**
+
+---
+
+### 2) Logic Holes & Concrete Fixes (Top Two: A & D)
+
+* **Idea A (Population Sign):**  
+  * *Hole:* If the town drops from 4,012 to 1 over weeks, it makes no sense that the boy just noticed today while everyone smiles.  
+  * *Fix:* The counter drops in real-time *during his walk home*. It reads 4,012 at school, 2,100 at the bakery, and hits 1 as he steps onto his porch. The takeover isn't history; it's happening right behind him.
+
+* **Idea D (The Radio):**  
+  * *Hole:* If erased people are universally forgotten, the boy shouldn't have drawings or spot the extra toothbrush; memory-wipes usually erase physical traces or the ability to recognize them.  
+  * *Fix:* The broadcast provides a "grace period": the person is erased from everyone else's mind instantly, but the family has until *sunrise* before their own memories wipe. He is frantically tracing her face on paper before morning comes.
+
+---
+
+### 3) Fresh Idea: "The Crosswalk Button"
+**Object + Number:** Street crosswalk signal countdown.  
+At 10:00 p.m., the pedestrian crossing signal countdown doesn't show 15 seconds. It displays your age.  
+An 11-year-old boy presses the button on an empty, foggy street. The red timer displays: **11**.  
+He takes a step; it drops: **10… 9… 8…**  
+He freezes. The countdown pauses. He realizes: it isn't seconds until the light changes—it’s how many years of life you have left to spend crossing the street. Down the road, the silhouettes of town adults are standing completely motionless on crosswalks, terrified to take their final step.  
+*Kid appeal:* Simple, physical "don't step" game.  
+*Adult pull:* Existential horror of wasting your finite life just trying to reach the other side.
+
+---
+
+### 4) Final Pick: Idea A (Population Sign)
+
+* **Exact First Sentence:**  
+  *"In this town, the billboard at the town border counts how many humans are still alive inside."*
+
+* **Exact Last Sentence:**  
+  *"Mom slid a plate across the table, smiled with teeth too clean, and as the sign outside clicked to ZERO, she whispered: 'Eat up, sweetie.'"*

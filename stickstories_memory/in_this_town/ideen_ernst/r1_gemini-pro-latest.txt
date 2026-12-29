@@ -1,0 +1,23 @@
+##### gemini-3.1-pro-preview
+**1) Scores (Hook / Suspense / Adult Pull / Kids Understand / Comments & Rewatch)**
+*   **A (Population):** 9 / 9 / 9 / 8 / 9 *(Strongest pattern fit)*
+*   **B (Posters):** 6 / 7 / 8 / 6 / 7 *(Lacks a clear "number" hook in first 2s)*
+*   **C (Moon Eye):** 8 / 8 / 7 / 9 / 8 *(Great visuals, slightly less adult dread)*
+*   **D (Radio):** 6 / 8 / 9 / 6 / 8 *(Abstract for a 9-second retention window)*
+*   **E (Photo):** 7 / 8 / 8 / 8 / 9 *(Good twist, but lacks the everyday *number* rule)*
+
+**2) Logic Holes & Fixes (Top Two: A & C)**
+*   **Idea A:** If the parents were already "replaced," why wasn't the sign already at 1? And if it drops to 0 while he is human, the sign is broken. 
+    *   *Fix:* The sign counts "Humans in this House." It says 3. He watches it drop to 1. He runs inside to warn his smiling parents. *Then* it clicks to 0, implying he was just infected/replaced by eating the dinner they served.
+*   **Idea C:** If the clock counts the days *since* the moon last moved, the number should go UP, not fall to 0. 
+    *   *Fix:* Change it to a mechanical "Days Until Waking" countdown built into the town square by the founders. 
+
+**3) Better Idea: "The Router"**
+*   **Object:** A battery-powered WiFi router showing a digital number of "Connected Devices."
+*   **Visuals:** Pitch-black room, heavy rain outside, cinematic moonlight reflecting off the glossy router screen. 
+*   **Story:** "In this town, the fog hides what's outside, but our router shows how many things are inside." It usually says 3 (Mom, Dad, me). Tonight, the power is dead. Just rain and dark. But the glowing router says 4. I turn off my phone. Still 4. Mom and Dad are asleep. I look down the pitch-black hallway. The number clicks to 5. Then 6. 
+*   **Why it works:** Hits the 9-second TikTok retention perfectly (the number ticking up is an immediate visual hook). Kids understand "monsters are inside," while adults feel the grounded, chilling dread of a home invasion or a breached safe space. No jumpscare, just quiet terror.
+
+**4) Final Pick: "The Router"**
+*   **First sentence:** "In this town, the fog hides what's outside, but our glowing router screen shows exactly how many things are inside."
+*   **Last sentence:** "I stared into the pitch-black hallway as the screen clicked to five... then six."

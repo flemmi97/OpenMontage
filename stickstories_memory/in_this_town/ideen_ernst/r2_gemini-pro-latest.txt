@@ -1,0 +1,28 @@
+##### gemini-3.1-pro-preview
+1) **Scores:** Hook: 9 | Suspense: 9 | Kids: 10 | Adults: 10 | End/Loop: 10 | Overall: 9.5/10. 
+
+2) **Logic/Clarity Holes & Fixes:**
+*   *Hole:* 3,800 people lying in four hours is absurdly fast. *Fix:* Change the timeline to "Yesterday / Today".
+*   *Hole:* Visually, how do we *know* they aren't human anymore besides a smile? *Fix:* Since it's a cold, foggy evening, when someone lies, their visible warm breath instantly vanishes. 
+
+3) **Line Replacements:**
+1. In our town, the sign counts HUMANS. 
+2. Yesterday: four thousand. Today: two hundred. 
+3. But nobody left. They just kept smiling. 
+4. Then I saw it. "How are you?" "I'm fine." CLICK. 
+5. My teacher: "I'm fine." Click. 
+6. Two words. If it's a lie... you're gone. 
+7. I ran home. The sign said TWO. 
+8. "Mom... are you okay?" 
+9. "No." She cried. "I'm really not." 
+10. TWO. We were safe. 
+11. "And you, honey?" 
+12. I smiled. "I'm fine." CLICK. ONE.
+
+4) **Ending:** ONE as written is flawless. It is a devastating emotional gut-punch (children masking their own pain to protect stressed parents) and perfectly triggers the visual loop. Do not change it.
+
+5) **Thrill Factor:** It is deeply eerie, but pure thrill-seekers need a sharper visual spike. *Single Image:* When the baker says "I'm fine," his pupils dilate until his eyes snap entirely black, locking dead onto the camera before returning to a "normal" empty smile.
+
+6) **Best Title:** The Sign Counts Humans
+
+7) **Produce:** YES. This is a short-form masterpiece. It blends creepy sci-fi with a massive, relatable emotional truth.
