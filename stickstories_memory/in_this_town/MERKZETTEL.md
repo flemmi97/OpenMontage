@@ -497,3 +497,13 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - **Dellen als glatte Halbkugeln sehen wie Baelle aus** -> flacher Faustabdruck mit Knoecheln und Rissen. Delle ausblenden, wenn die Tuer aufgleitet.
 - **Skript-Ersetzungen:** nach dem Verschieben von Bildnummern (+6) immer pruefen, ob der Ersetzungslauf wirklich „ok“ meldet, bevor man Bilder beurteilt.
 - Wiederverwendbar: `hallway()` (Tueren, Dellen, Anzeige, Schachtbild, Knopf), `furry([5 Farben])`, `suitcase()`. 221 von 1.000 freigegebenen ElevenLabs-Credits.
+
+## 29.12. Folge „Never Be The 50th Kid On This Bus!“ (61,1 s, 1834 Bilder, bus/, SB.tsx + SBWorld.tsx + SBWords.ts)
+- **Lebendes Fahrzeug** `bus()` in SBWorld: Augen (lx, ly, lid, brow, pup), Mund aus zwei Kurven (smile, open, mw), Tuer, Beulen (bul), Raeder abwerfen (pop), Anzeige. `kid(i, retro)` = einfache Kinder fuer Gruppen, `strap()` = Gurt entlang einer Kurve.
+- Gelernt: **Brauen-Vorzeichen zuerst pruefen** (sah traurig statt boese aus). **Pupille braucht Abstand zum Lid**, sonst flackert sie (Tiefenkampf). Lid ueber 0,3 verdeckt die Pupille: boese = 0,15-0,25, erschrocken = -0,35.
+- **Zaehne nie als Kaesten** in einen gebogenen Mund setzen (ragen an den Mundwinkeln heraus): als Flaechen, die beiden Kurven folgen. Mund nie breiter als die Haube.
+- Wird eine Requisite von der Figur verdeckt (Gehhilfe in der Tuer): Gegenschuss von innen statt Kamera-Schieberei. Schild/Pfosten bei Seitenfahrten vorher durchrechnen.
+- Kinder in Fenstern bewegen den Mund nicht (nur Max spricht). Herausfliegende Figuren mind. 4 Bilder Abstand, sonst stecken sie ineinander.
+- Leere Sitze muessen eindeutig sein: alle anderen Reihen besetzen.
+- Geminis (Fassung 1): Flash 7,5, Pro 5. Richtig: Figuren ineinander, Gehhilfe schwebt, Gurtschloss zu leise, zu wenig Umgebung -> behoben. Falsch: „gleitet ohne Laufbewegung“. Nur Flash wollte die Kreidezeichnung streichen (bleibt, erklaert die Regel). Neue Fassung nicht noch einmal bewertet.
+- Stimme: 66 s waren zu lang -> Pausen auf 5 Bilder gekuerzt + atempo 1,07 (Tonhoehe gleich). Credits: 671 (555 Stimme + 116 Geraeusche) von max. 1.200.

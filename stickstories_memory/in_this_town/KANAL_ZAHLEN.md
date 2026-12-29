@@ -38,6 +38,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | 12 | Never Turn Off The Light! | 20,5 s (ohne Oma) oder 23,2 s | Monster + Zahl 5 im ERSTEN Bild, Zahl zaehlt herunter + Alltagsding Lichtschalter + Doppel-Wendung (Monster hat Angst, Hand im Schrank) + Schleife 0->5 | 27.12. fertig | offen | offen |
 | 13 | Why Are There 2 HEARTS In My Room?! | 17,1 s | Raetsel ab Bild 1 (Zahl 2, aber allein) + Zuschauer sieht das Monster VOR Max (Augen im Kopfteil) + Alltagsding Bett + Maul schliesst sich ueber dem Bildschirm als Schleife | 28.12. fertig | offen | offen |
 | 14 | Why Is The Elevator Coming UP From Floor -99?! | 18,9 s | Riesenzahl auf Alltagsding ab Bild 1 + Dellen von innen + jeder Knopfdruck macht es schneller + Wendung (Monster versteckt sich) + Zahl rast auf -99 und wieder hoch als Schleife | 29.12. fertig | offen | offen |
+| 15 | Never Be The 50th Kid On This Bus! | 61,1 s | Laengere Folge nach dem Muster „ZERO Steps“: Riesenzahl auf Alltagsding ab Bild 1 (48 -> 49 -> 50 -> 51), Regel frueh erklaert, Monster ist das Ding selbst (Bus mit Gesicht), Oma sprengt die Regel, Zuschauer bekommt am Ende den leeren Sitz | 29.12. fertig | offen | offen |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
 - **Wir:** 27 Videos, Median 318. Letzte vier (25.12.): 227 / 217 / 227 / 223 = praktisch gleich, bleiben nach der ersten Testgruppe stehen (nur Stunden alt). Likes dort 8–15 % (gut), geteilt 0–2.

@@ -289,3 +289,6 @@ Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 ST
 
 ## Stand 29.12.: „Why Is The Elevator Coming UP From Floor -99?!“ fertig
 18,9 s, `ausgabe/elevator/elevator_from_floor_minus_99_musik.mp4` + cover.jpg + Texte. Quellen `elevator/`, `phone_src/EV*`, Kompositionen `EV` / `EVCover`. Abweichung vom Skript: Anzeige startet und endet bei -12 statt -9 (damit -9 genau auf dem Wort kommt), dem Nutzer bei der Abgabe gesagt. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 14.
+
+## Stand 29.12.: „Never Be The 50th Kid On This Bus!“ fertig
+61,1 s, `ausgabe/bus/never_be_the_50th_kid_musik.mp4` + cover.jpg + Texte. Quellen `bus/`, `phone_src/SB*`, Kompositionen `SB` / `SBCover`. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 15 (Vergleich mit „ZERO Steps“, 50,9 s: lohnt sich laenger?).
