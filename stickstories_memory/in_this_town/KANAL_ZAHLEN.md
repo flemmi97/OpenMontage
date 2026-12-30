@@ -24,25 +24,25 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 ## Testreihe (Ziel: im Schnitt >= 80 % angesehen, nach etwa sechs Folgen auswerten)
 | Nr. | Folge | Länge | Art | geliefert | YouTube angesehen / Schnitt % / Aufrufe | TikTok Aufrufe / geteilt |
 |---|---|---|---|---|---|---|
-| 1 | Presents Run Away… Except Mine | 40,9 s | Verfolgung + Hund + Schleife | 25.12. | offen | offen |
-| 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | 79,3 % / 92,1 % / 30.047 (29 h) | 237 / 0 |
-| 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | ? / 96,6 % / 1.020 (13 h) | 228 / 0 |
+| 1 | Presents Run Away… Except Mine | 40,9 s | Verfolgung + Hund + Schleife | 25.12. | offen | 244 / 0 (30.12.) |
+| 2 | How Close Is Your Monster | 41,3 s | Alltagsding + Gefahr + Zuschauer ist die Pointe + Schleife | 25.12. | 79,3 % / 92,1 % / 30.047 (29 h) | 267 / 0 (30.12.) |
+| 3 | Your Shadow Can Talk | 36,3 s | Versteckter Hinweis ab Bild 1 + eigene Stimmen + Schleife | 25.12. | ? / 96,6 % / 1.020 (13 h) | 241 / 0 (30.12.) |
 | 4 | Your Mirror Is Five Seconds Ahead | 35,0 s | Spiegel verrät die Zukunft + Countdown im Bild + Geheimnis bleibt offen + Schleife | 26.12. | offen | offen |
 | 5 | When You Hide Something, It GROWS | 34,4 s | Eine Erzählstimme + wachsendes Geheimnis + Schleife | 26.12. | offen | offen |
-| 6 | Every House Shows How Many People Are INSIDE | 35,1 s | Eine Erzählstimme + Zahl im Bild stimmt nicht + Doppelgängerin + Schleife | 26.12. | offen / offen / 4.959 (in der 48-h-Ansicht) | offen |
-| 7 | Every Door Tells You When Someone Will KNOCK | 37,1 s | Eine Erzählstimme + Countdown im Bild + Klopfen von innen + Zeitschleife | 26.12. | offen | offen |
-| 8 | Every Puddle Shows How DEEP It Is | 34,2 s | Zahl im ersten Bild + Countdown + großes Monster + Schleife mit offener Frage | 27.12. | offen | offen |
+| 6 | Every House Shows How Many People Are INSIDE | 35,1 s | Eine Erzählstimme + Zahl im Bild stimmt nicht + Doppelgängerin + Schleife | 26.12. | offen / offen / 4.959 (in der 48-h-Ansicht) | 364 / 0 (30.12.) |
+| 7 | Every Door Tells You When Someone Will KNOCK | 37,1 s | Eine Erzählstimme + Countdown im Bild + Klopfen von innen + Zeitschleife | 26.12. | offen | 242 / 1 (30.12.) |
+| 8 | Every Puddle Shows How DEEP It Is | 34,2 s | Zahl im ersten Bild + Countdown + großes Monster + Schleife mit offener Frage | 27.12. | offen | 387 / 0 (30.12.) |
 | 9 | Every Bark Shows How DANGEROUS Something Is | 27,7 s | Zuschauer ist ab Bild 1 das Ziel + Zahl im Bild + unsichtbarer Riese + Schleife | 27.12. | offen | offen |
 | 10 | Never Touch This Snow Globe | 23,8 s | Riesenfinger ab Bild 1 + Welt in der Welt + Doppel-Enthuellung (Riese, dann Schatten dahinter) + Kamera taucht durch die Kugel in die Schleife | 27.12. | offen | offen |
 | 11 | Don't Speak Or You Sink! | 23,5 s | Regel ab Wort 1 sichtbar (jedes Wort = tiefer) + zum Nachspielen + Riesenwort SPAGHETTI + Falle „SAY PLEASE!“ + Fall aus der Wolke als Schleife | 27.12. | offen | offen |
 | 12 | Never Turn Off The Light! | 20,5 s (ohne Oma) oder 23,2 s | Monster + Zahl 5 im ERSTEN Bild, Zahl zaehlt herunter + Alltagsding Lichtschalter + Doppel-Wendung (Monster hat Angst, Hand im Schrank) + Schleife 0->5 | 27.12. fertig | offen | offen |
 | 13 | Why Are There 2 HEARTS In My Room?! | 17,1 s | Raetsel ab Bild 1 (Zahl 2, aber allein) + Zuschauer sieht das Monster VOR Max (Augen im Kopfteil) + Alltagsding Bett + Maul schliesst sich ueber dem Bildschirm als Schleife | 28.12. fertig | offen | offen |
 | 14 | Why Is The Elevator Coming UP From Floor -99?! | 18,9 s | Riesenzahl auf Alltagsding ab Bild 1 + Dellen von innen + jeder Knopfdruck macht es schneller + Wendung (Monster versteckt sich) + Zahl rast auf -99 und wieder hoch als Schleife | 29.12. fertig | offen | offen |
-| 15 | Never Be The 50th Kid On This Bus! | 61,1 s | Laengere Folge nach dem Muster „ZERO Steps“: Riesenzahl auf Alltagsding ab Bild 1 (48 -> 49 -> 50 -> 51), Regel frueh erklaert, Monster ist das Ding selbst (Bus mit Gesicht), Oma sprengt die Regel, Zuschauer bekommt am Ende den leeren Sitz | 29.12. fertig | offen | offen |
-| 16 | Never Count Your Basement Stairs! | 41,8 s | ERSTE FOLGE DER ERWACHSENEREN RICHTUNG: Filmlicht (eine Taschenlampe), Zahl 212 -> 213 -> 214, Familiengeheimnis, Luegen der Eltern aus Liebe, erster Max hinter der Tuer. Beide Geminis 8/10 (Fassung 1) | 29.12. fertig | offen | offen |
+| 15 | Never Be The 50th Kid On This Bus! | 61,1 s | Laengere Folge nach dem Muster „ZERO Steps“: Riesenzahl auf Alltagsding ab Bild 1 (48 -> 49 -> 50 -> 51), Regel frueh erklaert, Monster ist das Ding selbst (Bus mit Gesicht), Oma sprengt die Regel, Zuschauer bekommt am Ende den leeren Sitz | 29.12. fertig | offen | 223 / 0 (30.12.) |
+| 16 | Never Count Your Basement Stairs! | 41,8 s | ERSTE FOLGE DER ERWACHSENEREN RICHTUNG: Filmlicht (eine Taschenlampe), Zahl 212 -> 213 -> 214, Familiengeheimnis, Luegen der Eltern aus Liebe, erster Max hinter der Tuer. Beide Geminis 8/10 (Fassung 1) | 29.12. fertig | offen | 232 / 0 (30.12.) |
 | 17 | Never Hug Your Mom At 1! | 49,5 s | Regel ueber die FAMILIE (zum Weiterschicken), Riesenzahl ab Bild 1, alle deuten die Zahl falsch, Kipp-Satz bei ca. 65 %, kein Monster, stilles Ende mit Frage „What's YOUR number?“. Gemini zu Fassung 1: 7,5 und 6 von 10 | 30.12. fertig | offen | offen |
-| 18 | I Blew Out Everyone's Candle | 46,5 s | Irrtum des Erzaehlers (er 'rettet' alle und nimmt ihnen die Verstorbenen), Riesenkerze zaehlt 9 -> 1 -> 9, Schatten statt Monster, Hasenpantoffeln als Hinweis, Frage 'Who would YOU light one for?'. Gemini zu Fassung 1: Flash 8, Pro 4 | 30.12. fertig | offen | offen |
-| 19 | In This World, You Fall UP! | 45,8 s | Neue Welt mit EINER verrueckten Regel (alles faellt nach oben), Alltag + Beruf (Faenger), Hoehenzahl 200 -> 1000, Wendung: Die Seile waren keine Angeln, sondern Heimwege; Schleife mit seinem eigenen Schild, Frage „Would YOU cut it?“. Opus 7, Sonnet 7 (erste Fassung) | 30.12. fertig | offen | offen |
+| 18 | I Blew Out Everyone's Candle | 46,5 s | Irrtum des Erzaehlers (er 'rettet' alle und nimmt ihnen die Verstorbenen), Riesenkerze zaehlt 9 -> 1 -> 9, Schatten statt Monster, Hasenpantoffeln als Hinweis, Frage 'Who would YOU light one for?'. Gemini zu Fassung 1: Flash 8, Pro 4 | 30.12. fertig | offen | 235 / 0 (30.12.) |
+| 19 | In This World, You Fall UP! | 45,8 s | Neue Welt mit EINER verrueckten Regel (alles faellt nach oben), Alltag + Beruf (Faenger), Hoehenzahl 200 -> 1000, Wendung: Die Seile waren keine Angeln, sondern Heimwege; Schleife mit seinem eigenen Schild, Frage „Would YOU cut it?“. Opus 7, Sonnet 7 (erste Fassung) | 30.12. fertig | offen | 235 / 0 (30.12.) |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
 - **Wir:** 27 Videos, Median 318. Letzte vier (25.12.): 227 / 217 / 227 / 223 = praktisch gleich, bleiben nach der ersten Testgruppe stehen (nur Stunden alt). Likes dort 8–15 % (gut), geteilt 0–2.
@@ -136,3 +136,10 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Sechs Welten, Sieger bei ALLEN vier KIs: „In This World, You Fall UP!“ (Max ist Faenger). skript_v3.txt FREIGEGEBEN und gebaut. Noten v1: Flash 7,5 / Pro 8,5 / Opus 7 / Sonnet 8; v2 (nur noch Claude): Opus 8, Sonnet 8. v3 = Hinweise zu v2 eingebaut, nicht noch einmal bewertet.
 - Grundregel aehnelt dem Film Patema Inverted (beide Geminis + Opus) -> Handlung, Beruf und Seil-Wendung sind eigene.
 - Reserve: Riese schlaeft nicht („I just didn't want to drop you“), Mitternachtszeichner. Verworfen: Haken (SpongeBob „Hooky“), Sonnenmechaniker, Lava-Kurier.
+
+## Stand 30.12., 19:13 (Metricool + oeffentliche TikTok-Zahlen)
+- **YouTube Tageswerte** (neu bis 27.12.): 24.12. 4.796 / 25.12. 9.068 / **26.12. 46.937 / 27.12. 47.066** Aufrufe. Gewonnene Abos 19 / 70 / 47 (25./26./27.12.). 28.-30.12. noch leer.
+- **Abos YouTube:** 26.12. 68 / 27.12. 120 / 28.12. 156 / 29.12. 175 / 30.12. 178 -> Zuwachs wird kleiner (+52, +36, +19, +3; der 30.12. ist noch nicht vorbei).
+- Werte je YouTube-Video, Quellen und TikTok-Sehdauer in Metricool WEITER LEER -> Studio-Aufnahme noetig.
+- **TikTok:** 37 Videos, Median 303, die letzten zehn 252. Treppe 232, Bus 223, Kerze 235 und Fall UP 235 (ca. 8-10 h alt), Riese (anderer Chat) 262. Die letzten zehn zusammen 1x geteilt. Laenge (23-66 s), Stil und Ernst aendern daran bisher nichts.
+- Nicht in der oeffentlichen TikTok-Liste: Spiegel, Verstecken, Hund bellt, Schneekugel (falls nicht = „tiny light“), Sprechen/Sinken, Licht, 2 Hearts, Aufzug, Umarmung.
