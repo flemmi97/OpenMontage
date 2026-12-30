@@ -1,7 +1,7 @@
 # setzt Abschnitte + nachgerenderte Bereiche zu raw.mp4 zusammen
 import subprocess
 W='/tmp/claude-0/s/756142612128/scratchpad/hg/'; T=1556
-S=[(a,min(a+194,1555)) for a in range(0,1556,195)]; F=[]
+S=[(a,min(a+194,1555)) for a in range(0,1556,195)]; F=[("v2",238,327),("v2",688,849),("v2",977,1059),("v2",1290,1345)]
 from cut import CUT
 own=[None]*T; 
 for a,b in S:
@@ -17,6 +17,6 @@ for f in range(1,T+1):
         s=f
 assert sum(e-s for _,s,e in parts)==T-sum(b-a for a,b in CUT)
 inp=[];fl=[]
-for i,(n,s,e) in enumerate(parts): inp+=['-i',W+n+'.mp4']; fl.append(f'[{i}:v]trim=start_frame={s}:end_frame={e},setpts=PTS-STARTPTS[v{i}]')
-subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',';'.join(fl)+';'+''.join(f'[v{i}]' for i in range(len(parts)))+f'concat=n={len(parts)}:v=1,fps=30[v]','-map','[v]','-c:v','libx264','-crf','10','-preset','veryfast','-pix_fmt','yuv420p',W+'raw.mp4'],check=True)
-print(len(parts),'Teile'); print(subprocess.run(['ffprobe','-v','error','-count_frames','-select_streams','v','-show_entries','stream=nb_read_frames,width,height','-of','csv=p=0',W+'raw.mp4'],capture_output=True,text=True).stdout)
+for i,(n,s,e) in enumerate(parts): inp+=['-i',W+n+'.mp4']; fl.append(f'[{i}:v]trim=start_frame={s}:end_frame={e},tpad=stop_mode=clone:stop=2,setpts=N/30/TB,trim=end_frame={e-s}[v{i}]')
+subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',';'.join(fl)+';'+''.join(f'[v{i}]' for i in range(len(parts)))+f'concat=n={len(parts)}:v=1,setpts=N/30/TB[v]','-map','[v]','-r','30','-c:v','libx264','-crf','10','-preset','veryfast','-pix_fmt','yuv420p',W+'raw.mp4'],check=True)
+print(parts); print(len(parts),'Teile'); print(subprocess.run(['ffprobe','-v','error','-count_frames','-select_streams','v','-show_entries','stream=nb_read_frames,width,height','-of','csv=p=0',W+'raw.mp4'],capture_output=True,text=True).stdout)

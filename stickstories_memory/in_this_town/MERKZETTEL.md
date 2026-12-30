@@ -520,3 +520,15 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Credits: 588 (396 Stimme + 192 Geraeusche) von max. 900.
 - **Einzelbild-Blitzer**: In dunklen Szenen mit starker Lampe + Bloom kann EIN Bild einen hellen Fleck haben (hier 267 und 904). Auf Kontaktbogen jedes 3. Bild leicht zu uebersehen -> nach jedem Render `blitz.py <video>` laufen lassen, Treffer mit Bild davor/danach ansehen, Fix wie `stairs/blitz_fix.sh`.
 - Zaehltafel/Schilder: Endbild der Kamerafahrt pruefen, alle Ziffern muessen ganz im Bild bleiben. Lampe wird schwaecher, wenn sie auf helles Papier schwenkt.
+
+## 30.12. Folge „Never Hug Your Mom At 1!“ (49,5 s, 1485 Bilder, hug/, HG.tsx + HGWorld.tsx + HGStreet.tsx + HGWords.ts) = Vorlage fuer Gefuehl, Umarmungen, Zahlen ueber Koepfen
+- **Boden**: `plant()` hebt nur an, senkt nie ab -> kniende/sitzende Figuren schwebten 0,2-0,35. Fix: `root.position.y += Y - lowest(r)` (Option `free:true` in `act()`).
+- **Haende**: `hand(n,i,Ziel,pol)` = Arm mit Schulter+Ellbogen auf einen Weltpunkt. Hand-Index haengt an der Figur: schaut sie weg (ry=PI), ist Index 0 = Welt +x.
+- **Umarmung filmen**: `hug()`. Der Aermel des Grossen verdeckt schnell das Gesicht des Kindes. Loesung fuer die Gesichts-Nahaufnahme: Kamera fast genau hinter der Schulter, Kind weiter zur Seite, Erwachsener setzt sich auf die Fersen (lL/lR -1,05/2,45), Kinderhand UNTER dem Arm. IMMER ein Bild mit offenem Mund pruefen.
+- **Hand an der Scheibe**: von hinten gefilmt sieht man nur den Aermel. Kamera seitlich an die Scheibe (Profil), dann sieht man beide Haende.
+- **Leuchtzahlen**: Licht 1,5 zur Kamera vorziehen, sonst ueberstrahlen Haare. Zahl nie direkt auf den Kopf.
+- Haarstil "flat" (Look4.tsx) = ohne die zwei abstehenden Straehnen („Hasenohren“) fuer alte Figuren.
+- **Schnitte**: vor jedem CUT den Pegel der Stimme bildgenau ansehen, Untertitel-Ende ist nicht Stimmen-Ende (2 Schnitte lagen noch im Wort).
+- Geminis (Fassung 1): Geschichte beim ersten Sehen verstanden; 7,5 und 6 von 10. Kritik: Leerlauf bei 0:20-0:25 (gekuerzt), Glockenton bei Null zu leise und Schritte (lauter gemacht), Einstiegssatz ist am Ende falsch (Absicht: der Irrtum der Stadt, vom Nutzer freigegeben).
+- Credits: 592 (403 Stimme + 189 Geraeusche) von max. 900.
+- **join.py verlor Bilder**: Abschnitte mit nur EINEM Bild verschwanden beim Zusammensetzen (hier 3 Bilder, Ton lief vor). Behoben (tpad + trim je Abschnitt, setpts=N/30/TB). Alte join.py-Kopien haben den Fehler noch: hug/join.py als Vorlage nehmen und nach JEDEM join Bildzahl = Tonlaenge pruefen.

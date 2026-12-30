@@ -106,7 +106,7 @@ const strand = (a: number[], b: number[], c: number[], r: number, flat = 0.62) =
     for (let j = 0; j < S; j++) { const q = (j / S) * Math.PI * 2; const v = p.clone().add(n.clone().multiplyScalar(Math.cos(q) * k * flat)).add(bn.clone().multiplyScalar(Math.sin(q) * k)); pos.push(v.x, v.y, v.z); } }
   for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) { const p = i * S + j, q = i * S + ((j + 1) % S), u = p + S, v = q + S; idx.push(p, u, q, q, u, v); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
-export type Hair4 = "swept" | "bob" | "spike" | "none";
+export type Hair4 = "swept" | "flat" | "bob" | "spike" | "none";
 export const hair4 = (r: Rig2, col: string, st: Hair4) => { r.hair.children.filter((c) => c !== r.curls).forEach((c) => (c.visible = false)); r.curls.clear(); if (st === "none") return;
   const L: THREE.BufferGeometry[] = [], add = (g: THREE.BufferGeometry) => { const h = g.index ? g.toNonIndexed() : g.clone(); Object.keys(h.attributes).forEach((k) => { if (k !== "position" && k !== "normal") h.deleteAttribute(k); }); h.clearGroups(); L.push(h); }; const cap = (w: number, h: number, d: number, x: number, y: number, z: number) => { const g = rb(w, h, d, 0.09).clone(); g.translate(x, y, z); add(g); };
   cap(0.72, 0.24, 0.7, 0, 0.6, -0.02); cap(0.72, st === "bob" ? 0.72 : 0.5, 0.2, 0, st === "bob" ? 0.28 : 0.4, -0.29); [-1, 1].forEach((s) => cap(0.13, st === "bob" ? 0.66 : 0.34, 0.42, s * 0.34, st === "bob" ? 0.3 : 0.5, -0.12));

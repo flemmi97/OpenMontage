@@ -295,3 +295,6 @@ Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 ST
 
 ## Stand 29.12.: „Never Count Your Basement Stairs!“ fertig (neue, erwachsenere Richtung)
 41,8 s, `ausgabe/stairs/never_count_your_basement_stairs_musik.mp4` + cover.jpg + Texte. Quellen `stairs/`, `phone_src/KS*`, Kompositionen `KS` / `KSCover`. Nutzerwunsch: weniger kindlich, Mix fuer Kinder und Erwachsene. Offen: Zahlen in KANAL_ZAHLEN.md Zeile 16, Vergleich mit dem Bus (Zeile 15).
+
+## Stand 30.12.: „Never Hug Your Mom At 1!“ fertig
+49,5 s, `ausgabe/hug/never_hug_your_mom_at_one_musik.mp4` + cover.jpg + Texte. Quellen `hug/`, `phone_src/HG*`, Kompositionen `HG` / `HGCover`. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 17 (wird sie oefter GETEILT als Treppe/Bus?).
