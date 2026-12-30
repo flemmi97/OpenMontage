@@ -1,0 +1,39 @@
+##### gemini-3.8-flash
+### 1. Scoring (1–10)
+
+| Metric | A) Lock | B) Bell | C) Footprints | D) Letter |
+| :--- | :---: | :---: | :---: | :---: |
+| **2s Silent Hook** (visual clarity) | **9** (chest lock + counter) | **6** (bell needs sound) | **10** (glowing trails in fog) | **5** (reading paper) |
+| **Must-Solve Mystery** | **9** | **8** | **9** | **7** |
+| **Twist Impact** | **9** | **7** (monster mom is cliché) | **8** | **8** |
+| **Emotional Resonance** | **8** | **9** | **7** | **8** |
+| **Shareability** | **9** | **8** | **8** | **7** |
+| **Total** | **44** | 38 | **42** | 35 |
+
+---
+
+### 2. Logic Holes & Concrete Fixes (Top Two: A & C)
+
+*   **A (Lock):**  
+    *   *Hole:* Why would a child let 4,000 strangers jam keys into his sternum, and why didn't Mom stop them?  
+    *   *Fix:* An obligatory annual town ritual on birthdays. Every citizen must test their key under municipal law; Mom stands silently at the back of the line every year, refusing her turn until today.
+*   **C (Footprints):**  
+    *   *Hole:* If footprints show *tomorrow*, why not simply step outside to break the prophecy? Plus, it lacks a quiet, emotional twist.  
+    *   *Fix:* The tracks are physically sunken into the floorboards at midnight like scorch marks.  
+    *   *Twist:* The beastly prints didn't attack him; they belong to his father, who quietly carries his sleeping body out every night before the ground collapses.
+
+---
+
+### 3. Our Own Concept: "The Salt Line"
+
+Every night, every person must pour a circle of salt around their bed; if the line breaks, the fog takes your voice. I never had to draw one. For eleven years, I slept unprotected and woke up fine. 
+
+Last night, I woke up thirsty at 3:00 AM. In the dark hallway, Mom was kneeling outside my bedroom door, crying quietly, pouring salt against the crack from the outside.
+
+---
+
+### 4. Final Pick: Concept A (Refined)
+
+*   **Title (29 chars):** *Born With A Lock On My Chest*
+*   **First sentence:** *Everyone in our town is born with an iron key around their neck, but I was born with a lock inside my chest.*
+*   **Last sentence:** *As Mom finally turned her key with tears in her eyes, I realized the lock was never put there to keep the town out.*
