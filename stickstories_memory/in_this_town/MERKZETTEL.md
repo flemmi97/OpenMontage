@@ -532,3 +532,12 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Geminis (Fassung 1): Geschichte beim ersten Sehen verstanden; 7,5 und 6 von 10. Kritik: Leerlauf bei 0:20-0:25 (gekuerzt), Glockenton bei Null zu leise und Schritte (lauter gemacht), Einstiegssatz ist am Ende falsch (Absicht: der Irrtum der Stadt, vom Nutzer freigegeben).
 - Credits: 592 (403 Stimme + 189 Geraeusche) von max. 900.
 - **join.py verlor Bilder**: Abschnitte mit nur EINEM Bild verschwanden beim Zusammensetzen (hier 3 Bilder, Ton lief vor). Behoben (tpad + trim je Abschnitt, setpts=N/30/TB). Alte join.py-Kopien haben den Fehler noch: hug/join.py als Vorlage nehmen und nach JEDEM join Bildzahl = Tonlaenge pruefen.
+
+## 30.12. REGEL (Nutzerwunsch): Mehrere Claude-KIs mit einbeziehen, zusaetzlich zu den zwei Geminis
+- Per Agent-Werkzeug starten, parallel, jeweils OHNE Vorwissen und ohne die Meinung der anderen (sonst reden sie nach):
+  1. **Zuschauer** (sonnet): bekommt nur Skript bzw. Kontaktboegen. Was verstanden, wo wegwischen?
+  2. **Kritiker** (opus): sucht Logikfehler, Schwaechen, Aehnlichkeit zu alten Folgen (KANAL_ZAHLEN.md).
+  3. **Bildpruefer** (sonnet), nur beim fertigen Film: sucht Fehler in den Einzelbildern (Boden, Haende, verdeckte Gesichter, Untertitel).
+- Wann: Ideen, Skript, fertiger Film. Nicht bei Kleinigkeiten, es verbraucht das 5-Stunden-Kontingent.
+- Claude sieht nur Bilder und hoert keinen Ton -> Ton und Bewegung beurteilen weiter die Geminis.
+- Jeden Hinweis selbst an den Bildern pruefen. Dem Nutzer kurz zeigen, wer was gesagt hat.
