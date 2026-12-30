@@ -298,3 +298,6 @@ Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 ST
 
 ## Stand 30.12.: „Never Hug Your Mom At 1!“ fertig
 49,5 s, `ausgabe/hug/never_hug_your_mom_at_one_musik.mp4` + cover.jpg + Texte. Quellen `hug/`, `phone_src/HG*`, Kompositionen `HG` / `HGCover`. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 17 (wird sie oefter GETEILT als Treppe/Bus?).
+
+## Stand 30.12.: „I Blew Out Everyone's Candle“ fertig
+46,5 s, `ausgabe/candle/i_blew_out_everyones_candle_musik.mp4` + cover.jpg + Texte. Quellen `candle/` (Szenen in `candle/quelle/`), `phone_src/CD*`, Kompositionen `CD` / `CDCover`. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 18 (Vergleich mit der Umarmung, Zeile 17).

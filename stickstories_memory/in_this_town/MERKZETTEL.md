@@ -541,3 +541,15 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Wann: Ideen, Skript, fertiger Film. Nicht bei Kleinigkeiten, es verbraucht das 5-Stunden-Kontingent.
 - Claude sieht nur Bilder und hoert keinen Ton -> Ton und Bewegung beurteilen weiter die Geminis.
 - Jeden Hinweis selbst an den Bildern pruefen. Dem Nutzer kurz zeigen, wer was gesagt hat.
+
+## 30.12. Folge „I Blew Out Everyone's Candle“ (46,5 s, 1394 Bilder nach Schnitt, candle/, CD.tsx + CDWorld.tsx + CDStreet.tsx + CDWords.ts) = Vorlage fuer Kerzenlicht, Regen, Schattenfiguren
+- **CD.tsx wird ERZEUGT** (gen.py + shots.txt, Kopien in candle/quelle/): nie direkt aendern.
+- **Kerzenlicht**: Punktlicht dicht vor dem Gesicht ueberstrahlt sofort. Staerke 4-9 statt 13-22, Gesicht muss Augen UND Mund zeigen. Mit Fuell-Licht ausgleichen, nicht mit der Kerze.
+- **Schattenfiguren** (`darken()`, `shadow()`): Dunkelheit auf das FERTIGE Licht rechnen, sonst glaenzen sie braun. Rand ca. (0.055,0.08,0.19), sonst unsichtbar.
+- **Zwei Figuren halten etwas aneinander** (Anzuenden): Sprecher auf ry +-0.72 statt 1.15 drehen und Haende UNTER die Kerze, sonst ist das Gesicht den ganzen Satz verdeckt.
+- **Requisite vor dem Gesicht** (Schirmstiel vor den Augen der Frau): Hand 0,25 weiter zur Kamera und seitlich, Endbild auf und zu pruefen.
+- Hauptfigur bei „Deep breath“ halb aus dem Bild: Kamera-ENDE jeder Fahrt pruefen, nicht nur den Anfang.
+- Schlussbild: grosse Kerze stand genau auf Opas Kopf („Hut“) -> Kamera schraeg, 9 ist jetzt ganz lesbar.
+- Geminis (Fassung 1): Flash 8/10, Pro 4/10, beide verstehen die Geschichte. Umgesetzt: Schirm und Anzuenden lauter, 1,8 s Leerlauf raus, Schluss kuerzer. NICHT umgesetzt: Rueckblende streichen (nur Pro; Skript freigegeben), Mund von Mr. Crane (nur Max spricht). Falsch: „already/ACHOO fehlt im Untertitel“ (steht da). Beide nennen den Sprung Ende->Anfang hart. Neue Fassung nicht noch einmal bewertet.
+- **Claude-Bildpruefer (sonnet)**: 9 Hinweise, 6 davon echt und behoben (Schirm im Gesicht, Max angeschnitten, Gesicht verdeckt, Mama ueberstrahlt, Opa mit „Hut“, Regenperlen). Fand mehr echte Bildfehler als beide Geminis -> immer einsetzen, sonnet reicht dafuer.
+- Credits: 538 (395 Stimme + 143 Geraeusche) von max. 900.
