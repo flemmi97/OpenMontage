@@ -1,0 +1,26 @@
+**1) Scores (1-10)**
+Hook: 10, Suspense: 8, Kids understand: 6, Adults moved: 10, Send-to-someone: 9, Ending: 9. Overall: 8.5. 
+
+**2) Misunderstandings**
+The biggest flaw is that the audience (and Max) don't know *why* they are running from zero. Line 11 reveals Max thought it was how many hugs were *left*. But Line 4 shows a neighbor hitting zero safely, which ruins the fear. Max shouldn't know a hug resets it to zero until *he* does it. 
+*Fix Line 4:* (People stare at their numbers, terrified) "We thought it was a countdown. How many hugs we had left."
+*Fix Line 11:* "It wasn't a countdown to zero. It was how many days since our LAST hug." 
+The empty chair is poetic and clear—kids will understand it’s someone who passed away.
+
+**3) Illogical Points Left**
+The neighbor hug in Line 4 breaks the plot. If neighbors hit zero and just a lamp flickers, why is Max running for his life in Line 8? Remove the neighbor's hug so the mystery remains intact until Max hugs Mom. 
+
+**4) Pacing Cuts**
+Cut Line 4 entirely. Merge 3 and 5 to speed up the first act: 
+*(Scene 3/5 combined)*: "This morning, numbers appeared above everyone. We thought it was a countdown, so the whole town stopped touching." (Saves ~5 seconds).
+
+**5) Horror Opening**
+It is a brilliant, algorithm-friendly reversal. It hooks the TikTok/Shorts crowd with thriller tropes, then pivots to profound emotion. There is no risk to grieving kids; Mr. Reed’s scene is gentle and normalizes enduring love rather than trauma. 
+
+**6) Ending**
+**Show dad’s zero.** 
+*Reason:* Cutting to black is a thriller cliffhanger that implies danger or ambiguity. This story is an emotional drama; the audience *needs* the dopamine and catharsis of seeing that painful 1,460 definitively wash away into a zero. 
+
+**7) Best Title & Produce**
+**Title:** Never Hug Mom When It Says 1
+**Produce:** YES. (With the Line 4 logic fixed, this is a viral masterpiece).

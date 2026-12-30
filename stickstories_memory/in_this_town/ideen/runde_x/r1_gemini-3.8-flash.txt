@@ -1,0 +1,61 @@
+### 1) Scores (1–10)
+
+| Metric | Idea A (Hugs) | Idea B (Phone) | Idea C (Swap) |
+| :--- | :---: | :---: | :---: |
+| **First 2 Seconds** | 8 | 6 | 8 |
+| **Suspense** | 8 | 5 | 8 |
+| **Kids Understand** | 6 | 8 | 7 |
+| **Adults Feel It** | 9 | 4 | 5 |
+| **Would Share** | 9 | 3 | 4 |
+| **OVERALL** | **8.5** | **4.5** | **6.5** |
+
+---
+
+### 2) Logic Holes & Fixes
+
+* **Idea A:**
+  * **Hole:** The math fails on mobile. Nobody calculates $14,600 / 365 = 40$ in a 50-second Short. If viewers are doing math, the emotion dies. Also, “hugs owed” confuses people: why would Dad have 4,000 if he’s right there? 
+  * **Fix:** Ditch the giant numbers. Make the number mean *days since your last hug*. Mom = 1 (hugged yesterday). Dad = 4,000 (hasn't hugged him since he was a baby). Mr. Reed’s chair = 10,000. It clarifies “left vs. owed” instantly. 
+  * **Sensitivity:** Safe. Mr. Reed’s chair shows love doesn't vanish with death; it honours memory rather than exploiting trauma.
+* **Idea B:**
+  * **Hole:** Preachy “phones are bad” boomer trope. Kids scroll past instantly; adults roll their eyes. 
+  * **Fix:** Kill it.
+* **Idea C:**
+  * **Hole:** Spatial paradox. If kids get swapped, why would another mom mark him? The mechanics distract from the fright.
+  * **Fix:** Keep it strictly to the mothers: the mark proves *his* mom was the imposter all along.
+
+---
+
+### 3) Better Idea?
+**No.** Idea A’s core mechanic directly fuels shareability (“send this to your mom / dad”). It’s the only one that bridges high-concept suspense with emotional payoff.
+
+---
+
+### 4) The Pick & Narration
+
+**Pick:** **Idea A** (with the "days since" fix).
+
+**Title:** NEVER Hug Your Mom At ONE (25 chars)
+
+**Narration (118 words):**
+> In our town, when a number appears above someone’s head, you run.
+> 
+> This morning, my mom had a glowing ONE.
+> 
+> We all believed the number meant how many hugs you had left before they died.
+> 
+> My dad’s was four thousand. Mom was down to one.
+> 
+> So when she opened her arms with tears in her eyes... I ran.
+> 
+> I hid inside old Mr. Reed’s house. Above his late wife’s empty chair, the number was glowing: four thousand.
+> 
+> Mr. Reed whispered: *"Max... it doesn’t count hugs left. It counts the days since your last one."*
+> 
+> Mom wasn’t dying. She just hugged me yesterday.
+> 
+> I ran home and held her tight.
+> 
+> Zero.
+> 
+> Then... I looked at Dad.

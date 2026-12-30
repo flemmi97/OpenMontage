@@ -114,3 +114,11 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 ## Neue Richtung, 29.12. (Nutzer zum Schulbus: „vielleicht wieder zu kindlich, etwas krasseres, guter Mix fuer Kinder, aber interessante Stories fuer Erwachsene“)
 - Regeln (beide Geminis + ich): 1. Licht wie im Film (Nacht, Taschenlampe, Nebel, Spiegelungen). 2. Keine Glubschaugen, Ruelpser, Boing-Toene. 3. Einfache Regel mit Zahl fuer Kinder, Bedeutung dahinter fuer Erwachsene (Familie, Schuld, Vertrauen). 4. Monster kaum zeigen. 5. Leises Ende mit Frage statt Gag.
 - Runde W (ideen/runde_w/): Sieger bei beiden LUEGENTREPPE (skript_v2.txt), wartet auf Freigabe. Reserve: Zahl „so oft siehst du deine Mama noch“, Haus gegenueber zeigt morgen, Laden nimmt Erinnerungen, 3 Uhr steht alles still, Thermostat (Flash), Fensterglas haelt noch X Pfund (Pro).
+
+## Nischen-Vergleich 30.12. (oeffentliche TikTok-Zahlen, je bis 60 neueste Videos; geteilt je Aufruf)
+- ledblocks "money doesn't exist, everything costs a dance" 15,4 Mio. / 4,5 %; synelite1 "Every night our parents send us outside" 16,2 Mio. / 2,3 %; oddfordstories "other end of the string" 2,1 Mio. / 2,0 %, "What are my parents hiding" 1,3 Mio. / 0,4 %; wayne.blox "nobody is allowed to speak except me" 1,2 Mio. / 1,5 %, "relationship expiration date" 1,3 Mio. / 0,4 %. Schwach bei wayne.blox: Albtraeume 6.082.
+- Wir: Treppe 229, Bus 223 Aufrufe, beide 0x geteilt. TikTok bleibt weiter bei rund 230 stehen, auch mit dem duesteren Stil.
+- Schluss (Vermutung): Geteilt wird, was man nachmachen oder jemandem schicken kann, und Regeln ueber Familie/Beziehungen. Bei uns fehlt der Grund zum Weiterschicken.
+- Aus dem anderen Chat (Referenz wayne.blox, Schlaf-Stadt): Regel aus dem Alltag, ein Messgeraet durchs ganze Video, Kipp-Satz bei ca. 75 %, eine Lichtquelle mit lesbarem Gesicht, stilles Ende, 60-75 s testen.
+- Vergeben dort: Kuehlschrank, Fernseher Kanal 0, Schild zaehlt Menschen.
+## Ideenrunde X, 30.12. (ideen/runde_x/): UMARMUNG (skript_v2.txt), beide Geminis 8,5-8,7, produzieren ja, wartet auf Freigabe. Verworfen: Handy macht aelter (Zeigefinger-Moral), Muetter-Tausch.
