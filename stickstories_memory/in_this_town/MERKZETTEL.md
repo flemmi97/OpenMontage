@@ -696,3 +696,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Tipps vom anderen Chat (Umarmungs-Folge): `plant()` hebt nur an, senkt nie ab; Abschnitte mit nur einem Bild gehen beim Zusammenfügen verloren; Bildzahl gegen Ton prüfen.
 - Versteckte Hinweise am fertigen Bild prüfen: Der einzelne Teller war erst gar nicht im Bild, obwohl der angepinnte Kommentar danach fragt. Dann nur diese Szene neu rendern (Abschnitte tauschen). Die Größenstriche sieht man nur kurz bei „Zero“.
 - Laufenden Render stoppen: zuerst den `xargs`-Prozess beenden, sonst startet er neue Teile.
+- Meldung vom anderen Chat (funny-meitner, 30.12.): Kerzen-/Schattenfiguren-Idee ist vergeben („I Blew Out Everyone's Candle“). Seine Tipps: bei jeder Kamerafahrt auch das letzte Bild prüfen, Bildränder am Anfang groß ansehen, Licht dicht vor dem Gesicht nur Stärke 4–9.
