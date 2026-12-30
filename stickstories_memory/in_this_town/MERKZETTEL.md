@@ -715,3 +715,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Haare stechen durch enge Mützen: Mütze mindestens 0,94 breit.
 - Prüfrunde: Opus 8,5/10, Sonnet 7/10 (vor den Änderungen). Schuhsohlen eines Riesen wirken wie Türen: nackte Füße mit Zehen liest man sofort. Eine Aussage wie „until the baby was asleep“ auch zeigen, nicht nur sagen. Rückseiten von Schildern nie leer lassen.
 - Hände, die auf der Brust liegen, müssen mit der Brust steigen, sonst schneiden sie in den Bauch.
+- Fertig und geliefert am 30.12.2026 (38 MB, 66,6 s, −15,1 LUFS). Die geänderte Fassung wurde nicht noch einmal von Opus/Sonnet bewertet.
