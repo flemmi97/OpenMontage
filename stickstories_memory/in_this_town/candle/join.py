@@ -1,11 +1,11 @@
 # setzt Abschnitte + nachgerenderte Bereiche zu raw.mp4 zusammen
 import subprocess
-W='/tmp/claude-0/s/756142612128/scratchpad/cd/'; T=1473
-S=[(0,184),(185,369),(370,554),(555,739),(740,924),(925,1109),(1110,1294),(1295,1472)]; F=[]
-CUT=[]
+W='/tmp/claude-0/s/756142612128/scratchpad/cd/'; T=1448
+S=[(0,180),(181,361),(362,542),(543,723),(724,904),(905,1085),(1086,1266),(1267,1447)]; F=[]
+from cut import CUT
 own=[None]*T; 
 for a,b in S:
-    for f in range(a,min(b+1,T)): own[f]=(f'seg_v1_{a}-{b}',a)
+    for f in range(a,min(b+1,T)): own[f]=(f'seg_v2_{a}-{b}',a)
 for t,a,b in F:
     for f in range(a,b+1): own[f]=(f'seg_{t}_{a}-{b}',a)
 parts=[];s=0

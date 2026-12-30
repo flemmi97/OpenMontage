@@ -38,6 +38,6 @@ for q0,(txt,gap) in enumerate(TX):
     en=len(y)/fr; print(n,at,'Ende',round(at+en),len(ws),len(st),[a.word for a in A],st,'E',[int(100*np.sqrt(np.mean(y[k*fr:(k+1)*fr]**2))) for k in range(int(en))])
     if len(st)!=len(ws): st=[round(k*en/len(ws)) for k in range(len(ws))]; print('   !! Woerter gleichmaessig verteilt')
     for k,w in enumerate(ws): b=at+st[k]; c=at+(st[k+1] if k+1<len(ws) else round(en)); L=[int(100*np.sqrt(np.mean(y[q*fr:(q+1)*fr]**2))) if (q+1)*fr<=len(y) else 0 for q in range(b-at,c-at)]; c=next((b+q for q in range(3,len(L)-5) if max(L[q:q+6])<4),c); W.append([w,b,max(b+2,c-1),(who[k] if len(who)>1 else who)])
-T=cur+150; out=out[:T*fr]; print('T',T); sf.write(H+'/vo_roh.wav',np.clip(out,-1,1),SR)
+T=cur+125; out=out[:T*fr]; print('T',T); sf.write(H+'/vo_roh.wav',np.clip(out,-1,1),SR)
 subprocess.run(['ffmpeg','-v','error','-y','-i',H+'/vo_roh.wav','-af','acompressor=threshold=-22dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5','-ar','48000','-ac','1',H+'/vo.wav'],check=True)
 open('/home/user/OpenMontage/remotion-composer/projects/phone/CDWords.ts','w').write(f'// Kerze: Wortzeiten (Bilder), leer = Max\nexport const CD_T = {T};\nexport const KW: [string, number, number, string][] = {json.dumps(W)};\n')

@@ -2,7 +2,7 @@
 import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from sfxlib import *
-T=1473; m=Mix(T)
+T=1448; m=Mix(T)
 def ld(k,a=0,b=None,peak=0.5):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/../raw/{k}_a.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float); x=x[int(a*1600):int(b*1600) if b else None]; n=min(480,len(x)//4); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); return x/np.abs(x).max()*peak
 def ns(d): return rng.normal(0,1,int(SR*d))
@@ -22,7 +22,7 @@ def loop(k,a,b,g):  # Raumton, weich ein- und ausgeblendet
 def puff(f,g=.6): m.add(ld('blow',0,None,g),f)
 def ign(f,g=.6): m.add(ld('ignite',0,None,g),f)
 def tick(f,v,g=.05): boom(f,.28,60); bell(f,[330+30*v],g,.35)
-loop('rain',0,192,.34); loop('rain',192,334,.2); loop('rain',334,726,.32); loop('rain',726,852,.16); loop('rain',852,930,.14); loop('rain',930,1062,.75); loop('rain',1062,1232,.3); loop('rain',1232,1258,.75); loop('rain',1258,1336,.42); loop('rain',1336,1473,.2); loop('night',0,1473,.16)
+loop('rain',0,192,.34); loop('rain',192,334,.2); loop('rain',334,726,.32); loop('rain',726,852,.16); loop('rain',852,930,.14); loop('rain',930,1062,.75); loop('rain',1062,1232,.3); loop('rain',1232,1258,.75); loop('rain',1258,1336,.42); loop('rain',1336,1448,.2); loop('night',0,1448,.16)
 # Einstieg: Hand schliesst sich
 drone(0,108,41,.08); [heart(f,.26) for f in (4,26,48,68,86)]; boom(78,.55,46); swish(70,.06,.4)
 [step(f,.26,.08*(-1)**i) for i,f in enumerate((114,130,146,162,178))]
@@ -37,10 +37,10 @@ drone(726,796,50,.03); bell(766,[659,831],.035,.6)
 bell(806,[440],.03,.9); m.add(ld('chime',0,None,.6),862); bell(872,[392,494,587,784],.06,1.5)
 # Mr. Crane im Regen / mit Schirm
 [m.add(bp(ns(.03),2200,5200)*np.exp(-tt(.03)/.006)*.05,f) for f in (944,958)]
-m.add(ld('umb',0,None,.9),1001); bell(1004,[523,659,784],.05,.9); puff(1035,.85); swish(1034,.08,.4); boom(1040,.45,46); drone(1040,1062,46,.05)
-[step(f,.45,.1*(-1)**i) for i,f in enumerate(np.arange(1064,1097,6.28))]; ign(1118,.75); bell(1121,[587,784],.04,.7)
-for f,v in ((1150,3),(1175,6),(1199,9)): step(f-7,.3); ign(f-2,.6); boom(f+2,.3,66); bell(f+2,[392+44*v,494+55*v],.05,.7)
+m.add(ld('umb',0,None,1.5),1001); bell(1004,[523,659,784],.05,.9); puff(1035,.85); swish(1034,.08,.4); boom(1040,.45,46); drone(1040,1062,46,.05)
+[step(f,.45,.1*(-1)**i) for i,f in enumerate(np.arange(1064,1097,6.28))]; ign(1118,1.1); bell(1121,[587,784],.04,.7)
+for f,v in ((1150,3),(1175,6),(1199,9)): step(f-7,.3); ign(f-2,1.1); boom(f+2,.3,66); bell(f+2,[392+44*v,494+55*v],.05,.7)
 m.add(ld('chime',0,None,.5),1200)
-m.add(ld('umb',0,None,.9),1255); bell(1259,[523,659,784],.045,.9)
+m.add(ld('umb',0,None,1.5),1255); bell(1259,[523,659,784],.045,.9)
 m.add(ld('chime',0,None,.6),1338); bell(1340,[392,494,587,784],.05,1.6)
 m.out=np.tanh(m.out*1.3); m.save('/tmp/claude-0/s/756142612128/scratchpad/cd/sfx.wav')
