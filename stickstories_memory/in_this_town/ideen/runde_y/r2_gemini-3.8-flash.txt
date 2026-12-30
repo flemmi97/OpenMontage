@@ -1,0 +1,62 @@
+**1) Scores (1–10)**
+
+*Script 1 (Candles)*
+* First 2s: **8** (High curiosity)
+* Suspense: **8**
+* Kids understand: **7**
+* Adults moved: **9** (High emotional payoff)
+* Send-to-someone: **8** (The text prompt actually works here)
+* Ending: **9**
+* Overall: **8.2**
+
+*Script 2 (Hands)*
+* First 2s: **9** (Better hook line, immediate stakes)
+* Suspense: **9**
+* Kids understand: **8**
+* Adults moved: **7**
+* Send-to-someone: **6** (Classic campfire creepypasta, low share urgency)
+* Ending: **8**
+* Overall: **7.8**
+
+---
+
+**2) Misunderstandings & Fixes**
+
+* **Script 1:** Shot 4. The weeping woman creates mixed signals (is she sad or relieved?), confusing whether the figures are monsters or loved ones too early.
+  * *Shot 4 Fix:* Cut her weeping. Make it neutral dread.
+  * *Replace line:* `"Every time a flame died, a shadow vanished. And we got colder."`
+* **Script 2:** Shot 1. *"Never let go of the hand behind you"* makes no physical sense if he is already the caboose. 
+  * *Shot 1 Fix:* Change line to: `"Never take the hand at the back of the line."`
+
+---
+
+**3) Logic Holes**
+
+* **Script 1:**
+  * *Why silence?* Grief ritual. Fix it simply in Shot 3: Max's line becomes: `"Mom couldn't speak. She just pressed it into my hands."`
+  * *Why does the figure vanish when the flame dies?* Perfect sense emotionally—the flame is the tether. 
+* **Script 2 (Drowning too dark for 10+?):**
+  * No. The sled and mitten are classic folkloric grief (e.g., *Bridge to Terabithia*, Hans Christian Andersen). It avoids gore and stays purely melancholic.
+
+---
+
+**4) Derivative Risk?**
+
+* **Script 1:** Distantly echoes *Coco* (remembering the dead), but the countdown clock, dark blocky engine, and winter dread make it mechanically distinct. Safe.
+* **Script 2:** Very close to Japanese school urban legends (*"The 7th Step"*, *"Who is the extra person in line?"*). Less fresh, but universally recognizable.
+
+---
+
+**5) Shots to Cut for Pace**
+
+* **Script 1:** Cut **Shot 6** entirely. Shot 5 already covers the drop; dropping numbers twice slows the climax. Merge into Shot 7.
+* **Script 2:** Cut **Shot 4**. It pauses physical momentum right after the reveal in Shot 3. Move directly to the pull (Shot 5).
+
+---
+
+**6) Decision & Title**
+
+Produce: **YES — SCRIPT 1.** 
+Script 1 fixes your stated weakness: *people don't share*. The twist hits both demographics (fear turning into grief), and the call to action ("Who would you light one for?") forces comments and shares.
+
+* **Title:** *The Town That Counts Candles* (31 chars)

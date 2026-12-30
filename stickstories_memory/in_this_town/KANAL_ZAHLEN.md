@@ -123,3 +123,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Aus dem anderen Chat (Referenz wayne.blox, Schlaf-Stadt): Regel aus dem Alltag, ein Messgeraet durchs ganze Video, Kipp-Satz bei ca. 75 %, eine Lichtquelle mit lesbarem Gesicht, stilles Ende, 60-75 s testen.
 - Vergeben dort: Kuehlschrank, Fernseher Kanal 0, Schild zaehlt Menschen.
 ## Ideenrunde X, 30.12. (ideen/runde_x/): UMARMUNG (skript_v2.txt), beide Geminis 8,5-8,7, produzieren ja, wartet auf Freigabe. Verworfen: Handy macht aelter (Zeigefinger-Moral), Muetter-Tausch.
+## Ideenrunde Y, 30.12. (ideen/runde_y/): KERZE (skript_v2.txt), wartet auf Freigabe. Erste Runde mit 6 KIs (ich, 2 Geminis, 2x Claude Sonnet als Zuschauer, 2x Claude Opus als Kritiker)
+- Noten Skript 1: Kerze 8,2 / 8 / 8 / 7, Haende im Dunkeln 7,8 / 7 / 8 / 5,5 (Flash / Pro / Zuschauer / Kritiker). Zuschauer wuerde lieber „Haende“ SEHEN, Kerze eher verschicken/behalten.
+- Reserve: HAENDE (Kind zu viel in der Reihe; ertrunkenes Kind zu duester, Sam nur verirrt; 6 Haende in einer Kette schwer zu animieren). Verworfen: I'm fine, Five more minutes (wie der Film In Time), Wer ist noch wach (kein Ende). Silvester-Fassung: beide Geminis „fatal“, nach dem 1.1. veraltet.
+- Nutzen der KIs: Kritiker (Opus) fand am meisten (212 schon bei der Treppe benutzt, Flamme geht trotz Schutz aus, Aehnlichkeit zur Umarmung). Zuschauer (Sonnet) fand unklare Stellen gut (Schal leicht zu uebersehen, Zahlen ziehen sich).
