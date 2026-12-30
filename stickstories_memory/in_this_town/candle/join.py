@@ -1,7 +1,7 @@
 # setzt Abschnitte + nachgerenderte Bereiche zu raw.mp4 zusammen
 import subprocess
 W='/tmp/claude-0/s/756142612128/scratchpad/cd/'; T=1448
-S=[(0,180),(181,361),(362,542),(543,723),(724,904),(905,1085),(1086,1266),(1267,1447)]; F=[]
+S=[(0,180),(181,361),(362,542),(543,723),(724,904),(905,1085),(1086,1266),(1267,1447)]; F=[("v3",0,26),("v3",27,53),("v3",54,80),("v3",81,107)]
 from cut import CUT
 own=[None]*T; 
 for a,b in S:

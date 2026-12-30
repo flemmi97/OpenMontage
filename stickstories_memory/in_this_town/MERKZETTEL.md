@@ -552,4 +552,5 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - Schlussbild: grosse Kerze stand genau auf Opas Kopf („Hut“) -> Kamera schraeg, 9 ist jetzt ganz lesbar.
 - Geminis (Fassung 1): Flash 8/10, Pro 4/10, beide verstehen die Geschichte. Umgesetzt: Schirm und Anzuenden lauter, 1,8 s Leerlauf raus, Schluss kuerzer. NICHT umgesetzt: Rueckblende streichen (nur Pro; Skript freigegeben), Mund von Mr. Crane (nur Max spricht). Falsch: „already/ACHOO fehlt im Untertitel“ (steht da). Beide nennen den Sprung Ende->Anfang hart. Neue Fassung nicht noch einmal bewertet.
 - **Claude-Bildpruefer (sonnet)**: 9 Hinweise, 6 davon echt und behoben (Schirm im Gesicht, Max angeschnitten, Gesicht verdeckt, Mama ueberstrahlt, Opa mit „Hut“, Regenperlen). Fand mehr echte Bildfehler als beide Geminis -> immer einsetzen, sonnet reicht dafuer.
+- **Cover deckt Fehler auf**: der Briefkasten war im Einstieg links angeschnitten (sah nach fremdem Arm aus), Max rutschte bei „HER“ aus dem Bild. Alle KIs und ich hatten es uebersehen -> Bildraender des Einstiegs (Bild 0-108) immer in gross ansehen.
 - Credits: 538 (395 Stimme + 143 Geraeusche) von max. 900.
