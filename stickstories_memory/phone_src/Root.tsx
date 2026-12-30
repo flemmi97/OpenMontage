@@ -32,6 +32,7 @@ import { BRR0, BRCover, BR_T } from "./BackEp";
 import { NI0, NICover, NI_T } from "./NightEp";
 import { Steps, StepsCover, ST_T } from "./StepEp";
 import { Fridge, FridgeCover, FR_T } from "./FridgeEp";
+import { Wind0, WindCover, WD_T } from "./WindEp";
 import { Sign0, SignCover, SG_T } from "./SignEp";
 import { Tv0, TvCover, TV_T } from "./TvEp";
 import { B3R0, B3Cover, B3_T } from "./Back3Ep";
@@ -105,6 +106,8 @@ export const Root: React.FC = () => (<>
   <Composition id="HussCover" component={HussCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Fridge" component={Fridge} durationInFrames={FR_T} fps={30} width={1080} height={1920} />
   <Composition id="FridgeCover" component={FridgeCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Wind0" component={Wind0} durationInFrames={WD_T} fps={30} width={1080} height={1920} />
+  <Composition id="WindCover" component={WindCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Sign0" component={Sign0} durationInFrames={SG_T} fps={30} width={1080} height={1920} />
   <Composition id="SignCover" component={SignCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Tv0" component={Tv0} durationInFrames={TV_T} fps={30} width={1080} height={1920} />

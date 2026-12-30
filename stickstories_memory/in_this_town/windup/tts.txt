@@ -1,0 +1,18 @@
+01 N [mysterious][speaking fast] In this town, everyone has a key in their back. Except me.
+02 N [speaking fast] The number shows how many turns you have left. At zero, you just... stop. Until somebody winds you up.
+03 N [speaking fast] Poor boy, they always say. Who winds YOU up?
+04 N [warm][speaking fast] Every night, my mom walked down our street and wound up everybody.
+05 N [nervous] But this week, her own number was falling. Ninety. Forty. Nine.
+06 N [scared][speaking fast] I tried to wind her up. But the key just spun around.
+07 N [speaking fast] Go to bed, she said. And stay OUT of the workshop.
+08 N [whispers] So I went into the workshop.
+09 N [amazed][speaking fast] The walls were full of plans. The baker. My teacher. My best friend. Everyone in town.
+10 N [quietly] The last plan... was Mom.
+11 N [quietly] And next to it, a photo. A woman with no key, holding a baby. Me.
+12 N [softly, sad] It was my first mom. She was very sick.
+13 N [softly] On the back, she wrote: So you will never be alone.
+14 N [moved] She built them all. A whole town... just for me.
+15 N [out of breath] I ran home! Mom's number said one. [softly] She loved you so much, Mom whispered. And so do I.
+16 N [whispers] Zero. And the whole street went quiet.
+17 N [determined, quietly] So I picked up her tools.
+18 N [warm, proud] And now, when people ask who winds me up, I tell them: My mom.
