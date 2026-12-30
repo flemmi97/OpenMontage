@@ -697,3 +697,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Versteckte Hinweise am fertigen Bild prüfen: Der einzelne Teller war erst gar nicht im Bild, obwohl der angepinnte Kommentar danach fragt. Dann nur diese Szene neu rendern (Abschnitte tauschen). Die Größenstriche sieht man nur kurz bei „Zero“.
 - Laufenden Render stoppen: zuerst den `xargs`-Prozess beenden, sonst startet er neue Teile.
 - Meldung vom anderen Chat (funny-meitner, 30.12.): Kerzen-/Schattenfiguren-Idee ist vergeben („I Blew Out Everyone's Candle“). Seine Tipps: bei jeder Kamerafahrt auch das letzte Bild prüfen, Bildränder am Anfang groß ansehen, Licht dicht vor dem Gesicht nur Stärke 4–9.
+
+## 30.12.2026 – Besprechung ab jetzt mit Opus und Sonnet statt Gemini (Nutzerwunsch)
+- Zwei Unter-Agenten: Opus = strenger Story-Regisseur, Sonnet = 13-jähriger Zuschauer. Sie hören keinen Ton und sehen nur Einzelbilder: Ton weiter selbst messen, Bewegung über Bildreihen prüfen.
+- Ideenrunde Welten (`ideen_welten/`): Sieger bei allen „Stadt auf dem Riesen“ (`giant/`). Reserve: Turm (jeder Geburtstag ein Stock höher), Ballon-Stadt.
+- Lehre von Opus: Eine leicht zu erratende Wendung (Auge ist offen) früh als Köder bringen und die echte Wendung danach setzen.
