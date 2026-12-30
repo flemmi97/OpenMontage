@@ -1,0 +1,18 @@
+01 N [amazed][speaking fast] In this town, everyone lives on a giant.
+02 N [speaking fast] Our houses stand on his chest. When he breathes in, the whole town goes up. When he breathes out, we all go down.
+03 N [mysterious] Four breaths a minute. A bell counts them.
+04 N [serious] And there is only one rule: never wake him.
+05 N [speaking fast] But the town kept growing. More houses. More babies.
+06 N [nervous] And one day, the bell only counted three.
+07 N [speaking fast] He's just sleeping deeper, said the mayor. And they built more.
+08 N [scared, quietly] Two.
+09 N [whispers] He's dying, my grandma whispered.
+10 N [determined][speaking fast] So that night, I climbed where nobody had ever gone. Up his neck. Over his chin. To his face.
+11 N [amazed, quietly] His eye was open. And it was looking right at me.
+12 N [tense] Then he breathed in. Far below, a baby woke up. And he... stopped.
+13 N [softly] He waited, until the baby was asleep again.
+14 N [moved] And then I understood. We were so afraid to wake him. But he was holding his breath... so he wouldn't wake us.
+15 N [softly, moved] Every baby. Every night.
+16 N [warm][speaking fast] It took us one whole summer. House by house, we moved down to the grass.
+17 N [warm, amazed] And for the first time, he sat up.
+18 N [softly, warm] That night, nobody counted. He just breathed.

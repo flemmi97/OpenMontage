@@ -702,3 +702,14 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Zwei Unter-Agenten: Opus = strenger Story-Regisseur, Sonnet = 13-jähriger Zuschauer. Sie hören keinen Ton und sehen nur Einzelbilder: Ton weiter selbst messen, Bewegung über Bildreihen prüfen.
 - Ideenrunde Welten (`ideen_welten/`): Sieger bei allen „Stadt auf dem Riesen“ (`giant/`). Reserve: Turm (jeder Geburtstag ein Stock höher), Ballon-Stadt.
 - Lehre von Opus: Eine leicht zu erratende Wendung (Auge ist offen) früh als Köder bringen und die echte Wendung danach setzen.
+
+## Folge „In This Town, Everyone Lives on a Giant“ (30.12.2026, Tam, G1, 67 s)
+- Dateien: `giant/` (Skript v2, Stimme, sfx.py, seg/fin/mix), Code `phone_src/GiantEp.tsx`, `GiantWorld.tsx`. ElevenLabs: 1.240 Credits.
+- Versteckter Hinweis: Seine Hände liegen am Rand der Stadt, damit keiner herunterfällt (Anfang von oben und beim Umzug zu sehen).
+- Trick fürs Atmen: Die Stadt bleibt fest, Tal, Himmel, Kopf und Arme sinken (`bv`). So rutschen keine Figuren.
+- `giant()` hat Gelenke (Hüfte, Oberkörper, Hals, Schultern, Ellbogen, Finger, Knie); `set({sit, look, lid, mouth, cheek, nod, br})`. `town()` = Häuser als Instanzen, die einzeln wachsen können.
+- Schmales Hochformat: seitlich passt bei fov 50 nur etwa ein Viertel der Entfernung ins Bild. Figuren mehr als das neben der Blicklinie sind weg.
+- Schrift auf Tafeln über der Untertitel-Höhe halten (Untertitel bei 77 % der Bildhöhe).
+- Laterne nah an Figur und Wand: Stärke 0,3 bis 0,9 von 26, sonst überstrahlt.
+- Rote Mütze mit weißem Rand und Bommel sieht aus wie Weihnachten: Rand dunkelrot.
+- Haare stechen durch enge Mützen: Mütze mindestens 0,94 breit.
