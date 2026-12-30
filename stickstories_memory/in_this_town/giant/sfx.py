@@ -27,7 +27,7 @@ lowhit(1016, .9); hum(1013, 3.6, .01); whoosh(1066, .7, .07, 120, 700); lowhit(1
 giantB(1129, 1.75, .42); rumble(1132, 1.4, .07); wind(1130, 1.5, .05)
 [creak(f, .5, .05) for f in (1174, 1190)]; cry(1204, .75, .07); cry(1226, .25, .035)
 whoosh(1230, .25, .22, 200, 1800); lowhit(1232, .8)      # and then nothing: no breath, no wind
-cry(1286, .7, .013); cry(1308, .5, .007); [bell for bell in ()]
+cry(1286, .7, .013); cry(1312, .6, .03); [bell for bell in ()]
 [step(f, .035) for f in range(1420, 1466, 9)]
 rumble(1470, 1.3, .035); [creak(f, .6, .025) for f in (1564, 1592)]
 birds(1628, 7, .03); wind(1628, 2, .03); [wood(f, .08) for f in range(1634, 1688, 6)]; [thud(m, f, .14) for f in range(1637, 1690, 9)]

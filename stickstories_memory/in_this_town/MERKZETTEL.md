@@ -713,3 +713,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Laterne nah an Figur und Wand: Stärke 0,3 bis 0,9 von 26, sonst überstrahlt.
 - Rote Mütze mit weißem Rand und Bommel sieht aus wie Weihnachten: Rand dunkelrot.
 - Haare stechen durch enge Mützen: Mütze mindestens 0,94 breit.
+- Prüfrunde: Opus 8,5/10, Sonnet 7/10 (vor den Änderungen). Schuhsohlen eines Riesen wirken wie Türen: nackte Füße mit Zehen liest man sofort. Eine Aussage wie „until the baby was asleep“ auch zeigen, nicht nur sagen. Rückseiten von Schildern nie leer lassen.
+- Hände, die auf der Brust liegen, müssen mit der Brust steigen, sonst schneiden sie in den Bauch.
