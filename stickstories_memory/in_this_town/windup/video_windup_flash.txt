@@ -1,0 +1,13 @@
+##### gemini-3.8-flash
+**A) Mistakes:** 
+- **0:58–1:00:** Mom’s disconnected key/number disc floats bugged in the bottom-left corner of the wide street shot. 
+- **1:05:** Jonah holds a wrench at 1:01 to repair her, but fixes her key bare-handed with no tool visible.
+
+**B) Understanding & Weakest Moment:**
+A 10-year-old gets it, but the climax ordering is confusing: at 1:02 he is already outside winding townspeople *before* he fixes Mom at 1:05. It feels backwards.
+*Fix without re-recording:* Swap the visual sequence—show him repairing Mom and her key ticking to 1 *first*, then cut to him walking down the street winding everyone else.
+
+**C) Score:** 8.5/10. **FIX** (remove floating key at 0:58).
+
+**D) Title:**
+"Everyone Has a Key. Except Me." (30 chars)

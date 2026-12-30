@@ -679,3 +679,18 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Cover-Text darf Mund/Grinsen nicht verdecken.
 - `blitz.py` (vom anderen Chat) nach jedem Render: schnelle Arme/Läufe werden auch gemeldet, darum Treffer immer am Bild prüfen. Hier hat es den Lauf-Fehler gefunden.
 - Gemini Pro sah einen „Sprung nach draußen“ am Ende, den es nicht gibt (Fenster). Behauptungen weiter am Bild prüfen.
+
+## Folge „Everyone Has a Key. Except Me.“ / „The Boy Without a Key“ (30.12.2026, Jonah, G1, 69 s)
+- Dateien: `windup/` (Skript, Stimme, sfx.py mit eigener Spieluhr-Musik, seg/fin/mix), Code `phone_src/WindEp.tsx`, `WindWorld.tsx`. ElevenLabs: 1.278 Credits.
+- Versteckte Hinweise (nie im Video erklären): nur ein Teller auf dem Tisch, Größenstriche wachsen nur bei Jonah, Baupläne mit Datum (Bäcker zuerst, Mom zuletzt), auf dem Foto steht die unfertige Robo-Mom.
+- Baukasten: `keyR` (Schlüssel mit Zahl für Figuren), `keysS` (für Menschenmengen), `cobble` (Pflaster für Tag-Straße), `tower`, `bunting`, `workshop`, `planT`, `kitchen(farben, einTeller)`.
+- Locken aus Kugeln sehen aus wie eine Himbeere: lieber `hair4` „swept“.
+- Zwei Flächen auf fast gleicher Höhe flackern (Fahrbahnstriche gegen Pflaster): mindestens 1 cm Abstand.
+- Schulterblick bei Sprechszenen: Zuhörer 0,75 neben die Blicklinie stellen, sonst verdeckt der Hinterkopf den Mund.
+- Zahl oder Schlüssel auf dem Rücken: Helfer SEITLICH stellen, Kamera von hinten. Steht der Helfer dahinter, sieht man die Zahl nicht.
+- Leute direkt an der Kamera weglassen: abgeschnittene Teile sahen aus wie ein schwebender Schlüssel (fand Gemini Flash).
+- Schnauzbart verdeckt den Mund: sprechende Figuren ohne.
+- Taschenlampe auf helles Papier nah dran: Stärke 5–17, sonst überstrahlt.
+- Girlanden aus Stücken: Mitte und Neigung am Mittelpunkt des Stücks berechnen, sonst ist die Schnur gezackt. Fällt erst im großen Bild auf (Cover vor dem Render ansehen!).
+- Eine schwere Szene: beide Geminis fragten, woher das Werkzeug kommt. Gegenstände, die wichtig sind, danach sichtbar am Gürtel lassen.
+- Tipps vom anderen Chat (Umarmungs-Folge): `plant()` hebt nur an, senkt nie ab; Abschnitte mit nur einem Bild gehen beim Zusammenfügen verloren; Bildzahl gegen Ton prüfen.
