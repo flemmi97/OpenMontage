@@ -559,3 +559,17 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - „nicht mehr die geminis hiernach sondern nur noch Claude kis also dich und einen weiteren opus und sonnet“ = ich + 1x Opus (Kritiker) + 1x Sonnet (Zuschauer, beim fertigen Film Bildpruefer). Ersetzt alle frueheren Gemini-Regeln, auch beim fertigen Film.
 - Folge: Claude hoert keinen Ton und sieht keine Bewegung -> Ton selbst messen (Transkript, Pegel je Effekt gegen Stimme, LUFS), Bewegung ueber dichte Bildfolgen pruefen.
 - Nutzerwunsch: Der Opus-Pruefer muss Opus 5.6 sein. Am 30.12. im Protokoll geprueft: `model: opus` = Opus 5.6, `model: sonnet` = Sonnet 5.6. Bei jeder Runde kurz nachpruefen (Feld "model" in subagents/agent-<id>.jsonl), weil sich die Zuordnung aendern kann.
+
+## 30.12. Folge „In This World, You Fall UP!“ (45,8 s, 1374 Bilder, up/, UP.tsx + UPWorld.tsx + UPWords.ts) = Vorlage fuer „In this world…“, Fliegen/Fallen, Seile, Ballons, Kopfueber-Welt
+- UP.tsx wird ERZEUGT: up/quelle/shots.txt aendern, dann tc.sh (gen.py). Nie UP.tsx direkt.
+- Pruefung nur Claude: Opus 5.6 (Kritiker) 7/10, Sonnet 5.6 (Bildpruefer) 7/10, beide zur ERSTEN Fassung. Danach alles Schwere behoben.
+- LEHREN aus der Pruefung:
+  - Der Ausloeser jeder Wendung muss IM BILD entstehen. Fehler: Seil war nach dem Schnitt schon um die Hand. Jetzt sinkt der Ballon neben ihm herab, das Seil wickelt sich, er merkt es nicht, das Maedchen schon.
+  - Nie laenger als ca. 0,2 s leeres Weiss: wirkt wie Ladefehler. Weissblende auf 80 % deckeln, Figur bleibt als Umriss sichtbar.
+  - Gerettete Figuren spaeter nicht bei den Verlorenen zeigen.
+  - Wer hochkommt, kommt HINTER einer Kante hoch, nie aus dem Boden.
+  - Kleine Dinge nie an einer langen geraden Schnur quer durchs Bild: lieber abreissen und der Weltregel folgen lassen (hier: nach oben fallen).
+  - Seil um die Hand: enge Spirale mit 0,35 rad je Stueck; mit 0,9 rad sieht es wie Krallen aus.
+  - Zahlen im Bild auf Verdeckung und halb angeschnittene Reste pruefen (WAIT zeigt sie erst ab dem Bild, in dem sie ganz passt).
+- up/quelle/hands.py listet Haende, die ihr Ziel verfehlen; up/quelle/cuts.py zeigt letztes/erstes Bild jedes Schnitts.
+- ElevenLabs: 523 von 900 Credits (Stimme 350, Toene 173).

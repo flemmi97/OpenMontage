@@ -42,6 +42,7 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 | 16 | Never Count Your Basement Stairs! | 41,8 s | ERSTE FOLGE DER ERWACHSENEREN RICHTUNG: Filmlicht (eine Taschenlampe), Zahl 212 -> 213 -> 214, Familiengeheimnis, Luegen der Eltern aus Liebe, erster Max hinter der Tuer. Beide Geminis 8/10 (Fassung 1) | 29.12. fertig | offen | offen |
 | 17 | Never Hug Your Mom At 1! | 49,5 s | Regel ueber die FAMILIE (zum Weiterschicken), Riesenzahl ab Bild 1, alle deuten die Zahl falsch, Kipp-Satz bei ca. 65 %, kein Monster, stilles Ende mit Frage „What's YOUR number?“. Gemini zu Fassung 1: 7,5 und 6 von 10 | 30.12. fertig | offen | offen |
 | 18 | I Blew Out Everyone's Candle | 46,5 s | Irrtum des Erzaehlers (er 'rettet' alle und nimmt ihnen die Verstorbenen), Riesenkerze zaehlt 9 -> 1 -> 9, Schatten statt Monster, Hasenpantoffeln als Hinweis, Frage 'Who would YOU light one for?'. Gemini zu Fassung 1: Flash 8, Pro 4 | 30.12. fertig | offen | offen |
+| 19 | In This World, You Fall UP! | 45,8 s | Neue Welt mit EINER verrueckten Regel (alles faellt nach oben), Alltag + Beruf (Faenger), Hoehenzahl 200 -> 1000, Wendung: Die Seile waren keine Angeln, sondern Heimwege; Schleife mit seinem eigenen Schild, Frage „Would YOU cut it?“. Opus 7, Sonnet 7 (erste Fassung) | 30.12. fertig | offen | offen |
 
 ## Öffentliche TikTok-Zahlen, abgerufen 26.12. (yt-dlp, `--flat-playlist -J https://www.tiktok.com/@name`)
 - **Wir:** 27 Videos, Median 318. Letzte vier (25.12.): 227 / 217 / 227 / 223 = praktisch gleich, bleiben nach der ersten Testgruppe stehen (nur Stunden alt). Likes dort 8–15 % (gut), geteilt 0–2.
@@ -132,6 +133,6 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Lehre: Die Hauptfigur muss selbst etwas TUN, und genau das muss sich als Fehler oder Glueck herausstellen. Nicht nur warten und erklaert bekommen. Vor der Freigabe immer die UEBERARBEITETE Fassung bewerten lassen.
 
 ## Ideenrunde Z, 30.12. (ideen/runde_z/, Nutzerwunsch: „In this world…“, abgefahrene Welt, wie man dort lebt, Max mit coolem Job)
-- Sechs Welten, Sieger bei ALLEN vier KIs: „In This World, You Fall UP!“ (Max ist Faenger). skript_v3.txt wartet auf Freigabe. Noten v1: Flash 7,5 / Pro 8,5 / Opus 7 / Sonnet 8; v2 (nur noch Claude): Opus 8, Sonnet 8. v3 = Hinweise zu v2 eingebaut, nicht noch einmal bewertet.
+- Sechs Welten, Sieger bei ALLEN vier KIs: „In This World, You Fall UP!“ (Max ist Faenger). skript_v3.txt FREIGEGEBEN und gebaut. Noten v1: Flash 7,5 / Pro 8,5 / Opus 7 / Sonnet 8; v2 (nur noch Claude): Opus 8, Sonnet 8. v3 = Hinweise zu v2 eingebaut, nicht noch einmal bewertet.
 - Grundregel aehnelt dem Film Patema Inverted (beide Geminis + Opus) -> Handlung, Beruf und Seil-Wendung sind eigene.
 - Reserve: Riese schlaeft nicht („I just didn't want to drop you“), Mitternachtszeichner. Verworfen: Haken (SpongeBob „Hooky“), Sonnenmechaniker, Lava-Kurier.
