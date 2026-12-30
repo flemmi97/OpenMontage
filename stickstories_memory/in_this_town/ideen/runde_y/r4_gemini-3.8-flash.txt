@@ -1,0 +1,44 @@
+### Scores (Hook / Surprise / Kids / Adults / Humour / Share / Overall)
+* **W:** 6 / 4 / 8 / 5 / 5 / 5 / **5.5**  
+  *Turn guessed:* Shot 5, the second the monster shields the flame.  
+  *Worst flaw:* The water-gun gag deflates tension into juvenile slapstick, stripping the ending of emotional weight.
+* **X:** 8 / 7 / 8 / 9 / 7 / 9 / **8.3**  
+  *Turn guessed:* Shot 6, when Mrs. Bell leans on empty air.  
+  *Worst flaw:* Shot 7 relies on a clunky, off-screen spoken whisper to spoon-feed the premise.
+* **Y:** 8 / 8 / 7 / 8 / 8 / 8 / **7.9**  
+  *Turn guessed:* Shot 8, at the bunny slippers reveal.  
+  *Worst flaw:* Fourteen setup-heavy shots make a 50-second runtime physically impossible without butchering the animation pacing.
+* **Z:** 6 / 3 / 7 / 6 / 3 / 5 / **5.0**  
+  *Turn guessed:* Shot 4, when the monster cups the candle.  
+  *Worst flaw:* Painfully predictable, saccharine melodrama with zero comedic tension to make the payoff earnable.
+
+---
+
+### The Winner: Script X
+**Why:** It targets your shareability problem. Max actively evades his protector, turning the twist—*“I spent the whole night running away from him”*—into a devastating realization of wasted time. It transforms a standard Dia de los Muertos trope into a gut-punch that viewers will forward to loved ones.
+
+---
+
+### Fixing Script X
+
+#### Logic Holes
+1. If everyone in town knows the ritual, why is Max totally ignorant?
+2. If the spirit can physically interact with the world (umbrella), running from it without seeing its face for an hour strains credibility.
+
+#### Unclear First-Viewing Lines
+* **Shot 2:** *"Mom said, keep it burning. She didn't say why."* (Makes Mom look neglectful or foolish).
+* **Shot 7:** *"Then Mrs. Bell asked me: who did you lose this year?"* (Jarring dialogue dump that breaks the single-narrator flow).
+
+#### Cuts for 50-Second Limit
+* **Cut:** The gutter/water beat in Shot 4. Merge the umbrella gag directly into the chase.
+* **Cut:** Mrs. Bell whispering in Shot 7. Keep her visual: she leans on empty air, flame out. Max deduces it himself.
+
+#### Exact Replacement Lines
+* **Shot 2:** *"Tonight was my first vigil. Mom said keep the wick alive until the town clock hits zero."*
+* **Shot 4–5 (Merged):** *"I ran through the rain. It chased me—holding an umbrella over my flame."*
+* **Shot 7:** *"Mrs. Bell’s flame died. And her shadow vanished. She was leaning on nothing."*
+* **Shot 8:** *(Max stops, turns)* *"Wait..."*
+* **Shot 9:** *"It's Grandpa. I spent his only hour running away."*
+
+#### Detail Worth Stealing
+Steal the **bunny slippers from Script Y**. Replace Grandpa’s generic red scarf in Shot 8 with him standing in soaking-wet, ridiculous pink bunny slippers. It grounds the grief in sharp, relatable humor.

@@ -1,0 +1,11 @@
+You are the best short-form story writer alive. Write ONE script for a 40-55 second vertical 3D animated short (blocky figures, cinematic night light). Only one voice exists: Max, 11, telling it himself. Audience: kids 10+ and adults at the same time. Max 105 spoken words.
+
+THE CORE WE LIKE: one night a year people in a foggy town carry candles; a big clock shows how many still burn; a dark figure stands behind each candle; the figures look like a threat, but are the loved ones people lost, and the light keeps them HERE. Last image asks: "Who would YOU light one for?"
+
+THE CURRENT SCRIPT WAS REJECTED BY THE CHANNEL OWNER:
+"DON'T let your candle go out! One night a year, every family lights one. The clock counts them. Mom always held ours. This year, she gave it to me. Then I saw them. Behind every candle, something stood. I thought the light kept them AWAY. Nine. Five. Three. One. Mine. Then a hand reached past me... and shielded my flame. Grandpa? The light doesn't keep them away. It keeps them HERE. Same time next year?"
+Why it is weak: Max only stands and waits, he wants nothing and decides nothing; the turn is guessable; the message is explained instead of shown; nothing surprising happens between second 5 and 30; no humour; it sounds like a poem, not like a kid.
+
+DEMANDS: first sentence impossible to scroll past, with a problem Max has RIGHT NOW. Max wants something and does something, and what he does becomes the painful or beautiful surprise. Something new every 4-6 seconds. One small funny moment. A turn that makes people rewatch the start. Natural spoken kid language, short sentences. Do not explain the moral. No logic holes. You may change the story freely around the core. Keep it filmable: few people close up, no crowds doing complicated things, no children being harmed.
+
+OUTPUT: title (under 45 characters); then numbered shots, each with (what we see) and "what Max says"; then two lines on why the turn works. Nothing else.

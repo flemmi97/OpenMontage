@@ -1,0 +1,20 @@
+**1) Scores 1-10**
+Hook: 8 | Surprise: 9 | Clarity (1st view): 7 | Humour: 6 | Adults moved: 10 | Send-to-someone: 9 | Overall: 8.5.
+
+**2) Logic Holes & Exact Fixes**
+*   *Hole 1:* Shot 3’s "Clock with 9 flames" feels like abstract video-game UI. Viewers won't grasp this symbolism in 1.5 seconds. 
+    *   *Fix (Visual):* Replace the clock/flames with a rapid visual pan down the street showing 9 actual neighbors, each with a ghost behind them.
+*   *Hole 2:* Shot 2’s neighbor striking a wet match ruins the pacing and confuses the timeline right before a flashback.
+    *   *Fix (Visual):* Remove the match-striking entirely. Just show neighbors standing in the pitch black looking confused. 
+*   *Hole 3:* In Shot 10, the audience must instantly link the umbrella to the raindrop in Shot 5. 
+    *   *Fix (Visual):* In Shot 10’s flash, explicitly show the ghost's umbrella *blocking* a heavy rain stream, which crashes onto Mr. Crane the millisecond it vanishes.
+
+**3) Viewer Drop-off Shot & Fix**
+**Shot 3.** The "Earlier that night" flashback halts the video's momentum immediately after the hook. Short-form viewers will scroll if the timeline jumps backward this early. 
+*   *Fix:* Make it seamless. Drop the "Earlier" text. Let Max say, "One night a year, our town lights candles. And tonight... THOSE showed up," while looking down the street, then smash-cut to the Mr. Crane sneeze memory (Shot 5).
+
+**4) Title**
+Change to: **Why I Blew Out Mom's Candle** (27 chars) – More curiosity-driven than the original.
+
+**5) Produce**
+**YES.** The twist from horror (monsters) to wholesome (guardian spirits) is incredibly strong. It is visually clever, emotionally devastating for adults, and perfectly paced for high shareability.
