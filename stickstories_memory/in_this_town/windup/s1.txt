@@ -1,0 +1,22 @@
+Three equal partners: Gemini Pro, Gemini Flash, Claude. Script for the approved idea WIND-UP (blocky 3D short, one boy ~11 tells everything, other people are only quoted by him, target 60-65 s at 3.3 words per second, families + age 8-16, film light, quiet end, no child death).
+1 In this town, everyone has a key in their back. Except me.
+2 The number shows how many turns you have left. At zero, you just stop. Until somebody winds you up.
+3 "Poor boy," they always say. "Who winds YOU up?"
+4 Every night, my mom walked down the street and wound up everybody. 
+5 But this week, her own number was falling. Ninety. Forty. Nine.
+6 I turned her key all night. It just slipped.
+7 "Go to bed," she said. "And stay out of the workshop."
+8 So I opened the workshop.
+9 The walls were full of drawings. The baker. My teacher. My best friend. Everyone in town.
+10 The last drawing was Mom.
+11 And next to it, an old photo. A woman I had never seen. No key. She was holding a baby.
+12 On the back, it said: "So you will never be alone."
+13 She built them. All of them. For me.
+14 I ran back. Mom's number said one. "She loved you so much," she whispered. "And so do I."
+15 Zero.
+16 Outside, the whole street went quiet.
+17 So I picked up her tools.
+18 And now, when people ask who winds me up... I tell them. My mom.
+Pictures: 1 = street full of people, giant brass keys turning in their backs, boy in the middle without one. Clues never spoken: only the boy's height marks on the door frame grow, everyone else stays the same; only one plate on the dinner table; the drawings are dated, first the baker, last Mom; photo shows the real frail mom beside the unfinished robot mom. After the last sentence 3 s of silence: he turns the repaired key, her number flips from 0 to 1, her finger moves. Cut.
+Claude's opinion: strongest are lines 1, 3 and the echo in 18. Doubt: 9-13 is dense; the listener must understand within 2 s that the real mom is dead and built the town.
+Max 330 words: 1) score 1-10 and produce yes/no 2) exact lines where a 10 year old gets lost or an adult laughs by accident 3) lines to cut or to rewrite, give the exact new wording in very simple English 4) better title, max 45 characters 5) is the 0 to 1 at the very end right or wrong, and why.

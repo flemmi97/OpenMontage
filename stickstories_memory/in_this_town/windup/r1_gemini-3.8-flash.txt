@@ -1,0 +1,23 @@
+##### gemini-3.8-flash
+**1) Score: 8/10. Produce: YES.** The visual hook and emotional core are excellent.
+
+**2) Where people stumble:**
+* **10-year-old gets lost:** Lines 11–14. Switching instantly between "Mom" (robot) and "woman I had never seen" (biological mom) creates a brief identity crisis mid-climax. Kids wonder: *Wait, who died? Who is talking?*
+* **Adult laughs accidentally:** Line 6 ("I turned her key all night. It just slipped.") triggers cheap adult innuendo and sounds mechanically clumsy.
+
+**3) Rewrites (Simple English):**
+* **Line 6:** "I tried to wind her up. But the key just spun loose."
+* **Lines 10–13:**  
+  *Old:* "10 The last drawing was Mom. 11 And next to it, an old photo. A woman I had never seen. No key. She was holding a baby. 12 On the back, it said: 'So you will never be alone.' 13 She built them. All of them. For me."  
+  *New:*  
+  "10 The last drawing was Mom.  
+  11 Beside it was a photo of my real mother. No key. Holding me as a baby.  
+  12 On the back: 'So you will never be alone.'  
+  13 She built them all. A whole town, to raise me."  
+* **Line 14:** "I ran back. Her number said one. 'She loved you,' Mom whispered. 'And so do I.'"
+
+**4) Better title (max 45 chars):**  
+*The Boy Without a Key* (23 chars)
+
+**5) 0 to 1 at the end: RIGHT.**  
+Line 2 established the rule: *"At zero, you just stop. Until somebody winds you up."* If she stayed at zero, it breaks the universe's internal logic and creates an unearned, dark child-bereavement tragedy. The `0 -> 1` pays off Line 17 ("I picked up her tools"), proves he learned her craft, and gives the family audience a quiet, hard-earned breath of relief without needing a loud Hollywood reset.
