@@ -13,6 +13,7 @@ import { SB, SBCover, SB_T } from "./SB";
 import { KS, KSCover, KS_T } from "./KS";
 import { HG, HGCover, HG_T } from "./HG";
 import { CD, CDCover, CD_T } from "./CD";
+import { UP, UPCover, UP_T } from "./UP";
 import { RA, RACover, RA_T } from "./RA";
 import { SD, SDCover, SD_T } from "./SD";
 import { FT, FTCover, FT_T, FX, FX_T } from "./FT";
@@ -85,6 +86,8 @@ export const Root: React.FC = () => (<>
   <Composition id="WGCover" component={WGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HS" component={HS} durationInFrames={HS_T} fps={30} width={1080} height={1920} />
   <Composition id="HG" component={HG} durationInFrames={HG_T} fps={30} width={1080} height={1920} />
+  <Composition id="UP" component={UP} durationInFrames={UP_T} fps={30} width={1080} height={1920} />
+  <Composition id="UPCover" component={UPCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="CD" component={CD} durationInFrames={CD_T} fps={30} width={1080} height={1920} />
   <Composition id="CDCover" component={CDCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="HGCover" component={HGCover} durationInFrames={1} fps={30} width={1080} height={1920} />
