@@ -558,3 +558,4 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 ## 30.12. REGEL GEAENDERT (Nutzerwunsch): KEINE Geminis mehr, nur noch Claude-KIs
 - „nicht mehr die geminis hiernach sondern nur noch Claude kis also dich und einen weiteren opus und sonnet“ = ich + 1x Opus (Kritiker) + 1x Sonnet (Zuschauer, beim fertigen Film Bildpruefer). Ersetzt alle frueheren Gemini-Regeln, auch beim fertigen Film.
 - Folge: Claude hoert keinen Ton und sieht keine Bewegung -> Ton selbst messen (Transkript, Pegel je Effekt gegen Stimme, LUFS), Bewegung ueber dichte Bildfolgen pruefen.
+- Nutzerwunsch: Der Opus-Pruefer muss Opus 5.6 sein. Am 30.12. im Protokoll geprueft: `model: opus` = Opus 5.6, `model: sonnet` = Sonnet 5.6. Bei jeder Runde kurz nachpruefen (Feld "model" in subagents/agent-<id>.jsonl), weil sich die Zuordnung aendern kann.
