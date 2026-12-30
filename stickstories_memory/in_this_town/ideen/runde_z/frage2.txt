@@ -1,0 +1,21 @@
+TITLE: "In This World, You Fall UP!"  (about 48 s, only Max speaks)
+WORLD RULE: Let go, and you fall UP. Heavy boots keep people down. Light things (balloons) sink instead of rise.
+1 [0-3 s] Night-blue evening sky, chained-down town below. Close: a rope hangs out of the clouds, Max's cutter on it. SNIP. Rope whips away.
+  MAX: "Never touch a rope that comes out of the sky!"
+2 [3-11] Street: houses on chains, a dog floats on its leash like a kite, a mom pulls her baby down from the ceiling, a boy's balloon SINKS to the ground.
+  MAX: "In this world, you fall UP. So houses get chains, everybody wears heavy boots, and walking the dog looks like THIS."
+3 [11-18] Max runs over the roofs, line on his belt, badge CATCHER. Height meter on his wrist: 0 FT.
+  MAX: "I'm a Catcher. You slip, I jump. But past one thousand feet? Nobody ever came back."
+4 [18-23] Red balloons sink out of the clouds, each trailing a rope. Max cuts one, two, three, proud.
+  MAX: "And every day, THOSE come down. Something up there is fishing for us. So I cut them all."
+5 [23-33] A little girl's boot buckle pops. She shoots up. Max jumps. Giant numbers race: 200, 600, 900, 990. He grabs her hand, clips her to his line. A balloon rope wraps around them.
+  MAX: "Her boot! Hang on! ... Gotcha! Ugh, not NOW!" SNIP. "Wait. That was MY line."
+6 [33-38] She is pulled down to safety. He falls up. 998, 999, 1000. White cloud. Silence.
+7 [38-45] He lands softly. A whole town stands on the clouds: everyone who ever fell. All of them hold ropes and balloons.
+  MAX: "They weren't fishing. They were trying to come home."
+8 [45-48] Max ties his badge to a balloon and lets it sink. Far below, the little girl now wears a Catcher belt. She puts the cutter on his rope. Stops.
+  MAX, quiet: "Please don't cut it."
+  Text: Would YOU cut it?   (loops to shot 1)
+
+You are a tough short-video editor, seeing this script for the first time. English, max 350 words.
+1 Retell the story in 2 sentences. 2 Score 1-10: hook, middle, turn, ending, overall. 3 Second by second: where would people swipe away? 4 Holes in the logic (be exact). 5 The three changes that improve it most, with exact new lines. 6 Is any line awkward for a 12-year-old American kid? 7 Produce it: yes/no.

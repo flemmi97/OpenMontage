@@ -130,3 +130,8 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Nutzen der KIs: Kritiker (Opus) fand am meisten (212 schon bei der Treppe benutzt, Flamme geht trotz Schutz aus, Aehnlichkeit zur Umarmung). Zuschauer (Sonnet) fand unklare Stellen gut (Schal leicht zu uebersehen, Zahlen ziehen sich).
 - KERZE v2 vom Nutzer abgelehnt („besseres Skript“). Danach Schreibwettbewerb (4 Autoren, blind bewertet): Sieger Claude Opus „I Blew Out Everyone's Candle“ (9 / 7,9 / 7), meins 8 / 8,3 / 7, Gemini-Skripte 4-5,5. Ueberarbeitet v5: 8,8 / 8,5 / Zuschauer 7 (Kind) und 8 (Eltern), beide Geminis „produzieren“. v6 = letzte Aenderungen, wartet auf Freigabe.
 - Lehre: Die Hauptfigur muss selbst etwas TUN, und genau das muss sich als Fehler oder Glueck herausstellen. Nicht nur warten und erklaert bekommen. Vor der Freigabe immer die UEBERARBEITETE Fassung bewerten lassen.
+
+## Ideenrunde Z, 30.12. (ideen/runde_z/, Nutzerwunsch: „In this world…“, abgefahrene Welt, wie man dort lebt, Max mit coolem Job)
+- Sechs Welten, Sieger bei ALLEN vier KIs: „In This World, You Fall UP!“ (Max ist Faenger). skript_v3.txt wartet auf Freigabe. Noten v1: Flash 7,5 / Pro 8,5 / Opus 7 / Sonnet 8; v2 (nur noch Claude): Opus 8, Sonnet 8. v3 = Hinweise zu v2 eingebaut, nicht noch einmal bewertet.
+- Grundregel aehnelt dem Film Patema Inverted (beide Geminis + Opus) -> Handlung, Beruf und Seil-Wendung sind eigene.
+- Reserve: Riese schlaeft nicht („I just didn't want to drop you“), Mitternachtszeichner. Verworfen: Haken (SpongeBob „Hooky“), Sonnenmechaniker, Lava-Kurier.

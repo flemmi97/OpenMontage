@@ -1,0 +1,43 @@
+### a) Score Table
+
+| Concept | Scroll-Stop | Retention | Share | Cool Job | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **1. Sky Catcher** | 9 | 9 | 9 | 9 | Viral material. Relentless kinetic energy. |
+| **2. Giant Keeper** | 6 | 6 | 7 | 5 | Boring visually. Too passive for 45s vertical. |
+| **3. Hook Cutter** | 8 | 8 | 8 | 8 | Creepy, high emotional spike at the end. |
+| **4. Midnight Artist** | 6 | 5 | 5 | 5 | Conceptually too artsy; bad fit for blocky 3D. |
+| **5. Sun Mechanic** | 6 | 5 | 4 | 6 | Weak ending; nobody shares a cute sleepy bug. |
+| **6. Lava Courier** | 9 | 7 | 6 | 8 | Fun gameplay hook, but the twist goes nowhere. |
+
+---
+
+### b) Top 2 & Winner Breakdown
+
+**Top 2:** #1 (Sky Catcher) and #3 (Hook Cutter).  
+**Winner:** **#1 Sky Catcher.**
+
+* **Best first sentence:** *"In this world, if you drop your keys, they don't hit the ground—they fall into the sky."*
+* **Best first picture:** Max strapped ankle-first to a ceiling beam, casually drinking juice upside-down while a red altimeter on his wrist reads **0 FT**.
+* **3 visual details:**
+  1. A kid walking a bulldog that floats upward like a helium balloon on a leash.
+  2. Heavy anvils strapped to the roofs of cars to keep them on roads.
+  3. Houses anchored to the earth with massive, creaking naval chains.
+* **Weakest point & fix:** Max “landing softly” destroys all kinetic momentum.  
+  *Fix:* Cut the soft landing. He falls past 1,000 ft bracing for death—and gets snatched mid-air by a sky-dweller’s harpoon. The sky-dweller reels him in, laughs, and says: *“Stop cutting our ropes down there.”*
+
+---
+
+### c) IP / Rip-off Check
+
+1. **Sky Catcher:** Gravity mechanic is straight out of the anime film *Patema Inverted* and the film *Upside Down*.
+2. **Giant Keeper:** Classic fantasy trope; directly mirrors *Xenoblade Chronicles* (Bionis) and *Shadow of the Colossus*.
+3. **Hook Cutter:** Direct reference to the classic *SpongeBob SquarePants* episode “Hooky.”
+4. **Midnight Artist:** Blatant mix of *ChalkZone* and *DoodleBob*.
+5. **Sun Mechanic:** Standard indie trope, very close to *Outer Wilds* / *The Little Prince*.
+6. **Lava Courier:** Rip-off of the video game *Hot Lava* crossed with *Cloudy with a Chance of Meatballs*.
+
+---
+
+### d) Original Concept: The Render Runner
+
+In this world, the world only exists where the render distance reaches—step outside the 60-meter circle, and reality deletes you. Max is a Signal Splicer, driving signal towers forward on rocket-skates to expand the town before the live counter hits **0% MEMORY**. Today, a system crash drops the radius to 5 meters, forcing him to sacrifice his own platform to anchor the city square. As he falls into the unrendered white void, the camera pans back: his entire world is just one pixel on a gigantic bedroom monitor, and a giant finger is reaching for the power button.

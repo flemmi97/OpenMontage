@@ -554,3 +554,7 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
 - **Claude-Bildpruefer (sonnet)**: 9 Hinweise, 6 davon echt und behoben (Schirm im Gesicht, Max angeschnitten, Gesicht verdeckt, Mama ueberstrahlt, Opa mit „Hut“, Regenperlen). Fand mehr echte Bildfehler als beide Geminis -> immer einsetzen, sonnet reicht dafuer.
 - **Cover deckt Fehler auf**: der Briefkasten war im Einstieg links angeschnitten (sah nach fremdem Arm aus), Max rutschte bei „HER“ aus dem Bild. Alle KIs und ich hatten es uebersehen -> Bildraender des Einstiegs (Bild 0-108) immer in gross ansehen.
 - Credits: 538 (395 Stimme + 143 Geraeusche) von max. 900.
+
+## 30.12. REGEL GEAENDERT (Nutzerwunsch): KEINE Geminis mehr, nur noch Claude-KIs
+- „nicht mehr die geminis hiernach sondern nur noch Claude kis also dich und einen weiteren opus und sonnet“ = ich + 1x Opus (Kritiker) + 1x Sonnet (Zuschauer, beim fertigen Film Bildpruefer). Ersetzt alle frueheren Gemini-Regeln, auch beim fertigen Film.
+- Folge: Claude hoert keinen Ton und sieht keine Bewegung -> Ton selbst messen (Transkript, Pegel je Effekt gegen Stimme, LUFS), Bewegung ueber dichte Bildfolgen pruefen.
