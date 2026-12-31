@@ -1,0 +1,44 @@
+**1) Scores**
+First second: 9.5
+Middle: 7.5
+Ending+Loop: 9.5
+Overall: 8.8
+Would I produce it as is? No. The animation loop is mathematically brilliant, but the narration breaks the "show, don't tell" rule multiple times, and the sneeze physics have a massive logic hole.
+
+**2) Logic Holes & Descriptive Lines**
+**Logic Hole (Physics):** 
+In [11], the gauge drops from 100 to 0, meaning it emptied its *entire* stomach. But the picture only shows the bus, cake, sofa, and statue flying out. Where did the other 97% go? 
+*Fix the picture:* The hurricane sneeze must blast out a tsunami of forests, oceans, and entire cities alongside the recent items to justify hitting 0.
+
+**Descriptive Line 1:** 
+*Quote:* "Sofa! Bathtub! The mayor's statue!" 
+*Why:* You are listing exactly what we see flying past. 
+*Better line:* "Neighbors are sacrificing their living rooms! 99.9."
+
+**Descriptive Line 2:** 
+*Quote:* "The street is empty. The mouth is open. And I'm out of ideas."
+*Why:* Literally narrates the visual framing. 
+*Better line:* "Nowhere left to hide. Its breath smells like burning garbage."
+
+**Descriptive Line 3:** 
+*Quote:* "Zero. It's awake. It eats the mountain, the stadium, the moon... and stops."
+*Why:* Narrating the monster's exact actions as we watch them happen. 
+*Better line:* "Zero. Starving again. It inhales half the solar system, but wait..." (This bridges perfectly into the loop: "The monster is 97 percent full.")
+
+**3) What makes a viewer SEND this?**
+Relatable, sibling-targeted teasing mixed with absurd stakes. 
+*Concrete change:* Change [2] "Mom is five. Too much." to "My sister is five. Too much." Kids will immediately hit "Share" to send it to their sisters, implying their sibling is overweight/too much for the monster. It’s a guaranteed engagement trigger for a younger demographic.
+
+**4) Three best punch-ups**
+1. Replace [3] *"So we feed it anything else."* with:
+"Time for the town's emergency buffet."
+
+2. Replace [5] *"That's just my legs. Great."* with:
+"It just wants my bottom half. Hard pass."
+
+3. Replace [10] *"We did it! One whole year! Confetti!"* with:
+"We survived! Who triggered the party cannon?!"
+
+**5) Best Title and Cover Text**
+**Title:** Never feed the 97% Monster 😨 
+**Cover Text:** You are exactly 3%

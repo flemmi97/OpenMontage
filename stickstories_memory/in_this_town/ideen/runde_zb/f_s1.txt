@@ -1,0 +1,35 @@
+You advise a small YouTube Shorts / TikTok channel (blocky Roblox-style 3D animation, built by code; one narrator voice: Max, 12, who is in the story; only he speaks). Wanted: a crazy other world with a monster, action, funny, a bit scary, no moral, no gore, no burp or fart jokes. Length 38-46 s, about 110-125 spoken words. Rules: the number must be readable and change exactly on the spoken word; narration must not describe what we already see; every effect needs a visible cause; seamless loop.
+
+SCRIPT
+[1] The monster is 97 percent full. At 100, it sleeps for a year. And I'm exactly three percent.
+    PICTURE: golden evening, street between toy-coloured houses. A mountain-sized round monster leans over the roofs. On its belly a huge glowing gauge: 97%. In front, small, Max with a floating "3%" over his head. The monster's eye goes from its belly to him.
+[2] In this world, everything has a number. Mom is five. Too much. My dog is one. Too little. Me? Perfect.
+    PICTURE: fast: numbers over lamp post 0.2%, Mom 5%, dog 1%. Monster's finger points along the row and stops at Max.
+[3] So we feed it anything else. The school bus! 98.
+    PICTURE: chase. The town pulls the empty bus on a giant slingshot, it flies into the mouth, gauge flips on the word.
+[4] Grandma's wedding cake! 99.
+    PICTURE: six-floor cake rolls down the hill, Max runs on top of it like on a ball, jumps off at the last moment.
+[5] Now it only needs one percent. That's just my legs. Great.
+    PICTURE: running along the roofs, the monster's hand takes the roof tiles away behind him. His "3%" splits: legs 1%.
+[6] Sofa! Bathtub! The mayor's statue! 99.9.
+    PICTURE: things fly past Max from every window. Gauge ticks 99.3, 99.6, 99.9. Then: empty street. Nothing left.
+[7] The street is empty. The mouth is open. And I'm out of ideas.
+    PICTURE: Max with his back to the wall, mouth fills the frame, warm breath moves his hair.
+[8] Then I find it. The one pea I didn't eat at dinner.
+    PICTURE: hand in his pocket, one green pea on the palm, "0.1%". He flicks it. Slow motion, silence.
+[9] Plop. 100.
+    PICTURE: eyes roll shut, it tips over like a tower, soft thud, windows rattle, dust.
+[10] We did it! One whole year! Confetti!
+    PICTURE: whole town dances, cannon fires confetti, one piece sails slowly up into the monster's nose.
+[11] Oh no.
+    PICTURE: nose twitches. Hurricane sneeze: bus, cake, sofa, statue fly out and land where they were. Gauge falls 100 to 0.
+[12] Zero. It's awake. It eats the mountain, the stadium, the moon... and stops.
+    PICTURE: gauge races up 20, 60, 90... stops. It turns round slowly to Max. Gauge 97%.
+    LOOP to [1] "The monster is 97 percent full."
+
+Strict, no flattery:
+1) Score 1-10 (one decimal): first second / middle / ending+loop / overall. Would you produce it as it is?
+2) Every logic hole, arithmetic included, and every line that bores or only describes the picture: quote it and give the better line word for word.
+3) What makes a viewer SEND this? Give one concrete change for that.
+4) Three best punch-ups (max 12 words each). 5) Best title and cover text.
+Max 550 words.

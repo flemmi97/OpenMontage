@@ -1,0 +1,1 @@
+cd /home/user/OpenMontage/remotion-composer/projects/phone && python3 /tmp/claude-0/s/756142612128/scratchpad/full/gen.py; cd ../..; npx tsc --noEmit --jsx react-jsx --target es2022 --module esnext --moduleResolution bundler --esModuleInterop --resolveJsonModule --skipLibCheck --strict projects/phone/index.tsx 2>&1 | grep -E "phone/(NF|Root)"; true

@@ -1,0 +1,53 @@
+### 1. Scores & Production Verdict
+* **First second:** 8.6/10 (Instant hook, clear visual stakes).
+* **Middle:** 6.4/10 (Math logic wobbles; "legs" line borders on gore; generic filler items).
+* **Ending + Loop:** 7.2/10 (Scale logic collapses in [12]; loop works technically, but the sneeze is predictable).
+* **Overall: 7.1/10**
+* **Produce as is?** **No.** It violates your core rules: Beat [7] describes what is visible, Beat [5] violates the "no gore" tone, and Beat [12] breaks the internal arithmetic.
+
+---
+
+### 2. Logic Holes & Redundancies
+
+* **Hole 1: Arithmetic & Rule of Overfilling**
+  * *Quote:* `Mom is five. Too much. My dog is one. Too little. Me? Perfect.`
+  * *Problem:* Why not feed the dog (1%) and find a 2% object? State why combo-feeding fails, or clarify the monster only takes single targets.
+  * *Fix:* **"It only takes single bites. Mom’s a five, my dog’s a one, and I’m a bullseye."**
+
+* **Hole 2: Gore Boundary**
+  * *Quote:* `Now it only needs one percent. That's just my legs. Great.`
+  * *Problem:* Implies partial amputation. Violates the no-gore kid tone.
+  * *Fix:* **"One percent left. It’s measuring me like a side dish."**
+
+* **Redundancy (Violates rule: narration repeats visual)**
+  * *Quote:* `The street is empty. The mouth is open. And I'm out of ideas.`
+  * *Problem:* We see the empty street and open jaw. Dead air.
+  * *Fix:* **"My heels hit brick. It smells like hot exhaust and bad decisions."**
+
+* **Hole 3: Scale Inconsistency**
+  * *Quote:* `It eats the mountain, the stadium, the moon... and stops.`
+  * *Problem:* If a bus is 1% and a pea is 0.1%, the *moon* makes the gauge hit 10,000,000%. Math must feel consistent.
+  * *Fix:* **"It inhales the highway, the power plant, three skyscrapers... and stops."**
+
+---
+
+### 3. What Makes a Viewer SEND This?
+**The 4th-Wall Target Switch.**  
+In Beat [2], when the monster scans the town, its laser pointer shifts directly into the camera lens. A floating number flashes over the screen: **"Viewer: 3.0%"** before snapping back to Max.  
+*Why it gets sent:* Converts a passive story into a direct share mechanic (*"Bro it's talking about you," "Tag the 3% snack"*).
+
+---
+
+### 4. Three Punch-Ups (Max 12 words each)
+1. **Beat 3 (Bus launch):**  
+   *"Miss Miller’s empty bus! Good for horsepower and one whole percent."* (10 words)
+2. **Beat 8 (Pea reveal):**  
+   *"Gross, cold, cafeteria-grade dinner savior. Catch, ugly."* (7 words)
+3. **Beat 11 (Sneeze reaction):**  
+   *"One single speck of party glitter just ruined my entire year."* (11 words)
+
+---
+
+### 5. Title and Cover Text
+* **Title:** I'm Exactly 3% of Its Diet.
+* **Cover Text:** DON'T LET IT HIT 100%
