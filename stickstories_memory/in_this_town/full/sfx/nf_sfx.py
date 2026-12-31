@@ -28,7 +28,7 @@ chomp(567,.8); gulp(572,.7); tick(569,1108,.08); [chomp(f,.18) for f in (580,588
 # 5 Jagd
 [step(f,.2) for f in np.arange(599,704,5.07)]; [stomp(f,.6) for f in (606,630,654,678,702)]; stomp(624,1.0); swish(612,.2,.5); breath(640,.45,0,50); swish(652,.2,.5); chomp(668,1.0); breath(684,.35,20,60)
 # 6 Wohnzimmer
-crowd(712,.18,10,60); [swish(736+i*3.1,.09,.35) for i in range(13)]; [chomp(761+i*3.1,.3) for i in range(12)]; [tick(f,1000+60*i,.05) for i,f in enumerate((752,758,763,768,773))]; hit('inhale',765,.3); gulp(792,.6)
+crowd(712,.18,10,60); [swish(736+i*2.5,.09,.35) for i in range(13)]; [chomp(762+i*2.5,.3) for i in range(12)]; [tick(f,1000+60*i,.05) for i,f in enumerate((752,758,763,768,773))]; hit('inhale',765,.3); gulp(800,.6)
 swish(822,.08,.4); drone(816,896,50,.05); [pop2(f,320,.05) for f in (862,866)]
 stomp(906,1.0); breath(910,.7,0,75); drone(896,1041,37,.13); [heart(f,.4) for f in (916,934,952,970)]
 pop2(957,1100,.14); bell(957,[1319,1760],.04,.9); boom(979,.3,70)
@@ -42,6 +42,6 @@ crowd(1100,.42); crowd(1150,.3,20); hit('cannon',1177,1.1); swish(1178,.12,.8); 
 hit('sneeze',1295,1.6); stomp(1294,1.1); swish(1294,.35,1.3); [rubber(1300+i*3,.16) for i in range(11)]; glide(1296,1.2,900,160,.06); rubber(1336,.3)
 bell(1358,[294,277],.08,.8); boom(1358,.45,48); breath(1364,.5,0,50)
 # 10 Hunger
-hit('inhale',1401,1.0); chomp(1407,1.0); gulp(1412,.6); tick(1420,880,.09); swish(1438,.3,.4); chomp(1450.5,1.0); gulp(1455,.5); tick(1451,988,.09); swish(1467,.35,.5); chomp(1481,1.1); gulp(1487,.7); tick(1481,1319,.1)
+hit('inhale',1408,1.0); chomp(1414,1.0); gulp(1420,.5); tick(1420,880,.09); swish(1438,.3,.4); chomp(1450.5,1.0); gulp(1455,.5); tick(1451,988,.09); swish(1467,.35,.5); chomp(1481,1.1); gulp(1487,.7); tick(1481,1319,.1)
 breath(1500,.5,0,40); drone(1500,1537,42,.12)
 m.out=np.tanh(m.out*1.3); m.save('/tmp/claude-0/s/756142612128/scratchpad/full/sfx.wav')
