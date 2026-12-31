@@ -741,3 +741,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Fertig am 31.12.2026: 42 MB, 54,6 s, −15,2 LUFS. Die korrigierte Fassung wurde nicht noch einmal von den Geminis bewertet.
 - Riesenarm immer so lang bauen, dass er in jeder Einstellung aus dem Bild läuft (beim Würfeln endete der Ärmel erst sichtbar in der Luft).
 - Leuchtpunkte im Hintergrund nie ungleich skalieren, sonst werden es Ovale.
+- Meldung vom anderen Chat (funny-meitner, 31.12., nicht selbst geprüft): Idee „The Monster Is 97% FULL!“ (Monster mit Prozentanzeige am Bauch) ist verbraucht. Seine Tipps: Schleife über eine Rechnung kam bei den Geminis am besten an; zwei Zahlen im Bild nie überlappen lassen; bei Angst `shock`/`oops` statt `gasp` (Augen bleiben offen). Riesenmonster zum Wiederverwenden: `NFWorld.tsx` auf seinem Branch.
