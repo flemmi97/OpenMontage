@@ -1,0 +1,17 @@
+01 N [amazed][speaking fast] In this world, the Earth is a cube.
+02 N [speaking fast] If you walk over the edge, you don't fall. You just stand on the next side.
+03 N [proud][speaking fast] My side is the city. Next door is the jungle. Then ice. Then desert. Then the ocean.
+04 N [speaking fast] Five sides. Everybody knows them.
+05 N [mysterious, quietly] But nobody is allowed on the last one.
+06 N [cheeky][speaking fast] So of course, I went.
+07 N [amazed, quietly] It was empty. Everything was white. And in the middle, there was one giant black hole. Perfectly round.
+08 N [confused][speaking fast] Weird. Because my city has four round lakes.
+09 N [thinking, speeding up] The jungle has five. The ice has two. The desert has three.
+10 N [realizing] Wait.
+11 N [tense] One. Two. Three. Four. Five.
+12 N [breathless][speaking fast] I ran to the ocean, and counted the islands. Six.
+13 N [shocked, quietly] We don't live on a planet.
+14 N [shocked] We live on a dice.
+15 N [scared][speaking fast] And then, the sun went dark. Because something was picking us up.
+16 N [shouting, panicked] Hold on to something!
+17 N [whispers, hopeful] Please be a six.
