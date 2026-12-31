@@ -1,0 +1,55 @@
+### 1. Concept Analysis
+
+#### A) THE CAR
+* **Stop:** 9/10 | **Retention:** 9/10 | **Share:** 7/10 | **Overall: 8.3**
+* **Kid misses:** Max has been dead for two years; he is a ghost, not invisible.
+* **Adult feels:** The gut-wrenching ache of a grieving mother refusing to move on.
+* **Fix:** Dad shouldn't call Max's phone. Dad calls Mom through the car speaker: *"Sarah, pull over. Max isn't in that car. He’s gone."*
+
+#### B) MINUS ONE
+* **Stop:** 8/10 | **Retention:** 7/10 | **Share:** 4/10 | **Overall: 6.3**
+* **Kid misses:** The abstract math paradox (a creature counts as -1, cancelling out a human).
+* **Adult feels:** Cold, cosmic dread of systemic replacement (parasites/impostors).
+* **Fix:** Drop the robot and dog tests—they eat 15 precious seconds. He steps in immediately, it hits 0, then he checks his parents' door.
+
+#### C) SORRY
+* **Stop:** 8/10 | **Retention:** 8/10 | **Share:** 10/10 | **Overall: 8.7**
+* **Kid misses:** That Mom's shrinking represents chronic guilt, people-pleasing, and self-erasure.
+* **Adult feels:** Heavy guilt recognizing a partner, mother, or themselves in her.
+* **Fix:** Cut the messy "collecting people in town" ending. Keep it intimate: Max puts her on his shoulder and says, *"Stop apologizing for taking up space."*
+
+#### D) THE APP
+* **Stop:** 7/10 | **Retention:** 8/10 | **Share:** 6/10 | **Overall: 7.0**
+* **Kid misses:** That wealth is entirely worthless without a shared social reality.
+* **Adult feels:** The hollow regret of trading genuine human bonds for career or financial success.
+* **Fix:** The dog shouldn't just run to him; the dog must hesitate, smell him, and growl at a total stranger.
+
+#### E) YAWN
+* **Stop:** 9/10 | **Retention:** 8/10 | **Share:** 8/10 | **Overall: 8.3**
+* **Kid misses:** The Sandman entity isn't a monster attacking them; it’s an ancient caretaker harvesting rest.
+* **Adult feels:** Deep, primal sleep deprivation mixed with bedtime-story nostalgia.
+* **Fix:** Add an on-screen challenge: *"Try not to yawn before the video ends."* Physical viewer participation spikes retention and comments.
+
+---
+
+### 2. Logic Holes & Clichés
+
+* **A (The Car): Logic Hole.** If Max is dead, why does he have a cell phone receiving live calls from Dad? (Fix via car speakerphone). **Cliché:** *The Sixth Sense* twist. Still packs an emotional punch in 45 seconds if staged quietly.
+* **B (Minus One): Logic Hole.** Why would a door scan an "anti-human"? It feels like arbitrary math rather than a living rule. **Cliché:** Standard analog-horror / SCP foundation trope ("The thing that takes your place").
+* **C (Sorry): Logic Hole.** If apologies cost an inch, the Canadian tourist joke contradicts the rule unless he said it 70+ times. Keep it grounded: Mom is small because she apologized *all day*.
+* **D (The App): Cliché.** Blatant copy of Richard Matheson’s *Button, Button* (*The Box*) and standard Dhar Mann moral-bait tropes. Audiences smell the moral lesson early.
+* **E (Yawn): Logic Hole.** If yawning triggers an automatic 365-day coma, society, supply chains, and schools would collapse within a month. Frame it as an annual event: *"The town's Sleep Day."*
+
+---
+
+### 3. Production Priority
+
+* **Produce First: C (SORRY)**
+  * *Why:* It solves your exact metric problem (shares). "Tag/send to someone who says sorry too much" is an undeniable social-media prompt with genuine heart.
+  * **First Line (10 words):**  
+    `"In our town, every time you say sorry, you shrink."`
+
+* **Produce Second: A (THE CAR)**
+  * *Why:* Follow-up for pure retention and views. High-tension visual hook with a devastating narrative twist that demands rewatching.
+  * **First Line (11 words):**  
+    `"The dashboard says ONE passenger inside. But I’m beside my mom."`

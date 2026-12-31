@@ -143,3 +143,9 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Werte je YouTube-Video, Quellen und TikTok-Sehdauer in Metricool WEITER LEER -> Studio-Aufnahme noetig.
 - **TikTok:** 37 Videos, Median 303, die letzten zehn 252. Treppe 232, Bus 223, Kerze 235 und Fall UP 235 (ca. 8-10 h alt), Riese (anderer Chat) 262. Die letzten zehn zusammen 1x geteilt. Laenge (23-66 s), Stil und Ernst aendern daran bisher nichts.
 - Nicht in der oeffentlichen TikTok-Liste: Spiegel, Verstecken, Hund bellt, Schneekugel (falls nicht = „tiny light“), Sprechen/Sinken, Licht, 2 Hearts, Aufzug, Umarmung.
+
+## Ideenrunde ZA, 31.12. (ideen/runde_za/; Nutzer: „diesmal nur mit den beiden Geminis“ -> gilt fuer DIESE Runde), wartet auf Wahl des Nutzers
+- Gesamtnoten Flash / Pro: **SORRY** (jedes „sorry“ macht dich kleiner, Mama ist so klein wie ein Salzstreuer) 8,7 / 8,3, Verschicken bei beiden 10/10. **GAEHNEN** (wer gaehnt, schlaeft ein Jahr) 8,3 / 8,6. **AUTO** (Auto zaehlt 1 Person, Max sitzt neben Mama; ER wird nicht gezaehlt) 8,3 / 7,0. APP 7,0 / 7,3 (nah an The Box). MINUS-TUER 6,3 / 6,6 (Rechnung zu schwer).
+- Meine Empfehlung: SORRY. Grund: Eine-Wort-Regel wie bei den oft geteilten Folgen anderer + klarer Grund zum Weiterschicken. Einwaende der Geminis: Gegenwort noetig, das groesser macht; Schluss klein und persoenlich halten, nicht die ganze Stadt einsammeln.
+- Verworfen: NOTHING (Wortspiel), BLINK (SCP-173/Doctor Who), WAND-Hund, LETZTER STUHL.
+- Nischenzahlen 31.12.: „This room pays you $1 every second“ 2,1 Mio. (0,1 % geteilt), „string“ 2,1 Mio. (2,0 %), „legs stop kicking“ 1,4 Mio. (1,3 %), „neighbors huss“ 6,9 Mio. (4,0 %).
