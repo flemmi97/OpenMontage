@@ -1,0 +1,30 @@
+##### gemini-3.8-flash
+**1) Scores & Reality Check**
+* **A (Cube): 9/10** (Stop: 9 | End: 10 | Orig: 8). Cube planets exist (*Super Mario Galaxy*, *Minecraft*), but the **dice + cosmic hand twist** makes it iconic. Perfect for Three.js hard-surface rendering.
+* **B (Record): 6.5/10** (Stop: 7 | End: 6 | Orig: 8). Hard to read instantly on a phone screen. 
+* **C (Sky Ocean): 5/10** (Stop: 7 | End: 4 | Orig: 3). Total cliché (*Weathering with You*, countless fantasy arts). Hard liquid simulation in Three.js will look cheap.
+* **D (Pinball): 8.5/10** (Stop: 9 | End: 8 | Orig: 7). Pure kinetic fun, but lacks a shocking third-act punchline.
+
+---
+
+**2) Best: Concept A (The Dice Planet)**
+* **First Sentence:** "Don’t look down—there is no down, just the next wall."
+* **0:00–0:06 (Pic 1):** Boy sprints off a skyscraper edge, flips 90°, and slams onto the vertical side like it’s flat ground.
+* **0:07–0:13 (Pic 2):** Fast pull-back: The world is a razor-sharp cube hanging in void. One face is city, one is desert dunes.
+* **0:14–0:20 (Pic 3):** Flying across edges. Face 4 has four round magma craters; Face 5 has five circular ice lakes. 
+* **0:21–0:28 (Pic 4):** He breaches the barricade to Forbidden Face 6. It’s empty white salt, with one giant black crater dead center.
+* **0:29–0:37 (Pic 5 - Surprise):** Hologram map lights up: 1 opposite 6, 2 opposite 5, 3 opposite 4. "It’s not a planet. It's a die."
+* **0:38–0:44 (Pic 6):** The stars vanish behind two colossal blocky fingers clamping onto the horizon. 
+* **0:45–0:50 (Pic 7 - Loop):** The sky somersaults into a violent roll, crashing flat back into Pic 1's rooftop.
+
+---
+
+**3) My World: THE ESCALATOR REALM**
+Humankind lives on a planet-sized, brass mechanical escalator forever moving upward through empty space. No one can stop walking forward, because the steps dissolve into the void the moment they reach the bottom gear. Yesterday, the boy looked up and saw the escalator above us running backward.
+
+---
+
+**4) Final Pick**
+* **Pick:** Concept A
+* **Title:** We Live on a Giant Die (25 chars)
+* **Comment Question:** "Which face of the die would you build your house on?"

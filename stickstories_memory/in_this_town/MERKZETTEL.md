@@ -723,3 +723,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Reserve: Spiegel zeigt 10 Sekunden voraus (oft gesehen), Schrittzähler des Verfolgers, Wecker zählt Schlafminuten.
 - Nutzer 31.12.: Monster-WLAN abgelehnt. „mal nicht etwas mit einer deepen Message sondern mal was cooles kreatives“. Runde 3 (`ideen_viral/r3_*`): Hamster verdoppelt sich jede Nacht (Favorit Flash und ich), gesparte Sekunden (Favorit Pro), Sichtweite schrumpft (Idee von Flash). Wartet auf Wahl.
 - Hamster-Rechnung ab 8 cm: Tag 5 = 1,3 m, Tag 10 = 41 m, Tag 14 = 655 m, Tag 20 = 42 km, Tag 28 = 10.700 km (fast Erde).
+- Nutzer 31.12.: auch Hamster/Zeitstopp/Sichtweite nicht, „eine andere Welt“. Runde 4 (`ideen_viral/r4_*`): **Würfel-Welt** gewinnt bei allen drei (Erde ist ein Würfel, runde Seen/Krater sind die Augen, eine Hand würfelt). Skriptentwurf `cube/skript_v1.txt`, wartet auf Freigabe. Reserve: Flipper-Stadt, Schallplatten-Welt.
+- Würfel-Regel: gegenüberliegende Seiten ergeben 7 (1-6, 2-5, 3-4). Stadt 4, Dschungel 5, Eis 2, Wüste 3, Meer 6, verbotene Seite 1.
