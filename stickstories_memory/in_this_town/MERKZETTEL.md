@@ -738,3 +738,6 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Große Momente (Hand greift, Himmel wird dunkel) brauchen deutlich mehr Bass, beide Geminis fanden den Ton dort zu schwach.
 - Hand von unten: Daumen wegklappen, sonst hängt er wie ein Stumpf in der Mitte.
 - Tonlänge: `apad` allein war 2 Bilder zu kurz, `asetpts=N/SR/TB` davor löst es.
+- Fertig am 31.12.2026: 42 MB, 54,6 s, −15,2 LUFS. Die korrigierte Fassung wurde nicht noch einmal von den Geminis bewertet.
+- Riesenarm immer so lang bauen, dass er in jeder Einstellung aus dem Bild läuft (beim Würfeln endete der Ärmel erst sichtbar in der Luft).
+- Leuchtpunkte im Hintergrund nie ungleich skalieren, sonst werden es Ovale.
