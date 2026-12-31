@@ -725,3 +725,16 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Hamster-Rechnung ab 8 cm: Tag 5 = 1,3 m, Tag 10 = 41 m, Tag 14 = 655 m, Tag 20 = 42 km, Tag 28 = 10.700 km (fast Erde).
 - Nutzer 31.12.: auch Hamster/Zeitstopp/Sichtweite nicht, „eine andere Welt“. Runde 4 (`ideen_viral/r4_*`): **Würfel-Welt** gewinnt bei allen drei (Erde ist ein Würfel, runde Seen/Krater sind die Augen, eine Hand würfelt). Skriptentwurf `cube/skript_v1.txt`, wartet auf Freigabe. Reserve: Flipper-Stadt, Schallplatten-Welt.
 - Würfel-Regel: gegenüberliegende Seiten ergeben 7 (1-6, 2-5, 3-4). Stadt 4, Dschungel 5, Eis 2, Wüste 3, Meer 6, verbotene Seite 1.
+
+## Folge „In this world, the Earth is a cube“ (31.12.2026, Arlo, G1, 54,6 s)
+- Dateien: `cube/` (Stimme, sfx.py, mix/seg/fin, vid.py, Texte), Code `phone_src/CubeEp.tsx`, `CubeWorld.tsx`. ElevenLabs: 1.055 Credits.
+- Vom Nutzer freigegeben („Perfekt go“). Hilfe und Prüfung diesmal mit den Geminis: Pro 8/10, Flash 9/10 PUBLISH (vor den Korrekturen).
+- Versteckte Hinweise: Der eckige „Mond“ am Anfang ist der zweite Würfel, die runden Seen sind die Augen. Wolken verdecken am Anfang einige Seen, sonst errät man es zu früh.
+- Schleife: Das letzte Bild ist genau die Stellung von Bild 0.
+- Prüfbilder: Bildnummern mit Komma trennen. `pose2`-Ausdrücke nur aus der festen Liste (kein „smug“).
+- Höhe messen statt schätzen: Beim Ducken unter die Schranke gab eine Ausgabe im Log (höchster Punkt nahe der Schranke) sofort die richtige Schrankenhöhe.
+- `bob` und `plant`: Figuren mit `bob` müssen trotzdem auf den Boden gesetzt werden, sonst schwebt oder versinkt der Fuß bis 5 cm.
+- Fußspuren auch in der Rückweg-Szene zeigen (fand Gemini Pro).
+- Große Momente (Hand greift, Himmel wird dunkel) brauchen deutlich mehr Bass, beide Geminis fanden den Ton dort zu schwach.
+- Hand von unten: Daumen wegklappen, sonst hängt er wie ein Stumpf in der Mitte.
+- Tonlänge: `apad` allein war 2 Bilder zu kurz, `asetpts=N/SR/TB` davor löst es.
