@@ -149,3 +149,9 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Meine Empfehlung: SORRY. Grund: Eine-Wort-Regel wie bei den oft geteilten Folgen anderer + klarer Grund zum Weiterschicken. Einwaende der Geminis: Gegenwort noetig, das groesser macht; Schluss klein und persoenlich halten, nicht die ganze Stadt einsammeln.
 - Verworfen: NOTHING (Wortspiel), BLINK (SCP-173/Doctor Who), WAND-Hund, LETZTER STUHL.
 - Nischenzahlen 31.12.: „This room pays you $1 every second“ 2,1 Mio. (0,1 % geteilt), „string“ 2,1 Mio. (2,0 %), „legs stop kicking“ 1,4 Mio. (1,3 %), „neighbors huss“ 6,9 Mio. (4,0 %).
+
+## Ideenrunde ZB, 31.12. (ideen/runde_zb/; Nutzer lehnte SORRY/GAEHNEN/AUTO ab: „lieber eine coole virale andere Welt mit einem Monster, nichts mit tiefer Bedeutung“), wartet auf Wahl
+- Richtung ab jetzt: verrueckte andere Welt + Monster + Action + Spass, KEINE Botschaft, nichts Trauriges. SORRY, GAEHNEN, AUTO nur Reserve.
+- Flash / Pro: **60 SECONDS** (Nacht dauert 60 s, die Stadt klappt sich ein, Max ist noch draussen) 8,3 / 8,3. **SCREAM** (jeder Schrei macht das Monster groesser) 8,4 / 7,7. 97% FULL 7,7 / 6,7. SAND 6,7 / 6,3 (Dune, Tremors). INSIDE 6,0 / 5,7.
+- Eigene Ideen der Geminis (nur vom jeweiligen Erfinder bewertet): SIZE SWAP (Flash), ZERO HP (Flash), SPEED LIMIT (Pro, nah am Film „Speed“), CRACKS (Pro).
+- Schluss fuer 60 SECONDS (Pro): 0:00, Maul friert um Max ein, Sonne an, dann „SOLAR ECLIPSE IN 3, 2, 1“ -> Schleife.

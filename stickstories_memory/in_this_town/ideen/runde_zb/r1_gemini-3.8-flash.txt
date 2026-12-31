@@ -1,0 +1,65 @@
+### A) Evaluation of Ideas 1–5
+
+#### 1) 97% FULL
+* **Stop:** 9/10 | **Watch:** 8/10 | **Send:** 6/10 | **Overall:** 7.7/10
+* **Biggest Weakness:** The hiccup reset feels like a cheap cartoon reset instead of an earned punchline.
+* **Fix:** Max feeds it an alarm clock at 99.9%. It hits 100%, instantly snoozes, falls over, and lands right on the town's restart button.
+* **Too close to:** *Roblox Eating Simulator*, *Kirby*.
+
+#### 2) 60 SECONDS
+* **Stop:** 8/10 | **Watch:** 9/10 | **Send:** 8/10 | **Overall:** 8.3/10
+* **Biggest Weakness:** The monster stopping "because rules" deflates all momentum.
+* **Fix:** At 0, the sun flashes on. The monster pulls out giant sunglasses—it doesn't burn, it just gets faster.
+* **Too close to:** *FNAF: Security Breach*, *Don't Starve*.
+
+#### 3) INSIDE
+* **Stop:** 6/10 | **Watch:** 7/10 | **Send:** 5/10 | **Overall:** 6.0/10
+* **Biggest Weakness:** Lacks immediate personal danger; Max just has an eccentric day job.
+* **Fix:** Add a giant digital readout: "OXYGEN: 8%". Max isn’t scavenging—he’s fighting for air tanks swallowed from the surface.
+* **Too close to:** *The Marvelous Misadventures of Flapjack*, *Pinocchio*.
+
+#### 4) SCREAM
+* **Stop:** 9/10 | **Watch:** 8/10 | **Send:** 8/10 | **Overall:** 8.4/10
+* **Biggest Weakness:** The twist ("the monster screams so *we* grow") breaks the established rule arbitrarily.
+* **Fix:** Max throws the spider into a megaphone. The monster's scream is so loud it shatters the 4th wall/camera screen, resetting the video.
+* **Too close to:** *Monsters, Inc.*, *A Quiet Place*.
+
+#### 5) SAND
+* **Stop:** 7/10 | **Watch:** 7/10 | **Send:** 6/10 | **Overall:** 6.7/10
+* **Biggest Weakness:** "It just wants pizza" is an overused commercial trope that ruins the scare.
+* **Fix:** The sand *is* the monster’s mouth. Max delivers 500 pizzas into a sinkhole to distract it from swallowing the city's power core.
+* **Too close to:** *Dune*, *Tremors*.
+
+---
+
+### B) Two Original Ideas
+
+#### Idea 6: ZERO HP
+* **First Line (12 words):** *"The world boss has 1 HP left. But every miss heals it."*
+* **First Frame:** Giant glowing red health bar taking up the top third: **BOSS HP: 000,000,001**. A massive jagged colossus towers over neon rooftops.
+* **Rule:** Dealing 1 damage wins. Any missed attack adds +10,000 HP and spawns an shockwave.
+* **Escalation:** An elite NPC misses a bazooka shot—HP jumps to 10,001; colossal lasers level a block. Max skateboards along a collapsing crane, wielding a single plastic plastic fork. HP is back down to 1 after chaotic hits. Max trips. The fork slips from his hand.
+* **Ending & Loop:** The fork drops in slow motion... and hits a rat instead. Boss HP spikes to **999,999,999**. Max yells, *"The world boss has 1 HP left..."* (Loop).
+
+#### Idea 7: SIZE SWAP
+* **First Line (11 words):** *"Touch the beast, you swap sizes. Right now, it's 500 feet tall."*
+* **First Frame:** Split neon HUD: **YOU: 4 FT | MONSTER: 500 FT**. A skyscraper-sized gorilla-lizard hybrid stomps down Main Street.
+* **Rule:** Physical contact swaps body scales instantaneously.
+* **Escalation:** Max slingshots onto the monster's pinky toe. *BAM!* Max is now 500 feet tall, looking down. But the 4-foot monster immediately jumps into an attack helicopter and shoots missiles at giant-Max's knees. Max can't swat it without crushing the city.
+* **Ending & Loop:** The tiny beast lunges to tag Max's ankle again. Screen flashes white, size HUD flips back to **YOU: 4 FT | MONSTER: 500 FT**. Max screams, *"Touch the beast, you swap sizes!"* (Loop).
+
+---
+
+### C) Ranking & The Winner
+
+1. **Idea 7: SIZE SWAP** (Peak shareability: instant high-concept, dynamic action flip)
+2. **Idea 4: SCREAM** (High retention, universally understandable mechanic)
+3. **Idea 2: 60 SECONDS** (Relatable countdown tension)
+4. **Idea 6: ZERO HP** (Huge appeal to gamer audiences)
+5. **Idea 1: 97% FULL** (Strong visual, slightly weak resolution)
+6. **Idea 5: SAND** (Solid visually, narrative feels generic)
+7. **Idea 3: INSIDE** (Worldbuilding over action)
+
+#### The ONE to Produce: **SIZE SWAP**
+* **First Line:** *"Touch the beast, you swap sizes. Right now, it's 500 feet tall."*
+* **Best Ending:** Tiny beast fires a grappling hook into Max's eye; Max flinches, accidentally stepping on the tag-trigger. HUD flashes inverted numbers. Max shrinks back down under the giant shadow: *"Touch the beast, you swap sizes..."*
