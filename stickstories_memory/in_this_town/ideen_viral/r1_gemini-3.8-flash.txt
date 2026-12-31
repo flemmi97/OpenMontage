@@ -1,0 +1,38 @@
+##### gemini-3.8-flash
+### 1) Scores & Cliché Check
+
+*   **A) The Mirror:** Scroll Stop: **6/10** | Retention: **7/10** | Comments: **5/10**.  
+    *Warning:* Extremely common creepypasta trope (the delayed/empty reflection is heavily overused on TikTok).
+*   **B) Monster Wi-Fi:** Scroll Stop: **9/10** | Retention: **9/10** | Comments: **9/10**.  
+    *Verdict:* Fresh, gamified, instantly readable on a silent TV screen (Wi-Fi UI). Direct sister concept to your 30k hit.
+*   **C) One Text:** Scroll Stop: **5/10** | Retention: **6/10** | Comments: **8/10**.  
+    *Warning:* Requires reading tiny text; weak 1-second visual hook for TV.
+
+---
+
+### 2) Best Pick: B (Monster Wi-Fi) — 38 Seconds
+
+*   **Beat 1 (0–6s):** Boy holds phone. Wi-Fi UI pops up on screen: *KITCHEN_5G (2 bars)*.
+*   **Beat 2 (6–13s):** Boy tiptoes into the hallway; network updates: *STAIRS_5G (3 bars)*. Heavy shadow creeps up steps.
+*   **Beat 3 (13–20s):** Boy dives under his bed. Network updates: *OUTSIDE_BEDROOM (Full bars)*. Door creaks open.
+*   **Beat 4 (20–28s):** Screen glitches. Pop-up alert: *"MONSTER wants to pair with: BOY. Accept / Decline?"* He furiously taps *Decline*.
+*   **Beat 5 [The Flip] (28–34s):** Decline fails. The Wi-Fi icon switches to a Personal Hotspot icon labeled: *“YOU are now broadcasting.”* The monster wasn’t hunting him—it was using him as the signal.
+*   **Beat 6 [Loop] (34–38s):** Boy’s eyes faintly glow like a router LED as the screen displays: *Searching for nearby devices...* camera pans out to the dark hallway where another phone lights up with *KITCHEN_5G*.
+
+*   **First sentence:** “In our town, you never turn your Wi-Fi on after midnight.”
+*   **Flip sentence (at 28s):** “It didn’t connect to my phone—it connected to *me*.”
+*   **Last sentence:** “And now, my signal just reached the kitchen.”
+
+---
+
+### 3) Competing Original Idea: The Alarm Clock
+
+In our town, bedside digital clocks don't show the time—they count how many minutes of sleep you have left before something pulls off your blanket. Everyone wakes up to `07:00`, but tonight mine flashed `00:03` the second my head hit the pillow. Under the bed, two red glowing eyes blinked in sync with the countdown dots.
+
+---
+
+### 4) Final Decision
+
+*   **Pick:** **B (Monster Wi-Fi)**
+*   **Title:** Don’t Connect to This Wi-Fi... 📶
+*   **Pinned Comment:** “What would you do if your phone said: *Accept Connection*? 😳”

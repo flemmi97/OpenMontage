@@ -1,0 +1,25 @@
+##### gemini-3.1-pro-preview
+**1) Scores & Honesty**
+*   **A (Mirror):** Scroll Stop: 7, Watched: 8, Comments: 7. *Critique:* "Empty reflection/future mirror" is a heavily overused creepypasta trope. Good, but not fresh.
+*   **B (Monster Wi-Fi):** Scroll Stop: 10, Watched: 9, Comments: 9. *Critique:* Brilliant. Highly visual, universal object, perfectly replicates the tension of your viral "distance" hit. 
+*   **C (One Text):** Scroll Stop: 6, Watched: 7, Comments: 8. *Critique:* "Text from future self" is a very common Reddit writing prompt. "Typing..." is visually strong, but lacks immediate physical threat.
+
+**2) Best Idea: B (Monster Wi-Fi)**
+*   **First sentence:** "In this town, monsters have Wi-Fi."
+*   **Flip sentence:** "But the newest network isn't a room, it says 'UNDER YOUR BLANKET' and it's already connected."
+*   **Last sentence:** "...which is exactly why I hate that in this town..." (Loops to start).
+*   **6 Beats:**
+    1. *(0-5s)* Boy in bed holding phone. *First sentence.* Screen shows normal Wi-Fi settings.
+    2. *(5-12s)* Explains rule. Screen shows "KITCHEN" pop up with 1 bar.
+    3. *(12-20s)* "STAIRS" appears with 2 bars. Boy pulls blanket over his head in blocky 3D panic.
+    4. *(20-28s)* "BEDROOM" appears with 3 bars. A shadow passes the bedroom door crack.
+    5. *(28-35s)* *Flip sentence.* Phone buzzes. Network "UNDER YOUR BLANKET" appears. Status changes to: *Connected*.
+    6. *(35-40s)* The blanket next to him shifts slightly. Boy stares at the screen in horror, whispering the *Last sentence*. 
+
+**3) Own Idea: The Step Counter**
+In this world, your phone's step counter has a red number underneath tracking the steps of the thing hunting you. Usually, it stays thousands of steps away, meaning you are safe. I haven't moved from my bed all day, but my red number is currently increasing by two every single second.
+
+**4) Final Pick**
+**Pick:** Monster Wi-Fi (It's the most viral-ready).
+**Title:** Monster Wi-Fi 📶💀
+**Comment Question:** What is the weirdest Wi-Fi name you've ever seen?

@@ -716,3 +716,8 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Prüfrunde: Opus 8,5/10, Sonnet 7/10 (vor den Änderungen). Schuhsohlen eines Riesen wirken wie Türen: nackte Füße mit Zehen liest man sofort. Eine Aussage wie „until the baby was asleep“ auch zeigen, nicht nur sagen. Rückseiten von Schildern nie leer lassen.
 - Hände, die auf der Brust liegen, müssen mit der Brust steigen, sonst schneiden sie in den Bauch.
 - Fertig und geliefert am 30.12.2026 (38 MB, 66,6 s, −15,1 LUFS). Die geänderte Fassung wurde nicht noch einmal von Opus/Sonnet bewertet.
+
+## 31.12.2026 – Ideenrunde „viraler“ (diesmal wieder mit beiden Geminis, Nutzerwunsch nur für diese Runde)
+- Zahlen (Metricool, 31.12.): TikTok seit 24.12. alle Videos 223 bis 387 Aufrufe, egal welche Idee. YouTube-Zahlen pro Video in Metricool weiter leer.
+- Sieger bei allen drei: **Monster-WLAN** („In this town, monsters have Wi-Fi“, `ideen_viral/`). Wendung: Der Junge ist selbst das Monster, Mamas Handy ist seit 10 Jahren mit „MY SON“ verbunden. Er bekommt heute sein erstes Handy (schließt die Logiklücke). Wartet auf Freigabe.
+- Reserve: Spiegel zeigt 10 Sekunden voraus (oft gesehen), Schrittzähler des Verfolgers, Wecker zählt Schlafminuten.
