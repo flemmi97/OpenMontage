@@ -721,3 +721,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Zahlen (Metricool, 31.12.): TikTok seit 24.12. alle Videos 223 bis 387 Aufrufe, egal welche Idee. YouTube-Zahlen pro Video in Metricool weiter leer.
 - Sieger bei allen drei: **Monster-WLAN** („In this town, monsters have Wi-Fi“, `ideen_viral/`). Wendung: Der Junge ist selbst das Monster, Mamas Handy ist seit 10 Jahren mit „MY SON“ verbunden. Er bekommt heute sein erstes Handy (schließt die Logiklücke). Wartet auf Freigabe.
 - Reserve: Spiegel zeigt 10 Sekunden voraus (oft gesehen), Schrittzähler des Verfolgers, Wecker zählt Schlafminuten.
+- Nutzer 31.12.: Monster-WLAN abgelehnt. „mal nicht etwas mit einer deepen Message sondern mal was cooles kreatives“. Runde 3 (`ideen_viral/r3_*`): Hamster verdoppelt sich jede Nacht (Favorit Flash und ich), gesparte Sekunden (Favorit Pro), Sichtweite schrumpft (Idee von Flash). Wartet auf Wahl.
+- Hamster-Rechnung ab 8 cm: Tag 5 = 1,3 m, Tag 10 = 41 m, Tag 14 = 655 m, Tag 20 = 42 km, Tag 28 = 10.700 km (fast Erde).

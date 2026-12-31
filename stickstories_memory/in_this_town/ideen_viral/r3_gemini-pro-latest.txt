@@ -1,0 +1,26 @@
+##### gemini-3.1-pro-preview
+**1) Scores (Scroll, Watch, Originality)**
+*   **A:** 8 / 9 / 6. (Warning: "Giants" and "growing" are taken/common. Fur is bad for Three.js).
+*   **B:** 9 / 10 / 9. (Warning: Time-freeze is a common trope, but *banking* time is a brilliant, fresh hook. Perfect for Three.js physics/particles).
+*   **C:** 7 / 6 / 5. (Marble runs are very common 3D render tropes).
+*   **D:** 6 / 5 / 4. (Random superpowers from machines is overused).
+
+**2) Best Idea: Saved Seconds**
+*First sentence:* "Everyone gets ten seconds of frozen time a day, but I saved mine for a whole year."
+*   **0s:** He presses a glowing watch; the bustling city snaps grey and silent.
+*   **4s:** Pokes a frozen water balloon; it shatters into hundreds of blocky shards.
+*   **8s:** Climbs a staircase of frozen, mid-flight pigeons.
+*   **12s:** Casually walks through the center of a massive, frozen blocky explosion.
+*   **16s:** Rearranges a 50-car traffic jam into a giant floating pyramid.
+*   **20s:** Swaps a screaming principal's hat with a pigeon.
+*   **24s:** Chills on a frozen helicopter rotor high above the clouds.
+*   **28s:** Minute 59: A dark figure in the distance is walking normally toward him.
+*   **32s:** The figure reaches him, steals the watch, and presses the button. (Loops perfectly to the start).
+
+**3) Own Idea: The Shadow Grid**
+In our city, shadows are solid, and if you step on one, you fall into the inverted Shadow Grid. Today, a solar eclipse just stretched the city's shadows into a massive, dark 3D maze reaching the sky. I have to drive a glowing neon bike up a skyscraper's shadow before the sun returns and deletes the road.
+
+**4) Final Pick**
+Idea B (Saved Seconds). It allows for insane, frozen-in-time Three.js spectacle (thousands of suspended objects).
+**Title:** The Stolen Hour
+**Comment Question:** What would you do with one frozen hour?
