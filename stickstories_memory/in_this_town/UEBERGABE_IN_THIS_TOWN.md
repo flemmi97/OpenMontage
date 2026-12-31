@@ -304,3 +304,6 @@ Datei `ausgabe/light/never_turn_off_the_light_musik.mp4` (23,2 s), Cover „0 ST
 
 ## Stand 30.12.: „In This World, You Fall UP!“ fertig
 Datei ausgabe/up/in_this_world_you_fall_up_musik.mp4 (neu bauen: up/par.sh, join.py, mix_hs.sh, enc.sh). Quellen phone_src/UP*.ts(x), up/quelle/. Neue Schreibform „In this world…“ als Test neben „In this town…“.
+
+## Stand 31.12.: „The Monster Is 97% FULL!“ fertig
+Datei ausgabe/full/the_monster_is_97_percent_full_musik.mp4 (neu bauen: full/par.sh, join.py, mix_hs.sh, enc.sh). Quellen phone_src/NF*.ts(x), full/quelle/, Kompositionen `NF` / `NFCover`. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 20 (traegt eine reine Spass-Monsterwelt ohne Moral mehr als UP?).

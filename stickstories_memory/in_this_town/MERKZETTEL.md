@@ -573,3 +573,19 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
   - Zahlen im Bild auf Verdeckung und halb angeschnittene Reste pruefen (WAIT zeigt sie erst ab dem Bild, in dem sie ganz passt).
 - up/quelle/hands.py listet Haende, die ihr Ziel verfehlen; up/quelle/cuts.py zeigt letztes/erstes Bild jedes Schnitts.
 - ElevenLabs: 523 von 900 Credits (Stimme 350, Toene 173).
+
+## 31.12. Folge „The Monster Is 97% FULL!“ (51,2 s, 1537 Bilder, full/, NF.tsx + NFWorld.tsx + NFWords.ts) = Vorlage fuer Riesenmonster, Anzeige am Bauch, Dinge fressen
+- Nutzerwunsch: „coole virale andere Welt mit einem Monster, nichts mit tiefer Bedeutung“. Also: Action, Spass, keine Moral.
+- NF.tsx wird ERZEUGT: full/quelle/shots.txt aendern, dann tc.sh (gen.py holt Hilfszeilen aus phone_src/UP.tsx).
+- Baukasten NFWorld: beast() (set(Pose), reach(Hand), mouthP, noseP), labels() (Zahlen in der Welt), FURN[], cannon(), bus(), cake(), flakes(), dust(). mats() der Menge aufhellen (1,5), sonst wirken Gesichter dunkel.
+- Ideenrunde und Skript mit beiden Geminis (Nutzerwunsch), fertiger Film ebenfalls: Flash 8,5 / Pro 8 (1. Fassung), Flash 8,5 / Pro 7 (2. Fassung).
+- LEHREN:
+  - Schleife ueber RECHNEN: 40 + 20 + 37 = 97, „And that makes…“ -> „The monster is 97 percent full“. Beide Geminis: Schleife ist die Staerke.
+  - Zwei Zahlen nie nebeneinander ueberdecken („3%“ vor „99.9%“ las sich wie „19.9%“). Monster seitlich stellen, Zahl auf die freie Seite.
+  - Anzeige am Koerper weit genug vor das Fell setzen, sonst wachsen Haare durch die Zahl.
+  - Alles, was gefressen wird, muss ankommen, BEVOR der Mund zugeht (Flugzeiten gegen das Oeffnen rechnen).
+  - Das benannte Ding erst verschwinden lassen, wenn der Satz es nennt (Berg war 7 Bilder zu frueh weg).
+  - Pointenzahl (0 %) darf nichts Grosses im Vordergrund verdecken (Bus nach hinten).
+  - Gesicht „laugh/gasp/squint“ schliesst die Augen: bei Angst und Rennen „shock/oops“ nehmen.
+  - Gemini hoert/sieht nur 3 Bilder/s und klein: „65 % falsch“ war nur der hochzaehlende Zaehler. Jeden Hinweis am Einzelbild pruefen.
+- ElevenLabs: 679 von 900 Credits (Stimme 472, Toene 207).
