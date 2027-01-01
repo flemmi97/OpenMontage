@@ -1,0 +1,22 @@
+01 N [amazed][speaking fast] In this world, we live on a giant lizard.
+02 N [serious, quietly] Because the ground belongs to her.
+03 N [scared][speaking fast] She eats towns. So our town runs.
+04 N [speaking fast] But a lizard can only run when he's warm. So everybody has a job.
+05 N [cheerful][speaking fast] Bakers keep the ovens burning. Farmers feed him melons. Grandmas scrub his feet, so he sticks to walls.
+06 N [bored] And me? I guard the tail. The most boring job in town.
+07 N [matter of fact][speaking fast] If anything bites it, it falls off.
+08 N [mysterious, tense] Last Sunday, she found us.
+09 N [shouting, excited][speaking fast] Full heat! And he ran!
+10 N [excited][speaking fast] Through the trees. Over the river. Straight up a cliff.
+11 N [scared][speaking fast] She was right behind us.
+12 N [tense][speaking fast] Then he jumped through a waterfall. And every oven went out.
+13 N [panicked] Eighty percent. Forty. Ten.
+14 N [scared, quietly] He got slower. And slower. And her mouth opened. Right above me.
+15 N [cheeky][speaking fast] I had one idea. A terrible one.
+16 N [determined] So I bit him.
+17 N [excited][speaking fast] Pop! The tail flew off. With our school on it.
+18 N [amazed][speaking fast] She swallowed it whole.
+19 N [excited][speaking fast] We lit the ovens. And he ran!
+20 N [overjoyed][speaking fast] We were alive! And no more school!
+21 N [worried, quietly] Then the ground started shaking.
+22 N [scared][speaking slowly] She was back. For dessert.
