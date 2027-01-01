@@ -760,3 +760,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Laternen-Gluehen direkt vor der Kamera legt einen orangenen Schleier ueber das ganze Bild: Kamera mind. 6 Einheiten von Laternen weg oder die Laterne hinter die Kamera.
 - **Fertig geliefert 01.01.2027:** `ausgabe/sloth/` (Video 43 MB, 60,2 s, −15 LUFS, Cover, Texte). Stimme 1.217 Credits. Gemini zur fast fertigen Fassung: Pro 8, Flash 9,5.
 - **Nutzer fand nach Lieferung (QA-Versagen!):** Kochmuetze schwebte ueber dem Kopf des Baeckers. Jeden Hut/jede Muetze in einem grossen Standbild von vorn pruefen (beruehrt der Rand die Haare? auch beim Neigen?), Haare unter dem Hut einziehen. Kleine Kontaktbogen-Bilder reichen dafuer nicht.
+
+## 01.01.2027 – Chamaeleon-Folge (Nutzerwunsch: „ein anderes Video mit genau dieser Art, auf einem anderen grossen Tier“), wartet auf Freigabe
+- Gemini-Guthaben LEER (Fehler 402), deshalb Besprechung mit Opus + Sonnet. Chamaeleon 8,5 / 8, Kugelfisch 7 / 6, Frosch 6 / 7.
+- `chameleon/skript_v1.txt`, Held Rio (neu). Einwaende eingearbeitet: NICHT wieder ein Baby als Ausloeser (gab es beim Faultier), sondern Opas rote Unterhose; er aendert nur Farbe und Muster, nicht die Form (frueh zeigen: Kuh = Kuhflecken); Rio steht beim Countdown schon neben dem Auge; Anzeige „HIDDEN 99 %“ wird zu „BABY 100 %“; Schluss mit rosa Wurm fuehrt zurueck zum Anfang.
