@@ -756,3 +756,5 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Kamerafahrt gegen Blaetter/Aeste pruefen, auch in schnellen Fahrten (gruenes Vollbild kurz vor Schluss). Kontaktbogen mit jedem 6. Bild findet so etwas.
 - Props vor Gesichtern: Babylocke lag genau auf Mamas Mund und sah aus wie ein Schnurrbart.
 - Typpruefung: `tsc -p .` prueft `projects/phone` NICHT; Datei direkt pruefen (siehe `sloth/` Notizen: tsc mit --jsx react-jsx --moduleResolution bundler ... SlothEp.tsx).
+- Neuer Scan `blitz_gross.py <video>`: findet grosse helle Flecken, die nur ein Bild lang da sind (Kamerafahrten melden auch, also nachsehen).
+- Laternen-Gluehen direkt vor der Kamera legt einen orangenen Schleier ueber das ganze Bild: Kamera mind. 6 Einheiten von Laternen weg oder die Laterne hinter die Kamera.

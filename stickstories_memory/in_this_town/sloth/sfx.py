@@ -43,7 +43,7 @@ lowhit(1364, 1.2); whoosh(1360, .5, .45, 100, 2600); [pin(1364, q, .12) for q in
 [thud(m, f, .25) for f in (1458, 1461, 1464)]; creak(1462, .7, .07)
 for f0 in (1500, 1512, 1524, 1534): whoosh(f0 - 9, .4, .3, 90, 1200); [claw(f0 + 2 * i, .7) for i in range(3)]; lowhit(f0 + 3, .9)
 [pin(1542 + i, q, .1) for i, q in enumerate((523, 659, 784, 1046))]; claps(1566, 1606, 5, .1); birds(1566, 2.5, .04); claps(1607, 1668, 7, .5, 9)
-[claw(1653 + 2 * i, .45) for i in range(3)]; [(lowhit(f, 1.1), claps(f, f + 1, 1, .6, 8), whoosh(f - 6, .3, .2, 100, 900)) for f in (1669, 1682, 1695)]; drone(1684, 1.2, .1, 43)
+[claw(1653 + 2 * i, .45) for i in range(3)]; [(lowhit(f, 1.9), claps(f, f + 1, 1, 1.1, 10), rumble(f, .6, .8), whoosh(f - 6, .3, .3, 100, 900)) for f in (1669, 1682, 1695, 1708)]; [m.add((np.sign(np.sin(2 * np.pi * 155 * tt(.28))) * .5 + np.sin(2 * np.pi * 232 * tt(.28))) * np.minimum(1, (.28 - tt(.28)) / .04) * .09, f) for f in (484, 494)]; drone(1684, 1.2, .1, 43)
 whoosh(1722, 1.5, .8, 100, 2600); wind(1724, 1.5, .4); yawn(1724, 1.1, 150, .16); whoosh(1762, .9, .4, 200, 1400); [claw(f, .8) for f in (1784, 1787, 1790, 1793)]; lowhit(1788, 1.1); creak(1792, .5, .08); rustle(1786, .6, .09)
 m.save(WD + '/sfx.wav')
 import soundfile as sf
