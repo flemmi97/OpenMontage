@@ -1,0 +1,20 @@
+01 N [amazed][speaking fast] In this world, we live on a giant sloth, hanging over nothing.
+02 N [serious][speaking fast] Twelve claws keep us alive. If he falls asleep, he lets go.
+03 N [speaking fast] So the whole town has one job. Keep him awake.
+04 N [cheerful][speaking fast] Drums at breakfast. Alarm clocks at lunch. Coffee by the truck.
+05 N [mysterious, quietly] And there is one rule. Never yawn.
+06 N [speaking fast] Because he copies everything we do. We wave, he waves. We dance, he dances.
+07 N [worried, quietly] Last night, a baby yawned.
+08 N [tense] Then the baker. Then the whole street.
+09 N [scared, quietly] Then him.
+10 N [panicked][speaking fast] Nine claws. Six claws. Houses started sliding.
+11 N [scared][speaking fast] And down below, something opened its mouth.
+12 N [panicked][speaking fast] Three claws. The drums didn't work. The coffee was gone.
+13 N [whispers, tense] One claw.
+14 N [determined][speaking fast] So I jumped into the one place nobody is allowed to touch. His belly button.
+15 N [cheeky] He's ticklish.
+16 N [excited][speaking fast] His eyes flew open.
+17 N [shouting, panicked] Everybody, hold on!
+18 N [excited][speaking fast] We grabbed something. He copied us. Twelve claws!
+19 N [overjoyed][speaking fast] We were alive! So everybody started clapping.
+20 N [realizing, scared] Oh no.

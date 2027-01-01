@@ -33,6 +33,7 @@ import { NI0, NICover, NI_T } from "./NightEp";
 import { Steps, StepsCover, ST_T } from "./StepEp";
 import { Fridge, FridgeCover, FR_T } from "./FridgeEp";
 import { Cube0, CubeCover, CU_T } from "./CubeEp";
+import { Sloth0, SlothCover, SL_T } from "./SlothEp";
 import { Giant0, GiantCover, GI_T } from "./GiantEp";
 import { Wind0, WindCover, WD_T } from "./WindEp";
 import { Sign0, SignCover, SG_T } from "./SignEp";
@@ -108,6 +109,8 @@ export const Root: React.FC = () => (<>
   <Composition id="HussCover" component={HussCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Fridge" component={Fridge} durationInFrames={FR_T} fps={30} width={1080} height={1920} />
   <Composition id="FridgeCover" component={FridgeCover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="Sloth0" component={Sloth0} durationInFrames={SL_T} fps={30} width={1080} height={1920} />
+  <Composition id="SlothCover" component={SlothCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Cube0" component={Cube0} durationInFrames={CU_T} fps={30} width={1080} height={1920} />
   <Composition id="CubeCover" component={CubeCover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Giant0" component={Giant0} durationInFrames={GI_T} fps={30} width={1080} height={1920} />
