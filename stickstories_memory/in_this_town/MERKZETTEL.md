@@ -758,3 +758,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Typpruefung: `tsc -p .` prueft `projects/phone` NICHT; Datei direkt pruefen (siehe `sloth/` Notizen: tsc mit --jsx react-jsx --moduleResolution bundler ... SlothEp.tsx).
 - Neuer Scan `blitz_gross.py <video>`: findet grosse helle Flecken, die nur ein Bild lang da sind (Kamerafahrten melden auch, also nachsehen).
 - Laternen-Gluehen direkt vor der Kamera legt einen orangenen Schleier ueber das ganze Bild: Kamera mind. 6 Einheiten von Laternen weg oder die Laterne hinter die Kamera.
+- **Fertig geliefert 01.01.2027:** `ausgabe/sloth/` (Video 43 MB, 60,2 s, −15 LUFS, Cover, Texte). Stimme 1.217 Credits. Gemini zur fast fertigen Fassung: Pro 8, Flash 9,5.
