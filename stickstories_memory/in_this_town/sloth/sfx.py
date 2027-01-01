@@ -28,21 +28,21 @@ murmur_ok = [thud(m, f, .06) for f in range(262, 302, 9)]; whoosh(222, .5, .15)
 whoosh(385, 1.2, .2, 300, 2600); waves(386, 1.3, .2); [pin(f, 200 + 20 * (f % 3), .06) for f in range(396, 422, 4)]
 whoosh(420, .5, .18); clack(446, .15); lowhit(484, .45); clack(484, .25)
 whoosh(513, .4, .14); whoosh(520, .7, .24, 90, 900); whoosh(535, .4, .12); whoosh(546, .7, .24, 90, 900)
-whoosh(567, .5, .16); claw(576, .28); [whoosh(f, .5, .2, 80, 700) for f in (588, 603)]
+whoosh(567, .5, .16); claw(582, .28); [whoosh(f, .5, .2, 80, 700) for f in (588, 603)]
 [bigdrum(f, .3) for f in range(612, 669, 9)]; [thud(m, f, .3) for f in range(637, 669, 9)]; creak(640, .9, .07)
 wind(670, 24, .03); drone(670, 2.2, .05, 50); [tick(q, .03, 4200) for q in range(672, 960, 11)]
 yawn(699, .95, 620, .1); yawn(746, .7, 210, .1); [yawn(770 + i * 7, .8, q, .05) for i, q in enumerate((300, 190, 250, 340, 170))]
 yawn(816, 1.1, 62, .5); rumble(816, 1., .35); wind(816, .9, .2)
 for f0 in (846, 881, 1046): [claw(f0 + 4 * i, .75) for i in range(3)]; lowhit(f0 + 9, 1.); rumble(f0 + 6, .9, .4); whoosh(f0 + 8, .9, .35, 70, 900); rustle(f0 + 4, .8, .08)
-rumble(909, 2.6, .5); creak(912, 1.2, .12); creak(938, .8, .1); [clack(f, .14) for f in (917, 924, 930, 936, 941, 947, 953)]; [rattle(f, .4, .07) for f in (914, 928, 944)]
-wind(958, 1.5, .16); drone(958, 1.3, .14, 41); whoosh(994, .5, .25); yawn(998, 1.4, 48, .4); rumble(998, 1.4, .5); lowhit(1012, .9); [clack(f, .1) for f in (1024, 1028, 1031)]; whoosh(1036, .3, .2)
+rumble(909, 1.7, .9); creak(914, 1.3, .16); [thud(m, f, .4) for f in (916, 922, 929, 935, 942, 950)]; creak(912, 1.2, .12); creak(938, .8, .1); [clack(f, .14) for f in (917, 924, 930, 936, 941, 947, 953)]; [rattle(f, .4, .07) for f in (914, 928, 944)]
+wind(958, 1.5, .16); drone(958, 1.3, .14, 41); whoosh(994, .5, .25); yawn(996, 1.5, 58, .85); rumble(996, 1.5, .75); m.add(bp(noise(1.2), 300, 1800) * np.sin(np.pi * tt(1.2) / 1.2) * .22, 1002); lowhit(1012, .9); [clack(f, .1) for f in (1024, 1028, 1031)]; whoosh(1036, .3, .2)
 [bigdrum(f, .42) for f in range(1065, 1094, 5)]; [pin(f, 300 - (f % 7) * 10, .12) for f in (1107, 1131 - 24 + 24)]
 [claw(f, .6) for f in (1122, 1126)]; lowhit(1130, 1.1); creak(1132, 1.3, .16); rumble(1134, 1.2, .25); creak(1156, .7, .14)
 [step(f, .24) for f in range(1178, 1226, 6)]; whoosh(1226, 1.6, .2, 200, 1500); wind(1228, 1.5, .1); thud(m, 1292, .6); lowhit(1292, .6); [pin(1318 + i * 3.1, 700 + 130 * ((i * 5) % 4), .05) for i in range(12)]; yawn(1342, .6, 80, .16)
 lowhit(1364, 1.2); whoosh(1360, .5, .45, 100, 2600); [pin(1364, q, .12) for q in (523, 784, 1046)]; yawn(1368, .9, 105, .22); birds(1380, 2.5, .03)
 [thud(m, f, .25) for f in (1458, 1461, 1464)]; creak(1462, .7, .07)
 for f0 in (1500, 1512, 1524, 1534): whoosh(f0 - 9, .4, .3, 90, 1200); [claw(f0 + 2 * i, .7) for i in range(3)]; lowhit(f0 + 3, .9)
-[pin(1542 + i, q, .1) for i, q in enumerate((523, 659, 784, 1046))]; claps(1566, 1606, 5, .1); birds(1566, 2.5, .04); claps(1607, 1668, 7, .24, 7)
+[pin(1542 + i, q, .1) for i, q in enumerate((523, 659, 784, 1046))]; claps(1566, 1606, 5, .1); birds(1566, 2.5, .04); claps(1607, 1668, 7, .5, 9)
 [claw(1653 + 2 * i, .45) for i in range(3)]; [(lowhit(f, 1.1), claps(f, f + 1, 1, .6, 8), whoosh(f - 6, .3, .2, 100, 900)) for f in (1669, 1682, 1695)]; drone(1684, 1.2, .1, 43)
 whoosh(1722, 1.5, .8, 100, 2600); wind(1724, 1.5, .4); yawn(1724, 1.1, 150, .16); whoosh(1762, .9, .4, 200, 1400); [claw(f, .8) for f in (1784, 1787, 1790, 1793)]; lowhit(1788, 1.1); creak(1792, .5, .08); rustle(1786, .6, .09)
 m.save(WD + '/sfx.wav')

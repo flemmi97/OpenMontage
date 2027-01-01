@@ -44,6 +44,10 @@ const MBlurShader = { uniforms: { tDiffuse: { value: null }, dir: { value: new T
   vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
   fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 dir; varying vec2 vUv;
   void main(){ vec4 c=vec4(0.0); float w=0.0; for(int i=0;i<40;i++){ float t=float(i)/39.0-0.5; float k=1.0-abs(t); c+=texture2D(tDiffuse, vUv+dir*t)*k; w+=k; } gl_FragColor=c/w; }` };
+// broken pixels (NaN / overflow from bump or clearcoat) would bloom into a white flash: take a good neighbour, cap the rest
+const SafeShader = { uniforms: { tDiffuse: { value: null }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) } }, vertexShader: MBlurShader.vertexShader,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 px; varying vec2 vUv; bool ok(vec3 c){ float s=c.r+c.g+c.b; return s>=0.0 && s<24.0; }
+  void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; if(!ok(c)){ c=texture2D(tDiffuse,vUv+vec2(px.x*2.0,0.0)).rgb; if(!ok(c)) c=texture2D(tDiffuse,vUv-vec2(px.x*2.0,0.0)).rgb; if(!ok(c)) c=texture2D(tDiffuse,vUv+vec2(0.0,px.y*3.0)).rgb; if(!ok(c)) c=vec3(0.3); } gl_FragColor=vec4(clamp(c,0.0,6.0),1.0); }` };
 export type Post3 = Post & { blur?: [number, number] };
 export const PostFX3: React.FC<{ p: Post3; f: number }> = ({ p, f }) => {
   const { gl, scene, camera, size } = useThree();
@@ -51,7 +55,7 @@ export const PostFX3: React.FC<{ p: Post3; f: number }> = ({ p, f }) => {
     const comp = new EffectComposer(gl, rt); comp.setPixelRatio(1); comp.setSize(size.width, size.height);
     const rp = new RenderPass(scene, camera), bokeh = new BokehPass(scene, camera, { focus: 10, aperture: 0.001, maxblur: 0.006 }), mb = new ShaderPass(MBlurShader);
     const bloom = new UnrealBloomPass(new THREE.Vector2(size.width / 2, size.height / 2), 0.6, 0.55, 1.0), grade = new ShaderPass(GradeShader);
-    comp.addPass(rp); comp.addPass(bokeh); comp.addPass(mb); comp.addPass(bloom); comp.addPass(new OutputPass()); comp.addPass(grade); return { comp, rp, bokeh, mb, bloom, grade }; }, [gl, scene, size.width, size.height]);
+    comp.addPass(rp); comp.addPass(new ShaderPass(SafeShader)); comp.addPass(bokeh); comp.addPass(mb); comp.addPass(bloom); comp.addPass(new OutputPass()); comp.addPass(grade); return { comp, rp, bokeh, mb, bloom, grade }; }, [gl, scene, size.width, size.height]);
   P.rp.camera = camera; (P.bokeh as any).camera = camera; const bu = (P.bokeh as any).uniforms; bu.focus.value = p.focus; bu.aperture.value = p.ap; bu.maxblur.value = p.maxb;
   bu.nearClip.value = (camera as THREE.PerspectiveCamera).near; bu.farClip.value = (camera as THREE.PerspectiveCamera).far; bu.aspect.value = size.width / size.height;
   P.bokeh.enabled = p.maxb > 0; const bl = p.blur ?? [0, 0]; P.mb.enabled = Math.abs(bl[0]) + Math.abs(bl[1]) > 0.001; P.mb.uniforms.dir.value.set(bl[0], bl[1]);

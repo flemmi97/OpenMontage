@@ -747,3 +747,12 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Alles in `ideen_viral/frage5.txt`, `r5_*`. Vorgeschlagen, wartet auf Wahl: (1) Sand-Drache, der denkt, er ist ein Hund (mein Favorit, Platz 2 bei beiden Geminis), (2) Wolken-Faultier mit Stadt am Bauch, Finger als Anzeige (Idee von Pro), (3) Kristall-Chamäleon mit Tarnung in Prozent (Platz 1 bei Pro).
 - Reserve: Raketen-Faultier mit Eis/Hirnfrost (Platz 1 bei Flash), Lava-Schnecke, Himmelswal, der nur lachend fliegt (Witze sind ohne Ton schwer zu verstehen).
 - Nutzer 01.01.: „Es geht ums Überleben“. Runde 6 (`ideen_viral/r6_*`): **Faultier** Platz 1 bei beiden Geminis und mir. Skriptentwurf `sloth/skript_v1.txt`, wartet auf Freigabe. Kern (von mir): Es macht alles nach, was die Stadt macht. Darum Regel „Never yawn“, darum Rettung (alle halten sich fest), darum Schlusswitz (alle klatschen, es klatscht mit). Ein Faultier hängt mit dem Bauch nach oben: Die Stadt steht normal auf dem Bauch, keine Logiklücke.
+
+## Folge „We Live on a Giant Sloth" (01.01.2027, Koa, Stimme G1, 60,2 s)
+- Dateien: `phone_src/SlothWorld.tsx` (Faultier mit Lidern, Maul, 4 Armen mit 12 Krallen; Stadt auf dem Bauch; Nebelwald; Blumenmaul), `SlothEp.tsx`, `SlothWords.ts`; Skripte, Ton und Texte in `in_this_town/sloth/`.
+- **Ein-Bild-Lichtblitze:** kaputte Pixel (NaN/Ueberlauf) wurden durch den Bloom zu weissen Flecken. Behoben mit `SafeShader` in `Look3.tsx` (direkt nach dem RenderPass), gilt jetzt fuer alle Folgen.
+- **Was der Text sagt, muss man SEHEN:** „He waves" ohne sichtbare Hand und „Houses started sliding" mit kaum bewegten Haeusern fielen erst im fertigen Video auf. Bei jedem Verb im Skript pruefen: Ist die Bewegung im Bild?
+- Riesengesicht im Hochformat: Kamera braucht ca. 100–130 Einheiten Abstand fuer 70 Einheiten Gesicht. Figuren davor 15–20 Einheiten vor die Kamera stellen.
+- Kamerafahrt gegen Blaetter/Aeste pruefen, auch in schnellen Fahrten (gruenes Vollbild kurz vor Schluss). Kontaktbogen mit jedem 6. Bild findet so etwas.
+- Props vor Gesichtern: Babylocke lag genau auf Mamas Mund und sah aus wie ein Schnurrbart.
+- Typpruefung: `tsc -p .` prueft `projects/phone` NICHT; Datei direkt pruefen (siehe `sloth/` Notizen: tsc mit --jsx react-jsx --moduleResolution bundler ... SlothEp.tsx).
