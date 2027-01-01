@@ -159,3 +159,4 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 
 ## Ideenrunde ZC, 01.01.2027
 Anlass: Wuerfel-Erde (anderer Chat) laut Nutzer 28.000 Aufrufe auf YouTube. Muster: unmoegliche Erde in Satz 1, Landschaften-Tour, verbotener Ort, Hinweise, "unsere Welt ist ein Alltagsding". Vorschlaege: KLICK-Welt (Zauberwuerfel, Aufkleber-Wendung), Erde mit Biss (Donut), Bowlingkugel-Erde. Wartet auf Wahl. Details ideen/runde_zc/. Vergeben im anderen Chat: Wuerfel, Riesen-Faultier, Stadt auf Riese.
+- Nutzer 01.01.: keine Erde, sondern fremde Welt mit anderem Leben, Ziel 500 Abos (jetzt 198). Vorschlag: Eier-Welt (Platz 1 bei Opus und Sonnet), danach Monster-Nachtstadt. Wartet auf Freigabe.
