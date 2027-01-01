@@ -1,8 +1,8 @@
-# giant sloth: jungle air, claws on wood, drums. writes sfx.wav and score.wav
+# giant lizard: jungle air, heavy steps, snake, ovens, drums. writes sfx.wav and score.wav
 import sys, re, numpy as np
 WD = sys.argv[1]; HERE = '/home/user/OpenMontage/stickstories_memory/in_this_town/backrooms/'; sys.path.insert(0, '/tmp/claude-0/s/440889570514/scratchpad/br')
 from sfxlib import *
-T = 1806; m = Mix(T, seed=62); lib = open(HERE + 'br_sfx.py').read(); fns = re.findall(r'^def .*?(?=^\S)', lib, re.S | re.M); PH = 1; exec('\n'.join(fns))
+T = 1851; m = Mix(T, seed=71); lib = open(HERE + 'br_sfx.py').read(); fns = re.findall(r'^def .*?(?=^\S)', lib, re.S | re.M); PH = 1; exec('\n'.join(fns))
 def step(f, g=.2): thud(m, f, g); m.add(bp(noise(.09), 900, 6000) * np.exp(-tt(.09) * 45) * g * .4, f)
 def crunch(f, g=.16): x = tt(.16); m.add(bp(noise(.16), 1800, 8000) * np.exp(-x * 26) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 70 * x))) * g, f); thud(m, f, g * .5)
 def clack(f, g=.4): # a dice on wood
@@ -19,32 +19,40 @@ def yawn(f, d, q, g): # voice-like slide, no words
 def claps(f0, f1, st, g, n=5):
     for i, f in enumerate(np.arange(f0, f1, st)):
         for k in range(n): m.add(bp(noise(.05), 900, 4200) * np.exp(-tt(.05) * 90) * g * (.5 + .5 * ((i * 7 + k * 3) % 5) / 5), f + .5 * k * ((i + k) % 3) / 2)
-wind(0, 12, .035); birds(0, 3, .035); creak(4, 1.2, .05); whoosh(52, 1.5, .28, 120, 1600); wind(80, 1.4, .1); drone(80, 1.2, .08, 44)
-[pin(119 + i * 2.4, 420 + 38 * i, .07) for i in range(12)]; creak(120, 1.4, .06); birds(118, 1.5, .03)
-drone(163, 1.1, .1, 46); [claw(f, .5) for f in (200, 204, 208)]; whoosh(206, .5, .2)
-murmur_ok = [thud(m, f, .06) for f in range(262, 302, 9)]; whoosh(222, .5, .15)
-[bigdrum(f, .55) for f in range(303, 345, 5)]; [bigdrum(f, .3) for f in range(306, 345, 10)]
-[tick(f, .1, 1500) for f in range(346, 352, 3)]; bell(351, 1.1, .09); bell(354, 1., .05)
-whoosh(385, 1.2, .2, 300, 2600); waves(386, 1.3, .2); [pin(f, 200 + 20 * (f % 3), .06) for f in range(396, 422, 4)]
-whoosh(420, .5, .18); clack(446, .15); lowhit(484, .45); clack(484, .25)
-whoosh(513, .4, .14); whoosh(520, .7, .24, 90, 900); whoosh(535, .4, .12); whoosh(546, .7, .24, 90, 900)
-whoosh(567, .5, .16); claw(582, .28); [whoosh(f, .5, .2, 80, 700) for f in (588, 603)]
-[bigdrum(f, .3) for f in range(612, 669, 9)]; [thud(m, f, .3) for f in range(637, 669, 9)]; creak(640, .9, .07)
-wind(670, 24, .03); drone(670, 2.2, .05, 50); [tick(q, .03, 4200) for q in range(672, 960, 11)]
-yawn(699, .95, 620, .1); yawn(746, .7, 210, .1); [yawn(770 + i * 7, .8, q, .05) for i, q in enumerate((300, 190, 250, 340, 170))]
-yawn(816, 1.1, 62, .5); rumble(816, 1., .35); wind(816, .9, .2)
-for f0 in (846, 881, 1046): [claw(f0 + 4 * i, .75) for i in range(3)]; lowhit(f0 + 9, 1.); rumble(f0 + 6, .9, .4); whoosh(f0 + 8, .9, .35, 70, 900); rustle(f0 + 4, .8, .08)
-rumble(909, 1.7, .9); creak(914, 1.3, .16); [thud(m, f, .4) for f in (916, 922, 929, 935, 942, 950)]; creak(912, 1.2, .12); creak(938, .8, .1); [clack(f, .14) for f in (917, 924, 930, 936, 941, 947, 953)]; [rattle(f, .4, .07) for f in (914, 928, 944)]
-wind(958, 1.5, .16); drone(958, 1.3, .14, 41); whoosh(994, .5, .25); yawn(996, 1.5, 58, .85); rumble(996, 1.5, .75); m.add(bp(noise(1.2), 300, 1800) * np.sin(np.pi * tt(1.2) / 1.2) * .22, 1002); lowhit(1012, .9); [clack(f, .1) for f in (1024, 1028, 1031)]; whoosh(1036, .3, .2)
-[bigdrum(f, .42) for f in range(1065, 1094, 5)]; [pin(f, 300 - (f % 7) * 10, .12) for f in (1107, 1131 - 24 + 24)]
-[claw(f, .6) for f in (1122, 1126)]; lowhit(1130, 1.1); creak(1132, 1.3, .16); rumble(1134, 1.2, .25); creak(1156, .7, .14)
-[step(f, .24) for f in range(1178, 1226, 6)]; whoosh(1226, 1.6, .2, 200, 1500); wind(1228, 1.5, .1); thud(m, 1292, .6); lowhit(1292, .6); [pin(1318 + i * 3.1, 700 + 130 * ((i * 5) % 4), .05) for i in range(12)]; yawn(1342, .6, 80, .16)
-lowhit(1364, 1.2); whoosh(1360, .5, .45, 100, 2600); [pin(1364, q, .12) for q in (523, 784, 1046)]; yawn(1368, .9, 105, .22); birds(1380, 2.5, .03)
-[thud(m, f, .25) for f in (1458, 1461, 1464)]; creak(1462, .7, .07)
-for f0 in (1500, 1512, 1524, 1534): whoosh(f0 - 9, .4, .3, 90, 1200); [claw(f0 + 2 * i, .7) for i in range(3)]; lowhit(f0 + 3, .9)
-[pin(1542 + i, q, .1) for i, q in enumerate((523, 659, 784, 1046))]; claps(1566, 1606, 5, .1); birds(1566, 2.5, .04); claps(1607, 1668, 7, .5, 9)
-[claw(1653 + 2 * i, .45) for i in range(3)]; [(lowhit(f, 1.9), claps(f, f + 1, 1, 1.1, 10), rumble(f, .6, .8), whoosh(f - 6, .3, .3, 100, 900)) for f in (1669, 1682, 1695, 1708)]; [m.add((np.sign(np.sin(2 * np.pi * 155 * tt(.28))) * .5 + np.sin(2 * np.pi * 232 * tt(.28))) * np.minimum(1, (.28 - tt(.28)) / .04) * .09, f) for f in (484, 494)]; drone(1684, 1.2, .1, 43)
-whoosh(1722, 1.5, .8, 100, 2600); wind(1724, 1.5, .4); yawn(1724, 1.1, 150, .16); whoosh(1762, .9, .4, 200, 1400); [claw(f, .8) for f in (1784, 1787, 1790, 1793)]; lowhit(1788, 1.1); creak(1792, .5, .08); rustle(1786, .6, .09)
+def paw(f, g=.5): thud(m, f, g); x = tt(.25); m.add(lp(noise(.25), 700) * np.exp(-x * 22) * g * .8, f); rustle(f, .25, g * .07)
+def run(a, b, st, g=.45):
+    for i, f in enumerate(np.arange(a, b, st)): paw(f, g * (1 if i % 2 else .8))
+def hiss(f, d=.7, g=.16): x = tt(d); m.add(bp(noise(d), 3800, 11000) * np.sin(np.pi * np.minimum(1, x / d)) ** .6 * (.8 + .2 * np.sin(2 * np.pi * 27 * x)) * g, f)
+def fire(f, d, g=.14): x = tt(d); m.add((lp(noise(d), 500) * 1.2 + bp(noise(d), 900, 3500) * .35 * (np.random.RandomState(int(f)).rand(len(x)) > .6)) * np.minimum(1, x / .15) * np.minimum(1, (d - x) / .2) * g, f)
+def water(f, d, g=.2): x = tt(d); m.add(bp(noise(d), 350, 5500) * np.minimum(1, x / .12) * np.minimum(1, (d - x) / .2) * g, f)
+def cork(f, g=.6): x = tt(.2); m.add(np.sin(2 * np.pi * np.cumsum(260 + 900 * np.minimum(1, x / .06)) / SR) * np.exp(-x * 26) * g, f); thud(m, f, g * .7)
+def boing(f, d=.5, q=190, g=.2): x = tt(d); m.add(np.sin(2 * np.pi * np.cumsum(q * (1 + .35 * np.sin(2 * np.pi * 9 * x) * np.exp(-x * 4))) / SR) * np.exp(-x * 5) * g, f)
+def gulp(f, g=.5): x = tt(.28); m.add(np.sin(2 * np.pi * np.cumsum(230 - 420 * x) / SR) * np.exp(-((x - .1) / .07) ** 2) * g, f); thud(m, f + 3, g * .8)
+def schoolbell(f, d, g=.07): x = tt(d); m.add(sum(np.sin(2 * np.pi * q * x) for q in (1180, 1770, 2490)) * np.exp(-((x * 3.2) % 1) * 4) * g, f)
+m.add(bp(noise(T / 30), 300, 1500) * .012, 0); birds(0, 3, .04); run(0, 83, 8, .4); whoosh(38, 1.3, .25, 120, 1500)
+whoosh(84, .7, .2, 70, 700); rustle(86, 1.1, .1); hiss(118, .8, .2); drone(84, 2., .1, 41); lowhit(128, .6)
+whoosh(147, .5, .4, 70, 900); lowhit(159, 1.2); gulp(161, .5); [thud(m, f, .18) for f in range(172, 183, 4)]
+run(184, 226, 7.5, .5); hiss(212, .5, .09); wind(228, 1.3, .2); [tick(f, .1, 2600) for f in np.arange(228, 268, 1.6)]; yawn(232, .8, 120, .12)
+fire(266, 1.2, .24); [pin(268 + i * 3, 392 + 44 * i, .07) for i in range(8)]; run(284, 298, 7, .5); [step(f, .2) for f in range(299, 341, 4)]
+fire(342, 1.6, .22); creak(350, .5, .06); [crunch(f, .1) for f in (347, 364, 381)]; [whoosh(f, .5, .2, 200, 2000) for f in (394, 404, 413, 423)]; [crunch(f, .28) for f in (402, 412, 421)]; boing(403, .3, 150, .1)
+[m.add(bp(noise(.22), 1500, 6500) * np.sin(np.pi * tt(.22) / .22) * .14, f) for f in np.arange(430, 462, 5.7)]; [pin(f, 900 + 90 * (f % 5), .03) for f in range(432, 462, 4)]; [(claw(f, .3), boing(f, .2, 260, .06)) for f in range(464, 500, 12)]
+m.add(bp(noise(.3), 700, 2600) * np.sin(np.pi * tt(.3) / .3) * .06, 511); birds(503, 2.2, .04); [tick(f, .05, 1900) for f in range(564, 608, 11)]; yawn(584, .8, 260, .1)
+m.add(np.sin(2 * np.pi * np.cumsum(540 + 60 * np.sin(2 * np.pi * 1.7 * tt(1.45))) / SR) * (1 + .6 * np.sin(2 * np.pi * 210 * tt(1.45))) * np.minimum(1, tt(1.45) / .3) * .05, 611); whoosh(648, .25, .25); m.add(bp(noise(.06), 900, 5000) * np.exp(-tt(.06) * 60) * .5, 653); boing(655, .4, 420, .07); creak(664, .5, .06)
+wind(682, 2.2, .08); drone(684, 2.2, .14, 39); whoosh(706, 1., .25, 60, 600); hiss(738, .6, .22); lowhit(736, .8)
+[bell(f, .8, .05) for f in (752, 764)]; fire(752, 1., .34); rumble(756, .8, .4); whoosh(786, .5, .5, 100, 2200); lowhit(790, 1.1)
+run(790, 822, 6, .7); yawn(812, .7, 90, .25); whoosh(824, .6, .3, 120, 1800); lowhit(844, .9); rustle(824, .6, .12); water(849, 1., .2); run(850, 878, 6, .5); [water(f, .2, .2) for f in range(850, 878, 6)]; [claw(f, .5) for f in range(880, 907, 5)]; whoosh(879, .8, .3)
+run(908, 960, 6, .35); yawn(920, .8, 75, .5); m.add(bp(noise(.07), 500, 4000) * np.exp(-tt(.07) * 50) * 1.1, 934); lowhit(934, 1.3); hiss(944, .5, .18)
+water(962, 1.9, .2); whoosh(968, .9, .3, 120, 1500); m.add(bp(noise(1.), 250, 6000) * np.exp(-tt(1.) * 3.5) * .7, 993); lowhit(994, 1.1)
+[m.add(bp(noise(1.1), 2500, 9000) * np.exp(-tt(1.1) * 3) * .3, f) for f in (1019, 1027, 1034)]; water(1017, 1., .08); yawn(1038, .6, 200, .07)
+[bigdrum(f, .8) for f in (1062, 1090, 1102)]; [pin(f, q, .14) for f, q in ((1062, 440), (1090, 330), (1102, 220))]; run(1060, 1090, 8, .4); run(1092, 1116, 12, .35); [tick(f, .07, 2600) for f in np.arange(1102, 1150, 2)]
+[paw(f, .45) for f in (1122, 1138, 1157, 1180)]; yawn(1140, 1.3, 95, .14); hiss(1160, .7, .14); drone(1120, 4.5, .12, 40); drone(1186, 2.4, .2, 37); creak(1194, .9, .12); hiss(1190, 1.2, .2); rumble(1196, .9, .3); [pin(f, 1300 - 9 * (f % 30), .05) for f in (1232, 1249)]
+[bigdrum(f, .3) for f in range(1224, 1256, 9)]; pin(1282, 1046, .12); pin(1286, 1318, .1); [tick(f, .07, 1500) for f in range(1292, 1330, 6)]; whoosh(1334, .4, .2); m.add(bp(noise(.08), 700, 4500) * np.exp(-tt(.08) * 45) * .8, 1346); [creak(f, .16, .07) for f in range(1349, 1366, 5)]
+cork(1368, 1.); boing(1370, .6, 300, .2); [pin(1370 + i * 2, 800 + 180 * i, .07) for i in range(7)]; whoosh(1370, 1., .35, 200, 2200); [boing(f, .25, 330 + 40 * (i % 3), .09) for i, f in enumerate(range(1388, 1466, 7))]; schoolbell(1396, 2.3, .05); whoosh(1430, 1.2, .2, 200, 1400)
+whoosh(1467, .5, .35, 100, 1200); m.add(bp(noise(.07), 400, 3500) * np.exp(-tt(.07) * 45) * 1., 1482); lowhit(1482, 1.); [crunch(f, .14) for f in (1486, 1490)]; gulp(1495, .8); schoolbell(1500, .5, .018); yawn(1505, .5, 105, .2)
+[tick(f, .12, 2100) for f in (1524, 1527, 1530)]; fire(1536, 1., .34); whoosh(1536, .6, .35, 100, 1500); [pin(1538 + i * 2, 392 * 2 ** (i / 6), .08) for i in range(9)]; whoosh(1560, .5, .4); run(1562, 1594, 6, .7)
+claps(1596, 1680, 5, .16, 7); birds(1596, 3, .05); [yawn(1598 + i * 9, .6, q, .05) for i, q in enumerate((330, 420, 290, 510, 380))]; [whoosh(f, .35, .1, 500, 3500) for f in (1631, 1640, 1652, 1664)]; [thud(m, f, .12) for f in (1660, 1668, 1676)]
+[rumble(f, .8, g) for f, g in ((1698, .4), (1714, .7), (1730, .9))]; [lowhit(f, g) for f, g in ((1703, .6), (1718, .8), (1733, 1.))]; [rattle(f, .6, .08) for f in (1704, 1722, 1736)]
+rustle(1749, .6, .2); whoosh(1750, .5, .5, 80, 1200); lowhit(1763, 1.3); yawn(1764, .7, 72, .5); run(1752, 1851, 7, .4); hiss(1786, .9, .18); [m.add(bp(noise(.12), 500, 2500) * np.sin(np.pi * tt(.12) / .12) * .14, f) for f in (1788, 1800)]; whoosh(1812, 1., .2, 200, 1500)
 m.save(WD + '/sfx.wav')
 import soundfile as sf
 N = int(T / 30 * SR); B = np.zeros((N + SR * 5, 2)); hz = lambda n: 440 * 2 ** ((n - 69) / 12)
@@ -66,14 +74,13 @@ def groove(f0, f1, ch, st=6, g=.1, dr=0, L=48):
         f += st; i += 1
     for q in range(int(np.ceil((f1 - f0) / L))): pad(f0 + q * L, min(f1, f0 + (q + 1) * L), ch[q % len(ch)], .032, .25)
 Dm, Bb, F, Cc, Gm, A, Am = [50, 57, 62, 65], [46, 58, 62, 65], [53, 57, 60, 65], [48, 55, 60, 64], [55, 58, 62, 67], [45, 57, 61, 64], [45, 57, 60, 64]
-groove(0, 163, [F, Cc, Dm, Bb], 6, .13, .3, 41); pad(0, 50, [53, 60, 65, 69], .05, .08); pad(163, 219, [38, 50, 53, 56], .07, .1); bass(163, 26, .4, 1.6); tom(200, .4)
-groove(219, 423, [F, Cc, Gm, Cc], 5, .13, .34, 40); pad(423, 511, [50, 53, 57, 62], .05, .2); [pluck(f, n, .12) for f, n in ((440, 69), (452, 72), (463, 74), (484, 62), (493, 61))]; bass(484, 26, .5, 1.6)
-groove(511, 611, [F, Bb, Cc, F], 6, .13, .2, 25); groove(611, 670, [Dm, Cc], 4, .15, .46, 30)
-pad(670, 815, [53, 60, 64, 69], .045, .8); [pluck(f, n, .09, 1.4) for f, n in ((672, 77), (684, 76), (696, 72), (708, 69), (735, 72), (747, 71), (760, 67), (772, 70), (786, 65), (800, 64))]; pad(800, 843, [38, 45, 50, 56], .08, .6)
-for f in (846, 881, 1046, 1126): bass(f, 26, .6, 1.5); tom(f, .6); pad(f, f + 30, [50, 53, 56, 62], .07, .03)
-groove(848, 1129, [Dm, Bb, Gm, A], 4, .12, .4, 32); pad(994, 1043, [38, 50, 51, 57], .08, .1); pad(1129, 1177, [50, 56, 62], .05, .3); [tom(f, .22) for f in (1136, 1139, 1154, 1157, 1170, 1173)]
-groove(1177, 1280, [Dm, Gm, Bb, A], 3, .13, .44, 26); pad(1280, 1317, [57, 61, 64, 69], .06, .2); [pluck(1318 + i * 4, [72, 76, 79, 76][i % 4], .09) for i in range(10)]
-pad(1359, 1404, [53, 60, 65, 69, 72], .1, .02); bass(1364, 29, .6, 2.); tom(1364, .6); groove(1404, 1524, [Dm, Bb, Gm, A], 3, .13, .46, 30)
-groove(1524, 1660, [F, Bb, Cc, F], 5, .16, .44, 34); pad(1524, 1565, [53, 60, 65, 69], .07, .03); pad(1660, 1722, [38, 49, 50, 56], .07, .3); [tom(f, .5) for f in (1669, 1682, 1695)]
-[pluck(1722 + int(i * 2.1), 84 - i, .12) for i in range(19)]; groove(1765, 1806, [F], 6, .12, .25, 41)
+groove(0, 83, [F, Cc], 6, .13, .3, 42); pad(83, 146, [38, 50, 53, 56], .07, .1); bass(84, 26, .4, 1.6); tom(160, .6); pad(146, 184, [38, 49, 53], .06, .1)
+groove(184, 227, [Dm], 5, .13, .4, 43); pad(227, 264, [57, 61, 64, 68], .06, .1); groove(264, 501, [F, Cc, Bb, Cc], 5, .13, .34, 40)
+groove(501, 609, [F, Bb], 9, .1, 0, 54); groove(609, 681, [Dm, Gm], 6, .1, .16, 36); pad(681, 751, [38, 45, 50, 56], .09, .5); [tom(f, .3) for f in (700, 714, 726, 736, 743, 748)]
+groove(751, 1017, [Dm, Bb, Gm, A], 3, .14, .52, 30); pad(961, 1017, [50, 57, 62, 65, 69], .06, .2)
+pad(1017, 1057, [50, 53, 56], .08, .05); groove(1057, 1116, [Gm, A], 5, .13, .36, 30); groove(1116, 1186, [Dm], 10, .1, .25, 35); pad(1186, 1257, [37, 44, 49, 50], .1, .4); [tom(f, .3) for f in (1190, 1200, 1210, 1218)]
+[pluck(1262 + i * 8, [62, 65, 69, 74, 69, 65, 69, 76][i], .1) for i in range(8)]; pad(1257, 1331, [50, 57, 62], .04, .3); [tom(f, .28) for f in range(1334, 1366, 4)]
+[pluck(1368 + int(i * 2), 65 + i, .13) for i in range(12)]; groove(1392, 1467, [F, Bb, Cc], 4, .14, .3, 25); pad(1467, 1519, [41, 48, 53, 57], .05, .1); [pluck(f, n, .12) for f, n in ((1496, 60), (1503, 57), (1510, 53))]
+groove(1519, 1681, [F, Cc, Dm, Bb], 4, .16, .46, 28); pad(1559, 1629, [53, 60, 65, 69, 72], .07, .05); pad(1681, 1749, [38, 49, 50, 56], .08, .3); [tom(f, .5) for f in (1703, 1718, 1733, 1741)]
+groove(1749, 1812, [Dm, A], 3, .14, .5, 31); groove(1812, 1851, [Cc], 6, .13, .3, 39)
 B = B[:N]; B[-500:] *= np.linspace(1, 0, 500)[:, None]; B *= .5 / np.abs(B).max(); sf.write(WD + '/score.wav', B, SR)
