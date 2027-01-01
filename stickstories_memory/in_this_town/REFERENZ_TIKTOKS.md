@@ -109,3 +109,16 @@ Nur **Bauweise** lernen. Schlaf-Regel, Doppelgänger, „Wakefield“, Sätze **
 - **Schwächen, die wir besser machen:** Untertitel falsch („401:00am“) und über dem Handytext; Gesichter teils zu dunkel; Titel mit doppelter Verneinung; Rätsel „alle starren auf ein Haus“ wird nie aufgelöst.
 - **Kanal:** 12 neueste Videos alle 64–84 s, Aufrufe 6.000 bis 1,3 Mio. Stark: „expiration date“ für Beziehungen (1,3 Mio.), „left or right side“ (911.000). Schwach: Monster/Dämonen ohne Alltagsregel (6.000–85.000), Ausnahme El Silbón (193.000). Vermutung: Regel über Beziehungen/Alltag zieht mehr als Monster allein.
 - **Für uns:** 60–75 s testen statt immer ~44 s; ein Messgerät im Bild, das über das ganze Video weiterzählt; ein Kipp-Satz bei ~75 % der Laufzeit; dunkle Szenen mit nur einer Lichtquelle, Gesicht aber lesbar.
+
+## 10. Referenz 01.01.2027 („a million of us live on a giant electric eel“, Kanal wompie.yt, 112 s)
+Nutzer 01.01.: „sowas ist auch cool. Guck wie gut das animiert wurde vor allem mit der Außenwelt also dem Aal und das Meer“. Stand: 1,7 Mio. Aufrufe (hochgeladen 30.12.2026), 106.200 Likes (6,2 %), 3.533 geteilt, 5.832 gespeichert, 212 Kommentare.
+Nur **Bauweise** lernen. Aal, Akku auf der Stirn, Laufbänder, Megalodon, Sätze **nicht** nachbauen.
+- **Anfang (0–3 s), eine Kamerafahrt ohne Schnitt:** Gesicht des Tiers → über Stirn und Anzeige (42 %) → durch die Glaskuppel → mitten in den vollen Platz. Zeigt Tier, Regel und Stadt auf einmal. Erster Schnitt erst bei ca. 7 s.
+- **Außenwelt Meer, warum sie so echt wirkt:** (1) helles Lichtnetz oben an der Wasseroberfläche, das sich bewegt; (2) Lichtstrahlen von oben; (3) Ferne wird blau und verschwimmt (Nebel), dadurch riesig; (4) Felssäulen in mehreren Tiefen, an denen man vorbeischwimmt (Tempo sichtbar); (5) bunte Korallen nur als kleine Farbtupfer, sonst alles blau; (6) Fischschwärme als Größenvergleich; (7) durch die Kuppel sieht man das Meer in JEDER Stadtszene: außen und innen gehören immer zusammen.
+- **Tier:** ein langer Körper, der sich in Wellen biegt, die Stadt biegt sich mit. Haut glänzt leicht, feine leuchtende Adern. Großes Gesicht mit Lidern, Blickrichtung, Falten: spielt Angst, Müdigkeit, Freude ohne Worte.
+- **Leuchtende Leitung** führt von jedem Gerät bis zum Kopf: erklärt die Regel ohne Text und lenkt den Blick.
+- **Masse:** Hunderte Figuren gleichzeitig, alle tun dasselbe.
+- **Aufbau:** 0–5 Regel · 5–15 Problem · 15–34 lustige Treppe (Kurbel, Rad, Laufband, Turbine, Kraftwerk der Reichen, Oma mit Ballons) · 35–40 Held + Hamster · 40–53 Schwäche des Tiers (Qualle, Plastiktüte) · 53–90 Jagd mit Prozentzahlen als Spannung (3, 14, 32, 56, 70, 80, 99) · 82 Idee: alle rennen sowieso, also Laufbänder umdrehen · 92 großer Blitz · 99–112 Feind bekommt einen Job, letzter Witz „Steve retired.“
+- **Ton der Geschichte:** kein Lehrsatz, nur Spaß und verrückte Logik. Passt zum Wunsch des Nutzers vom 31.12.
+- **Schwächen:** Untertitel sitzt mehrmals mitten auf dem Gesicht; Figurenaugen klein, Gesichter der Menschen steif.
+- **Für uns:** Außenwelt genauso sorgfältig bauen wie den Ort der Figuren und in Innenszenen immer sichtbar lassen; ein lebendes Riesenwesen mit Gesicht als zweite Hauptfigur; Anfang als eine durchgehende Fahrt von ganz groß bis mitten in die Menge; eine Anzeige, die durch das ganze Video zählt.
