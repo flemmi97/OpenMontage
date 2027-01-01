@@ -156,3 +156,6 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 - Flash / Pro: **60 SECONDS** (Nacht dauert 60 s, die Stadt klappt sich ein, Max ist noch draussen) 8,3 / 8,3. **SCREAM** (jeder Schrei macht das Monster groesser) 8,4 / 7,7. 97% FULL 7,7 / 6,7. SAND 6,7 / 6,3 (Dune, Tremors). INSIDE 6,0 / 5,7.
 - Eigene Ideen der Geminis (nur vom jeweiligen Erfinder bewertet): SIZE SWAP (Flash), ZERO HP (Flash), SPEED LIMIT (Pro, nah am Film „Speed“), CRACKS (Pro).
 - Schluss fuer 60 SECONDS (Pro): 0:00, Maul friert um Max ein, Sonne an, dann „SOLAR ECLIPSE IN 3, 2, 1“ -> Schleife.
+
+## Ideenrunde ZC, 01.01.2027
+Anlass: Wuerfel-Erde (anderer Chat) laut Nutzer 28.000 Aufrufe auf YouTube. Muster: unmoegliche Erde in Satz 1, Landschaften-Tour, verbotener Ort, Hinweise, "unsere Welt ist ein Alltagsding". Vorschlaege: KLICK-Welt (Zauberwuerfel, Aufkleber-Wendung), Erde mit Biss (Donut), Bowlingkugel-Erde. Wartet auf Wahl. Details ideen/runde_zc/. Vergeben im anderen Chat: Wuerfel, Riesen-Faultier, Stadt auf Riese.

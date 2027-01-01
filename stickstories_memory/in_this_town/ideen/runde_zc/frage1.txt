@@ -1,0 +1,17 @@
+Three equal partners: Gemini Pro, Gemini Flash, Claude. We make a blocky 3D YouTube Shorts / TikTok series "In this world..." (one boy narrator, 45-60 s, audience 8-16, mostly USA).
+Our best recent short (28,000 YouTube views, normal is under 1,500): "In this world, the Earth is a CUBE." You walk over the edge and stand on the next side: city, jungle, ice, desert, ocean. Nobody is allowed on the last side. He goes: white, one giant round black hole. His city has four round lakes, the jungle five, the ice two... "We don't live on a planet. We live on a DICE." A giant hand picks it up. "Please be a six."
+The owner wants another one LIKE THAT: a new impossible world, NOT a copy. What we think worked: impossible planet in sentence one, a tour of different biomes, a forbidden place, clues hidden in plain sight, the reveal "our world is an everyday OBJECT", then something giant uses it. No moral, no deep message, fun and mind-blowing.
+Taken: cube/dice Earth, giant baby, giant sloth, falling up, snow globe, doors to other worlds, record player, pinball, sky ocean, doll/wind-up world, belly-gauge monster, drained ocean plug.
+We build in code (Three.js): great at geometry, scale, many objects, physics, space; weak at realistic faces and liquid close-ups.
+CLAUDE'S DRAFTS
+A) THE EARTH IS A DONUT. You look up and see the other side of town hanging above you. Pink snow that never melts, skyscraper-sized coloured pillars lying around (sprinkles), nobody may go to the edge in the east. He goes: a whole country is missing, a giant curved cliff (bite marks). "We don't live on a planet. We live on a donut." Then the sky turns brown: we get dunked.
+B) THE WORLD TURNS EVERY NIGHT. Every night there is a loud CLICK, and in the morning you have new neighbours: Monday jungle, Tuesday ice, Wednesday volcano. All land is perfect squares, each square one colour. He stays awake one night: whole rows of the world rotate. We live on a puzzle cube, and someone is solving us. One move left... solved, everyone is finally home. Then it gets scrambled.
+C) THE WORLD IS A POP-UP BOOK. The world is flat, and every morning a giant page turns: old houses fold down, new ones pop up. Never stand on the middle line. He climbs to the last page to see how it ends.
+D) THE EARTH IS AN HOURGLASS. Sand rains from the sky, the desert grows every day; above the sky hole there is another upside-down city. Nobody knows what happens when the last grain falls: FLIP.
+E) THE EARTH IS HOLLOW, with a smaller Earth inside, and a smaller one inside that. At the smallest one he opens the lid and sees... a giant eye: himself. Nesting doll.
+Max 350 words, honest, simple English:
+1) Score A-E 1-10 each for: scroll stop / watched to the end / originality. Say what already exists and is overused.
+2) Is anything too close to the dice video? Or is closeness an advantage here?
+3) For your best one: 7 escalating pictures with seconds, exact first sentence, clue that viewers can spot on rewatch, twist AFTER the obvious reveal, last picture that loops.
+4) One own world that beats them all (3 sentences).
+5) Final pick + title (max 45 characters).
