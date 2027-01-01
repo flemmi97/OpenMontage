@@ -159,4 +159,6 @@ YouTube 500 Abos + 3 Mio. Shorts-Aufrufe/90 Tage = nur Fan-Finanzierung/Shopping
 
 ## Ideenrunde ZC, 01.01.2027
 Anlass: Wuerfel-Erde (anderer Chat) laut Nutzer 28.000 Aufrufe auf YouTube. Muster: unmoegliche Erde in Satz 1, Landschaften-Tour, verbotener Ort, Hinweise, "unsere Welt ist ein Alltagsding". Vorschlaege: KLICK-Welt (Zauberwuerfel, Aufkleber-Wendung), Erde mit Biss (Donut), Bowlingkugel-Erde. Wartet auf Wahl. Details ideen/runde_zc/. Vergeben im anderen Chat: Wuerfel, Riesen-Faultier, Stadt auf Riese.
-- Nutzer 01.01.: keine Erde, sondern fremde Welt mit anderem Leben, Ziel 500 Abos (jetzt 198). Vorschlag: Eier-Welt (Platz 1 bei Opus und Sonnet), danach Monster-Nachtstadt. Wartet auf Freigabe.
+- Nutzer 01.01.: keine Erde, sondern fremde Welt mit anderem Leben, Ziel 500 Abos (jetzt 198). Vorschlag: Eier-Welt (Platz 1 bei Opus und Sonnet), danach Monster-Nachtstadt. Nutzer lehnte beides ab (es soll um die WELT gehen, nicht um einen Gegenstand). Auch verkehrt grosse Welt, lebende Welt und falsches Wetter abgelehnt.
+- Was der Nutzer meint: ein VOLK an einem unmoeglichen ORT (Stadt in einer Tasse mit Berufen, Stadt auf Aal oder Faultier, Leben in Luftblasen), fantastisch, riesige Aussenwelt immer sichtbar, Gefahr nur durch diesen Ort. Gewaehlt: Stadt im Kaugummi-Automaten (gum/). Reserve: Stadt in der Waschmaschine, Stadt im Bart eines Riesen.
+- Nutzer 01.01.: bei dieser Folge KEINE Agenten (Opus/Sonnet), Kontingent wird fuer andere Arbeit gebraucht.
