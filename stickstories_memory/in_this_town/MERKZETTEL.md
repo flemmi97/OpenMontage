@@ -742,3 +742,7 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Riesenarm immer so lang bauen, dass er in jeder Einstellung aus dem Bild läuft (beim Würfeln endete der Ärmel erst sichtbar in der Luft).
 - Leuchtpunkte im Hintergrund nie ungleich skalieren, sonst werden es Ovale.
 - Meldung vom anderen Chat (funny-meitner, 31.12., nicht selbst geprüft): Idee „The Monster Is 97% FULL!“ (Monster mit Prozentanzeige am Bauch) ist verbraucht. Seine Tipps: Schleife über eine Rechnung kam bei den Geminis am besten an; zwei Zahlen im Bild nie überlappen lassen; bei Angst `shock`/`oops` statt `gasp` (Augen bleiben offen). Riesenmonster zum Wiederverwenden: `NFWorld.tsx` auf seinem Branch.
+
+## 01.01.2027 – Ideenrunde „lebendes Riesenwesen mit eigener Außenwelt“ (beide Geminis, Anlass: Aal-Referenz, siehe REFERENZ_TIKTOKS.md Abschnitt 10)
+- Alles in `ideen_viral/frage5.txt`, `r5_*`. Vorgeschlagen, wartet auf Wahl: (1) Sand-Drache, der denkt, er ist ein Hund (mein Favorit, Platz 2 bei beiden Geminis), (2) Wolken-Faultier mit Stadt am Bauch, Finger als Anzeige (Idee von Pro), (3) Kristall-Chamäleon mit Tarnung in Prozent (Platz 1 bei Pro).
+- Reserve: Raketen-Faultier mit Eis/Hirnfrost (Platz 1 bei Flash), Lava-Schnecke, Himmelswal, der nur lachend fliegt (Witze sind ohne Ton schwer zu verstehen).
