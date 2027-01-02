@@ -783,3 +783,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Stuhl: Sitzflaeche kurz (0,62), sonst gehen die Unterschenkel durch den Sitz.
   - Beim Beissen muss der Mund das Ding wirklich beruehren (Standbild von der Seite).
   - Rendern: die Netze brauchen beim Start lange, deshalb `--timeout=300000` in seg.sh, sonst brechen alle Teile nach 30 s ab. Nach 1–2 Minuten nachsehen, ob wirklich Bilder kommen.
+- Vergeben durch anderen Chat (02.01.2027): Stadt im Kaugummi-Automaten (fertig); Reserve dort: Stadt in der Waschmaschine, Stadt im Bart eines Riesen.
