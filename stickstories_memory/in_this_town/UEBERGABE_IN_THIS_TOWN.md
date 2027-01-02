@@ -307,3 +307,8 @@ Datei ausgabe/up/in_this_world_you_fall_up_musik.mp4 (neu bauen: up/par.sh, join
 
 ## Stand 31.12.: „The Monster Is 97% FULL!“ fertig
 Datei ausgabe/full/the_monster_is_97_percent_full_musik.mp4 (neu bauen: full/par.sh, join.py, mix_hs.sh, enc.sh). Quellen phone_src/NF*.ts(x), full/quelle/, Kompositionen `NF` / `NFCover`. Offen: Zahlen nach Upload in KANAL_ZAHLEN.md Zeile 20 (traegt eine reine Spass-Monsterwelt ohne Moral mehr als UP?).
+
+## Stand 02.01.2027: „We Live Inside A GUMBALL Machine!“ fertig
+- Dateien ausgabe/gum/, Quellen gum/ und phone_src/ (GU.tsx, GUWorld.tsx, GUWords.ts). 598 ElevenLabs-Credits. Lehren im Merkzettel.
+- Richtung des Nutzers: Staedte an unmoeglichen Orten. Reserve: Waschmaschine, Bart eines Riesen.
+- Offen: Zahlen auswerten, sobald der Nutzer sie zeigt.

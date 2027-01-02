@@ -589,3 +589,18 @@ Jede Idee, jedes Skript und jede wichtige Kanal-Entscheidung VOR der Vorlage bei
   - Gesicht „laugh/gasp/squint“ schliesst die Augen: bei Angst und Rennen „shock/oops“ nehmen.
   - Gemini hoert/sieht nur 3 Bilder/s und klein: „65 % falsch“ war nur der hochzaehlende Zaehler. Jeden Hinweis am Einzelbild pruefen.
 - ElevenLabs: 679 von 900 Credits (Stimme 472, Toene 207).
+
+## 02.01.2027 Folge „We Live Inside A GUMBALL Machine!“ (57,2 s, 1717 Bilder, gum/, GU.tsx + GUWorld.tsx + GUWords.ts) = Vorlage fuer „Stadt an unmoeglichem Ort“
+- Nutzerwunsch: ein ganzes Volk an einem unmoeglichen Ort (wie Tasse, Aal, Faultier, Luftblasen), Berufe, Alltag, Gefahr nur durch diesen Ort, riesige Aussenwelt immer sichtbar. Kein Gegenstand als Mittelpunkt.
+- GU.tsx wird ERZEUGT: gum/quelle/shots.txt aendern, dann tc.sh. Baukasten GUWorld: Kugeln mit Viertel, Bruecken, Glas-Shader, Schaumschrift (spiegelverkehrt von aussen), Wischspur, Automat, Muenze, Eimer, Laden, Riesenauge, Kaugummiblase.
+- Bei dieser Folge keine Agenten und keine Geminis im fertigen Film (Nutzerwunsch, Kontingent). Allein geprueft.
+- LEHREN:
+  - Werkzeug in der Hand nie vor das Gesicht schwenken (Abzieher lag auf dem Gesicht): Bahn seitlich neben den Kopf legen.
+  - Blinzeln am Riesenauge mit zwei flachen Lidern sieht aus wie ein Balken: weglassen.
+  - Grosse Haende: Figur so nah stellen, dass die Hand Muenze und Kurbel wirklich erreicht.
+  - Nach dem Wegnehmen der Muenze hoechstens 0,1 s leeres Bild, dann Schnitt.
+  - Herauszoomen immer so beenden, dass die Hauptfigur noch erkennbar ist.
+  - Kurze Woerter („Flip“, „Wipe“) an der Lautstaerkekurve pruefen: Whisper setzt sie zu kurz oder doppelt, Untertitel blitzt dann nur auf.
+  - Tags ohne „for kids“, weil das Video als „nicht speziell fuer Kinder“ hochgeladen wird.
+  - Technik: pow() im Glas-Shader begrenzen (NaN = weisse Bilder); Radierer immer volle Deckkraft; Hintergrundlauf mit timeout 7200000 starten (sonst Abbruch nach 30 min); hoechstens zwei Standbild-Laeufe gleichzeitig, 25 s versetzt; in Abschnitten von 30 bis 120 Bildern rendern; remotion still braucht --public-dir und --browser-executable.
+- ElevenLabs: 598 von 900 Credits.
