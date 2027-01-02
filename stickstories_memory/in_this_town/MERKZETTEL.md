@@ -785,3 +785,4 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
   - Rendern: die Netze brauchen beim Start lange, deshalb `--timeout=300000` in seg.sh, sonst brechen alle Teile nach 30 s ab. Nach 1–2 Minuten nachsehen, ob wirklich Bilder kommen.
 - Vergeben durch anderen Chat (02.01.2027): Stadt im Kaugummi-Automaten (fertig); Reserve dort: Stadt in der Waschmaschine, Stadt im Bart eines Riesen.
   - Fehler erst im fertigen Video gefunden: Schwanz stach beim Schlucken durch den Unterkiefer, Kiefer schnitt durch die Haeuser, Zappeln zu schnell (ganzer Ausschlag in 8 Bildern = Flimmern; Phase hoechstens 0,4 pro Bild), Wasserfall 1 s lang leer. Regel: **bei jeder schnellen Aktion (Fressen, Schlucken, Springen) schon in den Standbildern jedes 2. Bild ansehen**, nicht nur Anfang und Ende.
+- **Fertig geliefert 02.01.2027:** `ausgabe/lizard/` (Video 43,9 MB, 61,7 s, −15 LUFS, Cover, Texte).
