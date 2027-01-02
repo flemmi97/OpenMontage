@@ -270,3 +270,4 @@ python3 tools/meta.py <vm.tiktok.com-Link>
 - 29.12.2026: Neueste fertige Folge: „NEVER Switch To Channel ZERO“ (Finn). Neueste Vorlage: `phone_src/TvEp.tsx`, `TvWorld.tsx` + Ordner `tv/`. Kann ein echtes Live-Bild auf einem Bildschirm in der Szene zeigen (zweite Kamera).
 - 29.12.2026: Fertige Folge davor: „The Sign Only Counts HUMANS“ (Caleb). Neueste Vorlage (Filmlicht, Nacht, Nebel, Menschenmenge, ernste Musik ohne Comic-Geräusche): `phone_src/SignEp.tsx`, `SignWorld.tsx` + Ordner `sign/`.
 - 30.12.2026: Neueste fertige Folge: „Everyone Has a Key. Except Me.“ (Jonah, Aufzieh-Stadt, 69 s). Neueste Vorlage (Tag und Nacht, warmes Licht, ruhiges trauriges Ende): `phone_src/WindEp.tsx`, Ordner `windup/`.
+- 02.01.2027: Neueste Folge: „We Live on a Giant Lizard. RUN!“ (Rio). Neueste Vorlage für Riesentiere aus EINER Haut: `phone_src/LizBody.tsx`, `LizWorld.tsx`, `LizEp.tsx` + Ordner `lizard/`. Keine Opus-/Sonnet-Helfer und keine Geminis benutzen (Nutzer 01.01.2027).

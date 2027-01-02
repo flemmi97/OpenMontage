@@ -770,3 +770,16 @@ Code: phone_src/Look3.tsx (Bausteine) + V3Test.tsx (Vergleich, Compositions „V
 - Nutzer zu v2: Schlange frueher zeigen, Verfolgungsjagd, erklaeren warum man auf der Eidechse lebt, Job des Helden, was jeder fuer die Stadt/das Tier macht, Arbeit der Stadt gibt dem Tier Kraft. Neu: `chameleon/skript_v3.txt`: Anzeige HEAT % (Eidechsen brauchen Waerme, Oefen der Stadt heizen ihn), Rio = Schwanzwaechter, Jagd, Wasserfall loescht Oefen, Rio beisst, Schwanz mit leerer Schule (Sonntag) ab, Schlange will Nachtisch. Wartet auf Freigabe.
 - **Nutzer zu v3: Schwanz abbeissen/abfallen ist ihm zu brutal, Loesungen sollen spielerisch und kindgerecht sein** (gilt auch fuer spaetere Tier-Folgen). Neu: `chameleon/skript_v4.txt`: Rio bewacht die scharfen Chilis (Regel: nie eine geben), gibt ihm alle, HEAT 1000 %, Dampf, Raketenstart; eine Chili faellt runter, die Schlange frisst sie. Wartet auf Freigabe.
 - **FREIGEGEBEN 01.01.2027: `chameleon/skript_v3.txt`** (mit Schwanz, v4 mit Chilis verworfen), Stimme G1, max. 2.500 Credits. Abwerfen lustig zeigen (Plopp, zappelt), nichts Blutiges. Ordner der Folge: `lizard/`.
+
+## Folge „We Live on a Giant Lizard. RUN!" (02.01.2027, Rio, Stimme G1, 61,7 s)
+- Dateien: `phone_src/LizBody.tsx` (Eidechse UND Schlangenkopf), `LizWorld.tsx`, `LizEp.tsx`; Ordner `lizard/` (Skript, Stimme, sfx, mix, seg, fin, Texte). Stimme 1.365 Credits.
+- **Nutzer-Kritik mitten im Bau: erste Eidechse war „kantig und eckig".** Regel ab jetzt: **Riesentiere nie aus Kugeln/Kaesten/Halbschalen zusammensetzen.** Immer EIN Koerper: Distanzfeld mit weichen Uebergaengen (smin) → Netz (`build(field, att, …)` in LizBody) → SkinnedMesh mit Knochen → Haut-Shader (Schuppen, Flecken, Bauch, Maul innen). Kopf geht ohne Naht in den Koerper ueber, Augen sitzen in Hautfalten, Maul ist echt ausgehoehlt.
+- Vorbild Aal-Video (wompie.yt): eine Haut, Stadt im Ruecken eingelassen mit gruenem Rand, Lichtstrahlen, Tiefe, Dinge ziehen vorbei.
+- **Nutzer 01.01.2027: Opus-, Sonnet-Helfer und Geminis NICHT benutzen.** Alles selbst pruefen.
+- Lehren:
+  - Kopf eines Riesentiers nie ueber ~60 Grad zur Seite drehen (Hals faltet sich). Besser die Szene vor das Maul stellen: Bauern am Boden vor dem offenen Maul war die staerkste Einstellung.
+  - Rachen-Tunnel duenner machen als die Haut dick ist, sonst Loch am Kinn. Laetzchen an den Unterkiefer haengen, nicht an den Kopf.
+  - Pflanzen in Kameranaehe und um Figuren herum ausblenden (JU.set, letzter Wert = Kreis), dabei auch ihren Schatten.
+  - Stuhl: Sitzflaeche kurz (0,62), sonst gehen die Unterschenkel durch den Sitz.
+  - Beim Beissen muss der Mund das Ding wirklich beruehren (Standbild von der Seite).
+  - Rendern: die Netze brauchen beim Start lange, deshalb `--timeout=300000` in seg.sh, sonst brechen alle Teile nach 30 s ab. Nach 1–2 Minuten nachsehen, ob wirklich Bilder kommen.
